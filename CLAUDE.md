@@ -153,17 +153,80 @@ La idea única que define la build. Es lo primero que hay que identificar.
 
 El elemento sobre el que gira la propuesta. Siempre explicar **cómo se relaciona con el concepto central**.
 
-> TODO: definir "componente principal" en PoE 2 tras investigar Maxroll y otras fuentes de referencia. En PoE 1 era "main skill + supports", pero PoE 2 cambió el sistema (supports únicos no repetibles, meta gems, combos primer/detonate, spirit, weapon swap).
+En PoE 2 el componente principal suele ser el binomio **active skill + cómo se dispara**, no la skill sola (como era en PoE 1). Tres formas de disparo:
+
+- **Manual cast** — el jugador ejecuta la skill directamente (Cross Slash, Pounce, Spiral Volley).
+- **Meta gem trigger** — una meta gem (Cast on Critical, Cast on Freeze, etc.) la dispara automáticamente cuando se cumple una condición. Reserva spirit y "salta" el cast time si lo hay.
+- **Support único definitorio** — los supports en PoE 2 no se repiten entre skills, así que un support clave (ej. `Magnified Area II`, `Concentrated Area`) cambia la identidad de la skill. Comet con Cast on Critical no es la misma build que Comet manual con otros supports.
+
+Cómo se relaciona con el concepto central:
+
+| Concepto central | Componente principal típico |
+|---|---|
+| Item-driven | El **item** habilita el trigger (Temporalis fuerza CD=0 sobre Choir of the Storm). |
+| Mechanic abuse | El **trigger** o el support rompen el coste/límite (Cast on Critical + Comet salta el cast time de 1s). |
+| Ascendancy-enabler | La **ascendancy** garantiza una condición probabilística (Oracle = always-crit). |
+| Skill-centric | La **skill** y su scaling definen todo; trigger es manual o secundario. |
+| Stat stacking | La skill es intercambiable; el componente principal es el **atributo apilado + items que lo reescalan**. |
+| Summon scaling | Deja de ser una skill — pasa a ser **el spirit pool + el loop de minions**. |
+
+> Fuente: análisis de builds 0.4 (jungroan, misoxshiru, woolie). Si aparecen builds con estructura distinta, revisar.
 
 ### 3. Componentes de soporte
 
 Elementos que **habilitan o amplifican el concepto central** sin ser el componente principal.
 
-> TODO: rellenar con ejemplos propios de PoE 2 cuando se consoliden.
+Categorías típicas en PoE 2 (con pickrate global de poe.ninja Vaal 0.4 cuando aplica):
+
+- **Heralds** — `Herald of Ice` (20.3%), `Herald of Thunder` (14.9%), `Herald of Ash`, `Herald of Blood`. Reservan spirit y aplican efecto on kill (proc explosivo, debuff, etc.).
+- **Auras / buffs spirit-reservados** — `Lunar Blessing`, `Wind Dancer`, `Blasphemy + Curse`. Buff persistente a costa de spirit reservada.
+- **Curses** — `Elemental Weakness` (25.6%), `Despair`, `Critical Weakness`, `Wither`. Debuff al enemigo; suelen aplicarse pre-rotation para bosses.
+- **Triggers de utility** — `Orb of Storms` (apply shock), `Frost Bomb`, `Firestorm`. Setup que dispara mecánicas dependientes.
+- **Charms** (3 slots en el belt) — triggers automáticos por condición: `For Utopia` (on stun), `Sanguis Heroum` (on bleed), `Rite of Passage` (on rare/unique kill). En PoE 2 sustituyen al sistema de flasks-on-hotkey de PoE 1.
+- **Weapon swap** — el set secundario es un componente de soporte: lleva passives asignadas distintas y skills exclusivas (ej. Set 2 con `Effigy of Cruelty` + `The Wicked Quill` para aplicar Wither/Crit Weakness y luego volver al Set 1 para clear).
+
+> Fuente: pickrates de poe.ninja Vaal 0.4 (124k chars); ejemplos de builds analizadas (jungroan Set 2 debuffs, woolie weapon swap rotation). Lista no exhaustiva.
 
 ### 4. Capas defensivas / contrapesos / variables de control
 
-> TODO completo: mapear tras investigación. PoE 2 cambió las reglas (ES recalibrado, flasks pasivos, armour/evasion distintos, dodge roll mecánico, no hay suppression igual que en PoE 1).
+Mapeadas por mecánica (no por popularidad). Pickrates globales de poe.ninja Vaal 0.4 cuando aplica.
+
+**Pool primario (EHP)**:
+- **Life pool** (HP base + life de gear/passives).
+- **Energy Shield** como pool alternativo o capa adicional.
+- **Mana pool convertido a EHP** vía `Mind Over Matter` (20.4% — top keystone del meta). Permite que el daño consuma mana antes de vida.
+- `Chaos Inoculation` (17.3%): vida fija en 1 + inmunidad chaos. Trade-off binario.
+
+**Mitigación**:
+- **Resistencias** elementales (cap 75% base; modifiers `+max res` la suben).
+- **Armour / Evasion / Block** — recalibrados vs PoE 1; armour ahora puede aplicarse parcialmente a daño elemental con mods (ej. `+X% of Armour also applies to Elemental Damage`).
+- **Ailment immunity** parcial. ⚠ `bleed` y `poison` NO son "elemental ailments"; mods que dicen "ailment immunity" rara vez los cubren.
+
+**Recovery**:
+- **Life regen per second** (modifiers en gear).
+- **Leech** — `% physical/elemental damage as life` (ej. `Baroque Gloves` con `Leech 8.9% physical attack damage as life`).
+- **Recoup** — `% damage taken recovered as life/mana`. Mecánica clave en builds basadas en Temporalis (5-30% recoup as Life + Mana).
+- **Recovery on cast** vía ascendancy (Oracle: `Time of Need`).
+
+**Mecánicas activas**:
+- **Dodge roll** con i-frames (mecánica nueva en PoE 2; no existía en PoE 1).
+- **Weapon swap** a un set defensivo (citado explícitamente en builds: "stay on Set 1 for better defensive properties").
+
+**Anti one-shot / stun**:
+- **Stun threshold** (`Headhunter` da +23%; charms tipo `For Utopia` triggerean on stun).
+- Vida + ES sobre el umbral de one-shot del enemigo.
+
+**Ascendancy notables defensivos** — auto-pick por clase, casi siempre con pickrate >90% intra-clase:
+- **Titan**: `Colossal Capacity` (96.7%), `Hulking Form` (95.9%), `Stone Skin` (51.7%).
+- **Pathfinder**: `Path Seeker` (93.5%), `Relentless Pursuit` (96.1%).
+- (Cada clase tiene 2-4 nodos defensivos casi obligatorios.)
+
+⚠ **Mecánicas de PoE 1 que NO existen en PoE 2** (no inventar equivalentes):
+- `Spell Suppression` no existe.
+- `Phase Run / Vaal X` no existe.
+- Flasks no son pociones-on-hotkey; en PoE 2 son consumibles base distintos (Magic Flask + Charm slots para los efectos activos).
+
+> Fuente: pickrates de poe.ninja Vaal 0.4 (124k chars + battery test filtrado por class); mecánicas confirmadas en builds analizadas y glosario.
 
 ### 5. Recursos clave
 
@@ -182,7 +245,37 @@ Los elementos imprescindibles para que la build funcione:
 
 ### 6. Configuración / progresión
 
-> TODO.
+**Estructura del juego (PoE 2 0.4 = "Fate of the Vaal" / TLotD)**:
+
+1. **Campaign Acts 1-3** — primer playthrough, leveling. Multi-variant builds en Mobalytics suelen separar "Act 1", "Act 2", "Act 3 to Interludes" como variantes con gear y skill setup distintos.
+2. **Acts 4+ / Interludes** — patch 0.4 expandió la campaña ("The Lord of the Dawn" / TLotD). Variants tipo "Act 4+ (t4 supports)" reflejan el momento donde se desbloquean tier 4 supports.
+3. **Cruel difficulty** — re-jugar la campaña con dificultad subida; dropea T1+ waystones.
+4. **Atlas endgame** — mapping con `Waystones` T1-T16. **Atlas tree** separado del passive tree del char define qué mecánicas spawnean en mapas.
+5. **Citadels** (Iron, Copper, Stone) — fortalezas del Atlas que sueltan fragmentos para invocar pinnacle bosses.
+6. **Trials de ascendancy** — `Trial of the Sekhemas` y `Trial of Chaos`, otorgan 2/4/6/8 puntos en hitos. Sustituyen al Labyrinth de PoE 1. Trial of Chaos también dropea Soul Cores.
+7. **Pinnacle bosses** — invocados con fragmentos de citadels.
+
+**Loadout del char (qué madura entre etapas)**:
+
+1. **Ascendancy** — 8 puntos máximo vía trials.
+2. **Passive tree** — una sola tree compartida por ambos weapon sets, pero cada set tiene **passives asignadas independientes** dentro de esa tree.
+3. **Skill gems** — `Uncut Skill Gem` + tallar la skill deseada; los supports son únicos (no se repiten entre skills); las meta gems envuelven skills y reservan spirit.
+4. **Spirit allocation** — total spirit del char (de gear + ascendancy + anointment + uniques tipo `Ivory's Desire`) repartido entre auras, minions, meta gems. La eficiencia de reserva (% reservation efficiency) escala el techo.
+5. **Sockets en items** — encajan `Runes` o `Soul Cores` para mods fijos.
+6. **Atlas tree** — separado del passive tree del char; configura el endgame mapping.
+
+**Patrón de progresión típico de las builds multi-variant**:
+
+```
+Acts 1-3 (leveling rares)
+  → Act 4+ (t4 supports unlock)
+    → Early Endgame (primer set de uniques baratos)
+      → Mid Endgame [refine gear, key uniques]
+        → Late Endgame (BiS, ascendancy completa)
+          → HYPER Endgame (mirror-tier rares + tech específica)
+```
+
+> Fuente: estructura derivada de builds Mobalytics 0.4 (Misoxshiru 6 variants Acts 1-3 → Endgame; Woolie 6 variants similares); mecánicas confirmadas en glosario. Patches futuros (0.5+) pueden añadir o reorganizar etapas.
 
 ---
 
