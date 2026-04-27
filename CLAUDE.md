@@ -308,10 +308,10 @@ Acts 1-3 (leveling rares)
 
 ## Apéndice: builds observadas en videos de PoE 2 0.4
 
-> ⚠ **Aviso de sesgo**: este apéndice recoge ejemplos concretos para ilustrar los tipos de concepto central, **no builds canónicas**. El set actual:
+> ⚠ **Aviso de sesgo**: este apéndice recoge ejemplos concretos para ilustrar los tipos de concepto central, **no builds canónicas**. Estado actual:
 >
-> - Sobrerrepresenta **builds caras item-driven** (11 de 13 vienen de un único video de **ds lily** sobre late-game 0.4; 3 giran en torno a Choir of the Storm y 2 a Temporalis).
-> - Solo tiene **1 ejemplo de stat stacking** y **1 ejemplo de summon scaling**.
+> - 5 fuentes distintas (ds lily, Mattjestic Life, Jungroan, Misoxshiru, Woolie + autor del Iron Grasp stat stacking). **11 de 16 (69%)** vienen del mismo video de ds lily — sigue siendo el set sobrerrepresentado.
+> - Cobertura disparada: item-driven (5) y skill-centric (6) ya tienen variedad; **stat stacking** y **summon scaling** siguen con **1 ejemplo cada una** — buscar más fuentes para equilibrarlas.
 > - El agente debe seguir la Guía de análisis desde cero con cada build nueva, no forzar encajes en estos ejemplos.
 
 ### Item-driven
@@ -320,6 +320,7 @@ Acts 1-3 (leveling rares)
 - **Temporalis Pounce** — Misma mecánica que la anterior pero en forma de druida-perro. El item define la build, no la skill. [ds lily, PoE 2 0.4]
 - **Reverse Chill Siren** — Chest Siren invierte chill: en vez de frenarte, te acelera multiplicativamente. Shackles of the Wretched cultivado con Cultivation orb refleja ailments → autochill constante. [ds lily, PoE 2 0.4]
 - **Zerphi's Last Breath Spear** (honorable mention) — Spear Field clava lanzas en el suelo → Bloodstone Lances las activa → Shattering Steel Spike las explota. Ezomyte Spear es el enabler. [ds lily, PoE 2 0.4]
+- **Palm of the Dreamer Ember Fusillade Titan** — Palm of the Dreamer (chest unique) combinado con Titan reduce skill effect duration al 100%, anulando el hover de Ember Fusillade y permitiendo cast continuo. Cast on Critical envuelve la skill y bypasea su cast time. Sin Palm la build no es viable como spam. [Jungroan, Mobalytics PoE 2 0.4]
 
 ### Mechanic abuse
 
@@ -336,6 +337,8 @@ Acts 1-3 (leveling rares)
 - **Twister Invoker/Deadeye** — Proyectiles que saturan la pantalla. Deadeye stackea frenzy charges. Whirling Slash con mucha attack speed para movimiento. [ds lily, PoE 2 0.4]
 - **Poison Burst Pathfinder** — League starter que escala a endgame. Concepto: poison stacking sobre la skill burst. [ds lily, PoE 2 0.4]
 - **Ice Shot Pathfinder** — Proyectiles → freeze masivo → shatter on kill. Snipe para single target en bosses. [ds lily, PoE 2 0.4]
+- **Poison Spiral Volley Pathfinder** — League starter bow build. Spiral Volley para clear (proyectiles que chainean en mapas malos), Toxic Growth + Gas Arrow para single target. Frenzy charge generation vía Armour Break III + Resonance + Corrosion. Multi-variant Acts 1-3 → Late Endgame. La skill define la build; uniques no son prerrequisito. [Misoxshiru, Mobalytics PoE 2 0.4]
+- **Wolfman Druid Oracle** — Druid → Oracle melee. Combo Cross Slash + Lunar Blessing / Lunar Assault + Pounce + Herald of Ice. Rotation single target Despair → Thunderstorm → Firestorm → Orb of Storms, cierra con Cast on Critical envolviendo Ember Fusillade. Time of Need de Oracle como recovery. Multi-variant Acts 1-3 → HYPER Endgame. [Woolie, Mobalytics PoE 2 0.4]
 
 ### Stat stacking
 
