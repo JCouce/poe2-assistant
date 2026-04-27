@@ -18,6 +18,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 import httpx  # noqa: E402
 
 from mobalytics import fetch_build as _fetch_mobalytics_build  # noqa: E402
+from poe_ninja_builds import (  # noqa: E402
+    current_challenge_league_url,
+    fetch_build_search,
+    format_build_search,
+)
 from youtube import fetch_video, TranscriptUnavailableError  # noqa: E402
 
 mcp = FastMCP("poe2-tools")
@@ -138,15 +143,37 @@ def fetch_mobalytics_build(url: str, force_refresh: bool = False) -> str:
 
 
 @mcp.tool()
-def fetch_poeninja_builds(query: str | None = None) -> str:
+def fetch_poeninja_builds(
+    league_url: str | None = None,
+    class_: str | None = None,
+    skills: str | None = None,
+    items: str | None = None,
+    top_n: int = 15,
+) -> str:
     """Fetch the aggregated build meta from poe.ninja/poe2/builds.
 
+    Hits the internal protobuf endpoint /poe2/api/builds/{ver}/search
+    and returns a markdown summary of the most-played classes,
+    skills, items, keystones, etc. for the chosen league.
+
     Args:
-        query: Optional filter (ascendancy, skill, league, etc.).
+        league_url: e.g. "vaal" (Fate of the Vaal). Defaults to the
+            current challenge softcore league.
+        class_: optional filter slug (ascendancy display name).
+        skills: optional skill filter.
+        items: optional item filter.
+        top_n: max entries shown per category (default 15).
     """
-    # TODO: implement — scrape or API-hit poe.ninja/poe2/builds and
-    # return the top builds, most-used uniques, ascendancy share, etc.
-    return "TODO: fetch_poeninja_builds not implemented yet"
+    try:
+        url = league_url or current_challenge_league_url()
+        result = fetch_build_search(
+            url, class_=class_, skills=skills, items=items
+        )
+        return format_build_search(result, top_n=top_n)
+    except ValueError as exc:
+        return f"Error: {exc}"
+    except httpx.HTTPError as exc:
+        return f"HTTP error fetching poe.ninja: {exc}"
 
 
 @mcp.tool()

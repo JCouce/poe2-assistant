@@ -29,6 +29,93 @@ YouTube corrompe nombres técnicos sistemáticamente. **NUNCA copies un nombre d
 
 ---
 
+## Tools de datos en vivo
+
+### `download_transcript(url, languages=None)`
+
+Descarga la transcripción de un video de YouTube a `transcripts/{video_id}.md` y extrae automáticamente los links de Mobalytics que aparezcan en la descripción.
+
+### `fetch_mobalytics_build(url, force_refresh=False)`
+
+Devuelve un markdown estructurado de una build de Mobalytics PoE 2.
+
+URL forms aceptadas:
+- `https://mobalytics.gg/poe-2/profile/{profile}/builds/{slug}` (build de un autor)
+- `https://mobalytics.gg/poe-2/builds/{slug}` (build destacada)
+
+Secciones del output: Build Overview, How it Plays, How it Works, Strengths/Weaknesses, Equipment (Set 1 + Set 2 + Equipment Priority + notas del autor), Skill Gems (active + supports + Gem Priority + notas con asignación de weapon-set por skill). Si la build tiene **multi-variant** (Acts 1-3, Endgame, etc.), cada uno se renderiza como `## Variant: {label}` con su propio Equipment + Skill Gems.
+
+Cache en disco en `mcp-tools/data/builds/{slug}.md`. Usa `force_refresh=True` solo si sabes que la build se actualizó.
+
+### `fetch_poeninja_builds(league_url=None, class_=None, skills=None, items=None, top_n=15)`
+
+Devuelve el meta agregado de poe.ninja/poe2/builds en markdown. `league_url` por defecto = liga softcore actual (en 0.4 = `vaal` / "Fate of the Vaal").
+
+Categorías del output (singular en paréntesis):
+- **`class`** — ascendancies (mezcla con clases base sin ascender; chars con count <50 son outliers ignorables).
+- **`weaponmode`** — combos Set 1 + Set 2 (ej. "Wand / Focus", "Bow / Quiver").
+- **`items`** — **mezcla** slots genéricos rare/magic (`Rare Boots`, `Magic Flask`) y uniques específicos (`Heart of the Well`). Para sólo uniques: filtra entries que NO empiecen con `Rare`/`Magic`/`Normal`.
+- **`skills`** (singular `gem`) — sólo active skills.
+- **`allskills`** (singular `gem`) — TODAS, incluye supports y meta gems.
+- **`skillmodes`** — Normal vs Triggered. Un char puede aparecer en ambas (suma >100%).
+- **`keypassives`** — **mezcla** keystones del árbol y ascendancy notables. Cuando filtras por `class_`, los entries con pickrate >90% suelen ser ascendancy notables auto-pick (no son "elección" del autor).
+- **`anointed`** — annointed amulet enchants.
+
+⚠ **Caveats**:
+- Filtros `class_/skills/items` son **case-sensitive y exact match del display name**. `Titan` ✓, `titan` ✗ (silenciosamente devuelve el baseline sin error). Si dudas, pasa el nombre tal como aparece en Mobalytics.
+- `top_n` aplica por categoría.
+- Cache en memoria (TTL 10 min) para snapshot version + cache permanente en `mcp-tools/data/ninja_dicts/` para diccionarios.
+
+### `search_poe2db(term)` — TODO
+
+---
+
+## Casos de uso (combinaciones de las tools)
+
+Estos patrones se aplican durante la **Guía de análisis** (siguiente sección) cuando el usuario pega un video o una URL de build.
+
+### 1. Posicionamiento en el meta
+
+Cruzar `fetch_mobalytics_build` (extrae class + skills + uniques) con `fetch_poeninja_builds(class_=X, skills=Y)` para responder cuán mainstream o nicho es la build. Comparar:
+- `total_characters` baseline vs filtrado → cuántos chars juegan ese arquetipo.
+- Skills citadas en la guía vs su pickrate dentro de la clase.
+
+### 2. Tech específica del autor
+
+Dentro del subset filtrado (`class_+skills`), distinguir:
+- **Mainstream** (>40% pickrate) — el autor sigue la corriente, no diferencia.
+- **Tech opcional** (5-30%) — elecciones del autor que valen explicación.
+- **Tech rara** (<5%) — los uniques/keystones que justifican leer la guía.
+
+Aplicar lo mismo a `keypassives`: pickrate >90% intra-clase = ascendancy notable auto-pick; pickrate <20% = elección real.
+
+### 3. Sustituir un item caro
+
+El usuario aporta el precio del item caro. Flujo:
+1. Identificar el **slot** del item desde el output de `fetch_mobalytics_build` (el equipment lo etiqueta: Helmet, Body, Main Hand, etc.).
+2. Llamar `fetch_poeninja_builds(class_=X, skills=Y)`, top_n alto.
+3. Filtrar la categoría `items` excluyendo `Rare/Magic/Normal *`.
+4. Recomendar 3-5 alternativas con pickrate ≥10% en el subset; el usuario elige según presupuesto.
+
+### 4. Validar afirmaciones del autor
+
+Si una guía dice "todos juegan X" pero `fetch_poeninja_builds(class_=X)` muestra <1% para esa skill, es propuesta personal, no meta consolidado. Útil para distinguir teorycraft de estado real del juego.
+
+### 5. Comparar arquetipos entre ligas / patches
+
+`fetch_poeninja_builds('vaal')` vs `fetch_poeninja_builds('abyss')` (liga anterior) para detectar:
+- Cambios de top class entre patches.
+- Skills nuevas que dominan tras un parche.
+- Items que pierden uso.
+
+⚠ La estructura de categorías puede cambiar entre versiones del juego (ej. `keypassive` en 0.4 vs `keystone` en 0.3). El formatter es agnóstico al nombre, pero al comparar manualmente ten cuidado.
+
+### 6. Desambiguar nombres corruptos del transcript
+
+YouTube corrompe nombres ("Coir of the Storm" → "Choir of the Storm"). Mientras `search_poe2db` no esté listo, una alternativa es buscar el candidato en el ranking de `fetch_poeninja_builds(class_=X)` con la clase relevante: si aparece con pickrate alto, es el nombre canónico.
+
+---
+
 ## Guía de análisis
 
 Al analizar un video, sigue esta estructura. **Cada sección debe explicitar si tiene relación con el concepto central o si es independiente.**
