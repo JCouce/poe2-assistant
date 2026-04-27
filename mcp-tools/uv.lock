@@ -398,7 +398,7 @@ wheels = [
 ]
 
 [[package]]
-name = "mcp-domain-tools"
+name = "mcp-poe2-tools"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

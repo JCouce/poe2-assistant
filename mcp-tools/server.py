@@ -15,6 +15,9 @@ from mcp.server.fastmcp import FastMCP
 # Ensure local modules are importable
 sys.path.insert(0, str(Path(__file__).parent))
 
+import httpx  # noqa: E402
+
+from mobalytics import fetch_build as _fetch_mobalytics_build  # noqa: E402
 from youtube import fetch_video, TranscriptUnavailableError  # noqa: E402
 
 mcp = FastMCP("poe2-tools")
@@ -24,7 +27,7 @@ TRANSCRIPTS_DIR.mkdir(exist_ok=True)
 
 # ── Mobalytics build links from YouTube descriptions ────────────────
 _DESCRIPTION_LINK_RE: re.Pattern[str] | None = re.compile(
-    r"https?://mobalytics\.gg/poe-2/profile/[^/\s]+/builds/[^/\s?#]+"
+    r"https?://mobalytics\.gg/poe-2/(?:profile/[^/\s]+/)?builds/[^/\s?#]+"
 )
 _DESCRIPTION_LINK_LABEL = "Mobalytics builds"
 
@@ -111,15 +114,27 @@ def download_transcript(
 
 
 @mcp.tool()
-def fetch_mobalytics_build(url: str) -> str:
-    """Fetch a Mobalytics PoE 2 build from its canonical URL.
+def fetch_mobalytics_build(url: str, force_refresh: bool = False) -> str:
+    """Fetch a Mobalytics PoE 2 build and return a markdown summary.
+
+    Pulls the page, extracts the SSR Apollo cache, and renders Build
+    Overview, How it Plays, How it Works, Strengths/Weaknesses,
+    Equipment (with weapon-set 1/2 + Equipment Priority) and Skill
+    Gems (active skills + supports + Gem Priority). Skips passive tree.
+
+    Cached on disk at `mcp-tools/data/builds/<slug>.md`. Use
+    `force_refresh=True` to re-fetch.
 
     Args:
-        url: e.g. https://mobalytics.gg/poe-2/profile/{profile}/builds/{build}
+        url: https://mobalytics.gg/poe-2/profile/{profile}/builds/{build}
+        force_refresh: bypass disk cache.
     """
-    # TODO: implement — parse the Mobalytics build page and extract
-    # skills, supports, uniques, jewels, ascendancy, spirit usage, etc.
-    return "TODO: fetch_mobalytics_build not implemented yet"
+    try:
+        return _fetch_mobalytics_build(url, force_refresh=force_refresh)
+    except ValueError as exc:
+        return f"Error: {exc}"
+    except httpx.HTTPError as exc:
+        return f"HTTP error fetching Mobalytics: {exc}"
 
 
 @mcp.tool()
