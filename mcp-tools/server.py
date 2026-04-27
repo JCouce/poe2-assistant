@@ -23,6 +23,7 @@ from poe_ninja_builds import (  # noqa: E402
     fetch_build_search,
     format_build_search,
 )
+from poe2db import search as _search_poe2db  # noqa: E402
 from youtube import fetch_video, TranscriptUnavailableError  # noqa: E402
 
 mcp = FastMCP("poe2-tools")
@@ -177,16 +178,25 @@ def fetch_poeninja_builds(
 
 
 @mcp.tool()
-def search_poe2db(term: str) -> str:
-    """Look up an item, skill, or mod on poe2db.tw.
+def search_poe2db(term: str, force_refresh: bool = False) -> str:
+    """Look up a PoE 2 item, skill, or mod on poe2db.tw.
 
-    Use this to validate corrupted names from YouTube transcripts.
+    Returns a markdown summary with the canonical name, properties,
+    requirements, implicit/explicit mods (for items) or description
+    (for skill gems), and the source URL. Critical to validate
+    corrupted names from YouTube transcripts.
 
     Args:
-        term: Item / skill / mod name (or partial).
+        term: Exact name (e.g. "Choir of the Storm", "Ember Fusillade").
+            Spaces are converted to underscores for the URL slug.
+        force_refresh: bypass disk cache.
     """
-    # TODO: implement — query poe2db.tw and return the canonical entry.
-    return "TODO: search_poe2db not implemented yet"
+    try:
+        return _search_poe2db(term, force_refresh=force_refresh)
+    except ValueError as exc:
+        return f"Error: {exc}"
+    except httpx.HTTPError as exc:
+        return f"HTTP error fetching poe2db: {exc}"
 
 
 # ── Entry point ─────────────────────────────────────────────────────

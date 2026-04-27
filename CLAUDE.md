@@ -66,7 +66,19 @@ Categorías del output (singular en paréntesis):
 - `top_n` aplica por categoría.
 - Cache en memoria (TTL 10 min) para snapshot version + cache permanente en `mcp-tools/data/ninja_dicts/` para diccionarios.
 
-### `search_poe2db(term)` — TODO
+### `search_poe2db(term, force_refresh=False)`
+
+Devuelve un markdown con la entrada canónica de poe2db.tw para un item, skill, meta gem, support, keystone o ascendancy notable. Output: nombre canónico, base type / tag, properties, requirements, mods (implicit / explicit) y description (para skills) + flavour text.
+
+Estrategia interna: GET `/us/{Name_With_Underscores}` → si la página no contiene `.newItemPopup` (no match), fallback a `/us/search?q={term}`.
+
+⚠ **Caveats**:
+- Filtro **case-sensitive y exact match** (mismo display name que aparece en Mobalytics o el juego).
+- **Los supports requieren tier en el nombre**: `Magnified Area II` ✓, `Magnified Area` ✗ (no existe sin tier).
+- Apóstrofes funcionan tal cual: `Lavianga's Spirits` ✓.
+- Cache permanente en `mcp-tools/data/poe2db/{slug}.md`.
+
+Caso de uso principal: validar nombres dudosos del transcript de YouTube. Si el transcript dice "Coir of the Storm", probar `search_poe2db("Choir of the Storm")` para confirmar el nombre canónico antes de citarlo.
 
 ---
 
@@ -112,7 +124,9 @@ Si una guía dice "todos juegan X" pero `fetch_poeninja_builds(class_=X)` muestr
 
 ### 6. Desambiguar nombres corruptos del transcript
 
-YouTube corrompe nombres ("Coir of the Storm" → "Choir of the Storm"). Mientras `search_poe2db` no esté listo, una alternativa es buscar el candidato en el ranking de `fetch_poeninja_builds(class_=X)` con la clase relevante: si aparece con pickrate alto, es el nombre canónico.
+YouTube corrompe nombres ("Coir of the Storm" → "Choir of the Storm"). Flujo:
+1. `search_poe2db("Choir of the Storm")` → si devuelve entrada, ese es el nombre canónico.
+2. Si falla, contrastar con el ranking de `fetch_poeninja_builds(class_=X)` para la clase relevante: si aparece con pickrate alto, es válido.
 
 ---
 

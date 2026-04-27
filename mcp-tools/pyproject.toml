@@ -8,6 +8,7 @@ dependencies = [
     "httpx>=0.28",
     "yt-dlp>=2026.3.17",
     "youtube-transcript-api>=1.2",
+    "beautifulsoup4>=4.12",
 ]
 
 [tool.uv]
