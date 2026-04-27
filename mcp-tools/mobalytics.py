@@ -25,6 +25,12 @@ _USER_AGENT = (
 _BUILD_URL_RE = re.compile(
     r"https?://mobalytics\.gg/poe-2/(?:profile/[^/\s]+/)?builds/([^/\s?#]+)"
 )
+_UUID_BUILD_URL_RE = re.compile(
+    r"https?://mobalytics\.gg/poe-2/profile/"
+    r"(?P<profile_id>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/"
+    r"builds/(?P<doc_id>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})",
+    re.IGNORECASE,
+)
 _QUERY_PREFIXES = (
     "ngf-ug-normal-document-page",  # /profile/{p}/builds/{slug}
     "ngf-ug-featured-document-page",  # /builds/{slug}
@@ -33,6 +39,8 @@ _DOC_FIELDS = (
     "userGeneratedDocumentBySlugifiedName",
     "userGeneratedDocumentBySlug",
 )
+_GRAPHQL_URL = "https://mobalytics.gg/api/poe-2/v1/graphql/query"
+_BY_ID_QUERY_FILE = Path(__file__).parent / "_mobalytics_build_by_id.gql"
 _STATE_RE = re.compile(r"window\.__PRELOADED_STATE__\s*=\s*")
 
 _RICH_TEXT_TITLES = (
@@ -45,7 +53,13 @@ _RICH_TEXT_TITLES = (
 def fetch_build(url: str, force_refresh: bool = False) -> str:
     """Fetch a Mobalytics build by URL and return a markdown summary.
 
-    Reads from disk cache at `mcp-tools/data/builds/<slug>.md` unless
+    Three URL shapes supported:
+      - /poe-2/profile/{slug}/builds/{slug}   (public author profile, SSR)
+      - /poe-2/builds/{slug}                  (featured build, SSR)
+      - /poe-2/profile/{UUID}/builds/{UUID}   (shared private build,
+        served by SPA — fetched via internal GraphQL endpoint)
+
+    Cache at `mcp-tools/data/builds/<slug-or-id>.md` unless
     `force_refresh=True`.
     """
     slug = _extract_slug(url)
@@ -56,14 +70,58 @@ def fetch_build(url: str, force_refresh: bool = False) -> str:
     if cache.exists() and not force_refresh:
         return cache.read_text(encoding="utf-8")
 
-    html = _fetch_html(url)
-    state = _extract_preloaded_state(html)
-    doc = _navigate_to_doc(state)
+    uuid_match = _UUID_BUILD_URL_RE.search(url)
+    if uuid_match:
+        doc = _fetch_doc_by_id(uuid_match.group("doc_id"))
+    else:
+        html = _fetch_html(url)
+        state = _extract_preloaded_state(html)
+        doc = _navigate_to_doc(state)
+
     md = _format_build(doc, url)
 
     cache.parent.mkdir(parents=True, exist_ok=True)
     cache.write_text(md, encoding="utf-8")
     return md
+
+
+def _fetch_doc_by_id(doc_id: str) -> dict:
+    """Fetch a build document via the internal GraphQL endpoint.
+
+    Used for shared private builds where the URL exposes UUIDs and
+    the page itself is a client-rendered SPA shell with no SSR state.
+    """
+    query = _BY_ID_QUERY_FILE.read_text(encoding="utf-8")
+    body = {
+        "operationName": "Poe2UgNormalDocumentByIdQuery",
+        "query": query,
+        "variables": {"input": {"id": doc_id}},
+    }
+    r = httpx.post(
+        _GRAPHQL_URL,
+        json=body,
+        headers={"User-Agent": _USER_AGENT, "Content-Type": "application/json"},
+        timeout=30.0,
+    )
+    r.raise_for_status()
+    payload = r.json()
+    if "errors" in payload:
+        msg = "; ".join(e.get("message", "?") for e in payload["errors"])
+        raise ValueError(f"GraphQL error: {msg}")
+    container = (
+        payload.get("data", {})
+        .get("game", {})
+        .get("documents", {})
+        .get("userGeneratedDocumentById")
+    )
+    if not container:
+        raise ValueError("Empty GraphQL response")
+    if container.get("error"):
+        raise ValueError(f"Mobalytics returned error: {container['error']}")
+    doc = container.get("data")
+    if not doc:
+        raise ValueError(f"Build {doc_id} not accessible (private or not shared)")
+    return doc
 
 
 # ── HTTP + state extraction ─────────────────────────────────────────
