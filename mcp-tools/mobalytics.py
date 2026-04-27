@@ -458,7 +458,7 @@ def _format_build(doc: dict, url: str) -> str:
     if sw:
         out.append(f"\n{sw}")
 
-    # Equipment + skill gems, with multi-variant support
+    # Equipment + skill gems + ascendancy, with multi-variant support
     variants = ((doc.get("data") or {}).get("buildVariants") or {}).get("values") or []
     if variants:
         multi = len(variants) > 1
@@ -469,6 +469,9 @@ def _format_build(doc: dict, url: str) -> str:
                     continue
                 label = labels.get(str(v.get("id"))) or f"Variant {i + 1}"
                 out.append(f"\n## Variant: {label}")
+                asc_md = _format_ascendancy_nodes(v)
+                if asc_md:
+                    out.append(f"\n### Ascendancy nodes\n\n{asc_md}")
                 eq_md = _format_equipment(v.get("equipment") or {})
                 if eq_md:
                     out.append(f"\n### Equipment\n\n{eq_md}")
@@ -477,6 +480,9 @@ def _format_build(doc: dict, url: str) -> str:
                     out.append(f"\n### Skill Gems\n\n{sg_md}")
         else:
             v = variants[0] or {}
+            asc_md = _format_ascendancy_nodes(v)
+            if asc_md:
+                out.append(f"\n## Ascendancy nodes\n\n{asc_md}")
             eq_md = _format_equipment(v.get("equipment") or {})
             if eq_md:
                 section = f"\n## Equipment\n\n{eq_md}"
@@ -497,6 +503,34 @@ def _format_build(doc: dict, url: str) -> str:
                 out.append(section)
 
     return "\n".join(out) + "\n"
+
+
+def _format_ascendancy_nodes(variant: dict) -> str:
+    """Render the selected ascendancy notables (priorityList) as a list.
+
+    The icon URL filename often hints at the mechanic — useful when the
+    `description` field is just an internal slug like
+    `passive-ascendancywarrior3notable4`.
+    """
+    asc = (variant.get("passiveTree") or {}).get("ascendancyTree") or {}
+    nodes = asc.get("priorityList") or []
+    lines: list[str] = []
+    for n in nodes:
+        if not isinstance(n, dict):
+            continue
+        name = n.get("name") or "?"
+        ntype = n.get("type") or ""
+        icon = n.get("iconURL") or ""
+        hint = ""
+        if icon:
+            fname = icon.rsplit("/", 1)[-1].rsplit(".", 1)[0]
+            # icons like SmithOfKitavaFireResistAppliesToColdLightning
+            # describe the mechanic; pure-slug filenames don't.
+            if fname and not fname.startswith("passive") and len(fname) > 8:
+                hint = f" _(icon: `{fname}`)_"
+        type_part = f" ({ntype})" if ntype else ""
+        lines.append(f"- **{name}**{type_part}{hint}")
+    return "\n".join(lines)
 
 
 def _format_strengths_weaknesses(doc: dict) -> str:

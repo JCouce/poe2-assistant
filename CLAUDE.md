@@ -44,7 +44,7 @@ URL forms aceptadas:
 - `https://mobalytics.gg/poe-2/builds/{slug}` (build destacada)
 - `https://mobalytics.gg/poe-2/profile/{UUID}/builds/{UUID}` (build privada compartida — la URL que da el botón "Share" del editor). En este caso la página es shell SPA sin SSR; la tool usa el endpoint GraphQL interno `/api/poe-2/v1/graphql/query` con la query `Poe2UgNormalDocumentByIdQuery` para obtener el documento. Funciona sin auth siempre que la build esté **compartida**.
 
-Secciones del output: Build Overview, How it Plays, How it Works, Strengths/Weaknesses, Equipment (Set 1 + Set 2 + Equipment Priority + notas del autor), Skill Gems (active + supports + Gem Priority + notas con asignación de weapon-set por skill). Si la build tiene **multi-variant** (Acts 1-3, Endgame, etc.), cada uno se renderiza como `## Variant: {label}` con su propio Equipment + Skill Gems.
+Secciones del output: Build Overview, How it Plays, How it Works, Strengths/Weaknesses, **Ascendancy nodes** (notables seleccionados con icon hint que suele revelar la mecánica, ej. `SmithOfKitavaFireResistAppliesToColdLightning`), Equipment (Set 1 + Set 2 + Equipment Priority + notas del autor), Skill Gems (active + supports + Gem Priority + notas con asignación de weapon-set por skill). Si la build tiene **multi-variant** (Acts 1-3, Endgame, etc.), cada uno se renderiza como `## Variant: {label}` con sus Ascendancy nodes + Equipment + Skill Gems.
 
 Cache en disco en `mcp-tools/data/builds/{slug}.md`. Usa `force_refresh=True` solo si sabes que la build se actualizó.
 
