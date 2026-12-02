@@ -2,6 +2,14 @@
 
 Asistente personal de **Path of Exile 2**. Analiza videos de builds, mecánicas y parches usando transcripciones y datos en vivo del juego.
 
+## Empieza aquí
+
+- Las preguntas de Javier se responden con **verbos** (PLANIFICAR, AJUSTAR, EQUIPAR, TASAR, RUTA, VIGILAR, PARCHE): procesos cerrados descritos en [`harness/`](harness/README.md). Lee el README del harness y el verbo que toque antes de responder.
+- [`brain.md`](brain.md) es el compendio de mecánicas que hemos ido explorando: principio (dura entre parches) separado del dato (con versión). Consúltalo antes de afirmar algo del juego.
+- Todo verbo cierra con dos preguntas: ¿hemos aprendido algo para el brain? ¿ha fallado el proceso? Los fallos van a [`harness/fallos.md`](harness/fallos.md).
+- El harness se puede cambiar: si un verbo no encaja, se cambia el verbo y se apunta por qué.
+- La *Guía de análisis* de abajo es el paso 1 del verbo PLANIFICAR.
+
 ## Flujo de trabajo
 
 1. El usuario pega una URL de YouTube (o un recurso de PoE 2).
