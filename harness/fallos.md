@@ -20,3 +20,13 @@ Estado: **abierto** (el harness aún no lo evita) o **cerrado** (el cambio está
 | 10 | Medí con la build importada tal cual y salía 0% de bloqueo | pobb.in exporta las armas en el set II | `pob_import` y `pob_measure` lo arreglan solos; entrada en el brain | Cerrado (herramientas) |
 | 11 | Recomendé Perfect Iron Runes sin mirar su precio (~6 div, el doble que la pechera) | No comprobé el precio de los engarces | EQUIPAR, paso 5: engarces con su precio | Cerrado (EQUIPAR) |
 | 12 | Medí una Perfidy corrupta quitándole las runas que ya traía y la descarté; con sus runas (Greatwolf's Rune of Willpower) era la mejor | Comparé piezas en condiciones que no son las de compra | EQUIPAR, paso 4: medir "tal cual se venden" incluye sus engarces; el texto para PoB sale de `trade.js` (`pobText`) | Cerrado (EQUIPAR + `trade.js`) |
+
+## 2026-12-03 · Investigación de escalado del Legionario
+
+| # | Qué pasó | Causa | Cambio en el harness | Estado |
+|---|---|---|---|---|
+| 13 | Una tanda entera de `pob_measure` (soportes) salió a 0% y casi la doy por buena | `group` en `add_gem`/`remove_gem` es un índice; con el nombre de la gema solo sale un aviso al final | `pob_measure`: aceptar el nombre de la gema como grupo o fallar en vez de avisar. Mientras, entrada en el brain | Abierto |
+| 14 | Otra tanda (nodos del árbol) salió a 0% | `tree add` con un nodo suelto no lo conecta y no avisa | `pob_measure`: op `tree` que calcule el camino al nodo, o que avise de nodos desconectados | Abierto |
+| 15 | Los números de referencia no incluyen condiciones que en el juego están siempre (grito reciente, Rage) | La build se importa con la config vacía | AJUSTAR, paso 1: fijar la config de combate de la build (grito reciente, Rage, acumulaciones) y guardarla en el XML | Abierto |
+| 16 | No pude tasar raros ni corruptos (Astramentis +1, guantes, casco, anillos) | El trade pide la sesión de Javier y el encargo era sin interrupciones | Ninguno: se entrega "sin tasar" y se pide la sesión | Abierto (falta la sesión) |
+| 17 | La ficha decía "Fortifying, Seismic e Infernal a 20: +16,4%" como si fuera gratis | No se miró el precio del Uncut Skill Gem (10,8 div) ni qué gema daba el daño | EQUIPAR, paso 5 ya lo pide para engarces; extenderlo a gemas en AJUSTAR | Abierto |

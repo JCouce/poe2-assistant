@@ -46,10 +46,26 @@ Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre a
 
 ## Siguiente (medido en PoB sobre javier3, 2026-12-03)
 1. **Fortifying Cry a 21** (corrupción): daño +35,7%. Es la mayor mejora que queda.
-2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19.
+2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19. (2026-12-03: el +16,4% es solo de Fortifying; el Uncut Skill Gem de nivel 20 vale ~10,8 div.)
+
+### Investigación de escalado (2026-12-03, sin decidir)
+Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de poe.ninja. Detalle en el brain ("Daño").
+- **Rageforged II en lugar de Echoing Cry (Fortifying)**: +35% con 10 acumulaciones, +21,5% con 9, −32,5% con 5. Barato. Pide 10 de Rage por grito. Hay que probarlo en el juego (acumulaciones y Rage).
+- **Astramentis corrupta con +1 a todas las skills**: +16,4% (con +2, +35,7%). Sin tasar (trade).
+- **Guantes con +2 a melee y corrupción de +1**: +16,4%. Sin tasar (trade).
+- **Anoint Jack of all Trades** en lugar de Titanic: +9,5%, EHP −1%. ~0,4 div.
+- **Árbol**: quitar Bolstering Yell y Roaring Cries con sus nodos (6 puntos, 0% en PoB) y coger Comradery: +14%.
+- **Ascendencia**: cambiar Advanced Thaumaturgy y Adaptive Capability por Gem Studded e Integrated Efficiency: +7,5%, EHP +0,6%. Falta comprobar los requisitos de atributos de las gemas sin Adaptive Capability.
+- **Casco con 75% de daño de gritos** (ahora 30%): +8,4%. Sin tasar (trade).
+- **Anillo con corrupción de 25% de daño**: +4,7% cada uno. Sin tasar (trade).
+- **Los tres primeros de árbol, anoint y ascendencia juntos**: +30,6%. Con Rageforged II, +76,3%. Con Fortifying a 20, +105,3%.
+- Rompen el esqueleto: amuleto raro con +3 a melee en lugar de Astramentis (+56,8% en PoB, sin comprobar atributos); Crown of the Victor (+9,9%, EHP −25,6%); Dialla's Desire en lugar de Echoing Cry (+16,4%, ~43 div; no rompe, pero Rageforged da más por nada).
+- En lugar de los Corrupting Cry II de Seismic e Infernal: ningún soporte sube el número de PoB. Tienen que ser rojos (Gem Enthusiast). Si entra Rageforged, hacen falta: son las acumulaciones 6 a 9.
 
 ## Pendiente en el juego
 - Los Corrupted Blood comparten el tope: hay un solo contador (comprobado el 2026-12-03). Queda medir si los Corrupting Cry II de Seismic e Infernal sobran: quitarlos, poner soportes de daño o de uptime y comparar el kill time.
+- Echoing Cry lleva "40% less damage" y PoB no lo aplica. Probar Fortifying sin Echoing Cry (5 acumulaciones de Twisted Pact + las de Seismic e Infernal) y comparar el kill time: dice a la vez si el −40% llega a Twisted Pact y a qué daño pega cada acumulación.
+- Rageforged II: mirar si el Rage llega a 10 antes de cada Fortifying Cry (joyas de "Gain Rage when Hit"; si no, Raging Cry en Infernal, que no es rojo).
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial

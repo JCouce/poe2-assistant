@@ -99,8 +99,38 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Daño de gritos como prefijo: solo en bases con "Can roll Berserking modifiers".
   - +1 a gemas de grito: runa, e implícito de algunas armas.
 
+### Qué soportes llegan a una skill disparada por otro soporte
+- **Principio**: una skill que dispara un soporte (Twisted Pact, Corrupted Cry) solo recibe los soportes cuyos tipos acepta ella, no los del grito que la dispara. Los que dicen "skills que uses tú" no le llegan; los que dicen "uses o dispares" sí.
+- **Dato** `[0.5]`, Twisted Pact en `javier3`:
+  - Suman: Swift Affliction II (quitarlo, −23,1%), Brutality III (−23,1%), Physical Mastery (−14%), Dialla's Desire (+16,4%) y **Rageforged II (+35% con 10 de Rage)**.
+  - Miden 0: Echoing Cry, Zerphi's Infamy, Atalui's Bloodletting, Deliberation, Concentrated Area, Acrimony, Hourglass, Heft, Deep Cuts, Uruk's Smelting, Compressed Duration. Swift Affliction III da menos que el II (solo vale para duraciones de 1 s o menos).
+  - Fuente: *medido (`pob_measure`)*.
+- **Ojo, no modelado**: Echoing Cry lleva "40% less damage" (`support_echoing_cry_damage_+%_final = -40`) y Zerphi's Infamy "50% more"; ninguno tiene `statMap` en PoB, así que PoB no los aplica. No sabemos si en el juego llegan a Twisted Pact. Fuente: *código de PoB (`sup_str.lua`)*; el efecto real, *por verificar en el juego*.
+
+### Rage como multiplicador de un DoT (Rageforged)
+- **Principio**: Rageforged gasta Rage en cada uso para dar un "more" a la skill, también a las disparadas. En una build que no ataca, el Rage hay que traerlo de otro sitio: al recibir golpes (joyas, nodos) o con Raging Cry en otro grito.
+- **Dato** `[0.5]`: Rageforged I y II gastan 10 de Rage por uso y dan 35% more; el II tiene 30% de probabilidad de no gastarlo. Raging Cry da 4 de Rage por cada 5 de Power contado. PoB lo aplica si la opción "Rage" es ≥ 10. Fuente: *código de PoB (`sup_str.lua`) + medido*.
+- **Por verificar en el juego**: si el more se fija al aplicar las acumulaciones y si el Rage aguanta el ritmo de gritos.
+
+### Menos acumulaciones, menos daño (lineal)
+- **Dato** `[0.5]`: con 9 acumulaciones de Corrupted Blood el daño es −10%; con 5, −50%. Un soporte que quita acumulaciones (cambiar Echoing Cry) tiene que ganar más de lo que pierde por ahí. Twisted Pact mete 5 por uso y Corrupted Cry 1; Echoing Cry repite el grito dos veces más. Fuente: *medido (opción "# of Corrupted Blood stacks") + código de PoB*.
+
+### Qué nodos del árbol le llegan a un DoT de gritos
+- **Principio**: le llegan el daño genérico, el físico y el de gritos. No le llegan el daño de ataque, el cuerpo a cuerpo, el de "Empowered Attacks", el de área ni nada condicionado a golpear ("with Hits", "while Leeching").
+- **Dato** `[0.5]`, `javier3`, cada notable con su camino: Deadly Thorns +18,5% (7 puntos), Comradery +14% (5), Constricting +11,4% (6), Bringer of Order +11,2% (7), Jack of all Trades +10,6% (4), Hidden Barb o Swift Flight +8,2% (4). Miden 0: Fast Metabolism, Dynamism, Power of the Storm, Warding Fetish, Spike Pit, Pile On, Tides of Change, Protraction. Fuente: *medido*.
+- **Dato** `[0.5]`: Jack of all Trades (2% de daño por cada 5 del atributo más bajo) rinde mucho con Astramentis; como anoint, +9,5%. Fuente: *medido*.
+- **Dato** `[0.5]`: PoB trae apagado "¿has usado un grito hace poco?". Con Deafening Cries, cada grito reciente son +1,5% (tres gritos, +4,5%). El número de referencia de la ficha no lo incluye. Fuente: *medido*.
+
+### Gemling: los soportes rojos cuentan dos veces
+- **Principio**: el Gemling tiene nodos que dependen del color de los soportes engarzados. Cambiar un soporte por otro de distinto color puede quitar vida o daño aunque el soporte nuevo sea mejor.
+- **Dato** `[0.5]`: Gem Enthusiast da 5% de vida con al menos 10 soportes rojos (quitar un Corrupting Cry II lo rompe: −4,6% de EHP; Raging Cry y Enraged Warcry no son rojos). Integrated Efficiency da 20% de daño por soporte rojo conectado a la skill. Fuente: *medido + datos del árbol de PoB*.
+
+### Corrupciones que dan niveles o daño
+- **Dato** `[0.5]`: amuleto, +1 a todas las skills; guantes, +1 a skills melee; anillo, 20-30% de daño. Las versiones mejoradas doblan (+2, +2, 40-60%). Tope de sufijo de melee: +2 en guantes, +3 en amuleto, +5 en arma de dos manos. Daño de gritos como prefijo Berserking: hasta 50-75%. Fuente: *código de PoB (`ModCorrupted.lua`, `ModItemExclusive.lua`, `ModItem.lua`)*.
+
 ### Niveles de gema y nivel de personaje
 - **Dato** `[0.5]`: gema 17 a nivel 72, 18 a 78, 19 a 84, 20 a 90. Fuente: *PoB*.
+- **Dato** `[0.5]`: subir una gema pide un Uncut Skill Gem de ese nivel; el de nivel 20 vale ~10,8 div (el de 19, 0,05). Fuente: *poe.ninja, 2026-12-03*.
 
 ### La calidad de gema solo pesa donde da un stat que importe
 - **Principio**: no se sube calidad a ciegas: se mide gema a gema. En el Gemling, la ascendencia cambia lo que da la calidad.
@@ -126,6 +156,9 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Cambiar el árbol con `set_tree` borra los atributos elegidos
 - **Dato**: para probar árbol o ascendencia, se edita el XML (nodos de `<Spec>`, `ascendClassId`). Fuente: *medido*.
+
+### `pob_measure`: lo que no avisa
+- **Dato**: en `add_gem` y `remove_gem`, `group` es el índice del grupo (el de `get_skill_setup`), no el nombre de la gema; con el nombre da 0% y un aviso fácil de pasar por alto. En `tree`, un nodo suelto sin su camino no cuenta (0% sin aviso): hay que pasar el camino entero. `equip` en un hueco de joya del árbol no hace nada. Fuente: *medido, 2026-12-03*.
 
 ### Trade: `securable`, no `online`
 - **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `poe-trade`.
