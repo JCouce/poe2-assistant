@@ -76,6 +76,44 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ## Daño
 
+### El daño son cinco cajones
+- **Principio**: el daño de cualquier skill es una multiplicación de cajones independientes:
+
+  **base × (1 + suma de increased) × cada more × lo que recibe el enemigo × ritmo**
+
+  - **Base**: lo que pega la skill antes de modificadores. Sale del nivel de gema y, en ataques, del arma y del daño añadido.
+  - **Increased**: todos los "% increased" que le llegan se **suman** en un solo cajón. Cuanto más lleno, menos rinde el siguiente: con 400% ya puesto, 30% más son +6%.
+  - **More**: cada "more" multiplica aparte. Salen sobre todo de soportes, de topes de acumulaciones y de alguna ascendencia. Un more rinde su valor entero lleve lo que lleve la build.
+  - **Enemigo**: lo que cambia cuánto recibe el objetivo (daño recibido aumentado, maldiciones, exposición, armadura rota, resistencias). Multiplica aparte del increased propio.
+  - **Ritmo**: cuántas veces por segundo se aplica (velocidad, cooldown, duración, acumulaciones mantenidas, crítico). PoB lo ve en golpes y casi nunca en DoTs con tope.
+- **Consecuencia**: la pregunta útil no es "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Llenar un cajón vacío rinde mucho; seguir llenando uno lleno, casi nada. El verbo [ESCALAR](harness/verbos/escalar.md) mide cómo de lleno está cada uno con una sonda.
+- **Dato** `[0.5]`, Legionario de gritos: con ~437% de increased, 72% de físico del árbol dieron +13,4%; un soporte con 35% more en un hueco que no daba nada, +35%; +1 nivel de gema, +16,4%; 6% de daño recibido por el enemigo, +5,5%. Fuente: *medido*.
+- **Qué entrada de abajo es de qué cajón**: base → "Niveles de gema", "Corrupciones que dan niveles o daño". Increased → "Qué nodos del árbol le llegan…", "Gemling…". More → "Qué soportes llegan…", "Rage como multiplicador…", "Menos acumulaciones…". Ritmo → "Cómo escala un DoT con tope…".
+
+### Las etiquetas deciden qué le llega a una skill
+- **Principio**: a una skill solo le llega un modificador si coincide con sus tipos: tipo de daño (físico, fuego…), forma (ataque, hechizo, grito, DoT, área, proyectil, melee) y origen (usada por ti, disparada, de minion). Antes de buscar fuentes hay que leer las etiquetas de la skill **que hace el daño**, que puede no ser la que pulsas.
+- Tres trampas habituales:
+  - Una skill disparada por un soporte tiene sus propias etiquetas, distintas de las de la skill que la dispara.
+  - "Increased damage" a secas le llega a todo; "attack damage", "melee damage", "with Hits" o "area damage" solo a lo que lo sea.
+  - Un DoT que no es ailment (Corrupted Blood) no recibe nada de sangrado, veneno ni "magnitud de ailments".
+- **Dato** `[0.5]`: Twisted Pact es física + DoT + duración + disparada. 46% de "Empowered Attacks deal increased Damage" le daban 0. Fuente: *código de PoB (`skillTypes`) + medido*.
+
+### Dónde se busca: los ocho sitios
+- **Principio**: las fuentes de escalado están siempre en los mismos ocho sitios, y cada uno suele llenar un cajón distinto. Recorrerlos todos evita quedarse en "más % en el equipo".
+
+| Sitio | Qué suele dar | Cómo se paga |
+|---|---|---|
+| Afijos de cada hueco | Base (niveles en arma, guantes, amuleto) e increased | Divisas; compite con la defensa del hueco |
+| Corrupciones | Base (niveles) e increased, encima de los afijos | Divisas o riesgo; no se puede tocar después |
+| Engarces (runas, soul cores, idols) | Base (+1 por etiqueta), enemigo, alguno de ritmo | Baratos; compiten con resistencias |
+| Soportes | **More**, base (+nivel) y ritmo | Un hueco de la skill y, a veces, un recurso (Rage, Glory, vida) |
+| Árbol | Increased sobre todo; ritmo | Puntos: importa qué se quita |
+| Anoint | Un notable gratis, casi siempre increased | Aceites; uno por amuleto |
+| Ascendencia | More o reglas nuevas | Puntos de ascendencia; qué nodo sale |
+| Únicos | Lo que no da un raro: niveles en huecos raros, more, reglas | El hueco entero y sus defensas |
+
+- **Dato** `[0.5]`: dónde sale cada mod concreto cambia con el parche; se consulta en los datos de PoB (`ModItem.lua`, `ModCorrupted.lua`, `ModRunes.lua`, `sup_*.lua`, `tree.json`) en vez de apuntarlo aquí. Fuente: *método de la sesión del 2026-12-03*.
+
 ### Corrupted Blood (Corrupting Cry, Paquate's Pact)
 - **Principio**: daño en el tiempo por acumulaciones con tope; los modificadores de daño de warcry le aplican.
 - **Dato** `[0.5]`:

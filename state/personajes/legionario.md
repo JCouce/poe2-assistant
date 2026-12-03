@@ -15,12 +15,19 @@
 - **Astramentis**: atributos.
 - Joyas del árbol: Rubíes con daño de gritos y Prism of Belief (+1 a Fortifying Cry).
 
-## Cómo escala (prioridad de mods, medido 2026-12-03)
-Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre al tope. Detalle en el brain: "Cómo escala un DoT con tope de acumulaciones".
-1. **Niveles de gema**: +1 a gemas de grito o a skills melee, +16,4% cada uno. Fortifying a 21 por corrupción: +35,7%.
-2. **% de daño** (gritos, físico, daño en el tiempo): ~+0,19% por cada punto. Diluido, pero suma.
-3. **Uptime** (velocidad de grito, cooldown, duración): 0 en PoB; solo lo mide el damage check.
-4. Defensa: vida, armadura y resistencias. El daño no compite por estos huecos.
+## Cómo escala (perfil de ESCALAR, `javier4`, 2026-12-03)
+- **Skill que hace el daño**: Twisted Pact, disparada por Paquate's Pact en Fortifying Cry.
+- **Etiquetas**: física, daño en el tiempo, duración, disparada. Le llegan los mods de gritos y los de nivel melee (los gritos cuentan como melee). **No** es ataque, ni melee con golpe, ni área, ni ailment: nada de "Empowered Attacks", "with Hits", sangrado o magnitud de ailments.
+
+| Cajón | Estado | Qué rinde una unidad |
+|---|---|---|
+| Base (nivel de gema) | Medio: Fortifying a 19, +7 de arma, guantes y joya | +1 nivel = +16,4% |
+| Increased (gritos, físico, DoT, genérico) | **Lleno**: ~615% | 30% increased = ~+4,2% |
+| More | Tres en la skill (tope de 10 acumulaciones, Swift Affliction II, Brutality III) más Rageforged II si hay Rage. El quinto hueco es Echoing Cry: 0 en PoB, se queda por el ritmo | Un more rinde entero |
+| Enemigo | **Vacío**: Vulnerability no le hace nada a un DoT. Única fuente medida: Idol of Egrin (+5,5%), y el hueco del casco lo ocupa Vorana's Carnage | 6% de daño recibido = ~+5,5% |
+| Ritmo (velocidad, cooldown, duración, acumulaciones) | PoB no lo ve: da el tope por mantenido | Solo el kill time |
+
+Lectura: lo que queda barato está en la base (niveles por corrupción de amuleto y guantes) y en el cajón del enemigo; más increased ya casi no mueve nada.
 
 ## Números de referencia (PoB `javier4`, 2026-12-03)
 | Twisted Pact | Vida | EHP | Golpe máx. físico | Armadura | Bloqueo | Espíritu | Res (F/C/L/Caos) | Ward |

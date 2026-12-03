@@ -4,18 +4,19 @@ Lo que cambia entre sesiones: el estado de Javier, no el del juego. El juego va 
 
 ## Personajes (`personajes/<nombre>.md`)
 
-Una ficha por personaje. Los verbos AJUSTAR, EQUIPAR, RUTA y TASAR la leen antes de empezar y la actualizan al cerrar.
+Una ficha por personaje. Los verbos AJUSTAR, ESCALAR, EQUIPAR, RUTA y TASAR la leen antes de empezar y la actualizan al cerrar.
 
 Secciones, siempre en este orden:
 
 1. **Identidad**: clase, ascendencia, nivel, liga, último pobb.in con fecha y XML en `pob2-mcp/builds/`.
 2. **Esqueleto**: skill principal y piezas intocables, cada una con su porqué. Un verbo que proponga tocar algo de aquí lo dice en voz alta.
-3. **Números de referencia**: los de PoB en la última importación, con fecha. Sirven para comprobar que una importación nueva cuadra y para ver el efecto de cada cambio.
-4. **Equipo**: una línea por slot, con engarces.
-5. **Decisiones**: abiertas y cerradas, con la medida que las sostiene. Las cerradas no se vuelven a discutir salvo que cambie algo (parche, nivel, presupuesto).
-6. **Siguiente**: mejoras medidas y pendientes, de más a menos rentables.
-7. **Pendiente en el juego**: lo que PoB no puede contestar y hay que mirar jugando.
-8. **Historial**: una línea por cambio, la más reciente arriba: `fecha · cambio · efecto medido`.
+3. **Cómo escala**: el perfil que saca ESCALAR. Skill que hace el daño, sus etiquetas, y cómo de lleno está cada cajón (base, increased, more, enemigo, ritmo) con lo que rinde una unidad de cada uno.
+4. **Números de referencia**: los de PoB en la última importación, con fecha. Sirven para comprobar que una importación nueva cuadra y para ver el efecto de cada cambio.
+5. **Equipo**: una línea por slot, con engarces.
+6. **Decisiones**: abiertas y cerradas, con la medida que las sostiene. Las cerradas no se vuelven a discutir salvo que cambie algo (parche, nivel, presupuesto).
+7. **Siguiente**: mejoras medidas y pendientes, de más a menos rentables.
+8. **Pendiente en el juego**: lo que PoB no puede contestar y hay que mirar jugando.
+9. **Historial**: una línea por cambio, la más reciente arriba: `fecha · cambio · efecto medido`.
 
 ## Cuándo se actualiza
 

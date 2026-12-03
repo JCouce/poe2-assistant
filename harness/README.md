@@ -18,6 +18,7 @@ Cómo trabaja el asistente cuando Javier pregunta algo sobre PoE2. Las preguntas
 |---|---|
 | [PLANIFICAR](verbos/planificar.md) | Build nueva, con o sin vídeo |
 | [AJUSTAR](verbos/ajustar.md) | Cambiar algo de la build actual |
+| [ESCALAR](verbos/escalar.md) | Pregunta abierta de daño: qué cajón está vacío y con qué se llena |
 | [EQUIPAR](verbos/equipar.md) | Buscar una pieza para comprar |
 | [TASAR](verbos/tasar.md) | Valorar un objeto pegado desde el juego |
 | [RUTA](verbos/ruta.md) | Qué hacer según se sube de nivel |
@@ -63,4 +64,5 @@ Los verbos se apoyan en herramientas deterministas. Mientras una herramienta no 
 | [`tools/market/trade.js`](../tools/market/trade.js) y [`ninja.js`](../tools/market/ninja.js) (Claude in Chrome) | Trade: búsqueda por mods en cualquier dominio o por pesos, lectura y `pobText` listo para `pob_measure`. poe.ninja: precios en div de lo que sea por nombre | Existe |
 | MCP `poe2-tools` | Transcripciones de YouTube, Mobalytics, poe.ninja builds, poe2db | Existe |
 | Skills `poe-ninja` y `poe-trade` | Manejo de poe.ninja y del trade | Existen (`~/.claude/skills`) |
+| `pob_sources` (MCP `pob2`) | Fuentes de escalado por cajón y sitio para la skill de una build: afijos, corrupciones, engarces, soportes compatibles, árbol con caminos (sin nodos de otra ascendencia), anoints y ascendencia | *(pendiente)*; mientras, scripts sobre los datos de PoB |
 | [`state/`](../state/README.md) | Ficha de cada personaje (esqueleto, números, equipo, decisiones, siguiente, historial). Wishlist de VIGILAR | Fichas: existe. Wishlist: *(pendiente)* |
