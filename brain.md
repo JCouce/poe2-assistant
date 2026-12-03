@@ -121,6 +121,11 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Dato** `[0.5]`: Virtuous Barrier (+2 motas por skill de un solo atributo), Gem Enthusiast (umbral de 10 soportes por color), Gem Studded (color más numeroso), Integrated Efficiency (soportes rojos conectados), Deafening Cries (gritos recientes). En el Legionario, tres skills de relleno con soportes verdes y azules dieron +5% de EHP, 5% de maná y 5% de velocidad de movimiento. Fuente: *medido, `javier6`*.
 - **Cómo se detectan**: `pob_sources counters` busca en nodos, objetos y skills de la build las frases "per", "for each", "if you have at least" y "the number of".
 
+### La skill más popular de una clase puede no ser la que hace el daño
+- **Principio**: que casi todo el mundo lleve una skill no dice para qué la lleva. Puede ser la que dispara a otra, la que aplica un ailment o la que genera un recurso. Copiar la skill sin copiar su papel da una build que usa la herramienta correcta para el trabajo equivocado. Lo contrario también vale: que PoB diga que una skill es la que más pega no la convierte en la mejor base.
+- **Dato** `[0.5]`, Stormweaver en poe.ninja (Forbidden Rites, 4.279 personajes, 2026-12-03): Spark lo lleva el 88%, pero entre ellos el 92% lleva Comet, el 87% Frost Bomb y el 85% Cast on Critical. Spark es el que genera los críticos; el daño lo pone Comet. Skills de espíritu: Mana Remnants 96%, Siphon Elements 88%; Archmage solo el 38%. Ascendencia: Storm's Recollection 89%, Refracted Infusion 79%.
+- El Stormweaver de Javier pide el daño a Spark y a Orb of Storms, dispara Arc con Cast on Critical, no lleva Comet, Frost Bomb, Mana Remnants ni Siphon Elements, y su ascendencia es Shaper of Winter, Constant Gale, Heavy Snows y Force of Will. Fuente: *poe.ninja + `pob_sources roles`*.
+
 ### Las etiquetas deciden qué le llega a una skill
 - **Principio**: a una skill solo le llega un modificador si coincide con sus tipos: tipo de daño (físico, fuego…), forma (ataque, hechizo, grito, DoT, área, proyectil, melee) y origen (usada por ti, disparada, de minion). Antes de buscar fuentes hay que leer las etiquetas de la skill **que hace el daño**, que puede no ser la que pulsas.
 - Tres trampas habituales:
