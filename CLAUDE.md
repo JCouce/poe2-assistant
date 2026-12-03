@@ -5,6 +5,7 @@ Asistente personal de **Path of Exile 2**. Analiza videos de builds, mecánicas 
 ## Empieza aquí
 
 - Las preguntas de Javier se responden con **verbos** (PLANIFICAR, AJUSTAR, EQUIPAR, TASAR, RUTA, VIGILAR, PARCHE): procesos cerrados descritos en [`harness/`](harness/README.md). Lee el README del harness y el verbo que toque antes de responder.
+- [`state/personajes/`](state/README.md) tiene una ficha por personaje (esqueleto, números, equipo, decisiones, siguiente, historial). Léela antes de tocar su build; si Javier pasa un pobb.in nuevo, compáralo con la ficha y actualízala.
 - [`brain.md`](brain.md) es el compendio de mecánicas que hemos ido explorando: principio (dura entre parches) separado del dato (con versión). Consúltalo antes de afirmar algo del juego.
 - Todo verbo cierra con dos preguntas: ¿hemos aprendido algo para el brain? ¿ha fallado el proceso? Los fallos van a [`harness/fallos.md`](harness/fallos.md).
 - El harness se puede cambiar: si un verbo no encaja, se cambia el verbo y se apunta por qué.

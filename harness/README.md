@@ -39,12 +39,13 @@ Cada archivo de `verbos/` tiene las mismas secciones:
 
 ## Cierre obligatorio de todo verbo
 
-Al terminar, dos preguntas, en una línea cada una:
+Al terminar, tres preguntas, en una línea cada una:
 
 1. **¿Hemos aprendido algo del juego?** Si sí, se añade o corrige una entrada del brain, con su fuente.
 2. **¿Ha fallado el proceso?** Si sí, se apunta en `fallos.md`.
+3. **¿Ha cambiado el personaje?** (equipo, nivel, una decisión, una mejora medida). Si sí, se actualiza su ficha en [`../state/personajes/`](../state/README.md).
 
-Si las dos respuestas son no, no se dice nada.
+Si las tres respuestas son no, no se dice nada.
 
 ## Herramientas
 
@@ -62,4 +63,4 @@ Los verbos se apoyan en herramientas deterministas. Mientras una herramienta no 
 | [`tools/market/trade.js`](../tools/market/trade.js) y [`ninja.js`](../tools/market/ninja.js) (Claude in Chrome) | Trade: búsqueda por mods en cualquier dominio o por pesos, lectura y `pobText` listo para `pob_measure`. poe.ninja: precios en div de lo que sea por nombre | Existe |
 | MCP `poe2-tools` | Transcripciones de YouTube, Mobalytics, poe.ninja builds, poe2db | Existe |
 | Skills `poe-ninja` y `poe-trade` | Manejo de poe.ninja y del trade | Existen (`~/.claude/skills`) |
-| `state/` | Personaje, presupuesto, esqueleto, decisiones y lista de objetos vigilados | *(pendiente)* |
+| [`state/`](../state/README.md) | Ficha de cada personaje (esqueleto, números, equipo, decisiones, siguiente, historial). Wishlist de VIGILAR | Fichas: existe. Wishlist: *(pendiente)* |

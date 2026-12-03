@@ -5,6 +5,7 @@ Javier quiere comprar una pieza: "búscame unas botas", "¿qué pechera me compr
 
 ## Entrada
 - El hueco y, si los hay, los requisitos de Javier (mods, mínimos, presupuesto).
+- La ficha del personaje (`state/personajes/`): esqueleto, equipo y decisiones cerradas.
 - La build actual cargada en PoB (como en [AJUSTAR](ajustar.md), paso 1).
 - Presupuesto. Si no lo da, se pregunta.
 

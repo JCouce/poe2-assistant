@@ -6,7 +6,7 @@ Javier quiere cambiar algo de su build actual: una gema, un soporte, un nodo del
 ## Entrada
 - La build actual: pobb.in o código de PoB. Si el último que hay tiene más de unos días, se pide uno nuevo.
 - El cambio, o la pregunta abierta ("qué pondrías").
-- El esqueleto de la build (`state/` *(pendiente)*).
+- La ficha del personaje (`state/personajes/`): esqueleto, números de referencia y decisiones cerradas.
 
 ## Pasos
 
@@ -19,7 +19,7 @@ Javier quiere cambiar algo de su build actual: una gema, un soporte, un nodo del
 - Si el cambio no se puede medir en PoB (mecánica no modelada), se dice, se razona desde el brain y se propone cómo comprobarlo en el juego.
 
 ## Salida
-Tabla corta: opción, efecto medido y coste, más una recomendación en una frase. Si rompe el esqueleto, se dice. La decisión de Javier se apunta en `state/` *(pendiente)*.
+Tabla corta: opción, efecto medido y coste, más una recomendación en una frase. Si rompe el esqueleto, se dice. La decisión de Javier se apunta en la ficha del personaje (Decisiones e Historial); lo medido y no hecho, en Siguiente.
 
 ## Cierre
 El del [README](../README.md#cierre-obligatorio-de-todo-verbo).

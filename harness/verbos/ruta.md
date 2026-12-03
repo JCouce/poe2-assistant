@@ -4,6 +4,7 @@
 "¿Qué me falta?", "¿qué hago al subir de nivel?", después de un PLANIFICAR o cuando Javier pasa una build nueva.
 
 ## Entrada
+- La ficha del personaje (`state/personajes/`), sobre todo Siguiente.
 - La build actual (pobb.in) y la build objetivo (la de referencia o la que salió de PLANIFICAR).
 
 ## Pasos

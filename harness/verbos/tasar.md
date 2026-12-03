@@ -5,6 +5,7 @@ Javier pega un objeto copiado desde el juego (Ctrl+C) y quiere saber cuánto val
 
 ## Entrada
 - El texto del objeto tal cual sale del juego. PoB entiende ese formato.
+- Para "¿me sirve a mí?", la ficha del personaje (`state/personajes/`).
 
 ## Pasos
 

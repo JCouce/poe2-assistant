@@ -5,7 +5,7 @@ Javier quiere empezar una build nueva o rehacer la actual: "quiero jugar X", un 
 
 ## Entrada
 - Vídeo, guía, build de Mobalytics o idea suelta. Si no hay nada, se parte de lo que pida Javier (estilo, presupuesto, contenido que quiere hacer).
-- Estado de Javier: nivel, presupuesto, lo que ya tiene. Sale de `state/` *(pendiente)*; mientras tanto, se pregunta lo que falte.
+- Estado de Javier: nivel, presupuesto, lo que ya tiene. Sale de la ficha del personaje en `state/personajes/`; lo que falte (presupuesto), se pregunta.
 
 ## Pasos
 
@@ -27,7 +27,7 @@ Javier quiere empezar una build nueva o rehacer la actual: "quiero jugar X", un 
 - **Esqueleto**: skill principal, ascendencia, piezas intocables y por qué cada una.
 - **Ficha**: concepto central, variantes medidas, alternativas por precio, supuestos de PoB.
 - **Primera ruta**: lo que toca ahora y al subir de nivel. Si hace falta, con el verbo [RUTA](ruta.md).
-- Se guarda en `state/` *(pendiente)*.
+- Se guarda como ficha nueva en `state/personajes/` (formato en `state/README.md`).
 
 ## Cierre
 El del [README](../README.md#cierre-obligatorio-de-todo-verbo).

@@ -8,7 +8,7 @@ Estado: **abierto** (el harness aún no lo evita) o **cerrado** (el cambio está
 
 | # | Qué pasó | Causa | Cambio en el harness | Estado |
 |---|---|---|---|---|
-| 1 | Recomendé builds de nivel 90+ a un personaje de nivel 63 | No partí del estado de Javier | Todos los verbos leen el estado antes de empezar (`state/`) | Abierto (falta `state/`) |
+| 1 | Recomendé builds de nivel 90+ a un personaje de nivel 63 | No partí del estado de Javier | Todos los verbos leen el estado antes de empezar (`state/`) | Cerrado (2026-12-03: `state/personajes/`) |
 | 2 | Expliqué una diferencia de daño (Twisted Pact frente a Corrupted Cry) con una hipótesis falsa, las acumulaciones, sin medirla | Opinar antes que medir | Principio 5 del README | Cerrado (README) |
 | 3 | Dije que las Legacies del Mageblood eran todas resistencias | Hablé de memoria | Principio 5; los datos del juego salen del brain o de una fuente consultada | Cerrado (README) |
 | 4 | Recomendé objetos sin comprobar sus stats ni el nivel requerido | No había paso de verificación | EQUIPAR, paso 4: medir candidatas reales | Cerrado (EQUIPAR) |
