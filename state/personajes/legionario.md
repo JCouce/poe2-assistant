@@ -2,12 +2,12 @@
 
 ## Identidad
 - Mercenary · **Gemling Legionnaire** (ascendencia completa) · nivel **90** · liga Forbidden Rites.
-- Último PoB: https://pobb.in/3MuBK-sOahPS (2026-12-03). XML: `pob2-mcp/builds/javier3.xml` (set de armas II arreglado).
+- Último PoB: https://pobb.in/tQrvDZ1i61kV (2026-12-03, tarde). XML: `pob2-mcp/builds/javier4.xml` (set de armas II arreglado). Anterior: `javier3.xml` (https://pobb.in/3MuBK-sOahPS).
 - Referencia: `maddef-5181/kjhdg` en poe.ninja (`pob2-mcp/builds/kjhdg.xml`).
 - Hoja de ruta: https://claude.ai/artifact/QADBjfsBbdkq1qvbwUUdQH
 
 ## Esqueleto
-- **Daño**: gritos. Fortifying Cry con Paquate's Pact (Twisted Pact, la skill de más daño en PoB). Seismic Cry e Infernal Cry con Corrupting Cry II para el Corrupted Blood. Echoing Cry y Brutality III en los dos gritos físicos.
+- **Daño**: gritos. Fortifying Cry con Paquate's Pact (Twisted Pact, la skill de más daño en PoB). Seismic Cry e Infernal Cry con Corrupting Cry II para el Corrupted Blood. Echoing Cry y Brutality III en los dos gritos físicos. Fortifying lleva además Swift Affliction II y Rageforged II (gasta 10 de Rage por uso; el Rage sale de tres joyas al recibir golpes y de Raging Cry en Infernal).
 - **Woe Crusher** (Solemn Maul, corrupta): +1 a gemas de grito y +4 a skills melee. Lleva Jiquani's Soul Core of Rallying, Greater Inspiration Rune y Greater Rebirth Rune.
 - **Svalinn**: bloqueo con suerte y el 25% de la armadura aplica a elemental. Es media defensa de la build.
 - **Mageblood**: las cuatro legacies y las resistencias fijas.
@@ -22,10 +22,12 @@ Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre a
 3. **Uptime** (velocidad de grito, cooldown, duración): 0 en PoB; solo lo mide el damage check.
 4. Defensa: vida, armadura y resistencias. El daño no compite por estos huecos.
 
-## Números de referencia (PoB, 2026-12-03)
+## Números de referencia (PoB `javier4`, 2026-12-03)
 | Twisted Pact | Vida | EHP | Golpe máx. físico | Armadura | Bloqueo | Espíritu | Res (F/C/L/Caos) | Ward |
 |---|---|---|---|---|---|---|---|---|
-| 149.028 DPS | 3.164 | 37.477 | 4.808 | 11.966 | 56% | 100 | 80/75/75/75 | 164 |
+| 171.398 DPS sin Rage · 231.387 con Rage ≥ 10 | 3.113 | 37.346 | 4.746 | 11.966 | 56% | 100 | 80/75/75/75 | 162 |
+
+El número con Rage supone que Rageforged II le llega a Twisted Pact y que hay 10 de Rage en cada grito: sin comprobar en el juego. Con tres gritos recientes (Deafening Cries) son otro +4,5%.
 
 ## Equipo
 - Arma: Woe Crusher. Runas arriba, en Esqueleto.
@@ -34,8 +36,8 @@ Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre a
 - Armadura: Perfidy corrupta con Soul Core of Jiquani y Warding Rune of Heart.
 - Guantes: Tempest Grasp (Refined Bracers) con Greater Glacial Rune. +2 a melee.
 - Botas: Invasion Track (Apostle Leggings) con Idol of Grold. 35% de velocidad de movimiento; la línea Bonded da +50% al power de los gritos.
-- Amuleto: Astramentis. Anillos: Eagle Eye (Amethyst) y Doom Gyre (Topaz). Cinturón: Mageblood (corrupto).
-- Gemas con calidad: Herald of Blood 19/20, Magma Barrier 13/20 y Seismic Cry 19/20.
+- Amuleto: Astramentis con anoint Jack of all Trades. Anillos: Eagle Eye (Amethyst) y Doom Gyre (Topaz). Cinturón: Mageblood (corrupto).
+- Gemas con calidad: Herald of Blood 19/20, Magma Barrier 19/20 y Seismic Cry 19/20.
 
 ## Decisiones
 - **Cerrada (2026-12-03)**: Tabula Rasa cambiada por Perfidy corrupta. Daño −9,6%, EHP ×2,45.
@@ -44,11 +46,16 @@ Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre a
 - **Cerrada**: Legacy of Blackbraid descartado (unos 500 div).
 - **Cerrada**: calidad solo en Herald of Blood y Magma Barrier. El resto no mueve nada.
 
+- **Cerrada (2026-12-03)**: Echoing Cry se queda en Fortifying. Sin él los gritos no se mantienen durante el mapa; Rageforged II entra por Physical Mastery.
+- **Cerrada (2026-12-03)**: ascendencia con Gem Studded e Integrated Efficiency en lugar de Advanced Thaumaturgy y Adaptive Capability.
+- **Cerrada (2026-12-03)**: gemas a nivel 20 y 21 aparcadas por precio (fin de liga; el Uncut de 20, ~10,8 div).
+
 ## Siguiente (medido en PoB sobre javier3, 2026-12-03)
 1. **Fortifying Cry a 21** (corrupción): daño +35,7%. Es la mayor mejora que queda.
 2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19. (2026-12-03: el +16,4% es solo de Fortifying; el Uncut Skill Gem de nivel 20 vale ~10,8 div.)
 
-### Investigación de escalado (2026-12-03, sin decidir)
+### Investigación de escalado (2026-12-03)
+Hecho ya: Rageforged II (por Physical Mastery), árbol, ascendencia y anoint. Lo que sigue abierto son las piezas del trade y las gemas.
 Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de poe.ninja. Detalle en el brain ("Daño").
 - **Rageforged II en lugar de Echoing Cry (Fortifying)**: +35% con 10 acumulaciones, +21,5% con 9, −32,5% con 5. Barato. Pide 10 de Rage por grito. Hay que probarlo en el juego (acumulaciones y Rage).
 - **Astramentis corrupta con +1 a todas las skills**: +16,4% (con +2, +35,7%). Sin tasar (trade).
@@ -69,6 +76,7 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial
+- 2026-12-03 (tarde) · árbol (Bolstering Yell y Roaring Cries fuera, Hidden Barb y Swift Flight dentro), ascendencia (Gem Studded e Integrated Efficiency), anoint Jack of all Trades, Rageforged II por Physical Mastery en Fortifying, Raging Cry añadido a Infernal, Magma Barrier 13→19 · Twisted Pact 149.028 → 171.398 sin Rage (+15,0%) o 231.387 con Rage (+55,3%), EHP 37.477 → 37.346, vida 3.164 → 3.113.
 - 2026-12-03 · comprobado en el juego que hay un solo contador de Corrupted Blood (el tope se comparte).
 - 2026-12-03 · nivel 90. Perfidy corrupta (Jiquani + Warding Rune of Heart) en lugar de Tabula Rasa, Idol of Greust en el Svalinn, Herald of Blood 14→19 y Virtuous Barrier 19→20 · Twisted Pact 164.801 → 149.028 (−9,6%), EHP 15.267 → 37.477 (×2,45), armadura 4.524 → 11.966, bloqueo 52 → 56%.
 - 2026-12-03 · Arbiter of Ash en 1:15, primer intento.
