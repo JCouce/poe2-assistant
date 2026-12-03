@@ -82,7 +82,9 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Tope de 10 acumulaciones; PoB lo calcula con la opción "Corrupting Cry stages".
   - Paquate's Pact mete 5 de golpe y pega más por acumulación que Corrupting Cry: +18% medido en Fortifying Cry.
   - Fuente: *código de PoB + medido*.
-- **Pregunta abierta**: si los Corrupted Blood de varios gritos comparten el tope de 10 del enemigo o se suman. PoB los calcula por separado. Se comprueba en el juego: Fortifying solo frente a los tres gritos contra un jefe.
+- **Dato** `[0.5]`: **comparten el tope.** En el enemigo hay un solo contador de Corrupted Blood, aunque lo apliquen varios gritos. Fuente: *visto en el juego por Javier, 2026-12-03*.
+  - Consecuencia: el número de PoB de Twisted Pact (10 acumulaciones) es el techo de todo el Corrupted Blood. Los Corrupting Cry de otros gritos no suman daño; como mucho ayudan a llegar al tope y a mantenerlo.
+- **Pregunta abierta**: con un solo contador, ¿a qué daño pega cada acumulación? ¿Al de Twisted Pact, al del último grito que la puso o al más alto? Si no es al de Twisted Pact, meter acumulaciones con gritos más flojos podría *bajar* el daño. Se comprueba quitando Corrupting Cry II de Seismic e Infernal y comparando el kill time.
 
 ### Cómo escala un DoT con tope de acumulaciones (Twisted Pact)
 - **Principio**: en un DoT con tope de acumulaciones, el multiplicador grande ya lo da el tope (cada acumulación después de la primera suma un 100% "more"). Lo que queda por escalar es el daño base, que sale del nivel de gema. Los "% increased" llegan diluidos. La velocidad, el cooldown, la duración y el área no suben el número de PoB, porque PoB da el tope por mantenido. Lo que hacen es *mantenerlo* en el juego, y eso solo lo mide el kill time real.

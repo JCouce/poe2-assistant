@@ -49,10 +49,11 @@ Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre a
 2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19.
 
 ## Pendiente en el juego
-- ¿Comparten el tope de 10 stacks los Corrupted Blood de Seismic e Infernal? Mira la barra de debuffs del boss. Si comparten, sobra uno de los dos Corrupting Cry.
+- Los Corrupted Blood comparten el tope: hay un solo contador (comprobado el 2026-12-03). Queda medir si los Corrupting Cry II de Seismic e Infernal sobran: quitarlos, poner soportes de daño o de uptime y comparar el kill time.
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial
+- 2026-12-03 · comprobado en el juego que hay un solo contador de Corrupted Blood (el tope se comparte).
 - 2026-12-03 · nivel 90. Perfidy corrupta (Jiquani + Warding Rune of Heart) en lugar de Tabula Rasa, Idol of Greust en el Svalinn, Herald of Blood 14→19 y Virtuous Barrier 19→20 · Twisted Pact 164.801 → 149.028 (−9,6%), EHP 15.267 → 37.477 (×2,45), armadura 4.524 → 11.966, bloqueo 52 → 56%.
 - 2026-12-03 · Arbiter of Ash en 1:15, primer intento.
 - 2026-12-02 · nivel 87 con Tabula Rasa (https://pobb.in/Th_34AyVJfma) · 164.801 DPS, 3.009 vida, 15.267 EHP.
