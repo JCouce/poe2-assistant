@@ -54,11 +54,11 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - **Astramentis corrupta con +1 a todas las skills**: +16,4% (con +2, +35,7%). Sin tasar (trade).
 - **Guantes con +2 a melee y corrupción de +1**: +16,4%. Sin tasar (trade).
 - **Anoint Jack of all Trades** en lugar de Titanic: +9,5%, EHP −1%. ~0,4 div.
-- **Árbol**: quitar Bolstering Yell y Roaring Cries con sus nodos (6 puntos, 0% en PoB) y coger Comradery: +14%.
+- **Árbol**: quitar Bolstering Yell y Roaring Cries con sus nodos (6 puntos, 0% en PoB) y coger Hidden Barb y Swift Flight: +13,4%. Salen del nodo de Attribute 64471 por la ramita de "Projectile Speed and Physical Damage". (Comradery, que apunté primero, es un nodo solo del Oracle.)
 - **Ascendencia**: cambiar Advanced Thaumaturgy y Adaptive Capability por Gem Studded e Integrated Efficiency: +7,5%, EHP +0,6%. Falta comprobar los requisitos de atributos de las gemas sin Adaptive Capability.
 - **Casco con 75% de daño de gritos** (ahora 30%): +8,4%. Sin tasar (trade).
 - **Anillo con corrupción de 25% de daño**: +4,7% cada uno. Sin tasar (trade).
-- **Los tres primeros de árbol, anoint y ascendencia juntos**: +30,6%. Con Rageforged II, +76,3%. Con Fortifying a 20, +105,3%.
+- **Árbol, anoint y ascendencia juntos**: +30,0%. Con Rageforged II, +75,6%. Con Fortifying a 20, +104,4%.
 - Rompen el esqueleto: amuleto raro con +3 a melee en lugar de Astramentis (+56,8% en PoB, sin comprobar atributos); Crown of the Victor (+9,9%, EHP −25,6%); Dialla's Desire en lugar de Echoing Cry (+16,4%, ~43 div; no rompe, pero Rageforged da más por nada).
 - En lugar de los Corrupting Cry II de Seismic e Infernal: ningún soporte sube el número de PoB. Tienen que ser rojos (Gem Enthusiast). Si entra Rageforged, hacen falta: son las acumulaciones 6 a 9.
 

@@ -117,9 +117,13 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Qué nodos del árbol le llegan a un DoT de gritos
 - **Principio**: le llegan el daño genérico, el físico y el de gritos. No le llegan el daño de ataque, el cuerpo a cuerpo, el de "Empowered Attacks", el de área ni nada condicionado a golpear ("with Hits", "while Leeching").
-- **Dato** `[0.5]`, `javier3`, cada notable con su camino: Deadly Thorns +18,5% (7 puntos), Comradery +14% (5), Constricting +11,4% (6), Bringer of Order +11,2% (7), Jack of all Trades +10,6% (4), Hidden Barb o Swift Flight +8,2% (4). Miden 0: Fast Metabolism, Dynamism, Power of the Storm, Warding Fetish, Spike Pit, Pile On, Tides of Change, Protraction. Fuente: *medido*.
+- **Dato** `[0.5]`, `javier3`, cada notable con su camino: Constricting +11,4% (6 puntos), Bringer of Order +11,2% (7), Jack of all Trades +10,6% (4), Hidden Barb o Swift Flight +8,2% (4; los dos juntos, 6 puntos y +13,4%). Miden 0: Fast Metabolism, Dynamism, Power of the Storm, Warding Fetish, Spike Pit, Pile On, Tides of Change, Protraction. Fuente: *medido*.
 - **Dato** `[0.5]`: Jack of all Trades (2% de daño por cada 5 del atributo más bajo) rinde mucho con Astramentis; como anoint, +9,5%. Fuente: *medido*.
 - **Dato** `[0.5]`: PoB trae apagado "¿has usado un grito hace poco?". Con Deafening Cries, cada grito reciente son +1,5% (tres gritos, +4,5%). El número de referencia de la ficha no lo incluye. Fuente: *medido*.
+
+### Hay nodos del árbol que son solo de una ascendencia
+- **Principio**: algunos nodos del árbol general solo los puede coger una ascendencia concreta. No salen en el árbol de las demás ni en PoB, pero el motor de PoB los calcula si se fuerzan en el XML.
+- **Dato** `[0.5]`: en `tree.json` hay 200 nodos con `unlockConstraint` (los del Oracle, entre otros). Comradery (30% de daño) y Deadly Thorns (35% de daño físico) son del Oracle: los medí como +14% y +18,5% para un Gemling y no se pueden coger. Fuente: *datos del árbol de PoB; Javier no los veía ni en el juego ni en PoB, 2026-12-03*.
 
 ### Gemling: los soportes rojos cuentan dos veces
 - **Principio**: el Gemling tiene nodos que dependen del color de los soportes engarzados. Cambiar un soporte por otro de distinto color puede quitar vida o daño aunque el soporte nuevo sea mejor.
@@ -158,7 +162,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Dato**: para probar árbol o ascendencia, se edita el XML (nodos de `<Spec>`, `ascendClassId`). Fuente: *medido*.
 
 ### `pob_measure`: lo que no avisa
-- **Dato**: en `add_gem` y `remove_gem`, `group` es el índice del grupo (el de `get_skill_setup`), no el nombre de la gema; con el nombre da 0% y un aviso fácil de pasar por alto. En `tree`, un nodo suelto sin su camino no cuenta (0% sin aviso): hay que pasar el camino entero. `equip` en un hueco de joya del árbol no hace nada. Fuente: *medido, 2026-12-03*.
+- **Dato**: en `add_gem` y `remove_gem`, `group` es el índice del grupo (el de `get_skill_setup`), no el nombre de la gema; con el nombre da 0% y un aviso fácil de pasar por alto. En `tree`, un nodo suelto sin su camino no cuenta (0% sin aviso): hay que pasar el camino entero. Al revés, acepta nodos que el personaje no puede coger (los de otra ascendencia, con `unlockConstraint`) y los mide como buenos: hay que filtrarlos antes. `equip` en un hueco de joya del árbol no hace nada. Fuente: *medido, 2026-12-03*.
 
 ### Trade: `securable`, no `online`
 - **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `poe-trade`.
