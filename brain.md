@@ -233,6 +233,30 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: no se sube calidad a ciegas: se mide gema a gema. En el Gemling, la ascendencia cambia lo que da la calidad.
 - **Dato** `[0.5]`: en la build de gritos solo pesaban Herald of Blood (+2,4% de daño) y Magma Barrier (+3,1% de EHP); los gritos y los soportes daban 0. Fuente: *medido*.
 
+## Objetivos
+
+### Mínimos orientativos para mapas altos (provisional)
+- **Principio**: no hay un número oficial. Lo que sí hay es con qué llega la gente a nivel alto y cuánto pegan los enemigos. Sirve para situar un personaje ("está en el 10% más frágil"), no para aprobar o suspender una build: hay builds que viven con poco EHP porque matan antes o no se dejan tocar.
+- **EHP** `[0.5]`, poe.ninja, Forbidden Rites, 100.395 personajes de nivel 90 o más (2026-12-03):
+
+  | EHP | Personajes por debajo |
+  |---|---|
+  | 10.000 | 14% |
+  | 20.000 | 42% |
+  | 30.000 | 60% |
+  | 50.000 | 77% |
+
+  - Mediana ~24.000; cuartil bajo ~14.000.
+  - Lectura: por debajo de 10.000 es el grupo más frágil; 15.000-20.000, lo mínimo habitual; 25.000, la media; 35.000 o más, cómodo.
+  - El EHP de poe.ninja y el de PoB salen parecidos: `kjhdg` da 28.000 en poe.ninja y 29.196 en PoB. Es un solo punto de calibración.
+  - Legionario de Javier: 36.709 (por encima del 60%). Stormweaver: 8.499 (entre el 10% y el 14% más bajo).
+- **Golpes de referencia** `[0.5]`, nivel de zona 82, lo que PoB usa para el EHP: un boss normal pega ~480 por tipo de daño y golpe; un pinnacle, ~965 con 15% de penetración; un enemigo normal, ~120. Los golpes de habilidad de un boss son varias veces eso. El "golpe máximo" de PoB se compara con esto, no con el EHP. Fuente: *código de PoB (`Data.lua`, `ConfigOptions.lua`, tablas de `Misc.lua`)*.
+- **Daño**: sin dato de población (poe.ninja no calcula bien el daño). Referencias propias:
+  - Un monstruo normal de zona 80 tiene ~31.000 de vida base. Fuente: *`Misc.lua`*.
+  - Legionario con 149.000-165.000 de PoB (daño en el tiempo mantenido): Arbiter of Ash en 1:15.
+  - Hipótesis a calibrar: unos 100.000 de PoB para limpiar mapas de tier alto con soltura y 250.000 o más para bosses pinnacle sin sufrir. Se corrige apuntando, en cada personaje, el daño de PoB junto a cómo se siente en T16 y cuánto tarda en caer un boss (el *damage check* de la ficha).
+  - Ojo al comparar builds: un DoT mantenido, un golpe por uso y una suma de varias skills no son la misma unidad.
+
 ## Mercado
 
 ### Precio ≠ valor para la build

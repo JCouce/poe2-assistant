@@ -48,6 +48,7 @@ El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build
 - `supports`, `tree` y `anoint` tardan minutos: con una idea de lo que se busca, se acotan con `filter`.
 
 ## Salida
+- Dónde está el personaje frente a los mínimos orientativos del brain (EHP, golpe máximo, daño), para decidir si toca daño o defensa.
 - Tabla ordenada por daño ganado / coste: cambio, daño, EHP, coste, si rompe el esqueleto y cómo se consigue.
 - El paquete combinado recomendado, con su número.
 - Qué probar en el juego.
