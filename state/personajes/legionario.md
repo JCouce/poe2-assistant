@@ -35,7 +35,7 @@ Lectura: lo que queda barato está en la base (niveles por corrupción de amulet
 | 199.353 DPS sin Rage · 269.127 con Rage ≥ 10 | 2.896 | 34.974 | 4.493 | 11.966 | 56% | 100 | 80/75/75/75 | 163 |
 
 - Con los ecos contando como gritos recientes (Deafening Cries, 9 gritos) serían 296.000; sin comprobar.
-- Vida en el juego: 2.817 (Javier, 2026-12-03), frente a 2.896 de PoB: PoB va un 2,8% por encima, cuadra. La bajada de vida al quitar los Corrupting Cry II era real, no un fallo de PoB; la causa sigue sin identificar.
+- Vida en el juego: 2.817 con 14 motas de Virtuous Barrier (Javier, 2026-12-03), frente a 2.896 de PoB, que cuenta siempre el máximo de motas. La bajada de vida al quitar skills es de Virtuous Barrier (brain, Defensa).
 
 ## Equipo
 - Arma: Woe Crusher. Runas arriba, en Esqueleto.
@@ -82,6 +82,9 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - **Árbol, anoint y ascendencia juntos**: +30,0%. Con Rageforged II, +75,6%. Con Fortifying a 20, +104,4%.
 - Rompen el esqueleto: amuleto raro con +3 a melee en lugar de Astramentis (+56,8% en PoB, sin comprobar atributos); Crown of the Victor (+9,9%, EHP −25,6%); Dialla's Desire en lugar de Echoing Cry (+16,4%, ~43 div; no rompe, pero Rageforged da más por nada).
 - En lugar de los Corrupting Cry II de Seismic e Infernal: ningún soporte sube el número de PoB. Tienen que ser rojos (Gem Enthusiast). Si entra Rageforged, hacen falta: son las acumulaciones 6 a 9.
+
+### Huecos de skill vacíos (2026-12-03)
+- Cada skill solo de Fuerza engarzada, aunque no se use, son +2 motas de Fuerza de Virtuous Barrier: ~+2,5% de vida y ~+2,3% de EHP. Al quitar Hammer of the Gods, Leap Slam y Vulnerability quedaron huecos libres: rellenarlos con skills de Fuerza es EHP gratis.
 
 ### Próximos puntos de pasiva (`pob_sources tree`, `javier5`, 2026-12-03)
 - Daño: a 4 puntos o menos no hay nada que pase del +1,3%. Lo siguiente con sentido es Constricting, a 6 puntos (+8,5%).

@@ -67,6 +67,14 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: lo que reserva espíritu (Virtuous Barrier, Magma Barrier, heraldos) suele ser parte de la defensa. Un objeto que deja el espíritu a 0 hay que medirlo quitando esas skills, porque PoB no las apaga solo.
 - **Dato** `[0.5]`: Kaom's Heart (+1.500 de vida, "You have no Spirit") pasaba de +90% de EHP a +20% al quitar las skills de espíritu. Fuente: *medido*.
 
+### Virtuous Barrier: cada skill engarzada sube el tope de motas
+- **Principio**: la barrera del Gemling (Essence of Virtue) acumula motas de cada atributo, y el máximo de motas de un atributo crece con el número de skills que llevas que piden ese atributo. Quitar una skill, aunque no la uses, baja la defensa; engarzar una de relleno la sube.
+- **Dato** `[0.5]`: máximo de motas de cada atributo = 3 + una por cada skill que pide ese atributo, y **dos si la skill pide solo ese atributo**. Cada mota de Fuerza da 2% de vida máxima; cada mota de Destreza, 5% de armadura, evasión y energy shield; cada mota de Inteligencia, 5% de regeneración de vida y de maná. Gana una mota al azar por segundo y pierde una al azar cuando te pegan.
+- **Dato** `[0.5]`, Legionario: una skill solo de Fuerza son +2 motas, +4% de vida aumentada: ~+2,5% de vida y ~+2,3% de EHP. Por eso quitar un Corrupting Cry II bajaba la vida (PoB cuenta la skill que concede el soporte como una skill de Fuerza) y por eso al quitar Hammer of the Gods y Leap Slam bajó otra vez.
+- PoB calcula con el máximo de motas siempre; en el juego suben y bajan, así que la vida real va por debajo (2.817 en el juego frente a 2.896 en PoB con 14 motas en ese momento).
+- **Por verificar**: si el juego cuenta también las skills que conceden los soportes (Corrupted Cry, Twisted Pact) como hace PoB.
+- Fuente: *código de PoB (`CalcSetup.lua`, `virtuousMoteSkillCount`; `act_*.lua`, Virtuous Barrier) + medido*.
+
 ## Equipo y engarces
 
 ### Las líneas Bonded vienen apagadas
@@ -155,7 +163,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Fuente: *medido (motor de PoB) + datos de PoB*.
 - **Dato** `[0.5]`: Rageforged cobra 10 de Rage **en cada eco** (30% de no cobrar): un Fortifying con Echoing pide hasta 30, que es el Rage máximo. Raging Cry da 4 por cada 5 de Power: contra un boss (20 de Power, 30 con Idol of Grold), 24 por grito. Fuente: *visto en el juego por Javier, 2026-12-03 + datos de PoB*.
 - **Pregunta abierta** (decide el papel de Seismic e Infernal): qué pasa con una acumulación floja cuando el contador es compartido. Cuatro modelos: (A) el contador multiplica al más fuerte, que es lo que calcula PoB: una floja vale como una fuerte; (B) cada una pega lo suyo y al tope la nueva se rechaza; (C) al tope sustituye a la más antigua: una floja echa a una fuerte, −7,5% del daño cada vez; (D) solo cuentan las 10 más fuertes. Con el tope mantenido por Fortifying, las flojas no ayudan en ningún modelo y en (C) restan.
-- **Sin explicar**: en PoB, quitar un Corrupting Cry II baja la vida un 2,5% (y apagar un grupo de grito entero, un 5%), se ponga lo que se ponga en su lugar. No es Gem Enthusiast: la build lleva 18 soportes rojos y Raging Cry también es rojo (antes apunté lo contrario). En el juego la vida también baja (2.817 frente a 2.896 de PoB tras quitar los dos), así que es real y no un fallo de PoB; falta saber de dónde sale.
+- **Explicado**: la vida que se pierde al quitar un Corrupting Cry II viene de Virtuous Barrier; ver "Virtuous Barrier: cada skill engarzada sube el tope de motas" en Defensa.
 
 ### Cómo escala un DoT con tope de acumulaciones (Twisted Pact)
 - **Principio**: en un DoT con tope de acumulaciones, el multiplicador grande ya lo da el tope (cada acumulación después de la primera suma un 100% "more"). Lo que queda por escalar es el daño base, que sale del nivel de gema. Los "% increased" llegan diluidos. La velocidad, el cooldown, la duración y el área no suben el número de PoB, porque PoB da el tope por mantenido. Lo que hacen es *mantenerlo* en el juego, y eso solo lo mide el kill time real.
