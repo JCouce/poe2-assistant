@@ -11,7 +11,7 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 - Presupuesto, aunque sea aproximado.
 
 ## Preguntas antes de medir
-Son preguntas, no reglas. Sirven para no dar por hecho cómo funciona una build; cualquiera puede contestarse con "aquí no aplica", y esa respuesta también vale. Si una pregunta empieza a descartar ideas en vez de abrirlas, se quita o se reescribe.
+Lo que cambia de una build a otra se pregunta en vez de darse por hecho. Cualquiera de estas puede contestarse con "aquí no aplica".
 
 1. **¿Qué papel tiene cada skill engarzada?** Daño, recurso (Rage, cargas, maná), defensa, movimiento, control, relleno… Una skill puede tener varios o ninguno claro. Lo que se busca es la que lleva soportes para un papel que no cumple.
 2. **¿Qué etiquetas tiene de verdad la skill que hace el daño, y cuáles las demás?** Todas, también las que no se esperan. Cada etiqueta es una puerta a fuentes de nivel, de daño o de soportes.
