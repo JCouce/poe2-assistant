@@ -1,44 +1,41 @@
 # ESCALAR
 
 ## Cuándo
-Javier quiere más daño de un personaje y la pregunta es abierta: "¿cómo subo el daño?", "¿qué me queda por escalar?", "¿por dónde sigo?". Si ya trae un cambio concreto es [AJUSTAR](ajustar.md); si es una pieza para comprar, [EQUIPAR](equipar.md).
+Javier quiere más daño o más aguante de un personaje y la pregunta es abierta: "¿cómo subo el daño?", "¿qué me queda por escalar?", "me matan, ¿por dónde sigo?". Si ya trae un cambio concreto es [AJUSTAR](ajustar.md); si es una pieza para comprar, [EQUIPAR](equipar.md).
 
-La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-son-cinco-cajones)): no se pregunta "qué stat le gusta a la build", sino **qué cajón tiene vacío**.
+La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-son-cinco-cajones) y [La defensa son cuatro cajones](../../brain.md#la-defensa-son-cuatro-cajones)): no se pregunta "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Los pasos son los mismos para daño y para defensa; cambia la columna que se mira (daño, o EHP y golpe máximo) y `sort_by`.
 
 ## Entrada
-- La build cargada y verificada (como [AJUSTAR](ajustar.md), paso 1), con la **config de combate** puesta: lo que en el juego está siempre activo (Rage, gritos recientes, acumulaciones, cargas). Si no, se mide una build que no existe.
+- La build cargada y verificada (como [AJUSTAR](ajustar.md), paso 1) y su **config de combate**: lo que en el juego está siempre activo (Rage, gritos recientes, acumulaciones, cargas). Se pasa en `config` a cada llamada de `pob_sources`; si no, se mide una build que no existe.
 - La ficha del personaje: esqueleto, perfil de escalado si ya lo tiene y decisiones cerradas.
 - Presupuesto, aunque sea aproximado.
 
 ## Pasos
 
-1. **Perfil de la skill.** Con `lua_get_skill_dps`, cuál es la skill que hace el daño de verdad (puede ser una disparada por un soporte). De los datos de PoB, sus **etiquetas** (tipos de skill): deciden qué mods y qué soportes le llegan. Se apuntan también las que *no* tiene y uno esperaría (ataque, melee, área, ailment).
-2. **Sondas: cómo de lleno está cada cajón.** `pob_stat_weights` en un anillo vacío con una sonda por cajón:
-   - Base: `+1 to Level of all <etiqueta> Skills` (y daño añadido, si la skill usa el arma).
-   - Increased: `30% increased <tipo> Damage` por cada tipo que le llegue. El increased que ya lleva sale de la sonda: `30 / ganancia − 100`.
-   - More: no hace falta sonda; un more rinde su valor entero. Se cuentan los que ya lleva y los huecos de soporte que no dan ninguno (quitar cada soporte y ver cuánto baja).
-   - Enemigo: `Enemies take X% increased Damage`, exposición, penetración o rotura de armadura, según el tipo de daño.
-   - Ritmo: velocidad, cooldown, duración. Si PoB da 0, se dice que PoB no lo ve y pasa a "probar en el juego".
-   - Resultado: una tabla de cajones con "lleno / medio / vacío" y lo que rinde una unidad de cada uno.
-3. **Fuentes, sitio por sitio.** Para los cajones que rinden, se recorren **los ocho sitios** y se saca qué da cada uno a esas etiquetas:
-   1. Afijos de cada hueco (`Data/ModItem.lua`: qué hueco da qué y hasta qué tier).
-   2. Corrupciones (`ModCorrupted.lua`, `ModItemExclusive.lua`).
-   3. Engarces: runas, soul cores, idols (`ModRunes.lua`).
-   4. Soportes: todos los compatibles con las etiquetas, probados uno a uno en el hueco más flojo.
-   5. Árbol: notables alcanzables con su camino entero, **sin los de otra ascendencia** (`unlockConstraint`).
-   6. Anoint: cualquier notable con receta, medido en el amuleto.
-   7. Ascendencia: los nodos no cogidos.
-   8. Únicos: `pob_scan_uniques` por hueco, ordenado por daño.
-   - Hasta que exista `pob_sources`, esto se hace con scripts sobre los datos de PoB y se dice.
-4. **Medir.** `pob_measure` con cada candidata sola. Lo que mide 0 y "debería" sumar se mira en el código: o no le llega (etiquetas) o PoB no lo modela (sin `statMap`). Son cosas distintas y se dicen distinto.
+1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa.
+   - Con eso se rellena la tabla de cajones: lleno, medio o vacío, y lo que rinde una unidad de cada uno. El increased que ya lleva lo calcula la tool.
+   - Se apuntan las etiquetas que tiene y las que no tiene y uno esperaría (ataque, melee, área, ailment). Una etiqueta rara abre fuentes (un grito que además es Nova).
+   - More: no tiene sonda; un more rinde su valor entero. Se cuentan en el paso 2 (`supports` dice cuánto baja la build sin cada soporte).
+   - Ritmo y recuperar: si la sonda da 0, se dice que PoB no lo ve y pasa a "probar en el juego".
+2. **Fuentes, sitio por sitio.** Para los cajones que rinden, una llamada de `pob_sources` por sitio. Se recorren todos; saltarse uno es dejarse la mejora barata.
+   1. `affixes` en cada hueco que no sea del esqueleto: mejor tier de cada mod y de cada corrupción.
+   2. `sockets` en cada pieza con engarces.
+   3. `supports`: qué vale cada soporte y todos los demás en el hueco más flojo. Mirar color y si piden un recurso.
+   4. `tree`: puntos que dan 0 (lo que liberaría un respec) y notables cercanos por punto.
+   5. `anoint`.
+   6. `ascendancy`.
+   7. Únicos: `pob_scan_uniques` por hueco, con `sort_by` al objetivo.
+3. **Lo que mide 0 y "debería" sumar** se mira en el código de PoB: o no le llega (etiquetas) o PoB no lo modela (sin `statMap`). Son cosas distintas y se dicen distinto.
+4. **Medir las candidatas reales.** Lo que sale de `affixes` es el techo de un mod, no una pieza: las piezas de verdad (del trade, con sus otros mods) se miden con `pob_measure`.
 5. **Coste.** Cada candidata paga de una de estas formas, y se dice cuál: divisas (poe.ninja; raros y corruptos, trade), puntos de pasiva (qué se quita y qué se pierde), un hueco de soporte (qué sale), el esqueleto, o EHP.
 6. **Combinar.** Las mejores se miden juntas: las del mismo cajón se pisan y las de cajones distintos se multiplican.
 7. **Lo que PoB no ve.** Lista de comprobaciones en el juego, cada una con cómo se hace (qué cambiar y qué mirar).
 
 ## Saltos permitidos
-- Si la ficha ya tiene el perfil y no ha cambiado la skill ni la ascendencia, se saltan los pasos 1 y 2.
+- Si la ficha ya tiene el perfil y no ha cambiado la skill ni la ascendencia, se salta el paso 1.
 - Sin sesión en el trade, el paso 5 deja los raros "sin tasar" y se pide la sesión.
-- Si Javier acota ("solo árbol", "sin tocar gemas"), el paso 3 recorre solo esos sitios.
+- Si Javier acota ("solo árbol", "sin tocar gemas"), el paso 2 recorre solo esos sitios.
+- `supports`, `tree` y `anoint` tardan minutos: con una idea de lo que se busca, se acotan con `filter`.
 
 ## Salida
 - Tabla ordenada por daño ganado / coste: cambio, daño, EHP, coste, si rompe el esqueleto y cómo se consigue.

@@ -61,6 +61,11 @@ El número con Rage supone que Rageforged II le llega a Twisted Pact y que hay 1
 1. **Fortifying Cry a 21** (corrupción): daño +35,7%. Es la mayor mejora que queda.
 2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19. (2026-12-03: el +16,4% es solo de Fortifying; el Uncut Skill Gem de nivel 20 vale ~10,8 div.)
 
+### Encontrado con `pob_sources` (2026-12-03, `javier4` con Rage)
+- **Jiquani's Soul Core of Rippling** (+1 a gemas Nova) en el engarce del arma donde va la Greater Inspiration Rune: +16,3%. Fortifying Cry es Nova. Sin tasar; el de Rallying vale ~1 div. Falta comprobar en el juego que deja llevar dos Jiquani's distintos (cada uno es "límite 1").
+- **Legacy of Greymake** (+50 a todos los atributos) en el casco: +3,5% de daño y +2,9% de EHP, pero ocupa el engarce de Vorana's Carnage, que es el que deja salir el daño de gritos. No.
+- Defensa, por sondas: lo que más rinde es armadura (+1.000 = +13,3% de EHP) y vida (+100 = +5,2%); las resistencias están capadas y el bloqueo está en su tope (+3% al máximo = +1,1%).
+
 ### Investigación de escalado (2026-12-03)
 Hecho ya: Rageforged II (por Physical Mastery), árbol, ascendencia y anoint. Lo que sigue abierto son las piezas del trade y las gemas.
 Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de poe.ninja. Detalle en el brain ("Daño").

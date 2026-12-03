@@ -13,6 +13,20 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ## Defensa
 
+### La defensa son cuatro cajones
+- **Principio**: sobrevivir a un golpe es una cadena, igual que el daño, y cada eslabón es un cajón distinto:
+
+  **colchón ÷ (lo que deja pasar la mitigación) ÷ (la parte de golpes que no se evita)**, y entre golpe y golpe, **recuperar**.
+
+  - **Colchón**: lo que hay que vaciar para matarte. Vida, energy shield, Runic Ward y el maná si algo hace que el daño lo consuma.
+  - **Mitigación**: lo que encoge cada golpe que entra. Armadura, resistencias y sus máximas, "armour applies to elemental", daño recibido reducido.
+  - **Evitar**: los golpes que no entran. Bloqueo, evasión, deflexión, "chance to avoid". Es suerte: baja el daño medio pero no el golpe que sí entra.
+  - **Recuperar**: lo que rellena el colchón. Regeneración, leech, recoup, frascos, vida al bloquear.
+- **Dos números, no uno**: el **EHP** de PoB junta colchón, mitigación y evitar; el **golpe máximo** solo colchón y mitigación. Un cajón de evitar muy lleno sube el EHP y deja igual el golpe que te mata de una. Recuperar no sale en ninguno de los dos: PoB no lo ve.
+- **Cómo se lee qué cajón está vacío**: igual que en daño, con una sonda por cajón (`pob_sources`, sitio `probes`). Lo que más sube por unidad es lo que falta. Una sonda que da 0 dice que el cajón está al tope (resistencias capadas) o que hay otro tope por encima (bloqueo máximo).
+- **Dato** `[0.5]`, Legionario (`javier4`): +100 de vida, +5,2% de EHP y +4,0% de golpe máximo; +1.000 de armadura o de evasión (Iron Reflexes), +13,3% y +4,7%; +10% a resistencias elementales o de caos, 0 (capadas); +1% a las máximas, +1,6%; 10% de bloqueo aumentado, 0, pero +3% al bloqueo máximo, +1,1% (está en su tope). Fuente: *medido (`pob_sources probes`)*.
+- **Qué entrada de abajo es de qué cajón**: colchón → "Los colchones que no dependen del golpe…", "El maná como colchón". Mitigación → "La armadura rinde menos…", "X% of Armour also applies…", "Resistencias por encima del tope", "Your Maximum Resistances…", "Iron Reflexes…". Evitar → "Evitar golpes baja el daño medio…".
+
 ### La armadura rinde menos contra golpes grandes
 - **Principio**: la reducción de la armadura depende del tamaño del golpe. El EHP de PoB se calcula contra golpes grandes, así que doblar la armadura no dobla el EHP. Contra los golpes normales de un mapa, la armadura rinde más de lo que dice el EHP.
 - **Dato** `[0.5]`: reducción = armadura / (armadura + 10 × daño del golpe). Con un golpe de 4.000: 7.959 de armadura paran ~17% y 12.634 paran ~24%. Fuente: *por verificar* (fórmula dicha de memoria; las cifras de EHP sí están medidas).
@@ -86,7 +100,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - **More**: cada "more" multiplica aparte. Salen sobre todo de soportes, de topes de acumulaciones y de alguna ascendencia. Un more rinde su valor entero lleve lo que lleve la build.
   - **Enemigo**: lo que cambia cuánto recibe el objetivo (daño recibido aumentado, maldiciones, exposición, armadura rota, resistencias). Multiplica aparte del increased propio.
   - **Ritmo**: cuántas veces por segundo se aplica (velocidad, cooldown, duración, acumulaciones mantenidas, crítico). PoB lo ve en golpes y casi nunca en DoTs con tope.
-- **Consecuencia**: la pregunta útil no es "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Llenar un cajón vacío rinde mucho; seguir llenando uno lleno, casi nada. El verbo [ESCALAR](harness/verbos/escalar.md) mide cómo de lleno está cada uno con una sonda.
+- **Consecuencia**: la pregunta útil no es "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Llenar un cajón vacío rinde mucho; seguir llenando uno lleno, casi nada. El verbo [ESCALAR](harness/verbos/escalar.md) mide cómo de lleno está cada uno con una sonda (`pob_sources`, sitio `probes`). La defensa funciona igual, con sus propios cajones: [La defensa son cuatro cajones](#la-defensa-son-cuatro-cajones).
 - **Dato** `[0.5]`, Legionario de gritos: con ~437% de increased, 72% de físico del árbol dieron +13,4%; un soporte con 35% more en un hueco que no daba nada, +35%; +1 nivel de gema, +16,4%; 6% de daño recibido por el enemigo, +5,5%. Fuente: *medido*.
 - **Qué entrada de abajo es de qué cajón**: base → "Niveles de gema", "Corrupciones que dan niveles o daño". Increased → "Qué nodos del árbol le llegan…", "Gemling…". More → "Qué soportes llegan…", "Rage como multiplicador…", "Menos acumulaciones…". Ritmo → "Cómo escala un DoT con tope…".
 
@@ -112,7 +126,8 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 | Ascendencia | More o reglas nuevas | Puntos de ascendencia; qué nodo sale |
 | Únicos | Lo que no da un raro: niveles en huecos raros, more, reglas | El hueco entero y sus defensas |
 
-- **Dato** `[0.5]`: dónde sale cada mod concreto cambia con el parche; se consulta en los datos de PoB (`ModItem.lua`, `ModCorrupted.lua`, `ModRunes.lua`, `sup_*.lua`, `tree.json`) en vez de apuntarlo aquí. Fuente: *método de la sesión del 2026-12-03*.
+- **Dato** `[0.5]`: dónde sale cada mod concreto cambia con el parche; se consulta con `pob_sources` (un sitio por llamada), que lee los datos de PoB (`ModItem.lua`, `ModCorrupted.lua`, `ModRunes.lua`, `sup_*.lua`, `tree.json`), en vez de apuntarlo aquí. Fuente: *método de la sesión del 2026-12-03*.
+- **Dato** `[0.5]`: una etiqueta inesperada abre fuentes. Fortifying Cry es **Nova** además de grito, así que Jiquani's Soul Core of Rippling (+1 a gemas Nova) le da otro nivel: +16,3% en `javier4` en un engarce del arma que daba 0. Fuente: *medido (`pob_sources sockets`) + datos de PoB (`Gems.lua`)*; que el juego deje llevar dos Jiquani's distintos, *por verificar*.
 
 ### Corrupted Blood (Corrupting Cry, Paquate's Pact)
 - **Principio**: daño en el tiempo por acumulaciones con tope; los modificadores de daño de warcry le aplican.
@@ -200,7 +215,10 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Dato**: para probar árbol o ascendencia, se edita el XML (nodos de `<Spec>`, `ascendClassId`). Fuente: *medido*.
 
 ### `pob_measure`: lo que no avisa
-- **Dato**: en `add_gem` y `remove_gem`, `group` es el índice del grupo (el de `get_skill_setup`), no el nombre de la gema; con el nombre da 0% y un aviso fácil de pasar por alto. En `tree`, un nodo suelto sin su camino no cuenta (0% sin aviso): hay que pasar el camino entero. Al revés, acepta nodos que el personaje no puede coger (los de otra ascendencia, con `unlockConstraint`) y los mide como buenos: hay que filtrarlos antes. `equip` en un hueco de joya del árbol no hace nada. Fuente: *medido, 2026-12-03*.
+- **Dato**: `equip` en un hueco de joya del árbol no hace nada. PoB mide nodos del árbol aunque el personaje no pueda cogerlos (los de otra ascendencia): desde el 2026-12-03 `pob_measure` lo avisa, igual que los nodos sueltos sin camino, y acepta el grupo por nombre de gema; antes daba 0% o un número falso sin decir nada. Fuente: *medido, 2026-12-03*.
+
+### `pob_sources`: cuánto tarda y qué no ve
+- **Dato**: cada variante es una carga de la build (~0,5 s). `probes` 20 s, `affixes` y `sockets` 20-60 s por hueco, `anoint` ~2,5 min, `tree` y `supports` ~3 min. Con `filter` se acorta. Lleva `config` para medir con la config de combate (Rage, gritos recientes). Lo condicional sin su condición en `config` sale a 0. Fuente: *medido, 2026-12-03*.
 
 ### Trade: `securable`, no `online`
 - **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `poe-trade`.
