@@ -66,6 +66,14 @@ Precios: poe.ninja, liga Forbidden Rites, ~404 exalts por divine (2026-12-03). "
   - Prueba: medido en `javier3`: +7,8% de daño en lugar de Astramentis (EHP −25,7% por las resistencias).
   - Precio: barato (2026-12-03).
 
+## Espíritu
+
+- **Absent Amulet** (amuleto, base especial) · habilitador
+  - Concede una skill **sin reservar espíritu**, a cambio de un prefijo y un sufijo menos. Variantes: Archmage, Cast on Critical, Cast on Elemental Ailment, Cast on Dodge, Trinity, Eternal Rage y Rhoa Mount. Equivale a 100 de espíritu para builds que quieren dos skills persistentes caras. El nivel de la skill sube con el nivel del objeto.
+  - Prueba: datos de PoB (`Data/Bases/amulet.lua`, `grantedSkillsHaveNoReservation`). Medido en `javier-otro` (Stormweaver): la línea de Archmage es el 52% del daño; sin ella habría que elegir entre Archmage y Cast on Critical.
+  - Precio: la base sola con Archmage 14, ~9 chaos (836 anuncios); con +2 a hechizos, anuncios desde 50 div; con +3, desde 100 div (trade, 2026-12-03).
+  - Brain: [Quitar el espíritu desmonta las defensas persistentes](../brain.md#quitar-el-espíritu-desmonta-las-defensas-persistentes).
+
 ## Warcries
 
 - **Redblade Banner** (escudo, Heraldric Tower Shield) · habilitador

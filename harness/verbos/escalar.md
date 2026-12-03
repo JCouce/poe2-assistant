@@ -21,14 +21,15 @@ Antes de nada, qué lleva el personaje y qué sostiene cada cosa. `pob_sources i
 Una pieza con algo que no se entiende (una base especial, un crafteo, una skill concedida) se estudia antes de opinar de ella. Que tenga un mod muerto no la hace floja.
 
 ## Diagnóstico antes de medir
-El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build puede estar mal montada y su dueño no saber qué hace cada pieza. Estas seis cosas las contesta el asistente con los datos y las da como hipótesis. Javier puede corregir cualquiera ("la principal es Orb of Storms, no Spark") y entonces manda lo que él diga, aunque vaya contra lo habitual.
+El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build puede estar mal montada y su dueño no saber qué hace cada pieza. Estas siete cosas las contesta el asistente con los datos y las da como hipótesis. Javier puede corregir cualquiera ("la principal es Orb of Storms, no Spark") y entonces manda lo que él diga, aunque vaya contra lo habitual.
 
-1. **Qué papel cumple cada skill.** `pob_sources roles`: qué parte del daño hace cada una, qué es por sus etiquetas cuando no hace daño, y qué vale cada soporte quitándolo. Lo que se busca: la skill vestida para un daño que apenas hace, y el soporte que no suma nada en una skill que sí lo lleva (suele ser una condición sin poner en `config`, y entonces es un supuesto del punto 5).
+1. **Qué papel cumple cada skill.** `pob_sources roles`: qué parte del daño hace cada una, qué es por sus etiquetas cuando no hace daño, y qué vale cada soporte quitándolo. Lo que se busca: la skill vestida para un daño que apenas hace, y el soporte que no suma nada en una skill que sí lo lleva (suele ser una condición sin poner en `config`, y entonces es un supuesto del punto 6).
 2. **Qué papel cumplen esas mismas skills en el meta.** poe.ninja (skill `poe-ninja`), filtrando por la ascendencia y por la skill que el personaje usa: qué skills la acompañan, qué lleva enlazado, qué skills de espíritu, qué nodos de ascendencia y qué keystones. Se compara con el punto 1 y se listan las diferencias. Una diferencia no es un error: puede ser una elección. Lo que hay que mirar es cuando la misma skill hace allí otro trabajo (disparar a otra, aplicar un ailment) y aquí se le pide el daño. poe.ninja no calcula bien el daño; sirve para ver qué se lleva, no cuánto pega.
-3. **Qué etiquetas tiene cada skill**, también las inesperadas. `pob_sources probes` da la tabla con los engarces de +1 nivel que les valen.
-4. **Qué cuenta la build**: skills engarzadas, soportes por color, objetos corruptos, cargas… `pob_sources counters`.
-5. **De qué depende el número de PoB que en el juego no está garantizado**: recursos, acumulaciones mantenidas, condiciones "recently". Se dice como supuesto.
-6. **Lo que solo se ve jugando** (ritmo, qué se queda corto, cuándo muere). Es lo único que no sale de los datos. Si Javier lo cuenta, se usa; si no, no se le pregunta para arrancar: se trabaja con los supuestos del punto 5 y se le pide que compruebe los que más pesan.
+3. **Dónde está frente a los que juegan lo mismo.** En poe.ninja, los cuartiles de EHP de su misma ascendencia, skill y arquitectura (keystones, skill de espíritu) a su nivel. Si el personaje ya está en la mediana o por encima y sigue flojo, el problema es de arquitectura y no se arregla comprando: se dice así, y la salida pasa a ser PLANIFICAR o aparcar, no una lista de compras.
+4. **Qué etiquetas tiene cada skill**, también las inesperadas. `pob_sources probes` da la tabla con los engarces de +1 nivel que les valen.
+5. **Qué cuenta la build**: skills engarzadas, soportes por color, objetos corruptos, cargas… `pob_sources counters`.
+6. **De qué depende el número de PoB que en el juego no está garantizado**: recursos, acumulaciones mantenidas, condiciones "recently". Se dice como supuesto.
+7. **Lo que solo se ve jugando** (ritmo, qué se queda corto, cuándo muere). Es lo único que no sale de los datos. Si Javier lo cuenta, se usa; si no, no se le pregunta para arrancar: se trabaja con los supuestos del punto 6 y se le pide que compruebe los que más pesan.
 
 ## Pasos
 
@@ -58,7 +59,7 @@ El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build
 - `supports`, `tree` y `anoint` tardan minutos: con una idea de lo que se busca, se acotan con `filter`.
 
 ## Salida
-- Dónde está el personaje frente a los mínimos orientativos del brain (EHP, golpe máximo, daño), para decidir si toca daño o defensa.
+- Dónde está el personaje frente a los mínimos orientativos del brain (EHP, golpe máximo, daño) y frente a los de su misma arquitectura, para decidir si toca daño, defensa o replantear la build.
 - Tabla ordenada por daño ganado / coste: cambio, daño, EHP, coste, si rompe el esqueleto y cómo se consigue.
 - El paquete combinado recomendado, con su número.
 - Qué probar en el juego.

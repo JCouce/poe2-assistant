@@ -235,6 +235,17 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ## Objetivos
 
+### La arquitectura pone el techo; el equipo decide dónde quedas dentro
+- **Principio**: cómo se defiende y cómo hace daño una build (qué hace de vida, cuántas capas tiene, qué multiplica) fija un rango de resultados. Mejorar el equipo te mueve dentro de ese rango; no te saca de él. Si un personaje bien equipado sigue flojo, hay que mirar primero si está en la mediana de los que juegan su misma arquitectura: si lo está, el problema no es el equipo.
+- **Capas que multiplican contra un número que suma**: una defensa hecha de colchón × mitigación × evitar crece mucho con poco en cada capa. Una defensa que es un solo número (todo el daño a un colchón, sin mitigar ni evitar) solo crece sumando a ese número.
+- **Dato** `[0.5]`, poe.ninja, Stormweaver con Spark y Comet de nivel 90-94 (2026-12-03): los que van con Chaos Inoculation y energy shield rondan 22.000 de EHP entre los mejores; los 360 que van con Archmage y maná tienen 7.000 / 9.600 / 13.000 (cuartiles). El Stormweaver de Javier, con todas las piezas buenas, tenía 8.499: la mediana de su arquitectura.
+- **Dato** `[0.5]`: Legionario y Stormweaver de Javier tienen un colchón parecido (3.054 de vida frente a 3.593 de maná) y EHP de 36.709 frente a 8.499. La diferencia son las capas: armadura, 56% de bloqueo con suerte y avoid en uno; ninguna en el otro (golpe máximo físico igual al maná).
+- **Cómo se comprueba antes de invertir**: en poe.ninja, filtrar por la ascendencia, la skill y lo que define la arquitectura (keystones, skill de espíritu) al nivel objetivo, y leer los cuartiles de EHP, no el mejor personaje. Fuente: *método de la sesión del 2026-12-03*.
+
+### Una versión de presupuesto que cambia la pieza que hace el daño es otra build
+- **Principio**: abaratar una build cambiando piezas de apoyo la deja más floja. Cambiar la pieza sobre la que gira (la skill que hace el daño, el disparador, el único que habilita) la convierte en otra cosa, con otro techo, aunque conserve el nombre y el resto del equipo.
+- **Dato** `[0.5]`: el Stormweaver de Javier salió de una versión barata que ponía Arc donde el meta pone Comet. En el meta Spark solo genera críticos y el daño es de Comet; sin Comet, el daño se le pidió a Spark y a Orb of Storms. Con el mismo equipo, Comet a 19 en ese hueco es +53% del daño medido. Fuente: *medido + poe.ninja*.
+
 ### Mínimos orientativos para mapas altos (provisional)
 - **Principio**: no hay un número oficial. Lo que sí hay es con qué llega la gente a nivel alto y cuánto pegan los enemigos. Sirve para situar un personaje ("está en el 10% más frágil"), no para aprobar o suspender una build: hay builds que viven con poco EHP porque matan antes o no se dejan tocar.
 - **EHP** `[0.5]`, poe.ninja, Forbidden Rites, 100.395 personajes de nivel 90 o más (2026-12-03):
