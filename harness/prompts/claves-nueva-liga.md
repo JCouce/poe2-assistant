@@ -18,7 +18,7 @@ En este orden: `CLAUDE.md`, `harness/README.md`, `harness/verbos/parche.md`, `br
 
 ## Datos del encargo
 
-- Liga y versión: `<<NOMBRE DE LA LIGA Y VERSIÓN, p. ej. "0.6">>`
+- Liga y versión: versión **1.0** (el nombre de la liga aún no lo sabemos; si sale en algún vídeo, apúntalo). Usa `1.0` como `<liga>` en las rutas y `[clave 1.0]` como etiqueta.
 - Vídeos (una URL por línea, con su duración aproximada si la sabes):
 
 ```
