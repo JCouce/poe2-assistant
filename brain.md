@@ -244,13 +244,18 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ## Herramientas (lo que hay que saber de ellas)
 
 ### pobb.in exporta las armas en el set II
-- **Dato** `[0.5]`: el export pone el arma principal y el escudo en el set de armas II, y PoB calcula con 0% de bloqueo. Se arregla con `useSecondWeaponSet="true"` en `<Items>` y en `<ItemSet>`. Fuente: *medido* (pasó dos veces).
+- **Dato** `[0.5]`: el export pone el set de armas I del juego en las ranuras "Swap" de PoB (set II) y el set II del juego en "Weapon 1/2", sin elegir ninguno. PoB calcula entonces con el set secundario: 0% de bloqueo en el Legionario, y en el Stormweaver un bastón en vez de la varita y el foco. `pob_import` y las tools de medir activan el set II siempre que haya arma en "Weapon 1 Swap" y el export no fije set. No hay que preguntar qué arma lleva. Fuente: *medido en tres importaciones (Legionario dos veces, Stormweaver)*; es una inferencia del patrón, no está documentado por pobb.in.
+- **Dato**: una skill concedida por un arma del set inactivo sigue saliendo en la primera carga; las tools cargan dos veces.
 
 ### Cambiar el árbol con `set_tree` borra los atributos elegidos
 - **Dato**: para probar árbol o ascendencia, se edita el XML (nodos de `<Spec>`, `ascendClassId`). Fuente: *medido*.
 
 ### `pob_measure`: lo que no avisa
 - **Dato**: `equip` en un hueco de joya del árbol no hace nada. PoB mide nodos del árbol aunque el personaje no pueda cogerlos (los de otra ascendencia): desde el 2026-12-03 `pob_measure` lo avisa, igual que los nodos sueltos sin camino, y acepta el grupo por nombre de gema; antes daba 0% o un número falso sin decir nada. Fuente: *medido, 2026-12-03*.
+
+### Qué es "el daño de la build" cuando hay varias skills
+- **Principio**: una build que rota varias skills no se describe con una. Medir solo la que más pega en PoB lleva a optimizar una pieza.
+- **Dato**: `pob_sources` y `pob_measure` miden la skill más fuerte, salvo que otra haga al menos la mitad; entonces suman todas. En el Stormweaver: Orb of Storms 42.900 + Spark 26.500 + Arc 15.900. Con `skill` se fuerza una, o `all`. La suma es un índice para comparar variantes, no un DPS real: las skills no se lanzan todas a la vez. Fuente: *regla de la tool, 2026-12-03*.
 
 ### `pob_sources`: cuánto tarda y qué no ve
 - **Dato**: cada variante es una carga de la build (~0,5 s). `probes` 20 s, `affixes` y `sockets` 20-60 s por hueco, `anoint` ~2,5 min, `tree` y `supports` ~3 min. Con `filter` se acorta. Lleva `config` para medir con la config de combate (Rage, gritos recientes). Lo condicional sin su condición en `config` sale a 0. Fuente: *medido, 2026-12-03*.

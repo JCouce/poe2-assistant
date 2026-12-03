@@ -21,7 +21,7 @@ Lo que cambia de una build a otra se pregunta en vez de darse por hecho. Cualqui
 
 ## Pasos
 
-1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa. La tool mide sobre la skill que más pega; si no es la que Javier juega (una skill que concede un arma, por ejemplo), se le pasa `skill` en todas las llamadas.
+1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa. La tool mide sobre la skill que más pega, o sobre la suma de todas si hay varias parecidas, y dice cuál ha elegido. Solo se pasa `skill` para mirar una en concreto.
    - Con eso se rellena la tabla de cajones: lleno, medio o vacío, y lo que rinde una unidad de cada uno. El increased que ya lleva lo calcula la tool.
    - Se apuntan las etiquetas que tiene y las que no tiene y uno esperaría (ataque, melee, área, ailment). Una etiqueta rara abre fuentes (un grito que además es Nova).
    - More: no tiene sonda; un more rinde su valor entero. Se cuentan en el paso 2 (`supports` dice cuánto baja la build sin cada soporte).
