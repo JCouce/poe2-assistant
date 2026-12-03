@@ -257,6 +257,10 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: una build que rota varias skills no se describe con una. Medir solo la que más pega en PoB lleva a optimizar una pieza.
 - **Dato**: `pob_sources` y `pob_measure` miden la skill más fuerte, salvo que otra haga al menos la mitad; entonces suman todas. En el Stormweaver: Orb of Storms 42.900 + Spark 26.500 + Arc 15.900. Con `skill` se fuerza una, o `all`. La suma es un índice para comparar variantes, no un DPS real: las skills no se lanzan todas a la vez. Fuente: *regla de la tool, 2026-12-03*.
 
+### Un soporte condicional que PoB da por apagado parece inútil
+- **Principio**: muchos soportes y nodos solo actúan con una condición (maná por encima de un umbral, Rage, enemigo maldito). PoB los trae apagados, así que miden 0 y parecen huecos muertos. Antes de quitarlos hay que saber si la condición se cumple jugando; si no se cumple casi nunca, sí son huecos muertos.
+- **Dato** `[0.5]`, Stormweaver: Zenith II (más daño por encima del 90% de maná) está en las tres skills de daño. Sin la condición, 0; con "siempre a maná lleno", el daño medido pasa de 85.400 a 111.300 (+30%). En esa build el maná es también la vida, así que la condición no está garantizada. Fuente: *medido (`pob_sources roles` con y sin `conditionFullMana`)*.
+
 ### `pob_sources`: cuánto tarda y qué no ve
 - **Dato**: cada variante es una carga de la build (~0,5 s). `probes` 20 s, `affixes` y `sockets` 20-60 s por hueco, `anoint` ~2,5 min, `tree` y `supports` ~3 min. Con `filter` se acorta. Lleva `config` para medir con la config de combate (Rage, gritos recientes). Lo condicional sin su condición en `config` sale a 0. Fuente: *medido, 2026-12-03*.
 

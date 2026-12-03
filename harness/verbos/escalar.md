@@ -13,7 +13,7 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 ## Diagnóstico antes de medir
 El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build puede estar mal montada y su dueño no saber qué hace cada pieza. Estas cinco cosas las contesta el asistente con los datos y las da como hipótesis. Javier puede corregir cualquiera ("la principal es Orb of Storms, no Spark") y entonces manda lo que él diga, aunque vaya contra lo habitual.
 
-1. **Qué papel cumple cada skill.** Se deduce: cuánto del daño hace, qué soportes le suman y cuáles no le hacen nada, si es una disparada, un buff persistente, una maldición o movimiento. Lo que se busca es la skill con soportes que no sirven a lo que hace.
+1. **Qué papel cumple cada skill.** `pob_sources roles`: qué parte del daño hace cada una, qué es por sus etiquetas cuando no hace daño, y qué vale cada soporte quitándolo. Lo que se busca: la skill vestida para un daño que apenas hace, y el soporte que no suma nada en una skill que sí lo lleva (suele ser una condición sin poner en `config`, y entonces es un supuesto del punto 4).
 2. **Qué etiquetas tiene cada skill**, también las inesperadas. `pob_sources probes` da la tabla con los engarces de +1 nivel que les valen.
 3. **Qué cuenta la build**: skills engarzadas, soportes por color, objetos corruptos, cargas… `pob_sources counters`.
 4. **De qué depende el número de PoB que en el juego no está garantizado**: recursos, acumulaciones mantenidas, condiciones "recently". Se dice como supuesto.
