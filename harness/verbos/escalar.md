@@ -16,6 +16,7 @@ Antes de nada, qué lleva el personaje y qué sostiene cada cosa. `pob_sources i
 - De qué depende la build: skills concedidas por objetos, anoints, conversiones, cualquier línea cuya falta hunde un número. Eso es esqueleto aunque nadie lo haya declarado.
 - Qué líneas no hacen nada. Solo esas, y las piezas donde abundan, son candidatas a cambio.
 - El espíritu: cuánto hay, qué lo reserva y qué está activo de verdad.
+- Cuánto vale lo que lleva: las piezas con algo especial se tasan en el trade con comparables (verbo TASAR). Una pieza de decenas de div no es "un hueco flojo", y saber lo que cuesta lo puesto dice hasta dónde llega un presupuesto.
 
 Una pieza con algo que no se entiende (una base especial, un crafteo, una skill concedida) se estudia antes de opinar de ella. Que tenga un mod muerto no la hace floja.
 
