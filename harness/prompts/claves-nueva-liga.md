@@ -1,6 +1,6 @@
 # Prompt: claves de la nueva liga a partir de los vídeos oficiales
 
-Prompt para un agente **coordinador** que reparte los vídeos entre subagentes, reúne lo que saquen y deja una propuesta para Javier. Se pega tal cual en una sesión abierta en este repo, rellenando antes los dos huecos marcados con `<<...>>`.
+Prompt para un agente **coordinador** que reparte los vídeos entre subagentes, reúne lo que saquen y deja una propuesta para Javier. Se pega tal cual en una sesión abierta en este repo, ya con la versión y las URLs puestas.
 
 ---
 
@@ -22,10 +22,26 @@ En este orden: `CLAUDE.md`, `harness/README.md`, `harness/verbos/parche.md`, `br
 - Vídeos (una URL por línea, con su duración aproximada si la sabes):
 
 ```
-<<URLS>>
+# Cortos (alrededor de un minuto): van juntos a un solo lector
+https://www.youtube.com/watch?v=DIvu2oVc7jY
+https://www.youtube.com/watch?v=8bxlHscVJLk
+https://www.youtube.com/watch?v=XdfmZydfO0Y
+https://www.youtube.com/watch?v=mqC-WetT0Yo
+https://www.youtube.com/watch?v=IcQD8IF8Kcw
+
+# Medianos (más de 30 minutos): un lector cada uno
+https://www.youtube.com/watch?v=7ZTpdZCnfVE
+https://www.youtube.com/watch?v=1l_XWh5Weac
+https://www.youtube.com/watch?v=Qxn7p2Hdqy0
+https://www.youtube.com/watch?v=tLlr-_fNndA
+https://www.youtube.com/watch?v=2UNC9EkMWHY
+
+# Largos (más de una hora): dos lectores cada uno, partidos por la mitad
+https://www.youtube.com/watch?v=e9-IgmB8glc
+https://www.youtube.com/watch?v=yul3Bt_irNY
 ```
 
-Son unos 12: cuatro de alrededor de un minuto, seis de entre 30 y 60 minutos y dos de más de hora y media.
+Son 12: cinco de alrededor de un minuto, cinco de más de 30 minutos y dos de más de una hora. La duración exacta la da `download_transcript`; si un vídeo "mediano" pasa de 75 minutos, trátalo como largo.
 
 ## Qué es una "clave"
 
@@ -45,7 +61,7 @@ Lo que no es una clave: publicidad, opiniones sobre lo bien que queda, detalles 
 Tres papeles. Cada uno responde de una cosa.
 
 ### 1. Lectores (subagentes): toman los apuntes
-Uno por vídeo largo o mediano; los cuatro cortos van juntos a un solo lector. Los dos vídeos de más de hora y media se parten por la mitad del minutaje y van a dos lectores cada uno, que se solapan cinco minutos para no cortar un tema.
+Uno por vídeo mediano; los cinco cortos van juntos a un solo lector. Los dos vídeos largos se parten por la mitad del minutaje y van a dos lectores cada uno, que se solapan cinco minutos para no cortar un tema.
 
 Cada lector:
 1. Baja la transcripción con `download_transcript` (queda en `transcripts/`).
