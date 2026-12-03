@@ -10,6 +10,15 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 - La ficha del personaje: esqueleto, perfil de escalado si ya lo tiene y decisiones cerradas.
 - Presupuesto, aunque sea aproximado.
 
+## Paso 0: inventario
+Antes de nada, qué lleva el personaje y qué sostiene cada cosa. `pob_sources inventory` mide la build sin cada línea de cada pieza. De ahí sale la línea base, que se escribe en la ficha (Equipo y Esqueleto) antes de proponer nada:
+- Qué piezas sostienen el daño y cuáles la defensa, y cuánto.
+- De qué depende la build: skills concedidas por objetos, anoints, conversiones, cualquier línea cuya falta hunde un número. Eso es esqueleto aunque nadie lo haya declarado.
+- Qué líneas no hacen nada. Solo esas, y las piezas donde abundan, son candidatas a cambio.
+- El espíritu: cuánto hay, qué lo reserva y qué está activo de verdad.
+
+Una pieza con algo que no se entiende (una base especial, un crafteo, una skill concedida) se estudia antes de opinar de ella. Que tenga un mod muerto no la hace floja.
+
 ## Diagnóstico antes de medir
 El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build puede estar mal montada y su dueño no saber qué hace cada pieza. Estas seis cosas las contesta el asistente con los datos y las da como hipótesis. Javier puede corregir cualquiera ("la principal es Orb of Storms, no Spark") y entonces manda lo que él diga, aunque vaya contra lo habitual.
 

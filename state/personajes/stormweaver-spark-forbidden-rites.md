@@ -5,21 +5,23 @@
 - Último PoB: https://pobb.in/LdiZMYMEiprC (2026-12-03). XML: `pob2-mcp/builds/javier-otro.xml`. Set de armas activo: varita y foco (Gloom Edge + Skull Wish); el bastón es el set secundario.
 - Origen: versión de presupuesto con Arc en lugar de Comet (Javier recuerda que Comet se descartó por coste, quizá de maná).
 
-## Esqueleto
-- Chaos Inoculation + Eldritch Battery + Cloak of Defiance: el maná es la vida. Archmage: el maná máximo también es daño.
-- Sin esqueleto cerrado: Javier ha dejado el control al asistente y contempla rehacerla hacia el meta (Comet).
+## Esqueleto (deducido del inventario, 2026-12-03)
+- **Chaos Inoculation + Eldritch Battery + Cloak of Defiance**: vida 1; el energy shield del equipo se convierte en maná y el maná hace de vida. El 100% del daño tiene que ir al maná: Cloak of Defiance 50%, el anoint Mental Perseverance 10%, Lucidity 8% y el resto del árbol. Si falta una sola de esas fuentes, el EHP cae un 99%.
+- **Amuleto Sol Braid (Absent Amulet)**: su base concede **Archmage sin reservar espíritu**, a cambio de un prefijo y un sufijo. Archmage es el 52% del daño. El personaje tiene 100 de espíritu y Archmage y Cast on Critical piden 100 cada uno: el amuleto es lo que permite llevar los dos. Lleva además el anoint Mental Perseverance, que es de los que sostienen el EHP. Intocable; solo se mejora con otro Absent Amulet de Archmage.
+- **Varita Gloom Edge**: +4 y +1 a hechizos (un 39% y un 12% del daño), 42% de daño de hechizos, +208 de maná, 28% de velocidad de casteo, 24% de daño como rayo extra. Intocable.
+- **Foco Skull Wish**: +2 a hechizos (22% del daño), +185 de maná, 23% de velocidad de casteo, ES. Intocable.
+- Gemas: el Archmage que sale como gema con Lightning Mastery es el del amuleto con su soporte; PoB lo importa dos veces y por eso marca 91 de espíritu de más.
 
-## Equipo (leído pieza a pieza, 2026-12-03)
-- **Varita** Gloom Edge (Galvanic Wand): +4 y +1 (crafteado) a hechizos, 42% de daño de hechizos, +208 de maná, 28% de velocidad de casteo, 24% de daño como rayo extra. Intocable.
-- **Foco** Skull Wish (Sacred Focus, corrupto): +2 a hechizos, +185 de maná, 23% de velocidad de casteo, 273 de ES. Intocable.
-- **Pechera** Cloak of Defiance (corrupta): la base de la build.
-- **Casco** Morbid Guardian: 266 de ES, +153 de maná, 36% de rayo, 32% de crítico. Bien; un mod muerto (recarga de ES).
-- **Botas** Dire Slippers: 35% de movimiento, 175 de ES, +100 de maná, 41% de rayo. Bien; un mod muerto (caos, con Chaos Inoculation).
-- **Cinturón** Brimstone Shackle: +103 de maná y las tres resistencias. Sostiene las resistencias.
-- **Anillo 1** Armageddon Nail: maná, 18% de velocidad de casteo, regeneración, eficiencia de coste. Bien.
-- **Guantes** Entropy Clutches: 144 de ES, +33 de Inteligencia, fuego y frío. **+131 de vida muerta** (Chaos Inoculation), sin maná ni daño. Flojo.
-- **Amuleto** Sol Braid (Absent Amulet, concede Archmage 16): +2 a hechizos, +62 de ES, 15% a resistencias. **+40 de vida muerta**; la base quita un prefijo y un sufijo. Flojo. Ojo: Archmage está también como gema.
-- **Anillo 2** Eagle Band: +131 de maná, 21% de crítico de hechizos, resistencias. **29% de daño de fuego muerto** y resistencia al caos muerta. Flojo.
+## Equipo (línea a línea, `pob_sources inventory`, 2026-12-03)
+Entre paréntesis, lo que pierde la build sin esa línea.
+- **Casco** Morbid Guardian: +153 de maná (−4,9% de EHP), 36% de rayo (−12,4% de EHP), 32% de crítico (−4,9% de daño), ES. Muerta: recarga de ES.
+- **Botas** Dire Slippers: 41% de rayo (−14,4% de EHP), +100 de maná, ES, 35% de movimiento. Muertas en PoB: caos (Chaos Inoculation) y duración de shock.
+- **Cinturón** Brimstone Shackle: fuego, frío y rayo (−16,4%, −12,0% y −8,5% de EHP), +103 de maná. El resto es de charms y frascos.
+- **Anillo 1** Armageddon Nail: 18% de velocidad de casteo (−8,3% de daño), maná, 9% a resistencias. Regeneración y eficiencia de coste no se ven en PoB pero sostienen el maná.
+- **Guantes** Entropy Clutches: fuego y frío (−11,5% y −10,2% de EHP), ES, Inteligencia. **Muerta: +131 de vida.** No dan maná ni daño.
+- **Anillo 2** Eagle Band: +131 de maná y 5% de maná (−4,4% de EHP), 12% a resistencias (−7,1%), 21% de crítico de hechizos (−3,2% de daño). **Muerta: 29% de daño de fuego.**
+- **Amuleto**: +2 a hechizos (−22,2% de daño), 15% a resistencias (−11,1% de EHP), +62 de ES. **Muerta: +40 de vida.**
+- Las resistencias están repartidas y justas: cualquier pieza que se cambie tiene que devolver las suyas.
 
 ## Cómo escala (perfil de ESCALAR, 2026-12-03)
 - **Daño medido**: suma de Orb of Storms (50%), Spark (31%) y Arc por Cast on Critical (19%). Ninguna domina.

@@ -9,6 +9,9 @@ Javier quiere comprar una pieza: "búscame unas botas", "¿qué pechera me compr
 - La build actual cargada en PoB (como en [AJUSTAR](ajustar.md), paso 1).
 - Presupuesto. Si no lo da, se pregunta.
 
+## Antes de buscar: qué hay en ese hueco
+Se lee la pieza que Javier lleva ahora, entera, y se mide línea a línea (`pob_sources inventory`): qué aporta, de qué depende la build y qué líneas están muertas. Una pieza nueva tiene que conservar lo primero; solo se mejora sobre lo último. Si la pieza tiene algo especial (base rara, skill concedida, crafteo), se entiende antes de darla por sustituible.
+
 ## Paso 0: qué tipo de búsqueda toca
 Decidirlo antes de buscar y decirlo:
 
