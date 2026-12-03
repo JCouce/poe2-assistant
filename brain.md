@@ -119,7 +119,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ### Lo que cuenta cosas hace valioso lo que no se usa
 - **Principio**: hay mecánicas que no miran lo que haces sino lo que llevas: cuántas skills tienes engarzadas, de qué color son tus soportes, cuántos objetos corruptos vistes, cuántos gritos distintos has usado. Con una de esas en la build, una gema que nunca pulsas o un soporte que no hace nada pueden valer más que una mejora cara.
 - **Dato** `[0.5]`: Virtuous Barrier (+2 motas por skill de un solo atributo), Gem Enthusiast (umbral de 10 soportes por color), Gem Studded (color más numeroso), Integrated Efficiency (soportes rojos conectados), Deafening Cries (gritos recientes). En el Legionario, tres skills de relleno con soportes verdes y azules dieron +5% de EHP, 5% de maná y 5% de velocidad de movimiento. Fuente: *medido, `javier6`*.
-- **Cómo se detectan**: buscando en nodos, objetos y skills de la build las frases "per", "for each" y "if you have at least".
+- **Cómo se detectan**: `pob_sources counters` busca en nodos, objetos y skills de la build las frases "per", "for each", "if you have at least" y "the number of".
 
 ### Las etiquetas deciden qué le llega a una skill
 - **Principio**: a una skill solo le llega un modificador si coincide con sus tipos: tipo de daño (físico, fuego…), forma (ataque, hechizo, grito, DoT, área, proyectil, melee) y origen (usada por ti, disparada, de minion). Antes de buscar fuentes hay que leer las etiquetas de la skill **que hace el daño**, que puede no ser la que pulsas.

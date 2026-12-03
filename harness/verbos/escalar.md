@@ -14,14 +14,14 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 Lo que cambia de una build a otra se pregunta en vez de darse por hecho. Cualquiera de estas puede contestarse con "aquí no aplica".
 
 1. **¿Qué papel tiene cada skill engarzada?** Daño, recurso (Rage, cargas, maná), defensa, movimiento, control, relleno… Una skill puede tener varios o ninguno claro. Lo que se busca es la que lleva soportes para un papel que no cumple.
-2. **¿Qué etiquetas tiene de verdad la skill que hace el daño, y cuáles las demás?** Todas, también las que no se esperan. Cada etiqueta es una puerta a fuentes de nivel, de daño o de soportes.
-3. **¿Hay algo en la build que cuente cosas?** Skills engarzadas, soportes por color, objetos corruptos, gritos distintos, cargas, tipos de ailment… Lo que cuenta cosas convierte en valioso algo que no se usa.
+2. **¿Qué etiquetas tiene de verdad la skill que hace el daño, y cuáles las demás?** Todas, también las que no se esperan. Cada etiqueta es una puerta a fuentes de nivel, de daño o de soportes. `pob_sources probes` da la tabla de skills con sus etiquetas y los engarces de +1 nivel que les valen.
+3. **¿Hay algo en la build que cuente cosas?** Skills engarzadas, soportes por color, objetos corruptos, gritos distintos, cargas, tipos de ailment… Lo que cuenta cosas convierte en valioso algo que no se usa. `pob_sources counters` las lista.
 4. **¿Qué ha visto Javier jugando que PoB no puede ver?** Ritmo, qué se queda corto, qué gasta qué, cuándo muere. Se le pregunta antes de proponer, no después: lo que PoB no modela solo lo sabe él.
 5. **¿De qué depende el número de PoB que en el juego no está garantizado?** Recursos (Rage, Glory), acumulaciones mantenidas, condiciones "recently". Cada una es un supuesto que hay que decir.
 
 ## Pasos
 
-1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa.
+1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa. La tool mide sobre la skill que más pega; si no es la que Javier juega (una skill que concede un arma, por ejemplo), se le pasa `skill` en todas las llamadas.
    - Con eso se rellena la tabla de cajones: lleno, medio o vacío, y lo que rinde una unidad de cada uno. El increased que ya lleva lo calcula la tool.
    - Se apuntan las etiquetas que tiene y las que no tiene y uno esperaría (ataque, melee, área, ailment). Una etiqueta rara abre fuentes (un grito que además es Nova).
    - More: no tiene sonda; un more rinde su valor entero. Se cuentan en el paso 2 (`supports` dice cuánto baja la build sin cada soporte).
