@@ -38,16 +38,20 @@ Entre paréntesis, lo que pierde la build sin esa línea.
 | Mitigación | +1.000 de armadura | +7,0% de EHP |
 
 ## Números de referencia (PoB `javier-otro`, 2026-12-03)
-| Daño medido (suma) | Maná | EHP | Golpe máx. físico | Res (F/C/L) |
-|---|---|---|---|---|
-| 85.386 · 111.258 si está por encima del 90% de maná (Zenith II) | ~3.590 | 8.499 | 3.594 | 75/75/75 |
+Config de combate: `conditionFullMana: true` (Javier está siempre por encima del 90% de maná; Zenith II trabaja).
+
+| Daño medido (suma) | Maná | Regeneración | EHP | Golpe máx. físico | Golpe máx. elemental | Res (F/C/L) |
+|---|---|---|---|---|---|---|
+| 111.258 | 3.593 | 868/s | 8.499 | **3.594** | 12.836 | 75/75/75 |
+
+- El golpe máximo físico es exactamente el maná: no hay ninguna mitigación física. El elemental es 3,6 veces mayor por las resistencias.
+- Javier muere muy a menudo. Hipótesis: lo matan golpes físicos de una vez. Por confirmar con él.
 
 EHP en el 10-14% más bajo de los personajes de nivel 90+ (ver brain, "Mínimos orientativos").
 
 ## Siguiente (medido, sin decidir)
 - **Arc de nivel 14 a 19**: +16,6% del daño medido (Arc 15.953 → 30.121). El Uncut de 19 vale calderilla.
 - **Comet 19 en lugar de Arc en Cast on Critical**: +53% del daño medido (Comet 61.370 frente a Arc 15.953; el doble que Arc a 19). Coste de maná de Comet a 19: 157 por uso frente a 74 de Arc. Sin comprobar en el juego si el maná lo aguanta.
-- **Zenith II** (en las tres skills): +30% si se está por encima del 90% de maná; 0 si no.
 - **Árbol, a 4 puntos o menos**: Raw Mana (2 puntos, +7,0% de daño y +7,0% de EHP), Elemental Force (3, +10,2%), Potent Incantation (4, +13,4%). En defensa no hay nada que pase del +2% salvo Raw Mana.
 - **Ascendencia**: los nodos del meta (Storm's Recollection, Refracted Infusion) miden 0 en PoB; dependen de Remnants e Infusions, que PoB no modela.
 - Soportes que no suman daño en PoB en skills de daño: Sione's Temper (Arc), Vilenta's Propulsion y Efficiency II (Spark), Overabundance II (Orb).
@@ -60,8 +64,18 @@ Presupuesto de Javier: 6-10 div. Lo que hay a 1-3 div, medido tal cual se vende:
 - No existen anillos con "+1 a hechizos" (0 anuncios): el dato salía de las tablas de PoB y no se da en el juego.
 - Conclusión provisional: el equipo no es el problema barato. A 1-3 div por pieza se gana daño a cambio de aguante, no las dos cosas.
 
+### Defensa física (sondas, 2026-12-03)
+Cada línea añadida a un anillo, sobre 3.594 de golpe máximo físico y 8.499 de EHP:
+- +300 de maná: golpe físico +9,6%, EHP +9,6% (y sube también el elemental y el daño).
+- 20% del daño físico recibido como fuego: golpe físico +16,8%, EHP +8,5%.
+- 10% de reducción de daño físico adicional: golpe físico +11,1%.
+- +1.500 de armadura: golpe físico +5,1%, EHP +10,2%.
+- +1.500 de evasión: EHP +22,2%, golpe físico igual (es suerte, no aguante).
+- "Daño físico recibido como elemental" no sale en raros (peso 0 en las tablas de PoB); en el árbol solo hay 5% en Molten Being y en Catalysis.
+- Force of Will (ascendencia) da el 20% de "daño al maná antes que a la vida": es de los que sostienen el EHP, aunque su parte de Arcane Surge no haga nada a maná lleno.
+
 ## Pendiente en el juego
-- ¿Cuánto tiempo se pasa por encima del 90% de maná? Decide si Zenith II trabaja.
+- ¿Qué le mata: un golpe gordo (físico) o daño sostenido?
 - ¿Aguanta el maná con Comet disparado por Cast on Critical?
 
 ## Historial
