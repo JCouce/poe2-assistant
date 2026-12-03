@@ -2,7 +2,7 @@
 
 ## Identidad
 - Mercenary · **Gemling Legionnaire** (ascendencia completa) · nivel **91** · liga Forbidden Rites.
-- Último PoB: https://pobb.in/TGZzgP5Cl8a1 (2026-12-03, noche). XML: `pob2-mcp/builds/javier5.xml` (set de armas II arreglado). Anteriores: `javier4.xml` (https://pobb.in/tQrvDZ1i61kV), `javier3.xml` (https://pobb.in/3MuBK-sOahPS).
+- Último PoB: https://pobb.in/FqlRucojGQNK (2026-12-03, noche). XML: `pob2-mcp/builds/javier6.xml` (set de armas II arreglado). Anteriores: `javier5.xml` (https://pobb.in/TGZzgP5Cl8a1), `javier4.xml` (https://pobb.in/tQrvDZ1i61kV), `javier3.xml` (https://pobb.in/3MuBK-sOahPS).
 - Referencia: `maddef-5181/kjhdg` en poe.ninja (`pob2-mcp/builds/kjhdg.xml`).
 - Hoja de ruta: https://claude.ai/artifact/QADBjfsBbdkq1qvbwUUdQH
 
@@ -29,10 +29,10 @@
 
 Lectura: lo que queda barato está en la base (niveles por corrupción de amuleto y guantes) y en el cajón del enemigo; más increased ya casi no mueve nada.
 
-## Números de referencia (PoB `javier5`, 2026-12-03)
+## Números de referencia (PoB `javier6`, 2026-12-03)
 | Twisted Pact | Vida | EHP | Golpe máx. físico | Armadura | Bloqueo | Espíritu | Res (F/C/L/Caos) | Ward |
 |---|---|---|---|---|---|---|---|---|
-| 199.353 DPS sin Rage · 269.127 con Rage ≥ 10 | 2.896 | 34.974 | 4.493 | 11.966 | 56% | 100 | 80/75/75/75 | 163 |
+| 199.353 DPS sin Rage · 269.127 con Rage ≥ 10 | 3.054 | 36.709 | 4.678 | 11.966 | 56% | 100 | 80/75/75/75 | 163 |
 
 - Con los ecos contando como gritos recientes (Deafening Cries, 9 gritos) serían 296.000; sin comprobar.
 - Vida en el juego: 2.817 con 14 motas de Virtuous Barrier (Javier, 2026-12-03), frente a 2.896 de PoB, que cuenta siempre el máximo de motas. La bajada de vida al quitar skills es de Virtuous Barrier (brain, Defensa).
@@ -55,6 +55,7 @@ Lectura: lo que queda barato está en la base (niveles por corrupción de amulet
 - **Cerrada**: calidad solo en Herald of Blood y Magma Barrier. El resto no mueve nada.
 
 - **Cerrada (2026-12-03)**: Seismic e Infernal dejan de poner Corrupted Blood y pasan a baterías de Rage. Hammer of the Gods, Leap Slam y Vulnerability fuera; entra Shield Charge (Armour Break III, Armour Demolisher II, Magnified Area II, Enduring Impact II). Uruk's Smelting se queda en Herald of Blood por las Endurance Charges mapeando.
+- **Cerrada (2026-12-03)**: Hammer of the Gods, Leap Slam y Vulnerability vuelven como skills de relleno: no se usan, están por las motas de Virtuous Barrier y para llevar soportes verdes y azules hasta 10 de cada color (Gem Enthusiast). Soportes: 17 rojos, 10 azules, 10 verdes; el rojo sigue siendo el más numeroso (Gem Studded).
 - **Cerrada (2026-12-03)**: Echoing Cry se queda en Fortifying. Sin él los gritos no se mantienen durante el mapa; Rageforged II entra por Physical Mastery.
 - **Cerrada (2026-12-03)**: ascendencia con Gem Studded e Integrated Efficiency en lugar de Advanced Thaumaturgy y Adaptive Capability.
 - **Cerrada (2026-12-03)**: gemas a nivel 20 y 21 aparcadas por precio (fin de liga; el Uncut de 20, ~10,8 div).
@@ -83,9 +84,6 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Rompen el esqueleto: amuleto raro con +3 a melee en lugar de Astramentis (+56,8% en PoB, sin comprobar atributos); Crown of the Victor (+9,9%, EHP −25,6%); Dialla's Desire en lugar de Echoing Cry (+16,4%, ~43 div; no rompe, pero Rageforged da más por nada).
 - En lugar de los Corrupting Cry II de Seismic e Infernal: ningún soporte sube el número de PoB. Tienen que ser rojos (Gem Enthusiast). Si entra Rageforged, hacen falta: son las acumulaciones 6 a 9.
 
-### Huecos de skill vacíos (2026-12-03)
-- Cada skill solo de Fuerza engarzada, aunque no se use, son +2 motas de Fuerza de Virtuous Barrier: ~+2,5% de vida y ~+2,3% de EHP. Al quitar Hammer of the Gods, Leap Slam y Vulnerability quedaron huecos libres: rellenarlos con skills de Fuerza es EHP gratis.
-
 ### Próximos puntos de pasiva (`pob_sources tree`, `javier5`, 2026-12-03)
 - Daño: a 4 puntos o menos no hay nada que pase del +1,3%. Lo siguiente con sentido es Constricting, a 6 puntos (+8,5%).
 - Defensa: Backup Plan (2 puntos, +11,0% de EHP), Prism Guard (3, +11,3%), Tempered Defences (4, +19,0%), Barrier of Venarius (4, +16,4% y +6,4% de golpe máximo).
@@ -100,6 +98,7 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial
+- 2026-12-03 (noche) · skills de relleno (Hammer of the Gods, Leap Slam, Vulnerability) con soportes verdes y azules · vida 2.896 → 3.054 (+5,5%), EHP 34.974 → 36.709 (+5,0%), golpe máximo 4.493 → 4.678; Gem Enthusiast completo (vida, maná y 5% de velocidad de movimiento). Daño igual.
 - 2026-12-03 (noche) · nivel 91. Jiquani's Soul Core of Rippling en el arma (sale la Greater Rebirth Rune), Seismic e Infernal reconvertidos a baterías de Rage, Shield Charge por Leap Slam, fuera Hammer of the Gods y Vulnerability · Twisted Pact con Rage 231.387 → 269.127 (+16,3%); desde el inicio del día (149.028), +80,6%. Sensación en el juego: "se siente muy bien".
 - 2026-12-03 (tarde) · árbol (Bolstering Yell y Roaring Cries fuera, Hidden Barb y Swift Flight dentro), ascendencia (Gem Studded e Integrated Efficiency), anoint Jack of all Trades, Rageforged II por Physical Mastery en Fortifying, Raging Cry añadido a Infernal, Magma Barrier 13→19 · Twisted Pact 149.028 → 171.398 sin Rage (+15,0%) o 231.387 con Rage (+55,3%), EHP 37.477 → 37.346, vida 3.164 → 3.113.
 - 2026-12-03 · comprobado en el juego que hay un solo contador de Corrupted Blood (el tope se comparte).
