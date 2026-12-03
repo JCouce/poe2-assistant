@@ -10,14 +10,14 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 - La ficha del personaje: esqueleto, perfil de escalado si ya lo tiene y decisiones cerradas.
 - Presupuesto, aunque sea aproximado.
 
-## Preguntas antes de medir
-Lo que cambia de una build a otra se pregunta en vez de darse por hecho. Cualquiera de estas puede contestarse con "aquí no aplica".
+## Diagnóstico antes de medir
+El eje del verbo es lo que se mide, no lo que Javier cree de su build: una build puede estar mal montada y su dueño no saber qué hace cada pieza. Estas cinco cosas las contesta el asistente con los datos y las da como hipótesis. Javier puede corregir cualquiera ("la principal es Orb of Storms, no Spark") y entonces manda lo que él diga, aunque vaya contra lo habitual.
 
-1. **¿Qué papel tiene cada skill engarzada?** Daño, recurso (Rage, cargas, maná), defensa, movimiento, control, relleno… Una skill puede tener varios o ninguno claro. Lo que se busca es la que lleva soportes para un papel que no cumple.
-2. **¿Qué etiquetas tiene de verdad la skill que hace el daño, y cuáles las demás?** Todas, también las que no se esperan. Cada etiqueta es una puerta a fuentes de nivel, de daño o de soportes. `pob_sources probes` da la tabla de skills con sus etiquetas y los engarces de +1 nivel que les valen.
-3. **¿Hay algo en la build que cuente cosas?** Skills engarzadas, soportes por color, objetos corruptos, gritos distintos, cargas, tipos de ailment… Lo que cuenta cosas convierte en valioso algo que no se usa. `pob_sources counters` las lista.
-4. **¿Qué ha visto Javier jugando que PoB no puede ver?** Ritmo, qué se queda corto, qué gasta qué, cuándo muere. Se le pregunta antes de proponer, no después: lo que PoB no modela solo lo sabe él.
-5. **¿De qué depende el número de PoB que en el juego no está garantizado?** Recursos (Rage, Glory), acumulaciones mantenidas, condiciones "recently". Cada una es un supuesto que hay que decir.
+1. **Qué papel cumple cada skill.** Se deduce: cuánto del daño hace, qué soportes le suman y cuáles no le hacen nada, si es una disparada, un buff persistente, una maldición o movimiento. Lo que se busca es la skill con soportes que no sirven a lo que hace.
+2. **Qué etiquetas tiene cada skill**, también las inesperadas. `pob_sources probes` da la tabla con los engarces de +1 nivel que les valen.
+3. **Qué cuenta la build**: skills engarzadas, soportes por color, objetos corruptos, cargas… `pob_sources counters`.
+4. **De qué depende el número de PoB que en el juego no está garantizado**: recursos, acumulaciones mantenidas, condiciones "recently". Se dice como supuesto.
+5. **Lo que solo se ve jugando** (ritmo, qué se queda corto, cuándo muere). Es lo único que no sale de los datos. Si Javier lo cuenta, se usa; si no, no se le pregunta para arrancar: se trabaja con los supuestos del punto 4 y se le pide que compruebe los que más pesan.
 
 ## Pasos
 
