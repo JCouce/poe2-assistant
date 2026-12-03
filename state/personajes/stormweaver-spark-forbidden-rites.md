@@ -9,6 +9,18 @@
 - Chaos Inoculation + Eldritch Battery + Cloak of Defiance: el maná es la vida. Archmage: el maná máximo también es daño.
 - Sin esqueleto cerrado: Javier ha dejado el control al asistente y contempla rehacerla hacia el meta (Comet).
 
+## Equipo (leído pieza a pieza, 2026-12-03)
+- **Varita** Gloom Edge (Galvanic Wand): +4 y +1 (crafteado) a hechizos, 42% de daño de hechizos, +208 de maná, 28% de velocidad de casteo, 24% de daño como rayo extra. Intocable.
+- **Foco** Skull Wish (Sacred Focus, corrupto): +2 a hechizos, +185 de maná, 23% de velocidad de casteo, 273 de ES. Intocable.
+- **Pechera** Cloak of Defiance (corrupta): la base de la build.
+- **Casco** Morbid Guardian: 266 de ES, +153 de maná, 36% de rayo, 32% de crítico. Bien; un mod muerto (recarga de ES).
+- **Botas** Dire Slippers: 35% de movimiento, 175 de ES, +100 de maná, 41% de rayo. Bien; un mod muerto (caos, con Chaos Inoculation).
+- **Cinturón** Brimstone Shackle: +103 de maná y las tres resistencias. Sostiene las resistencias.
+- **Anillo 1** Armageddon Nail: maná, 18% de velocidad de casteo, regeneración, eficiencia de coste. Bien.
+- **Guantes** Entropy Clutches: 144 de ES, +33 de Inteligencia, fuego y frío. **+131 de vida muerta** (Chaos Inoculation), sin maná ni daño. Flojo.
+- **Amuleto** Sol Braid (Absent Amulet, concede Archmage 16): +2 a hechizos, +62 de ES, 15% a resistencias. **+40 de vida muerta**; la base quita un prefijo y un sufijo. Flojo. Ojo: Archmage está también como gema.
+- **Anillo 2** Eagle Band: +131 de maná, 21% de crítico de hechizos, resistencias. **29% de daño de fuego muerto** y resistencia al caos muerta. Flojo.
+
 ## Cómo escala (perfil de ESCALAR, 2026-12-03)
 - **Daño medido**: suma de Orb of Storms (50%), Spark (31%) y Arc por Cast on Critical (19%). Ninguna domina.
 - **Papeles según el meta** (poe.ninja): Spark es el generador de críticos y el daño lo pone Comet por Cast on Critical. Aquí se le pide el daño a Spark y a Orb.
