@@ -1,14 +1,14 @@
 # Legionario (gritos, Corrupted Blood)
 
 ## Identidad
-- Mercenary · **Gemling Legionnaire** (ascendencia completa) · nivel **90** · liga Forbidden Rites.
-- Último PoB: https://pobb.in/tQrvDZ1i61kV (2026-12-03, tarde). XML: `pob2-mcp/builds/javier4.xml` (set de armas II arreglado). Anterior: `javier3.xml` (https://pobb.in/3MuBK-sOahPS).
+- Mercenary · **Gemling Legionnaire** (ascendencia completa) · nivel **91** · liga Forbidden Rites.
+- Último PoB: https://pobb.in/TGZzgP5Cl8a1 (2026-12-03, noche). XML: `pob2-mcp/builds/javier5.xml` (set de armas II arreglado). Anteriores: `javier4.xml` (https://pobb.in/tQrvDZ1i61kV), `javier3.xml` (https://pobb.in/3MuBK-sOahPS).
 - Referencia: `maddef-5181/kjhdg` en poe.ninja (`pob2-mcp/builds/kjhdg.xml`).
 - Hoja de ruta: https://claude.ai/artifact/QADBjfsBbdkq1qvbwUUdQH
 
 ## Esqueleto
-- **Daño**: gritos. Fortifying Cry con Paquate's Pact (Twisted Pact, la skill de más daño en PoB). Seismic Cry e Infernal Cry con Corrupting Cry II para el Corrupted Blood. Echoing Cry y Brutality III en los dos gritos físicos. Fortifying lleva además Swift Affliction II y Rageforged II (gasta 10 de Rage por uso; el Rage sale de tres joyas al recibir golpes y de Raging Cry en Infernal).
-- **Woe Crusher** (Solemn Maul, corrupta): +1 a gemas de grito y +4 a skills melee. Lleva Jiquani's Soul Core of Rallying, Greater Inspiration Rune y Greater Rebirth Rune.
+- **Daño**: gritos. Fortifying Cry con Paquate's Pact (Twisted Pact) es el único grito que hace daño: lleva Echoing Cry, Brutality III, Swift Affliction II y Rageforged II. Seismic Cry e Infernal Cry son baterías de Rage: Raging Cry, Echoing Cry, Cooldown Recovery II, Magnified Area II y Enraged Warcry II (salta el cooldown con Rage y no con Endurance Charges, que quedan para Fortifying). Ya no llevan Corrupting Cry II.
+- **Woe Crusher** (Solemn Maul, corrupta): +1 a gemas de grito y +4 a skills melee. Lleva Jiquani's Soul Core of Rallying, Jiquani's Soul Core of Rippling (+1 a Nova; el juego deja llevar los dos) y Greater Inspiration Rune.
 - **Svalinn**: bloqueo con suerte y el 25% de la armadura aplica a elemental. Es media defensa de la build.
 - **Mageblood**: las cuatro legacies y las resistencias fijas.
 - **Perfidy** + **Iron Reflexes**: armadura y evasión convertidas en armadura, más avoid elemental y de caos.
@@ -29,12 +29,13 @@
 
 Lectura: lo que queda barato está en la base (niveles por corrupción de amuleto y guantes) y en el cajón del enemigo; más increased ya casi no mueve nada.
 
-## Números de referencia (PoB `javier4`, 2026-12-03)
+## Números de referencia (PoB `javier5`, 2026-12-03)
 | Twisted Pact | Vida | EHP | Golpe máx. físico | Armadura | Bloqueo | Espíritu | Res (F/C/L/Caos) | Ward |
 |---|---|---|---|---|---|---|---|---|
-| 171.398 DPS sin Rage · 231.387 con Rage ≥ 10 | 3.113 | 37.346 | 4.746 | 11.966 | 56% | 100 | 80/75/75/75 | 162 |
+| 199.353 DPS sin Rage · 269.127 con Rage ≥ 10 | 2.896 | 34.974 | 4.493 | 11.966 | 56% | 100 | 80/75/75/75 | 163 |
 
-El número con Rage supone que Rageforged II le llega a Twisted Pact y que hay 10 de Rage en cada grito: sin comprobar en el juego. Con tres gritos recientes (Deafening Cries) son otro +4,5%.
+- Con los ecos contando como gritos recientes (Deafening Cries, 9 gritos) serían 296.000; sin comprobar.
+- **La vida y el EHP de PoB están por debajo de los del juego**: PoB quita un 2,5% de vida por cada Corrupting Cry II que sale y en el juego la vida no cambia (visto por Javier). Hasta saber por qué, comparar vida con el juego antes de fiarse del EHP.
 
 ## Equipo
 - Arma: Woe Crusher. Runas arriba, en Esqueleto.
@@ -53,6 +54,7 @@ El número con Rage supone que Rageforged II le llega a Twisted Pact y que hay 1
 - **Cerrada**: Legacy of Blackbraid descartado (unos 500 div).
 - **Cerrada**: calidad solo en Herald of Blood y Magma Barrier. El resto no mueve nada.
 
+- **Cerrada (2026-12-03)**: Seismic e Infernal dejan de poner Corrupted Blood y pasan a baterías de Rage. Hammer of the Gods, Leap Slam y Vulnerability fuera; entra Shield Charge (Armour Break III, Armour Demolisher II, Magnified Area II, Enduring Impact II). Uruk's Smelting se queda en Herald of Blood por las Endurance Charges mapeando.
 - **Cerrada (2026-12-03)**: Echoing Cry se queda en Fortifying. Sin él los gritos no se mantienen durante el mapa; Rageforged II entra por Physical Mastery.
 - **Cerrada (2026-12-03)**: ascendencia con Gem Studded e Integrated Efficiency en lugar de Advanced Thaumaturgy y Adaptive Capability.
 - **Cerrada (2026-12-03)**: gemas a nivel 20 y 21 aparcadas por precio (fin de liga; el Uncut de 20, ~10,8 div).
@@ -62,7 +64,7 @@ El número con Rage supone que Rageforged II le llega a Twisted Pact y que hay 1
 2. **Fortifying, Seismic e Infernal a 20**: daño +16,4%. Ya tocan por nivel de personaje; siguen en 19. (2026-12-03: el +16,4% es solo de Fortifying; el Uncut Skill Gem de nivel 20 vale ~10,8 div.)
 
 ### Encontrado con `pob_sources` (2026-12-03, `javier4` con Rage)
-- **Jiquani's Soul Core of Rippling** (+1 a gemas Nova) en el engarce del arma donde va la Greater Inspiration Rune: +16,3%. Fortifying Cry es Nova. Sin tasar; el de Rallying vale ~1 div. Falta comprobar en el juego que deja llevar dos Jiquani's distintos (cada uno es "límite 1").
+- ~~Jiquani's Soul Core of Rippling~~: hecho (+16,3%). El juego deja llevar dos Jiquani's distintos.
 - **Legacy of Greymake** (+50 a todos los atributos) en el casco: +3,5% de daño y +2,9% de EHP, pero ocupa el engarce de Vorana's Carnage, que es el que deja salir el daño de gritos. No.
 - Defensa, por sondas: lo que más rinde es armadura (+1.000 = +13,3% de EHP) y vida (+100 = +5,2%); las resistencias están capadas y el bloqueo está en su tope (+3% al máximo = +1,1%).
 
@@ -90,6 +92,7 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial
+- 2026-12-03 (noche) · nivel 91. Jiquani's Soul Core of Rippling en el arma (sale la Greater Rebirth Rune), Seismic e Infernal reconvertidos a baterías de Rage, Shield Charge por Leap Slam, fuera Hammer of the Gods y Vulnerability · Twisted Pact con Rage 231.387 → 269.127 (+16,3%); desde el inicio del día (149.028), +80,6%. Sensación en el juego: "se siente muy bien".
 - 2026-12-03 (tarde) · árbol (Bolstering Yell y Roaring Cries fuera, Hidden Barb y Swift Flight dentro), ascendencia (Gem Studded e Integrated Efficiency), anoint Jack of all Trades, Rageforged II por Physical Mastery en Fortifying, Raging Cry añadido a Infernal, Magma Barrier 13→19 · Twisted Pact 149.028 → 171.398 sin Rage (+15,0%) o 231.387 con Rage (+55,3%), EHP 37.477 → 37.346, vida 3.164 → 3.113.
 - 2026-12-03 · comprobado en el juego que hay un solo contador de Corrupted Blood (el tope se comparte).
 - 2026-12-03 · nivel 90. Perfidy corrupta (Jiquani + Warding Rune of Heart) en lugar de Tabula Rasa, Idol of Greust en el Svalinn, Herald of Blood 14→19 y Virtuous Barrier 19→20 · Twisted Pact 164.801 → 149.028 (−9,6%), EHP 15.267 → 37.477 (×2,45), armadura 4.524 → 11.966, bloqueo 52 → 56%.

@@ -127,7 +127,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 | Únicos | Lo que no da un raro: niveles en huecos raros, more, reglas | El hueco entero y sus defensas |
 
 - **Dato** `[0.5]`: dónde sale cada mod concreto cambia con el parche; se consulta con `pob_sources` (un sitio por llamada), que lee los datos de PoB (`ModItem.lua`, `ModCorrupted.lua`, `ModRunes.lua`, `sup_*.lua`, `tree.json`), en vez de apuntarlo aquí. Fuente: *método de la sesión del 2026-12-03*.
-- **Dato** `[0.5]`: una etiqueta inesperada abre fuentes. Fortifying Cry es **Nova** además de grito, así que Jiquani's Soul Core of Rippling (+1 a gemas Nova) le da otro nivel: +16,3% en `javier4` en un engarce del arma que daba 0. Fuente: *medido (`pob_sources sockets`) + datos de PoB (`Gems.lua`)*; que el juego deje llevar dos Jiquani's distintos, *por verificar*.
+- **Dato** `[0.5]`: una etiqueta inesperada abre fuentes. Fortifying Cry es **Nova** además de grito, así que Jiquani's Soul Core of Rippling (+1 a gemas Nova) le da otro nivel: +16,3% en `javier4` en un engarce del arma que daba 0. Fuente: *medido (`pob_sources sockets`) + datos de PoB (`Gems.lua`)*; el juego deja llevar dos Jiquani's distintos (*visto en el juego por Javier, 2026-12-03*).
 
 ### Corrupted Blood (Corrupting Cry, Paquate's Pact)
 - **Principio**: daño en el tiempo por acumulaciones con tope; los modificadores de daño de warcry le aplican.
