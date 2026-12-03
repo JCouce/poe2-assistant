@@ -85,6 +85,8 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Los Corrupted Blood comparten el tope: hay un solo contador (comprobado el 2026-12-03). Queda medir si los Corrupting Cry II de Seismic e Infernal sobran: quitarlos, poner soportes de daño o de uptime y comparar el kill time.
 - Echoing Cry lleva "40% less damage" y PoB no lo aplica. Probar Fortifying sin Echoing Cry (5 acumulaciones de Twisted Pact + las de Seismic e Infernal) y comparar el kill time: dice a la vez si el −40% llega a Twisted Pact y a qué daño pega cada acumulación.
 - Rageforged II: mirar si el Rage llega a 10 antes de cada Fortifying Cry (joyas de "Gain Rage when Hit"; si no, Raging Cry en Infernal, que no es rojo).
+- **Papel de cada grito** (teoría en el brain, "Gritos: un solo grito hace el daño…"). Pruebas, en orden: (1) quitar Corrupting Cry II de Infernal y mirar vida máxima y kill time; (2) lo mismo en Seismic, poniendo Raging Cry; (3) con el bicho al tope de acumulaciones, lanzar Seismic y ver si la vida le baja más despacio.
+- ¿Cuentan los ecos como "grito reciente" para Deafening Cries? ¿Da Rage cada eco de un grito con Raging Cry?
 - Damage check: comparar el kill time real con el teórico (vida del boss ÷ DPS de PoB) para saber qué porcentaje del DPS de PoB llega de verdad. Primer dato: Arbiter of Ash en 1:15, al primer intento (falta confirmar con qué equipo).
 
 ## Historial

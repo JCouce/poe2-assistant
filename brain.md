@@ -139,10 +139,28 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Consecuencia: el número de PoB de Twisted Pact (10 acumulaciones) es el techo de todo el Corrupted Blood. Los Corrupting Cry de otros gritos no suman daño; como mucho ayudan a llegar al tope y a mantenerlo.
 - **Pregunta abierta**: con un solo contador, ¿a qué daño pega cada acumulación? ¿Al de Twisted Pact, al del último grito que la puso o al más alto? Si no es al de Twisted Pact, meter acumulaciones con gritos más flojos podría *bajar* el daño. Se comprueba quitando Corrupting Cry II de Seismic e Infernal y comparando el kill time.
 
+### Gritos: un solo grito hace el daño y los demás le sirven
+- **Principio**: en una build de Corrupted Blood por gritos, el daño lo pone el grito con más daño por acumulación; los otros gritos no suman acumulaciones útiles una vez que ese mantiene el tope. Su trabajo es otro: dar el recurso que gasta el principal (Rage), contar como "grito reciente", limpiar o controlar. Antes de ponerle un soporte a un grito hay que decir cuál es su papel.
+- **Dato** `[0.5]`, `javier4` con Rage (PoB):
+
+  | Grito | Cooldown | Acumulaciones por uso | Duración | Daño de una acumulación |
+  |---|---|---|---|---|
+  | Fortifying (Twisted Pact) | 4,13 s | 5, y 5 más en cada eco | 4,49 s | 23.100/s |
+  | Seismic (Corrupted Cry) | 4,13 s | 1, y 1 más en cada eco | 4,49 s | 5.800/s (25%) |
+  | Infernal (Corrupted Cry) | 3,6 s | 1 | 5,51 s | 3.400/s (15%) |
+
+  - Echoing Cry repite a 1,3 s y 2,6 s: Fortifying llega a 10 a los 1,3 s y, si se vuelve a lanzar antes de ~5,8 s, no baja del tope.
+  - La diferencia de daño por acumulación viene de los niveles: **solo Fortifying Cry es Melee** (por Shield Wave), así que solo él recibe los "+nivel a skills melee" del arma y los guantes. Corrige lo que decía este brain ("los gritos cuentan como melee").
+  - Deafening Cries: cada grito reciente son +1,1% (3 gritos, +3,3%; 9, +10%). Si los ecos cuentan como gritos, *por verificar*.
+  - Fuente: *medido (motor de PoB) + datos de PoB*.
+- **Dato** `[0.5]`: Rageforged cobra 10 de Rage **en cada eco** (30% de no cobrar): un Fortifying con Echoing pide hasta 30, que es el Rage máximo. Raging Cry da 4 por cada 5 de Power: contra un boss (20 de Power, 30 con Idol of Grold), 24 por grito. Fuente: *visto en el juego por Javier, 2026-12-03 + datos de PoB*.
+- **Pregunta abierta** (decide el papel de Seismic e Infernal): qué pasa con una acumulación floja cuando el contador es compartido. Cuatro modelos: (A) el contador multiplica al más fuerte, que es lo que calcula PoB: una floja vale como una fuerte; (B) cada una pega lo suyo y al tope la nueva se rechaza; (C) al tope sustituye a la más antigua: una floja echa a una fuerte, −7,5% del daño cada vez; (D) solo cuentan las 10 más fuertes. Con el tope mantenido por Fortifying, las flojas no ayudan en ningún modelo y en (C) restan.
+- **Sin explicar**: en PoB, quitar un Corrupting Cry II baja la vida un 2,5% (y apagar un grupo de grito entero, un 5%), se ponga lo que se ponga en su lugar. No es Gem Enthusiast: la build lleva 18 soportes rojos y Raging Cry también es rojo (antes apunté lo contrario). Hay que mirar la vida máxima en el juego al quitarlo.
+
 ### Cómo escala un DoT con tope de acumulaciones (Twisted Pact)
 - **Principio**: en un DoT con tope de acumulaciones, el multiplicador grande ya lo da el tope (cada acumulación después de la primera suma un 100% "more"). Lo que queda por escalar es el daño base, que sale del nivel de gema. Los "% increased" llegan diluidos. La velocidad, el cooldown, la duración y el área no suben el número de PoB, porque PoB da el tope por mantenido. Lo que hacen es *mantenerlo* en el juego, y eso solo lo mide el kill time real.
 - **Dato** `[0.5]`, Legionario nivel 90 (149k), cada mod medido solo en un anillo vacío:
-  - +1 a gemas de grito o +1 a skills melee: +16,4%. Los gritos cuentan como melee.
+  - +1 a gemas de grito o +1 a skills melee: +16,4%. Fortifying Cry cuenta como melee; Seismic e Infernal no.
   - 30% de daño de gritos o 30% de daño físico: +5,6%. 25% de daño en el tiempo: +4,7%. 15% de daño genérico: +2,8%.
   - Velocidad de grito, cooldown, duración, área y power de los gritos: 0% en PoB.
   - Physical DoT Multiplier daría +15% por 15 puntos, pero en las tablas de mods de objeto de PoB solo aparece como mod de Elder/Shaper con peso 0. En PoE2 no sale en objetos.
@@ -180,7 +198,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Gemling: los soportes rojos cuentan dos veces
 - **Principio**: el Gemling tiene nodos que dependen del color de los soportes engarzados. Cambiar un soporte por otro de distinto color puede quitar vida o daño aunque el soporte nuevo sea mejor.
-- **Dato** `[0.5]`: Gem Enthusiast da 5% de vida con al menos 10 soportes rojos (quitar un Corrupting Cry II lo rompe: −4,6% de EHP; Raging Cry y Enraged Warcry no son rojos). Integrated Efficiency da 20% de daño por soporte rojo conectado a la skill. Fuente: *medido + datos del árbol de PoB*.
+- **Dato** `[0.5]`: Gem Enthusiast da 5% de vida con al menos 10 soportes rojos; el Legionario lleva 18, así que hay margen. (Antes ponía que quitar un Corrupting Cry II lo rompía y que Raging Cry no era rojo: las dos cosas eran falsas; ver "Gritos: un solo grito hace el daño…".) Integrated Efficiency da 20% de daño por soporte rojo conectado a la skill. Fuente: *medido + datos del árbol de PoB*.
 
 ### Corrupciones que dan niveles o daño
 - **Dato** `[0.5]`: amuleto, +1 a todas las skills; guantes, +1 a skills melee; anillo, 20-30% de daño. Las versiones mejoradas doblan (+2, +2, 40-60%). Tope de sufijo de melee: +2 en guantes, +3 en amuleto, +5 en arma de dos manos. Daño de gritos como prefijo Berserking: hasta 50-75%. Fuente: *código de PoB (`ModCorrupted.lua`, `ModItemExclusive.lua`, `ModItem.lua`)*.
