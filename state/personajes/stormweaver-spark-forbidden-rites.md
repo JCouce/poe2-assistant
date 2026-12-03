@@ -37,7 +37,7 @@ EHP en el 10-14% más bajo de los personajes de nivel 90+ (ver brain, "Mínimos 
 - **Árbol, a 4 puntos o menos**: Raw Mana (2 puntos, +7,0% de daño y +7,0% de EHP), Elemental Force (3, +10,2%), Potent Incantation (4, +13,4%). En defensa no hay nada que pase del +2% salvo Raw Mana.
 - **Ascendencia**: los nodos del meta (Storm's Recollection, Refracted Infusion) miden 0 en PoB; dependen de Remnants e Infusions, que PoB no modela.
 - Soportes que no suman daño en PoB en skills de daño: Sione's Temper (Arc), Vilenta's Propulsion y Efficiency II (Spark), Overabundance II (Orb).
-- **Defensa**: el problema es de equipo, no de árbol. El colchón son 3.590 de maná; los Stormweaver de arriba en poe.ninja rondan 7.000 de energy shield.
+- **Defensa**: el problema es de equipo, no de árbol. Con Eldritch Battery el energy shield del equipo se convierte en maná, y ese maná es el colchón: 3.590. Los Stormweaver de arriba en poe.ninja rondan 7.000 de energy shield, el doble. Más energy shield en las piezas es más maná, más aguante y, por Archmage, más daño.
 
 ## Pendiente en el juego
 - ¿Cuánto tiempo se pasa por encima del 90% de maná? Decide si Zenith II trabaja.
