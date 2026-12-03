@@ -84,6 +84,19 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Fuente: *código de PoB + medido*.
 - **Pregunta abierta**: si los Corrupted Blood de varios gritos comparten el tope de 10 del enemigo o se suman. PoB los calcula por separado. Se comprueba en el juego: Fortifying solo frente a los tres gritos contra un jefe.
 
+### Cómo escala un DoT con tope de acumulaciones (Twisted Pact)
+- **Principio**: en un DoT con tope de acumulaciones, el multiplicador grande ya lo da el tope (cada acumulación después de la primera suma un 100% "more"). Lo que queda por escalar es el daño base, que sale del nivel de gema. Los "% increased" llegan diluidos. La velocidad, el cooldown, la duración y el área no suben el número de PoB, porque PoB da el tope por mantenido. Lo que hacen es *mantenerlo* en el juego, y eso solo lo mide el kill time real.
+- **Dato** `[0.5]`, Legionario nivel 90 (149k), cada mod medido solo en un anillo vacío:
+  - +1 a gemas de grito o +1 a skills melee: +16,4%. Los gritos cuentan como melee.
+  - 30% de daño de gritos o 30% de daño físico: +5,6%. 25% de daño en el tiempo: +4,7%. 15% de daño genérico: +2,8%.
+  - Velocidad de grito, cooldown, duración, área y power de los gritos: 0% en PoB.
+  - Physical DoT Multiplier daría +15% por 15 puntos, pero en las tablas de mods de objeto de PoB solo aparece como mod de Elder/Shaper con peso 0. En PoE2 no sale en objetos.
+  - Fuente: *medido (`pob_stat_weights`) + código de PoB (`sup_str.lua`, `ConfigOptions.lua`)*.
+- **Dónde sale cada mod** (tablas de PoB):
+  - +nivel melee: guantes, amuleto, armas y corrupción de guantes.
+  - Daño de gritos como prefijo: solo en bases con "Can roll Berserking modifiers".
+  - +1 a gemas de grito: runa, e implícito de algunas armas.
+
 ### Niveles de gema y nivel de personaje
 - **Dato** `[0.5]`: gema 17 a nivel 72, 18 a 78, 19 a 84, 20 a 90. Fuente: *PoB*.
 

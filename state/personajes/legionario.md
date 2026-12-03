@@ -15,6 +15,13 @@
 - **Astramentis**: atributos.
 - Joyas del árbol: Rubíes con daño de gritos y Prism of Belief (+1 a Fortifying Cry).
 
+## Cómo escala (prioridad de mods, medido 2026-12-03)
+Twisted Pact es un DoT físico con tope de 10 acumulaciones. PoB lo da siempre al tope. Detalle en el brain: "Cómo escala un DoT con tope de acumulaciones".
+1. **Niveles de gema**: +1 a gemas de grito o a skills melee, +16,4% cada uno. Fortifying a 21 por corrupción: +35,7%.
+2. **% de daño** (gritos, físico, daño en el tiempo): ~+0,19% por cada punto. Diluido, pero suma.
+3. **Uptime** (velocidad de grito, cooldown, duración): 0 en PoB; solo lo mide el damage check.
+4. Defensa: vida, armadura y resistencias. El daño no compite por estos huecos.
+
 ## Números de referencia (PoB, 2026-12-03)
 | Twisted Pact | Vida | EHP | Golpe máx. físico | Armadura | Bloqueo | Espíritu | Res (F/C/L/Caos) | Ward |
 |---|---|---|---|---|---|---|---|---|
