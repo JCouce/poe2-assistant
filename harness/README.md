@@ -8,9 +8,10 @@ Cómo trabaja el asistente cuando Javier pregunta algo sobre PoE2. Las preguntas
 2. **Los fallos de proceso se apuntan.** Si un verbo da una respuesta mala, se salta un paso que hacía falta o Javier corrige el método, se apunta en [`fallos.md`](fallos.md) con el cambio que pide en el harness. Los fallos abiertos se revisan al empezar a trabajar en el harness.
 3. **El brain es el centro.** [`../brain.md`](../brain.md) recoge las mecánicas que vamos explorando, no todas las del juego. Cada liga, cada personaje y cada parche lo hacen crecer. Es la palanca que hace que la siguiente liga empiece mejor que la anterior.
 4. **Los parches no mandan.** Las mecánicas generales cambian poco. En el brain se separa el **principio** (lo que dura) del **dato** (el número de este parche). Un parche se procesa con el verbo [PARCHE](verbos/parche.md), que revisa datos y, solo si hace falta, principios.
-5. **Medir antes que opinar.** Si una afirmación sobre la build se puede comprobar en Path of Building, se comprueba antes de decirla.
+5. **Medir antes que opinar.** Si una afirmación sobre la build se puede comprobar en Path of Building, se comprueba antes de decirla. Lo que sale de los datos se dice con su fuente; lo que es una inferencia a partir de una medida se dice que es una inferencia.
 6. **El esqueleto de la build se respeta.** Cada build tiene un esqueleto explícito: skill principal, ascendencia, piezas intocables y por qué. Ningún verbo lo rompe sin decirlo en voz alta.
-7. **Precio ≠ valor.** Lo que vale el mercado y lo que vale para la build son cosas distintas. La chip currency (menos de un exalt) no se cuenta como coste salvo que haga falta en cantidad grande.
+7. **El harness pregunta, no prohíbe.** PoE2 premia las builds raras. Lo que se apunta aquí tiene que ayudar a ver más opciones, no a descartarlas: se escribe como pregunta o como comprobación, y una regla que deja fuera una build legítima se cambia.
+8. **Precio ≠ valor.** Lo que vale el mercado y lo que vale para la build son cosas distintas. La chip currency (menos de un exalt) no se cuenta como coste salvo que haga falta en cantidad grande.
 
 ## Verbos
 

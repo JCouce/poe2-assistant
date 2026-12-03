@@ -10,6 +10,15 @@ La idea viene del brain ([El daño son cinco cajones](../../brain.md#el-daño-so
 - La ficha del personaje: esqueleto, perfil de escalado si ya lo tiene y decisiones cerradas.
 - Presupuesto, aunque sea aproximado.
 
+## Preguntas antes de medir
+Son preguntas, no reglas. Sirven para no dar por hecho cómo funciona una build; cualquiera puede contestarse con "aquí no aplica", y esa respuesta también vale. Si una pregunta empieza a descartar ideas en vez de abrirlas, se quita o se reescribe.
+
+1. **¿Qué papel tiene cada skill engarzada?** Daño, recurso (Rage, cargas, maná), defensa, movimiento, control, relleno… Una skill puede tener varios o ninguno claro. Lo que se busca es la que lleva soportes para un papel que no cumple.
+2. **¿Qué etiquetas tiene de verdad la skill que hace el daño, y cuáles las demás?** Todas, también las que no se esperan. Cada etiqueta es una puerta a fuentes de nivel, de daño o de soportes.
+3. **¿Hay algo en la build que cuente cosas?** Skills engarzadas, soportes por color, objetos corruptos, gritos distintos, cargas, tipos de ailment… Lo que cuenta cosas convierte en valioso algo que no se usa.
+4. **¿Qué ha visto Javier jugando que PoB no puede ver?** Ritmo, qué se queda corto, qué gasta qué, cuándo muere. Se le pregunta antes de proponer, no después: lo que PoB no modela solo lo sabe él.
+5. **¿De qué depende el número de PoB que en el juego no está garantizado?** Recursos (Rage, Glory), acumulaciones mantenidas, condiciones "recently". Cada una es un supuesto que hay que decir.
+
 ## Pasos
 
 1. **Perfil y sondas.** `pob_sources` con `site: "probes"`. Da la skill que hace el daño de verdad (puede ser una disparada por un soporte), sus **etiquetas** y una sonda por cajón, de daño y de defensa.
