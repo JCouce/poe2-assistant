@@ -25,12 +25,12 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 
 | # | Tarea | Por qué | Estado |
 |---|---|---|---|
-| 14 | Que la máquina mida todos los mods posibles de un hueco, rápido y con todas las fuentes, y diga "medidos N de N" | No nos fiamos de que el agente lea 50 mods por pieza; que lea un ranking ya medido | Pendiente |
-| 7 | Apilar hasta agotar: para cada cajón que rinde, todas sus fuentes antes de pasar al siguiente | Se paró en seis mejoras | Pendiente |
-| 8, 17 | Ningún hueco con relleno, joya vacía ni soporte sin poner al terminar | Acabó con cero joyas, medio equipo de relleno y Blood Hunt con 2 soportes de 5 | Pendiente |
-| 20 | Gemas a su nivel y a 20 de calidad | Las del real van a 20 de calidad; las nuestras, a 0 | Pendiente |
-| 9 | Lo que se multiplica entre sí se mide junto. Si vas a crítico, vas a muerte | Un nodo de crítico suelto daba +4% y lo descartó | Pendiente |
-| 10, 16 | Árbol contra los cajones: por cada cajón que pesa, buscar y leer los nodos que lo alimentan; y una tool con lo que vale cada nodo según PoB | Eligió por el nombre del racimo | Pendiente |
+| 14 | Que la máquina mida todos los mods posibles de un hueco, rápido y con todas las fuentes, y diga "medidos N de N" | No nos fiamos de que el agente lea 50 mods por pieza; que lea un ranking ya medido | **Hecho**: `pob_slot` |
+| 7 | Apilar hasta agotar: para cada cajón que rinde, todas sus fuentes antes de pasar al siguiente | Se paró en seis mejoras | **Hecho**: regla en PLANIFICAR |
+| 8, 17 | Ningún hueco con relleno, joya vacía ni soporte sin poner al terminar | Acabó con cero joyas, medio equipo de relleno y Blood Hunt con 2 soportes de 5 | **Hecho**: regla |
+| 20 | Gemas a su nivel y a 20 de calidad | Las del real van a 20 de calidad; las nuestras, a 0 | **Hecho**: regla |
+| 9 | Lo que se multiplica entre sí se mide junto. Si vas a crítico, vas a muerte | Un nodo de crítico suelto daba +4% y lo descartó | **Hecho**: regla y paquetes en `pob_tree` y `pob_slot` |
+| 10, 16 | Árbol contra los cajones: por cada cajón que pesa, buscar y leer los nodos que lo alimentan; y una tool con lo que vale cada nodo según PoB | Eligió por el nombre del racimo | **Hecho**: `pob_tree` y regla |
 
 ## Tanda 4. Únicos y contraste
 

@@ -50,9 +50,9 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 **Capa 3, escalar**
 - Verbo ESCALAR sobre el PoB del diseño, hasta el presupuesto.
 - **Apilar hasta agotar.** Para cada cajón que rinde se listan todas sus fuentes con `pob_search` (su bloque por hueco dice dónde sale y dónde no) y se llenan todas antes de pasar al siguiente cajón. "Seis mejoras" es lo que cabe arriba en la respuesta, no donde se para el trabajo.
-- **Antes de equipar un hueco se mira todo lo que puede dar** (`pob_lookup kind: "mods"`, con `filter`), incluidos engarces, desecrated y las runas que abren otros mods. Parte del poder no existe como mod normal.
+- **Antes de equipar un hueco se mide todo lo que puede dar** con `pob_slot` (mods normales, engarces, desecrated, esencias y las runas que abren otros mods), y la pieza se busca en el trade por lo que sale arriba. Parte del poder no existe como mod normal.
 - **Lo que se multiplica entre sí se mide junto.** El crítico es probabilidad por bonus: un nodo suelto mide casi nada y montado entero puede doblar el daño. Si se va a crítico, se va entero, y se compara el paquete contra no llevarlo.
-- **El árbol se justifica contra los cajones.** Por cada cajón que pesa se buscan y se leen los nodos que lo alimentan (`pob_search` con `kinds` de árbol, `search_tree_nodes`), no los que llevan el nombre de la skill o del ailment. Los candidatos se miden.
+- **El árbol se justifica contra los cajones.** Por cada cajón que pesa se buscan y se leen los nodos que lo alimentan (`pob_search` con `kinds` de árbol, `search_tree_nodes`), no los que llevan el nombre de la skill o del ailment. Se mide con `pob_tree`: lo que gana cada nodo sin coger, lo que aporta cada uno de los cogidos, las permutas y los paquetes. Un árbol no se da por bueno sin esa pasada.
 - **No se termina con huecos a medias:** ninguna pieza de relleno, ninguna joya vacía, ningún hueco de soporte sin poner en las skills que hacen daño, todo el espíritu gastado, y las gemas a su nivel y a 20 de calidad. Lo que quede sin llenar se dice y por qué.
 - Al acabar, la build queda montada entera y guardada (`pob_create` o `add_item` + `lua_save_build`), y la respuesta da su `pob_read`: daño, EHP, golpe máximo, resistencias y problemas. Una lista de cambios medidos por separado no es una build.
 
