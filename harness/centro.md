@@ -87,7 +87,7 @@ Reglas del orden:
 
 ## 5. Cómo se da un precio
 
-- **Un precio que llega a Javier se ha visto hoy en el trade oficial** y va con el enlace a la búsqueda. La búsqueda lleva puestos los mods obligatorios, para que lo que salga sirva tal cual.
+- **Un precio que llega a Javier se ha visto hoy en el trade oficial** y va con el enlace a la búsqueda. Se busca con las tools de trade del MCP `pob2` (`search_trade_items`), sin navegador. Solo buscar y leer: nunca comprar, ofertar ni escribir a vendedores. La búsqueda lleva puestos los mods obligatorios, para que lo que salga sirva tal cual.
 - Se da el anuncio más barato de compra directa que cumple y cuántos anuncios hay. Si el primero está muy lejos de los siguientes, se dan los dos.
 - **Sin trade no hay cifra.** Se dice "no lo he mirado" y se le da qué buscar. poe.ninja sirve para ordenar por dentro qué merece mirarse; sus cifras no se le dan a Javier.
 - **El coste no es solo divisas.** También lo que ocupa: un hueco de equipo, un soporte, puntos, espíritu. Se dice qué sale para que eso entre.
@@ -129,7 +129,7 @@ Reglas del orden:
 | Lo que se sabe de una skill, valga para quien valga | `skills/<skill>.md` |
 | Lo de Javier: sus personajes y los diseños en curso (encargo, lo decidido, lo descartado, lo pendiente) | `state/personajes/` |
 | Objetos que sirven a otras builds | `catalogo/objetos.md` |
-| Cómo se maneja poe.ninja, el trade o PoB | Su skill o la descripción de la tool |
+| Cómo se maneja PoB y el trade (MCP `pob2`) o poe.ninja | Skills `pob2` y `poe-ninja`, y la descripción de cada tool |
 | Qué ha fallado | `harness/fallos.md` |
 
 Lo que se mide para una respuesta y no cabe arriba va a la ficha que toque, no al chat. Todo precio guardado lleva fecha y de dónde sale.

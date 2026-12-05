@@ -15,7 +15,7 @@ Antes de responder se lee el centro (arriba) y, si la pregunta es de un verbo, s
 - `skills/`: una ficha por skill estudiada. `skills/README.md` es el índice.
 - `state/personajes/`: una ficha por personaje de Javier y por diseño en curso.
 - `catalogo/objetos.md`: objetos que sirven a otras builds.
-- `tools/market/`: librerías del trade y de poe.ninja. Path of Building: MCP `pob2`.
+- Path of Building y el trade oficial: MCP `pob2` (skill `pob2`). poe.ninja: skill `poe-ninja`.
 
 ## Reglas
 

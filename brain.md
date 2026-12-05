@@ -344,7 +344,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Dato**: cada variante es una carga de la build (~0,5 s). `probes` 20 s, `affixes` y `sockets` 20-60 s por hueco, `anoint` ~2,5 min, `tree` y `supports` ~3 min. Con `filter` se acorta. Lleva `config` para medir con la config de combate (Rage, gritos recientes). Lo condicional sin su condición en `config` sale a 0. Fuente: *medido, 2026-12-03*.
 
 ### Trade: `securable`, no `online`
-- **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `poe-trade`.
+- **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `pob2`, sección del trade.
 
 ---
 
