@@ -41,12 +41,17 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 | 13 | Leer poe.ninja sin navegador | Para que el contraste lo haga el agente solo | **No se puede**: poe.ninja pide un desafío antibot. Hecho el respaldo por archivo (`ninja_builds`) y los precios (`ninja_uniques`) |
 | 22 | Huecos a la vista: estado y sección "Not filled yet" en `pob_read` y `pob_create` | Dio por terminada una build con Rake sin soportes y joyas sin poner | **Hecho** |
 | 23 | `pob_rotation`: DPS de un ciclo de varias skills | Se inventaba la cuenta del ciclo a mano | **Hecho** |
+| 24 | Objetivo de medida (golpe, DoT por ailment, total, ciclo) en `pob_measure`, `pob_tree`, `pob_slot`, `pob_supports` | Tiraba los nodos de sangrado porque no subían la explosión | **Hecho** |
+| 25 | `pob_paths` (caminos con su mínimo, rotaciones, se suman o alternativas), `pob_next` (lo siguiente que más rinde), `pob_supports`, `pob_reach` (qué cajón está vacío y cuánto puede crecer) | Decidía con números vacíos y paraba pronto | **Hecho** |
+| 26 | `pob_read` como veredicto en una pantalla con `Next:`; estado tras cada cambio; vara de jefe y de EHP | Daba por terminada una build a medias | **Hecho** |
+| 27 | Validador de piezas que rechaza las imposibles; config: claves inventadas, supuestos sin fuente, condiciones apagadas | 6 de 13 piezas imposibles; Attrition a 0 por una clave inventada | **Hecho** |
+| 28 | Desglose de defensa; joyas, frascos y charms en `pob_slot`; únicos que cambian reglas medidos en su hueco; engarces "cuentan como" y runas del Ctrl+C | Cajones enteros sin ojos | **Hecho** |
 
 ## Sin decidir
 
 | # | Tarea | Duda |
 |---|---|---|
-| 15 | Medidor de llenado por cajón ("llevas +3 niveles de +17 posibles") | **Retirada** por Javier: cuánto puede crecer un cajón no se puede saber |
+| 15 | Medidor de llenado por cajón ("llevas +3 niveles de +17 posibles") | Retirada y luego recuperada por Javier como `pob_reach` (tarea 25): el techo sale de los datos del juego; lo que no se sabe es lo que es pagable |
 
 ## Hecho antes de esta lista
 
