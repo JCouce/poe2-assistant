@@ -33,6 +33,30 @@ Estado: **capa 1 planteada, a falta de que Javier elija forma** (2026-12-05). Si
 
 **Por probar en el juego**: (1) si la Redflare corrupta sigue goteando mientras se gasta con Flicker; (2) si Flicker tiene cooldown sin cargas (PoB trae la opción de saltarlo, la gema no lo lista).
 
+## Capa 1, segunda pasada (2026-12-05): forma E y ascendencia
+
+Sigue sin poe.ninja (sin Claude in Chrome ni permiso de curl). A falta de que Javier elija forma (A-E) y ascendencia.
+
+**Forma E: Killing Palm gasta combo y devuelve cargas.** Killing Palm + Culmination II (le da combo: gana 1 por cada Strike de otro ataque melee, hasta 10, y lo gasta todo al usarse) + Ailith's Chimes (lineage: 25% de Power Charge por combo gastado, "surpassing"). PoB acepta los dos soportes sobre Killing Palm sin problemas. No pide matar: vale en jefe.
+- La cuenta (deducción): Flicker con c cargas da 1+2c golpes = 1+2c de combo; Palm devuelve 0,25 x combo cargas, por el multiplicador de "carga adicional". Con Xopec's Soul Core of Power en el bastón (50%) + Lust for Power (10%) + Thirst for Power (25%) = x1,85: de 3 cargas salen 7 de combo y vuelven 3,2; de 5 salen 10 (tope) y vuelven 4,6. Perpetual Charge (25% de no gastar) cubre el resto. Bucle: Flicker, Palm, Flicker.
+- **Sin comprobar**: (1) que cada golpe extra de Flicker dé combo a Killing Palm; (2) que las cargas de Ailith's Chimes pasen por los "carga adicional". Se prueba en un jefe de mapa con las tres gemas, sin más equipo.
+- Ocupa: 2 soportes de Killing Palm y el engarce del bastón. La pechera queda libre.
+- Precios: Ailith's Chimes y Xopec's Soul Core no salen en el trade de objetos (0 anuncios; van por Currency Exchange). Sin mirar.
+- Otros multiplicadores de carga adicional: Idol of Alira (casco, 15%), nodo pequeño de Martial Artist (10%).
+
+**Ascendencia** (PoB `dis-flicker-palm-combo`, `-invoker`, `-martial`: Monk 92, bastón raro de 1 ex "Vengeance Roar", resto relleno de evasión, 97 puntos, config estándar con cargas; las dos ascendidas llevan 10 puntos de ascendencia en vez de 8 y atributos sin repartir, sin afinar):
+
+| | Flicker DPS | EHP | Qué nodo lo justifica |
+|---|---|---|---|
+| Sin ascendencia | 4.648 | 6.987 | |
+| Invoker | 6.049 | 7.531 | 10% extra de rayo y de frío, críticos que ignoran resistencia elemental, armadura desde la evasión |
+| Martial Artist | 4.752 | 7.022 | Martial Adept: cada combo ganado da otro (10 de combo con 5 golpes); PoB no lo calcula |
+| Acolyte of Chayula | sin medir | | Nodos de caos, Darkness y Volatility; ninguno toca cargas, crítico ni Strikes |
+
+**Precios vistos hoy en el trade** (compra directa): Redflare Conduit normal 1 ex (3.530 anuncios); Voll's Protector 2 vaal / 3 ex (916); Redflare corrupta con carga por segundo 20 div, siguiente 25 (94; la de 20 pierde el 20% al golpear); bastón raro con 100%+ de físico, 1 ex (1.053).
+
+Los PoB `dis-flicker-palm-min` y `-base` quedan viejos. Antes de la capa 2: rehacer el elegido con 8 puntos de ascendencia y atributos repartidos.
+
 ## Lo comprobado (2026-12-05)
 
 - Flicker Strike: Attack, AoE, Melee, Strike; bastón (quarterstaff). Nivel 20: daño de ataque 327%, velocidad 50% de la base, 85 de maná. "Teleports and Strikes 2 additional times per Power Charge, with 285% more Attack Speed". Calidad: 20% more Critical Hit Chance.

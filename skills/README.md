@@ -31,4 +31,5 @@ Todas las skills del juego, con su papel probable (principal o complemento), est
 | Fortifying Cry (Twisted Pact) | Jugada por Javier, **sin ficha** | `javier6` | Aún en el brain ("Gritos…", "Corrupted Blood") y en la ficha del Legionario; por volcar |
 | Spark | Jugada por Javier | `javier-otro` (receta floja: sin Comet) | Por escribir |
 | [Grim Pillars](grim-pillars.md) | Estudiada (2026-12-04) | `ref-grim-pillars-oracle-totems` | Cuesta Runic Ward y un tótem la lanza sin pagarlo; las lanzas se rompen y explotan |
+| [Rake](rake.md) | Para el planteamiento, sin receta (2026-12-05) | - (`dis-rake-amazon-crimson` y `-apron` son diseños, no recetas) | Sangrado con 100% more de magnitud; hasta 100% more por distancia; Blood Hunt consume ese sangrado |
 | Twister, Lightning Arrow, Storm Wave, Tempest Flurry | Conocidas por Javier, sin PoB | - | Por escribir |

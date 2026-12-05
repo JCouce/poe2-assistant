@@ -38,6 +38,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 
 **Capa 3, escalar**
 - Verbo ESCALAR sobre el PoB del diseño, hasta el presupuesto.
+- Al acabar, la build queda montada entera y guardada (`pob_create` o `add_item` + `lua_save_build`), y la respuesta da su `pob_read`: daño, EHP, golpe máximo, resistencias y problemas. Una lista de cambios medidos por separado no es una build.
 
 **Capa 4, adaptar**
 - Cada pieza que Javier ya tiene se mide puesta y sin poner en el PoB del diseño. Se dice cuánto se ahorra y cuánto se pierde.
