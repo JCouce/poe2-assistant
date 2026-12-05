@@ -48,7 +48,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - **Repaso antes de dar los cajones por cerrados.** No es opcional; cada punto se contesta con una medida o con un motivo:
   - **El espíritu se gasta entero.** Hay 100 de la campaña como mínimo. Qué skills reservadas dan daño o defensa a esta build (`pob_search`, y lo que lleva la gente); espíritu sin usar es un cajón vacío.
   - **Una marca o una maldición sobre el jefe**: se evalúa al menos una, medida.
-  - **Más de un botón.** Pocas builds lo son de uno solo. Se evalúan las skills que preparan, rematan o dan un buff, y se dice el papel de cada una.
+  - **Más de un botón.** Pocas builds lo son de uno solo. Se evalúan las skills que preparan, rematan o dan un buff, y se dice el papel de cada una. El daño de usarlas juntas se mide con `pob_rotation`, probando varias proporciones; no se calcula a mano.
   - **Cada parte de cada skill.** Las que tienen varias (una explosión, un tercer golpe, proyectiles) se leen y se miden por parte; la que PoB enseña por defecto no es necesariamente la que mata.
   - **Lo que PoB no mide no se da por menor.** Se lee entero con `pob_lookup`, se mira si la gente lo lleva y se cuenta a mano si se puede. Si puede ser lo que hace el daño, se dice arriba.
   - **Antes de descartar algo por su condición** ("pide matar"), se lee la gema entera: puede dar además un buff. Y si lo lleva la mayoría, no se descarta sin saber para qué lo llevan.
@@ -63,7 +63,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - **Los únicos que cambian las reglas no salen midiendo mods.** Antes de dar un hueco por lleno se leen en `catalogo/objetos.md` los habilitadores de ese hueco y del tipo de build, y los que encajan se miden puestos. Los marcados "PoB: no" medirán 0: se cuentan a mano.
 - **Lo que se multiplica entre sí se mide junto.** El crítico es probabilidad por bonus: un nodo suelto mide casi nada y montado entero puede doblar el daño. Si se va a crítico, se va entero, y se compara el paquete contra no llevarlo.
 - **El árbol se justifica contra los cajones.** Por cada cajón que pesa se buscan y se leen los nodos que lo alimentan (`pob_search` con `kinds` de árbol, `search_tree_nodes`), no los que llevan el nombre de la skill o del ailment. Se mide con `pob_tree`: lo que gana cada nodo sin coger, lo que aporta cada uno de los cogidos, las permutas y los paquetes. Un árbol no se da por bueno sin esa pasada.
-- **No se termina con huecos a medias:** ninguna pieza de relleno, ninguna joya vacía, ningún hueco de soporte sin poner en las skills que hacen daño, todo el espíritu gastado, y las gemas a su nivel y a 20 de calidad. Lo que quede sin llenar se dice y por qué.
+- **No se termina con huecos a medias:** ninguna pieza de relleno, ninguna joya vacía, ningún hueco de soporte sin poner en las skills que hacen daño, todo el espíritu gastado, y las gemas a su nivel y a 20 de calidad. Lo que quede sin llenar se dice y por qué. Lo dice `pob_read`: mientras su estado no sea `complete`, cada línea de "Not filled yet" se llena o se justifica.
 - Al acabar, la build queda montada entera y guardada (`pob_create` o `add_item` + `lua_save_build`), y la respuesta da su `pob_read`: daño, EHP, golpe máximo, resistencias y problemas. Una lista de cambios medidos por separado no es una build.
 
 **Contraste, con la build ya montada**
