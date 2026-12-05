@@ -10,16 +10,16 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 
 | # | Tarea | Por qué | Estado |
 |---|---|---|---|
-| 18 | Completar las fuentes de mods que no conocemos: alloys, bonded de las runas, orbe de sacrificio, lo que liste poe2db y PoB no traiga | Si no se sabe que existe, no se puede aplicar | En marcha |
-| 2, 21 | Mods posibles de una base, en local desde PoB, con todas sus fuentes (normales, desecrated, esencias, corruptos, engarces). Lo que haya que traer de poe2db se guarda bajo demanda | Sin la lista de lo que puede salir no se puede contestar "de cuántos sitios lo saco" | En marcha |
-| 1, 4 | Tabla inversa: para cada tipo de poder, de qué huecos sale y cuánto como máximo. En el brain y devuelta por la búsqueda por efecto | Sabía que un nivel de gema daba +6,6% y cogió 3 de los 11 que llevaba el real | En marcha |
-| 5 | Elegir la parte de una skill al crear, medir y desglosar | La explosión de Blood Hunt (487%) no se veía y dio la skill por menor | En marcha |
+| 18 | Completar las fuentes de mods que no conocemos: alloys, bonded de las runas, orbe de sacrificio, lo que liste poe2db y PoB no traiga | Si no se sabe que existe, no se puede aplicar | **Hecho** |
+| 2, 21 | Mods posibles de una base, en local desde PoB, con todas sus fuentes (normales, desecrated, esencias, corruptos, engarces). Lo que haya que traer de poe2db se guarda bajo demanda | Sin la lista de lo que puede salir no se puede contestar "de cuántos sitios lo saco" | **Hecho** |
+| 1, 4 | Tabla inversa: para cada tipo de poder, de qué huecos sale y cuánto como máximo. En el brain y devuelta por la búsqueda por efecto | Sabía que un nivel de gema daba +6,6% y cogió 3 de los 11 que llevaba el real | **Hecho** |
+| 5 | Elegir la parte de una skill al crear, medir y desglosar | La explosión de Blood Hunt (487%) no se veía y dio la skill por menor | **Hecho** |
 
 ## Tanda 2. Saber cómo escala
 
 | # | Tarea | Por qué | Estado |
 |---|---|---|---|
-| 6, 19 | Investigar los tipos de build (ataque de golpe, hechizo de golpe, daño en el tiempo, minions, lo que pega por ti) y el kit base de cada uno: de qué cajones vive y dónde se llenan | El árbol lo hizo a ojo: fue a nodos con "sangrado" en el nombre e ignoró físico y crítico, que suben el golpe del que sale el sangrado | Pendiente |
+| 6, 19 | Investigar los tipos de build (ataque de golpe, hechizo de golpe, daño en el tiempo, minions, lo que pega por ti) y el kit base de cada uno: de qué cajones vive y dónde se llenan | El árbol lo hizo a ojo: fue a nodos con "sangrado" en el nombre e ignoró físico y crítico, que suben el golpe del que sale el sangrado | En marcha |
 
 ## Tanda 3. Decidir bien
 
