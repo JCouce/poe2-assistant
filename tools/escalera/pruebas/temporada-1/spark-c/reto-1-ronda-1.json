@@ -1,0 +1,406 @@
+{
+  "schema_version": 1,
+  "run_id": "spark-c",
+  "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92, liga Forbidden Rites. Arma y resto de skills a elección. Presupuesto libre: piezas raras escritas a mano con lo mejor que cada hueco admite (siempre que puedan existir) y los únicos que se quieran.",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "/private/tmp/claude-501/s/790595875954/scratchpad/wt-pruebas/escalera-c/builds/escalera-1.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Oveco",
+    "gender": "m",
+    "epithet": "el Sin Prisa",
+    "archetype": "desertor con buen oído",
+    "origin": "Pasó su infancia en el faro de Punta Mustia.",
+    "personality": "Fanfarrón, desconfiado y leal hasta lo absurdo",
+    "virtue": "memoria",
+    "flaw": "suspicacia",
+    "motto": "Quien corre sin maná, corre poco.",
+    "speech": "trata de \"vuesa merced\" hasta a las piedras",
+    "portrait": {
+      "seed": 365181451,
+      "palette": "cobre viejo: #6b3e26 #3f8f83 #e7d7c1"
+    }
+  },
+  "herald": "Oveco el Sin Prisa, desertor con buen oído, se presenta ante vuesa merced contra la bestia de 5 M: Spark a pelo, 386.931 de ciclo, 13 s. Sobresaliente, y sin infusión alguna; del maná, mejor no preguntéis aún.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Spark",
+        "part": "Base"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Chispa tras chispa, sin más arte ni infusión, que a esta bestia pequeña no hay que hacerle reverencias.",
+      "plain": "Spark (parte Base, sin infusión) lanzado sin parar."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 386931,
+      "seconds": 12.92,
+      "grade": "outstanding",
+      "source": "pob_rotation {\"build\": \"escalera-1\", \"sequence\": [{\"skill\": \"Spark\", \"part\": \"Base\"}], \"boss_life\": 5000000}"
+    },
+    "defence": {
+      "ehp": 19785,
+      "source": "pob_read {\"build\":\"escalera-1\"}"
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 0.986,
+      "source": "pob_rotation {\"build\": \"escalera-1\", \"sequence\": [{\"skill\": \"Spark\", \"part\": \"Base\"}], \"boss_life\": 5000000}"
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "what": "2 empty slots: Flask 1, Flask 2",
+        "reason": "No cambian ni el ciclo ni el EHP de PoB; no las he medido."
+      },
+      {
+        "what": "2 skills short of supports (of 5): utility Archmage 0, Mana Remnants 0",
+        "reason": "Son de utilidad; no he medido soportes para ellas."
+      },
+      {
+        "what": "Spirit free: 29 of 150",
+        "reason": "Lo único que cabe es Skeletal Cleric, que no da daño ni EHP (pob_next)."
+      },
+      {
+        "what": "Passive points unspent: 3 (112 of 115 used at this level)",
+        "reason": "Sin gastar: el ciclo ya estaba en 13 s; se gastan en escalones siguientes."
+      },
+      {
+        "what": "Amulet Storm Knot, Lapis Amulet not anointed",
+        "reason": "Pendiente: la unción se mide en el reto 3 (pob_sources anoint)."
+      }
+    ]
+  },
+  "config_assumptions": [],
+  "not_calculated": [
+    {
+      "skill": "Spark",
+      "what": "Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds",
+      "handling": "ignored",
+      "note": "PoB cuenta un solo proyectil por lanzamiento contra el jefe; la regla de 0.66 s limita a cuántos proyectiles del mismo lanzamiento pueden pegar, no baja de uno. Lo que no está es lo contrario: cuántas chispas más impactan en un jefe grande. El número es por eso un suelo, sin medir cuánto más."
+    },
+    {
+      "skill": "Mana Remnants",
+      "what": "Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds (no calculado); cada remanente da 281+40 de maná",
+      "handling": "test_in_game",
+      "note": "Aun en el mejor caso (1 remanente cada 2 s, doble con Storm's Recollection si aplica a estos remanentes) son unos 160-320 de maná por segundo, muy por debajo del déficit del ciclo. Se prueba en el juego contando cuánto aguanta lanzando Spark contra un jefe."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Archmage como espíritu",
+      "source": "poe.ninja, Stormweaver con skills=Spark en forbiddenrites: Archmage en el 38% de los personajes",
+      "promised": "daño de rayo según el maná",
+      "measured": "pob_create con y sin Archmage (e1-gear): Spark [Cold-Infused] 557,434 → 815,638 (+46%)",
+      "kept": true
+    },
+    {
+      "idea": "Mana Remnants para el maná",
+      "source": "poe.ninja, Stormweaver con Spark: Mana Remnants en el 96%",
+      "promised": "recuperar maná con remanentes",
+      "measured": "PoB no lo calcula (pob_lookup Mana Remnants: 1 de 5 parámetros entra en el cálculo); el maná sigue sin aguantar en pob_rotation",
+      "kept": true
+    },
+    {
+      "idea": "Guantes Maligaro's Virtuosity",
+      "source": "poe.ninja, Stormweaver con Spark: 64%",
+      "promised": "bonus de crítico fijo en 250%",
+      "measured": "pob_measure en escalera-1 (skill Spark, part Base), equip Gloves Maligaro's Virtuosity → -12.8% daño, -25.3% EHP y pierde 30 de resistencia al frío",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "first delivery"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo más flaco, y no lo callaré aunque me pese, es el maná: no aguanta ni un segundo de chispas. Quien corre sin maná, corre poco.",
+      "plain": "Maná: el ciclo gasta 1,306.9/s más de lo que recupera y se para a los 0.986 s (pob_rotation). EHP 19,785, por debajo de la referencia de 35,000."
+    },
+    "next": {
+      "voice": "Buscaré infusiones de frío para la chispa, que dicen las gacetas que ahí está el oro, y lo mediré antes de creerlo.",
+      "plain": "Montar Orb of Storms + Elemental Equilibrium + Storm's Recollection para jugar Spark Cold-Infused, y medirlo en pob_rotation."
+    }
+  },
+  "validated": {
+    "at": "2026-12-05T21:31:58.328Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3
+    },
+    "build_sha256": "39581f0882e6352a4788aaf26e1860ee8cf1272ebb95bc4e9461b10ef1f35da9",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Base\"}],\"boss_life\":5000000}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 386931,
+        "seconds": 12.9,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 13 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 19785,
+        "life": 2063,
+        "lowest_max_hit": {
+          "value": 10501,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 36
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 0.986
+      },
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 7
+      },
+      "skills": [
+        {
+          "skill": "Spark",
+          "part": "Base",
+          "total": 386931,
+          "hit": 386931,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Cold-Infused",
+          "total": 925866,
+          "hit": 925866,
+          "dot": 0,
+          "from": "pob_read"
+        }
+      ],
+      "todo": [
+        "2 empty slots: Flask 1, Flask 2",
+        "2 skills short of supports (of 5): utility Archmage 0, Mana Remnants 0",
+        "Spirit free: 29 of 150 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "Passive points unspent: 3 (112 of 115 used at this level)",
+        "Amulet Storm Knot, Lapis Amulet not anointed: {enchant}Allocates <notable> in its text"
+      ],
+      "config": [
+        "Nothing else changed from PoB's default."
+      ],
+      "not_calculated": [
+        "Spark: \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\". Not in these numbers."
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-05",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "Oveco el Sin Prisa, me pedís que no pregunte por el maná, y por mi lanza que pregunto: el número no tiene vanidad. Tus 386.931 son verdad durante 0,986 s; después cada chispa cuesta 390 y vuelven 97,1 por segundo. Tus 13 s son de feria: la bestia de 5 M cae entre los 66 y los 174 s.",
+      "plain": "Los 386,931 DPS y los 13 s de PoB son ciertos, pero el maná dura 0.986 s; con lo que vuelve (97.1/s de regeneración y, sin comprobar, un Mana Remnant cada 2 s) el jefe de 5 M tarda entre 66 y 174 s (cuenta a mano sobre pob_rotation)."
+    },
+    "fight": {
+      "voice": "Lo leo en tu carta astral, cobrada por adelantado: tres chispas y media, 381.000 de daño y el tintero seco a los 0,986 s. Después, una chispa cada 4 s con la regeneración: 26.760 por segundo y 174 s de pelea. Si el Mana Remnant cae cada 2 s, 71.000 por segundo y 66 s. Mientras tanto aguantas 4,66 golpes medios, y algo menos con el maná a cero.",
+      "plain": "PoB: 386,931 DPS, 13 s. El maná (1,288) se acaba a los 0.986 s tras ~381,000 de daño. Después solo se lanza con lo que vuelve: cada Spark cuesta 390 y hace 107,481 (276 de daño por punto de maná); con 97.1/s son 26,760 DPS y ~174 s de pelea; con un Mana Remnant cada 2 s (321 de maná, PoB no lo calcula, sin comprobar) 71,000 DPS y ~66 s. EHP 19,785 = 4.66 golpes de 4,246; con el maná a 0 el pozo pierde 1,111 y el EHP baja a ~17,500 (cuenta a mano)."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation [{skill: \"Spark\", part: \"Base\"}], boss_life 5000000: 386,931 DPS → 13 s (outstanding). Ficticio: el maná dura 0.986 s; contado a mano con lo que vuelve, 66-174 s (weak a fail).",
+        "voice": "El cielo dice sobresaliente durante un segundo. Luego la chispa va a pie.",
+        "plain": "Sobresaliente por el número de PoB (13 s), pero solo vale el primer segundo: sin maná, la pelea dura 66-174 s."
+      },
+      "toughness": {
+        "grade": "fail",
+        "data": "pob_read: EHP 19,785 (x0.57 de 35,000); golpe máximo más bajo 10,501 physical; pob_breakdown defence: 4.66 golpes de 4,246; pozo 9,531 = vida 2,063 + ES 6,357 + maná 1,111 (el maná toma el 35% de cada golpe).",
+        "voice": "Vas a la guerra con seda de astróloga, y te lo dice una que solo lleva seda.",
+        "plain": "EHP 19,785, por debajo de 26,250; punto débil el físico (10,501). Parte del pozo es maná, que el ciclo vacía."
+      },
+      "sustain": {
+        "grade": "fail",
+        "data": "pob_rotation: MANA NOT SUSTAINABLE; gasta 390 por uso (1,404/s), vuelven 97.1/s de regeneración, leech 0; dura 0.986 s con 1,288 de maná.",
+        "voice": "Gastas como un conde y cobras como yo.",
+        "plain": "El maná dura 0.986 s; la pelea, como poco, 13 s."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_read: not_finished, 0 problems, 0 impossible pieces (12 piezas escritas a mano que pueden existir).",
+        "voice": "Todo lo que llevas existe. Ya es más de lo que puedo decir de mis clientes.",
+        "plain": "Sin problemas del motor ni piezas imposibles."
+      },
+      "completeness": {
+        "grade": "weak",
+        "data": "pob_read To do: 5 líneas (7 cosas): Flask 1 y 2 vacíos, Archmage y Mana Remnants sin soportes, 29 de espíritu libre, 3 puntos sin gastar, amuleto sin anoint.",
+        "voice": "Cinco cabos sueltos, y uno de ellos es la faltriquera del maná.",
+        "plain": "Quedan 5 líneas del To do; los frascos vacíos tocan justo al maná."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Tu chispa se queda muda al segundo, Oveco.",
+          "plain": "El ciclo no se sostiene: gasta 1,404/s y vuelven 97.1/s; dura 0.986 s y la pelea real es de 66-174 s."
+        },
+        "why": {
+          "voice": "Cada chispa cuesta 390 y lanzas 3,6 por segundo; tus soportes encarecen y Archmage cobra su diezmo. Nada de lo que te devuelve maná lo ve el motor.",
+          "plain": "Spark Base cuesta 390 por uso a 3.6 usos/s: Archmage suma el 6.1% del maná máximo a cada hechizo y Rakiata's Flow (x1.20) y Considered Casting (x1.15) multiplican el coste; los hechizos no tienen leech y lo que devuelve maná en la build (Mana Remnants, frascos) no entra en PoB. Quitar Archmage no lo arregla: el maná dura 1.150 s y rinde menos daño por maná (235 frente a 276)."
+        },
+        "advice": {
+          "voice": "Mide tu chispa por lo que rinde cada gota de maná, no por el DPS de PoB. Para tumbar la bestia en 50 s necesitas 100.000 sostenidos: 362 de maná por segundo con tus 276 por gota. Sube lo que el motor sí ve y pon a prueba los remanentes en el juego.",
+          "plain": "Usar como número de la build el daño por punto de maná x el maná que vuelve. Para ≤50 s contra 5 M hacen falta ~100,000 DPS sostenidos: con 276 de daño por maná, unos 362/s de maná. Subir lo que PoB cuenta (Clarity I en Archmage o Mana Remnants: +30% de regeneración por 10 de espíritu; nodos de Mana Cost Efficiency, p. ej. Efficient Casting 20%) y probar en el juego cuánto da Mana Remnants: 30 s lanzando Spark contra un jefe, contando lanzamientos."
+        },
+        "check": "pob_rotation {build: \"escalera-1\", sequence: [{skill: \"Spark\", part: \"Base\"}], boss_life: 5000000} → bloque \"Mana (per cycle)\": lo que vuelve frente a lo gastado"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Vas en paños menores contra la bestia.",
+          "plain": "EHP 19,785, por debajo de 26,250 (fail); el físico es el punto débil (10,501)."
+        },
+        "why": {
+          "voice": "Tu piel es escudo de energía y poco más: ni armadura ni evasión, y una tajada de cada golpe se la come el maná que tú mismo te bebes.",
+          "plain": "La defensa es casi solo energy shield (7,327) sin armadura (0) ni evasión (7); el 35% de cada golpe lo toma el maná, que el ciclo vacía en 0.986 s, así que en la pelea el pozo es ~8,420 y el EHP ~17,500 (cuenta a mano)."
+        },
+        "advice": {
+          "voice": "Ponte evasión, que es lo que más rinde según mis astros medidos: mil puntos, un 11% más de piel.",
+          "plain": "La mayor subida medida es evasión: +1000 de evasión global = +11.2% de EHP; +100 de ES global +4.0%; +10% de vida +3.2%. Buscar evasión o vida en los huecos de defensa antes que más daño."
+        },
+        "check": "pob_breakdown {build: \"escalera-1\", what: \"defence\"} → EHP ≥ 26,250"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "resistencias elementales",
+        "data": "pob_breakdown defence: fire/cold/lightning 75% (tope) con 15/15/32 de sobra; golpe máximo elemental 37,503 frente a 10,501 físico",
+        "voice": "Tus resistencias ya visten de gala, Oveco: el fuego, el frío y el rayo te pegan un tercio de lo que te pega un puñetazo. Ni un punto más ahí.",
+        "plain": "Las resistencias elementales están al tope y el golpe máximo elemental (37,503) triplica al físico (10,501); no gastar nada ahí."
+      },
+      {
+        "what": "Eldritch Battery para daño",
+        "data": "pob_overview, mejora #1: los 3 puntos en Eldritch Battery dan +53.2% de daño y -64.5% de EHP; Eldritch Battery dobla el coste de maná (search_tree_nodes: 'Mana Costs are Doubled' [PoB: calc]).",
+        "voice": "Ese +53% de Eldritch Battery es una joya falsa, coqueto: dobla lo que pagas por chispa y se lleva dos tercios de tu piel.",
+        "plain": "No coger Eldritch Battery: su +53.2% viene con -64.5% de EHP y dobla el coste de maná, que es lo que ya falla."
+      },
+      {
+        "what": "Archmage",
+        "data": "pob_rotation probe-mago-1-noarch (copia con Archmage desactivado): 285,996 DPS, maná 1.150 s, 235 de daño por maná frente a 276 con Archmage.",
+        "voice": "Archmage no es tu ladrón: sin él gastas casi lo mismo y rindes menos por gota.",
+        "plain": "Quitar Archmage no salva el maná (1.150 s) y baja el daño por maná de 276 a 235; dejarlo."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "zero_not_useless",
+        "data": "To do: Flask 1 y Flask 2 vacíos, justificados con 'no cambian ni el ciclo ni el EHP de PoB'. pob_rotation no cuenta frascos: el único hueco del To do que apunta al peor problema de la build no se puede medir ahí. Ultimate Mana Flask: 310 de maná por uso, 10 de 75 cargas → 7 usos, 2,170 de maná.",
+        "check": "pob_lookup {name: \"Ultimate Mana Flask\", kind: \"base\"}",
+        "voice": "Dejas las faltriqueras vacías porque PoB no las ve, y el maná es justo lo que te falta. No es mucho, pero es tuyo.",
+        "plain": "Los frascos no salen en PoB, pero un frasco de maná sí da maná: unos 2,170 por pelea (7 usos de 310). Poco frente al gasto, pero no es cero; contarlo a mano."
+      },
+      {
+        "kind": "config_unsourced",
+        "data": "Config sin 'enemy Shocked' aunque el árbol lleva Shaper of Storms y Strike Twice; pob_measure con conditionEnemyShocked true: +15.0% al ciclo. Sin una fuente con su cifra por golpe no se enciende.",
+        "check": "pob_measure {build: \"escalera-1\", target: rotation [Spark Base], variants: [config conditionEnemyShocked true]}",
+        "voice": "Llevas dos nodos de shock y no le pides al motor que lo sepa: un 15% dormido.",
+        "plain": "El shock al enemigo vale +15.0% y la build lleva nodos de shock; falta comprobar cuánto shock pone Spark Base antes de darlo por puesto."
+      },
+      {
+        "kind": "other",
+        "data": "Mana Remnants (pob_lookup): un remanente cada 2 s al hacer crítico a un enemigo con ailment elemental (not in PoB's calc), 321 de maná: como mucho 160.5/s. Con la regeneración, 258/s frente a 1,404/s de gasto. Y la condición pide un ailment elemental en el jefe, que esta config no pone.",
+        "check": "pob_lookup {name: \"Mana Remnants\"}",
+        "voice": "Tus remanentes de maná piden un enemigo con ailment; tú no le pones ninguno. Ni el mejor día te llenan el cántaro.",
+        "plain": "Mana Remnants da como mucho 160.5/s y exige crítico contra un enemigo con ailment elemental; aun así no llega al gasto (258/s frente a 1,404/s)."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"escalera-1\"}",
+        "result": "NOT finished, 7 things to fill; Spark [Cold-Infused] 925,866 suelto; EHP 19,785, débil physical 10,501; mejora #1 Eldritch Battery +53.2% / EHP -64.5%; defensa: +1000 evasión +11.2% EHP.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [{skill: \"Spark\", part: \"Base\"}], boss_life: 5000000}",
+        "result": "386,931 DPS → 13 s outstanding; maná dura 0.986 s; 390 por uso, 1,404/s gastados, 97.1/s de regeneración.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_breakdown {build: \"escalera-1\", what: \"defence\"}",
+        "result": "EHP 19,785 = 4.66 golpes de 4,246; pozo 9,531 (vida 2,063 + ES 6,357 + maná 1,111); golpe máximo physical 10,501, elementales 37,503.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-1-noarch\", sequence: [{skill: \"Spark\", part: \"Base\"}], boss_life: 5000000}",
+        "result": "Sin Archmage: 285,996 DPS → 17 s; 338 por uso; maná dura 1.150 s.",
+        "matches_builder": null,
+        "note": "Copia de escalera-1 con el grupo de Archmage desactivado."
+      },
+      {
+        "call": "pob_measure {build: \"escalera-1\", target: rotation [Spark Base], variants: [disable_group Archmage; config conditionEnemyShocked true]}",
+        "result": "Sin Archmage -26.1%; con enemigo shock +15.0%.",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_lookup {name: \"Spark\" | \"Orb of Storms\" | \"Mana Remnants\" | \"Archmage\" | \"Efficiency II\" | \"Lightning Mastery\" | \"Elemental Focus\" | \"Clarity I\"}",
+        "result": "Spark: 'Consumes a Cold Infusion if possible' (descripción); regla de 0.66 s not in PoB's calc; Cold-Infused 16 proyectiles en círculo, +0.5 s de lanzamiento. Orb of Storms: deja un Lightning Infusion Remnant al caducar (descripción); 'fires a bolt ... when you cast a Spell near the Orb', 'expires after firing 6 bolts' y 'Limit 1' not in PoB's calc. Mana Remnants: 1 de 5 parámetros en el cálculo; un remanente cada 2 s al hacer crítico a un enemigo con ailment elemental (no calculado), 281 + 40 de maná. Archmage: +6.1% del maná máximo al coste de cada hechizo. Efficiency II: 40% less Cost. Lightning Mastery: +1 nivel. Clarity I: +30% de regeneración de maná, 10 de espíritu.",
+        "matches_builder": null,
+        "note": "También search_tree_nodes (Stormweaver, Elemental Equilibrium, Eldritch Battery, Mind Over Matter): Elemental Equilibrium 'Create Cold Infusion Remnants instead of Lightning' [PoB: no]; Storm's Recollection 'Remnants you create reappear once, 3 seconds after being collected' [PoB: no]; Multiplying Squalls '+2 to Limit for Elemental Skills' [PoB: calc]; Eldritch Battery 'Mana Costs are Doubled' [PoB: calc]; Mind Over Matter '50% less Mana Recovery Rate' [PoB: calc]. pob_search 'cold infusion': Frozen Limit '+1 to maximum Cold Infusions' [PoB: no]; el tope base no está en los datos."
+      },
+      {
+        "call": "pob_lookup {name: \"Ultimate Mana Flask\", kind: \"base\"}",
+        "result": "310 de maná, 3 s, 10 de 75 cargas por uso.",
+        "matches_builder": null
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "forced": false,
+      "reason": {
+        "voice": "Otra vuelta, Oveco. Por mi lanza que la chispa es buena, pero calla al segundo y vas vestido de seda. Haz que el número dure la pelea. El número no tiene vanidad.",
+        "plain": "Otra ronda: el maná dura 0.986 s (sustain fail) y el EHP es 19,785 (toughness fail). El daño de PoB es sobresaliente, pero solo el primer segundo."
+      }
+    }
+  }
+}

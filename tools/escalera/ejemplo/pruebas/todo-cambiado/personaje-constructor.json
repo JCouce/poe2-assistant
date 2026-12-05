@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Oria",
+  "gender": "f",
+  "epithet": "la Remendada",
+  "archetype": "matadragones aprendiza",
+  "origin": "Aprendió el oficio en la frontera de los Siete Vados.",
+  "personality": "Incapaz de admitir un error a la primera y curiosa como una urraca",
+  "virtue": "generosidad",
+  "flaw": "envidia",
+  "motto": "Lo que no se mide, se sueña.",
+  "speech": "exagera las cifras de su pasado, nunca las de hoy",
+  "portrait": {
+    "seed": 722708497,
+    "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+  },
+  "motivation": "Sube porque en su gremio la tienen por aprendiza eterna; quiere demostrar que aprende más rápido de lo que cae."
+}

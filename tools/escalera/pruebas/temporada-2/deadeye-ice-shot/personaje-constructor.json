@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Somnia",
+  "gender": "f",
+  "epithet": "la de Cien Mapas",
+  "archetype": "mercenaria venida a menos",
+  "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+  "personality": "Tozuda, desconfiada y con prisa por todo",
+  "virtue": "memoria",
+  "flaw": "bocazas",
+  "motto": "Lo que no se mide, se sueña.",
+  "speech": "mete latinajos inventados",
+  "portrait": {
+    "seed": 1566163118,
+    "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+  },
+  "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que nadie le regaló nada."
+}

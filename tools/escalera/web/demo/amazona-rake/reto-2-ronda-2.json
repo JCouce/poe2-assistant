@@ -1,0 +1,289 @@
+{
+  "schema_version": 1,
+  "run_id": "amazona-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler",
+  "challenge": {
+    "number": 2,
+    "boss_life": 20000000
+  },
+  "round": 2,
+  "build": {
+    "name": "amazona-rake-r2",
+    "file": "builds/amazona-rake-r2.xml"
+  },
+  "date": "2026-12-04",
+  "character": {
+    "role": "constructor",
+    "name": "Mencía",
+    "gender": "f",
+    "epithet": "la Requemada",
+    "archetype": "contrabandista de reliquias",
+    "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+    "personality": "Puntillosa con las cuentas, melancólica los martes y teatrera",
+    "virtue": "buen ojo",
+    "flaw": "avaricia",
+    "motto": "Hoy forja, mañana gesta.",
+    "speech": "cuenta todo en raciones de pan",
+    "portrait": {
+      "seed": 1300928471,
+      "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+    }
+  },
+  "herald": "He vuelto, maestro, con el zurrón lleno y tres cargas de frenesí bien ganadas. El Gólem ya es chatarra. Hierro que se dobla, hierro que se vende.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake",
+        "times": 3
+      },
+      {
+        "skill": "Blood Hunt",
+        "consumes": "Bleeding"
+      },
+      {
+        "wait": 0.3
+      }
+    ],
+    "how_to_play": {
+      "voice": "Tres zarpazos de Rake para abrir la herida y Blood Hunt para cobrársela, una y otra vez hasta que la bestia hinque la rodilla.",
+      "plain": "Tres Rake para aplicar Bleeding y Blood Hunt para consumirlo; repetir."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 441000,
+      "seconds": 45.4,
+      "grade": "good",
+      "source": "pob_rotation {build: \"amazona-rake-r2\", boss_life: 20000000}"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "hit_dps": 118000,
+        "dot_dps": 178000,
+        "source": "pob_rotation {build, skill: Rake}"
+      },
+      {
+        "skill": "Blood Hunt",
+        "hit_dps": 145000,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Blood Hunt}"
+      }
+    ],
+    "defence": {
+      "ehp": 29400,
+      "life": 3710,
+      "lowest_max_hit": {
+        "value": 5200,
+        "type": "lightning"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 12
+      },
+      "source": "pob_read {build: \"amazona-rake-r2\"}"
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "source": "pob_rotation {build: \"amazona-rake-r2\"}"
+    }
+  },
+  "validity": {
+    "verdict": "finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": []
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "Rake (aplica Bleeding al golpear)",
+      "impact": "-49% DPS"
+    },
+    {
+      "option": "Frenzy Charges: 3",
+      "comes_from": "nodo Coursing Blood del árbol",
+      "impact": "-18% DPS"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Blood Hunt",
+      "what": "El tiempo de viaje del salto",
+      "handling": "ignored",
+      "note": "Son 0,2 s por ciclo; no cambia la nota en ningún reto."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Cambiar el soporte de Rake por Brutality",
+      "source": "https://poe.ninja/poe2/builds/forbidden-rites/character/ejemplo/Lanzadora",
+      "promised": "+25% de daño físico",
+      "measured": "pob_measure {gem: Brutality} → +11% ciclo",
+      "kept": true
+    },
+    {
+      "idea": "Pasar a dos manos con una lanza grande",
+      "source": "Hilo del foro oficial \"Amazon spear guide\", respuesta 14",
+      "promised": "Doblar el daño de golpe",
+      "measured": "pob_measure {weapon: two-hand} → +6% ciclo, -38% EHP",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Anillo con regeneración de maná",
+    "Dos nodos de Frenzy Charges",
+    "Generador de cargas añadido a la rotación"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Mi armadura es de papel mojado, maestro: un mal golpe de rayo y me recogen con cuchara.",
+      "plain": "El aguante es lo más flojo: el golpe máximo de rayo es bajo."
+    },
+    "next": {
+      "voice": "Buscaría un escudo con más bloqueo antes de ir a por la bestia siguiente.",
+      "plain": "Siguiente paso: subir bloqueo con el buckler."
+    }
+  },
+  "validated": {
+    "at": "2026-12-04T12:00:00Z",
+    "tolerance": {
+      "dps": 0.02,
+      "ehp": 0.02
+    },
+    "build_sha256": "a3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0de",
+    "calls": [
+      "pob_rotation {build: \"amazona-rake-r2\", boss_life: 20000000}",
+      "pob_read {build: \"amazona-rake-r2\"}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 441000,
+        "seconds": 45.4
+      },
+      "defence": {
+        "ehp": 29400
+      },
+      "mana": {
+        "sustainable": true
+      },
+      "verdict": {
+        "value": "finished"
+      },
+      "skills": [],
+      "todo": [],
+      "config": [
+        "enemy Bleeding",
+        "Frenzy Charges: 3"
+      ],
+      "not_calculated": [
+        "El tiempo de viaje del salto"
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-04T13:00:00Z",
+    "character": {
+      "role": "mago",
+      "name": "Ermengol",
+      "gender": "m",
+      "epithet": "el de la Lanza Prestada",
+      "archetype": "examinador de aprendices",
+      "origin": "Se crió entre los carros de una caravana de quesos.",
+      "personality": "Meticuloso y cariñoso a su manera",
+      "virtue": "valor",
+      "flaw": "despiste",
+      "motto": "Mil años de torre y aún me sorprende un escudero.",
+      "speech": "cuenta todo en raciones de pan",
+      "portrait": {
+        "seed": 749639974,
+        "palette": "púrpura de corte: #3d1f4f #b08ea2 #f1e4d8"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "Chatarra, dices. Lo he medido, pequeña, y por una vez no exageras.",
+      "plain": "Confirmado: ahora llega bien."
+    },
+    "fight": {
+      "voice": "Cuarenta y cinco segundos, el pozo lleno hasta el final, y el Gólem cae de bruces con un ruido de campanario.",
+      "plain": "45 s contra 20 M (bien). El maná aguanta toda la pelea."
+    },
+    "areas": {
+      "damage": {
+        "grade": "good",
+        "data": "441.000 DPS, 45 s (pob_rotation)",
+        "voice": "Ya cortas hierro.",
+        "plain": "Daño correcto."
+      },
+      "toughness": {
+        "grade": "weak",
+        "data": "29.400 EHP (pob_read)",
+        "voice": "Sigues siendo de loza fina.",
+        "plain": "EHP aún por debajo de 35.000."
+      },
+      "sustain": {
+        "grade": "outstanding",
+        "data": "Maná sostenible (pob_read)",
+        "voice": "El pozo tiene fondo.",
+        "plain": "Maná arreglado."
+      },
+      "validity": {
+        "grade": "outstanding",
+        "data": "0 problemas",
+        "voice": "Válida.",
+        "plain": "Válida."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "Cuaderno al día",
+        "voice": "Bien.",
+        "plain": "Completa."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "El aguante sigue cojo.",
+          "plain": "EHP bajo."
+        },
+        "why": {
+          "voice": "El Dragón no perdona la loza.",
+          "plain": "El reto 3 pega más fuerte."
+        },
+        "advice": {
+          "voice": "Armadura en la pechera.",
+          "plain": "Más armadura en la pechera."
+        },
+        "check": "pob_measure {build, item: chest}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "El anillo de maná",
+        "data": "Sin él, el maná dura 38 s",
+        "voice": "Ni se te ocurra.",
+        "plain": "Mantener el anillo de maná."
+      }
+    ],
+    "missed": [],
+    "checked": [
+      {
+        "call": "pob_rotation {build, boss_life: 20000000}",
+        "result": "440.800 DPS, 45,4 s",
+        "matches_builder": true
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "reason": {
+        "voice": "Sube al nido del Dragón.",
+        "plain": "Avanza al reto 3."
+      },
+      "forced": false
+    }
+  }
+}

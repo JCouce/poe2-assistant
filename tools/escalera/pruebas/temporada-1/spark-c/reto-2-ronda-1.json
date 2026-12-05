@@ -1,0 +1,526 @@
+{
+  "schema_version": 1,
+  "run_id": "spark-c",
+  "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92, liga Forbidden Rites. Arma y resto de skills a elección. Presupuesto libre: piezas raras escritas a mano con lo mejor que cada hueco admite (siempre que puedan existir) y los únicos que se quieran.",
+  "challenge": {
+    "number": 2,
+    "boss_life": 20000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-2",
+    "file": "/private/tmp/claude-501/s/790595875954/scratchpad/wt-pruebas/escalera-c/builds/escalera-2.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Oveco",
+    "gender": "m",
+    "epithet": "el Sin Prisa",
+    "archetype": "desertor con buen oído",
+    "origin": "Pasó su infancia en el faro de Punta Mustia.",
+    "personality": "Fanfarrón, desconfiado y leal hasta lo absurdo",
+    "virtue": "memoria",
+    "flaw": "suspicacia",
+    "motto": "Quien corre sin maná, corre poco.",
+    "speech": "trata de \"vuesa merced\" hasta a las piedras",
+    "portrait": {
+      "seed": 365181451,
+      "palette": "cobre viejo: #6b3e26 #3f8f83 #e7d7c1"
+    }
+  },
+  "herald": "Oveco el Sin Prisa, a vuesa merced: contra la bestia de 20 M traigo orbe y chispa helada, 725.295 de ciclo, 28 s. Sobresaliente por un pelo; las infusiones las juro, mas PoB no las cuenta.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Orb of Storms"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "times": 6
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused",
+        "times": 2
+      }
+    ],
+    "how_to_play": {
+      "voice": "Se planta el orbe, se le echan seis chispas encima hasta que revienta, y con el frío que deja se tiran dos chispas heladas.",
+      "plain": "1 Orb of Storms, 6 Spark Base lanzados cerca del orbe, y 2 Spark Cold-Infused con las 2 Cold Infusions que deja el orbe (Elemental Equilibrium + Storm's Recollection)."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 725295,
+      "seconds": 27.57,
+      "grade": "outstanding",
+      "source": "pob_rotation {\"build\": \"escalera-2\", \"sequence\": [{\"skill\": \"Orb of Storms\"}, {\"skill\": \"Spark\", \"part\": \"Base\", \"times\": 6}, {\"skill\": \"Spark\", \"part\": \"Cold-Infused\", \"times\": 2}], \"boss_life\": 20000000}"
+    },
+    "defence": {
+      "ehp": 19785,
+      "source": "pob_read {\"build\":\"escalera-2\"}"
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 1.054,
+      "source": "pob_rotation {\"build\": \"escalera-2\", \"sequence\": [{\"skill\": \"Orb of Storms\"}, {\"skill\": \"Spark\", \"part\": \"Base\", \"times\": 6}, {\"skill\": \"Spark\", \"part\": \"Cold-Infused\", \"times\": 2}], \"boss_life\": 20000000}"
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "what": "2 empty slots: Flask 1, Flask 2",
+        "reason": "No cambian ni el ciclo ni el EHP de PoB; no las he medido."
+      },
+      {
+        "what": "3 skills short of supports (of 5): damage Orb of Storms 0 · utility Archmage 0, Mana Remnants 0",
+        "reason": "Orb of Storms es el 3.4% del ciclo; sus soportes se ponen en el reto 4. Archmage y Mana Remnants son de utilidad."
+      },
+      {
+        "what": "Spirit free: 29 of 150",
+        "reason": "Lo único que cabe es Skeletal Cleric, que no da daño ni EHP (pob_next)."
+      },
+      {
+        "what": "Passive points unspent: 2 (113 of 115 used at this level)",
+        "reason": "Sin gastar: la nota ya era sobresaliente."
+      },
+      {
+        "what": "Amulet Storm Knot, Lapis Amulet not anointed",
+        "reason": "Pendiente: la unción se pone en el reto 3 (Cooked)."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Shocked (conditionEnemyShocked: true)",
+      "comes_from": "skill Spark [Cold-Infused] la aplica (pob_read: 32.1% por golpe); puesta a mano en la config",
+      "impact": "-17% Spark [Cold-Infused] sin ella (pob_read: 1,009,768 DPS)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Spark",
+      "what": "Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds",
+      "handling": "ignored",
+      "note": "PoB cuenta un solo proyectil por lanzamiento contra el jefe; la regla de 0.66 s limita a cuántos proyectiles del mismo lanzamiento pueden pegar, no baja de uno. Lo que no está es lo contrario: cuántas chispas más impactan en un jefe grande. El número es por eso un suelo, sin medir cuánto más."
+    },
+    {
+      "skill": "Spark",
+      "what": "Cold-Infused: cada uso consume una Cold Infusion; PoB y pob_rotation no cuentan de dónde sale ni cuántas hay",
+      "handling": "estimated",
+      "note": "Cuenta del ciclo: 1 Orb of Storms; cada orbe caduca tras 6 rayos (los disparan los Spark lanzados cerca) y deja un Lightning Infusion Remnant, que Elemental Equilibrium convierte en Cold; Storm's Recollection lo hace reaparecer una vez a los 3 s: 2 Cold Infusions por orbe = 2 Spark Cold-Infused por ciclo. Ninguna de esas líneas la calcula PoB (pob_lookup / search_tree_nodes: [PoB: no]). Fuente de los 2 remanentes por orbe y del máximo de 3 infusiones guardadas: https://ru.pathofexile.com/forum/view-thread/3884330 (sin rotación exacta: la proporción es deducción mía). Sin comprobar en el juego."
+    },
+    {
+      "skill": "Orb of Storms",
+      "what": "Fires a bolt every 4 seconds, and when you cast a Spell near the Orb; Orb expires after firing 6 bolts; Limit 1 Orb of Storms",
+      "handling": "estimated",
+      "note": "El ciclo cuenta cada Orb of Storms como un uso con su golpe de PoB y supone que caduca tras 6 Spark lanzados cerca (6 rayos). El límite real lo suben Multiplying Squalls (+2, calc) en la ascendencia. Los rayos extra que dispara el orbe no están en el número: el orbe es el 3-5% del ciclo."
+    },
+    {
+      "skill": "Mana Remnants",
+      "what": "Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds (no calculado); cada remanente da 281+40 de maná",
+      "handling": "test_in_game",
+      "note": "Aun en el mejor caso (1 remanente cada 2 s, doble con Storm's Recollection si aplica a estos remanentes) son unos 160-320 de maná por segundo, muy por debajo del déficit del ciclo. Se prueba en el juego contando cuánto aguanta lanzando Spark contra un jefe."
+    },
+    {
+      "skill": "Elemental Storm",
+      "what": "Trigger Elemental Storm on Critical Hit with Spells (Tempest Caller)",
+      "handling": "ignored",
+      "note": "La da Tempest Caller (camino a Multiplying Squalls). PoB no calcula el disparo y no está en el ciclo; su DPS suelto en pob_read es del 2% del ciclo o menos: no cambia la nota."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Archmage como espíritu",
+      "source": "poe.ninja, Stormweaver con skills=Spark en forbiddenrites: Archmage en el 38% de los personajes",
+      "promised": "daño de rayo según el maná",
+      "measured": "pob_create con y sin Archmage (e1-gear): Spark [Cold-Infused] 557,434 → 815,638 (+46%)",
+      "kept": true
+    },
+    {
+      "idea": "Mana Remnants para el maná",
+      "source": "poe.ninja, Stormweaver con Spark: Mana Remnants en el 96%",
+      "promised": "recuperar maná con remanentes",
+      "measured": "PoB no lo calcula (pob_lookup Mana Remnants: 1 de 5 parámetros entra en el cálculo); el maná sigue sin aguantar en pob_rotation",
+      "kept": true
+    },
+    {
+      "idea": "Guantes Maligaro's Virtuosity",
+      "source": "poe.ninja, Stormweaver con Spark: 64%",
+      "promised": "bonus de crítico fijo en 250%",
+      "measured": "pob_measure en escalera-1 (skill Spark, part Base), equip Gloves Maligaro's Virtuosity → -12.8% daño, -25.3% EHP y pierde 30 de resistencia al frío",
+      "kept": false
+    },
+    {
+      "idea": "Heart of the Well en una joya",
+      "source": "poe.ninja, Stormweaver con Spark: 64%",
+      "promised": "ganancia extra de rayo y crítico",
+      "measured": "pob_create v-hotw contra escalera-1: Spark [Base] 386,931 → 421,503 (+9%)",
+      "kept": true
+    },
+    {
+      "idea": "Frost Bomb para Elemental Exposure",
+      "source": "poe.ninja, Stormweaver con Spark: Frost Bomb en el 87%",
+      "promised": "-20% de resistencia elemental al jefe y una Cold Infusion",
+      "measured": "pob_create v-fb (escalera-1 + Frost Bomb): Spark [Cold-Infused] 925,866 → 864,141 (-6.7%); pob_compare: multiplicador del enemigo x1.50 → x1.40. No he podido explicar la bajada. Con Elemental Equilibrium su infusión saldría de fuego, no de frío",
+      "kept": false
+    },
+    {
+      "idea": "Elemental Conflux",
+      "source": "poe.ninja, Stormweaver con Spark: 41%",
+      "promised": "más daño de un elemento al azar",
+      "measured": "pob_create v-conflux: +20% en Spark con el elemento fijo de PoB, pero el elemento cambia al azar en el juego y se pasa de espíritu por 1",
+      "kept": false
+    },
+    {
+      "idea": "Orb of Storms + Elemental Equilibrium + Storm's Recollection para Cold Infusions",
+      "source": "poe.ninja (Storm's Recollection 89%, Orb of Storms 40%, Elemental Equilibrium 24%); https://mobalytics.gg/poe-2/builds/animeprincess-coc-comet-stormweaver ; https://ru.pathofexile.com/forum/view-thread/3884330",
+      "promised": "Cold Infusions sostenidas para Spark Cold-Infused (2,3 veces el Spark sin infusión)",
+      "measured": "pob_rotation en escalera-2: ciclo 1 orbe : 6 Spark : 2 Cold-Infused = 725,295 frente a 521,459 de Spark solo (+39%). Las infusiones no las calcula PoB",
+      "kept": true
+    },
+    {
+      "idea": "Refracted Infusion",
+      "source": "poe.ninja, Stormweaver con Spark: 79%",
+      "promised": "una infusión extra de otro elemento al recoger una",
+      "measured": "PoB no lo calcula; da otro elemento, no frío. Lo cambié por Storm's Recollection y Multiplying Squalls",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Ascendencia: Strike Twice, Shaper of Storms y Refracted Infusion fuera; Storm's Recollection, Tempest Caller y Multiplying Squalls dentro (Constant Gale se queda).",
+    "Keystone Elemental Equilibrium.",
+    "Orb of Storms añadido como skill.",
+    "Heart of the Well en el Jewel 7960.",
+    "Config: conditionEnemyShocked true.",
+    "Rotación: de Spark solo a 1 orbe : 6 Spark : 2 Spark Cold-Infused."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo más flaco: el frío que juro tener no lo cuenta nadie más que yo. Y el maná, por los clavos de Punta Mustia, ni un segundo.",
+      "plain": "Las 2 Cold Infusions por orbe son una cuenta mía que PoB no comprueba; el maná se acaba a los 1.054 s; EHP 19,785."
+    },
+    "next": {
+      "voice": "Subiré a tres orbes, cambiaré los soportes y ungiré el amuleto, y lo mediré todo contra el ciclo.",
+      "plain": "Ciclo de 3 orbes (Multiplying Squalls), pob_supports contra la rotación, unción (pob_sources anoint) y joyas (pob_slot)."
+    }
+  },
+  "validated": {
+    "at": "2026-12-05T21:31:41.904Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3
+    },
+    "build_sha256": "4bce44e30229ded813fc41ca78a5fff595ee9acb990b81e5ad7b69e413c504e9",
+    "calls": [
+      "pob_read {\"build\":\"escalera-2\"}",
+      "pob_rotation {\"build\":\"escalera-2\",\"sequence\":[{\"skill\":\"Orb of Storms\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":6},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\",\"times\":2}],\"boss_life\":20000000}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 725295,
+        "seconds": 27.6,
+        "grade": "outstanding",
+        "line": "Challenge, 20M-life boss: 28 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 19785,
+        "life": 2063,
+        "lowest_max_hit": {
+          "value": 10501,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 36
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 1.054
+      },
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 8
+      },
+      "skills": [
+        {
+          "skill": "Orb of Storms",
+          "part": null,
+          "total": 266669,
+          "hit": 266669,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Base",
+          "total": 521459,
+          "hit": 521459,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Cold-Infused",
+          "total": 1211722,
+          "hit": 1211722,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Elemental Storm",
+          "part": "Lightning",
+          "total": 52106,
+          "hit": 52106,
+          "dot": 0,
+          "from": "pob_read"
+        }
+      ],
+      "todo": [
+        "2 empty slots: Flask 1, Flask 2",
+        "3 skills short of supports (of 5): damage Orb of Storms 0 · utility Archmage 0, Mana Remnants 0",
+        "Spirit free: 29 of 150 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "Passive points unspent: 2 (113 of 115 used at this level)",
+        "Amulet Storm Knot, Lapis Amulet not anointed: {enchant}Allocates <notable> in its text"
+      ],
+      "config": [
+        "enemy Shocked: applied by Spark [Cold-Infused] (32.1% chance per hit, PoB) → without it 1,009,768 DPS (-17%)"
+      ],
+      "not_calculated": [
+        "Orb of Storms: \"Fires a bolt every 4 seconds, and when you cast a Spell near the Orb (not in PoB's calc)\"; \"Orb expires after firing 6 bolts (not in PoB's calc)\"; \"Limit 1 Orb of Storms (not in PoB's calc)\". Not in these numbers.",
+        "Spark: \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\". Not in these numbers."
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-05",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "Juras las infusiones, Oveco, y yo las he buscado en los libros: el orbe deja un remanente, Elemental Equilibrium lo enfría y Storm's Recollection lo repite. Tres líneas escritas y ninguna calculada. Sin ellas tu orbe resta: 486.010 frente a 521.459 de chispa a pelo. Y tu sobresaliente dura lo que tu maná: 1,054 s.",
+      "plain": "La cadena de infusiones está escrita en los datos, pero PoB no calcula ninguna línea; sin infusiones el ciclo con orbe (486,010, 41 s) rinde menos que Spark solo (521,459, 38 s). Y los 28 s valen mientras hay maná: 1.054 s."
+    },
+    "fight": {
+      "voice": "Plantas el orbe, seis chispas, dos heladas: 2.094.949 por vuelta de 2,888 s. A los 1,054 s, el tintero seco con 764.000 hechos. Después cada gota de maná rinde 550: 53.400 por segundo con la regeneración, 361 s; 230.000 y 85 s si los remanentes de maná llegan de dos en dos, que eso lo dirá el juego y no yo. Aguantas 4,66 golpes medios.",
+      "plain": "PoB: 725,295 DPS, 28 s. El maná (1,288) se acaba a los 1.054 s tras ~764,000 de daño. Después: 550 de daño por punto de maná (2,094,949 por ciclo / 3,809); con 97.1/s, 53,400 DPS y ~361 s; con un Mana Remnant cada 2 s y su repetición por Storm's Recollection (418/s, sin comprobar) 230,000 DPS y ~85 s. Si las infusiones no salen, Spark solo rinde 371 por maná. EHP 19,785 = 4.66 golpes de 4,246; ~17,500 con el maná a 0 (cuenta a mano)."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}, {skill: \"Spark\", part: \"Cold-Infused\", times: 2}], boss_life 20000000: 725,295 DPS → 28 s (outstanding). Prudentes: sin infusión [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}] 486,010 → 41 s (good); Spark Base solo 521,459 → 38 s (very good). Ficticio por el maná: 85-361 s contado a mano.",
+        "voice": "Sobresaliente en el papel, notable sin las infusiones juradas, y a pie sin maná.",
+        "plain": "Sobresaliente por PoB (28 s); sin infusiones, 38 s con Spark solo. Pero sin maná la pelea dura 85-361 s."
+      },
+      "toughness": {
+        "grade": "fail",
+        "data": "pob_read: EHP 19,785 (x0.57); golpe máximo más bajo 10,501 physical. Igual que en el reto 1.",
+        "voice": "La misma seda que en el reto 1, ni un hilo más.",
+        "plain": "EHP 19,785 sin cambios desde el reto 1; punto débil el físico."
+      },
+      "sustain": {
+        "grade": "fail",
+        "data": "pob_rotation: gasta 3,809 por ciclo de 2.888 s (1,319/s); vuelven 97.1/s; dura 1.054 s.",
+        "voice": "Un segundo de gloria y luego a mendigar.",
+        "plain": "El maná dura 1.054 s."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_read: not_finished, 0 problems, 0 impossible pieces.",
+        "voice": "Todo existe; eso te lo concedo.",
+        "plain": "Sin problemas del motor ni piezas imposibles."
+      },
+      "completeness": {
+        "grade": "weak",
+        "data": "pob_read To do: 5 líneas (8 cosas): frascos vacíos, Orb of Storms, Archmage y Mana Remnants sin soportes, 29 de espíritu, 2 puntos, amuleto sin anoint.",
+        "voice": "Cinco cabos sueltos otra vez.",
+        "plain": "Quedan 5 líneas del To do."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Tu maná sigue en el suelo, Oveco: lo del reto 1 no se ha arreglado.",
+          "plain": "El ciclo gasta 1,319/s y vuelven 97.1/s; dura 1.054 s. La pelea real es de 85-361 s."
+        },
+        "why": {
+          "voice": "Has mejorado lo que rinde cada gota (550 contra 276), si tus infusiones son ciertas; pero sigues sin nada que te devuelva maná que el motor vea.",
+          "plain": "El daño por maná ha subido de 276 a 550 gracias a Spark Cold-Infused (si las infusiones salen), pero lo que vuelve sigue siendo 97.1/s de regeneración; no hay leech de hechizos ni recuperación que PoB cuente."
+        },
+        "advice": {
+          "voice": "Para tumbar 20 M en 50 s hacen falta 400.000 sostenidos: unas 957 de daño por gota si los remanentes te dan lo mejor. Tienes 550. Sube la gota y sube la fuente, y prueba los remanentes en el juego.",
+          "plain": "Para ≤50 s contra 20 M hacen falta ~400,000 DPS sostenidos: con 418/s de maná (regeneración + Mana Remnants doblado, sin comprobar) son ~957 de daño por maná; ahora 550. Subir la regeneración y la eficiencia de coste (Clarity I, nodos de Mana Cost Efficiency) y probar Mana Remnants en el juego."
+        },
+        "check": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}, {skill: \"Spark\", part: \"Cold-Infused\", times: 2}], boss_life: 20000000} → bloque \"Mana (per cycle)\": daño por ciclo / gastado y lo que vuelve"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Todo tu +39% cuelga de un hilo que nadie ha visto.",
+          "plain": "Las 2 Cold Infusions por orbe no las calcula PoB; sin ellas el orbe resta daño."
+        },
+        "why": {
+          "voice": "Tres hechizos escritos en mis pergaminos, ninguno en las cuentas del motor. Y sin ellos tu orbe es un estorbo: el ciclo sin heladas rinde menos que la chispa sola.",
+          "plain": "Lo que se puede leer en los datos: Orb of Storms deja un Lightning Infusion Remnant al caducar y caduca tras 6 rayos, que dispara al lanzar un hechizo cerca (pob_lookup); Elemental Equilibrium cambia ese remanente a Cold y Storm's Recollection lo hace reaparecer una vez a los 3 s (search_tree_nodes); Spark consume una Cold Infusion 'if possible'. Ninguna de esas líneas la calcula PoB. Lo que no dicen los datos: si los 6 rayos salen con 6 Spark seguidos, si el remanente que reaparece sigue siendo de frío, cuánto hay que andar para recogerlo y cuántas infusiones se guardan a la vez (Frozen Limit da +1; el tope base no está). Sin infusiones, [Orb, 6 Spark Base] da 486,010 y Spark Base solo 521,459: el orbe solo compensa con las infusiones."
+        },
+        "advice": {
+          "voice": "Pruébalo en el juego antes de subir más escalones: un orbe, seis chispas cerca, y cuenta las heladas que recoges y si la segunda llega a los 3 s. Hasta entonces, tu nota es la de la chispa sola.",
+          "plain": "Probarlo en el juego: 1 Orb of Storms, 6 Spark cerca, contar las Cold Infusions recogidas y si la segunda llega a los 3 s. Hasta comprobarlo, dar la nota con la rotación prudente (Spark solo, 38 s)."
+        },
+        "check": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}], boss_life: 20000000} frente a [{skill: \"Spark\", part: \"Base\"}]"
+      },
+      {
+        "rank": 3,
+        "problem": {
+          "voice": "Sigues en seda: 19.785, igual que antes.",
+          "plain": "EHP 19,785 sin cambios desde el reto 1 (fail)."
+        },
+        "why": {
+          "voice": "No has tocado tu defensa desde el primer peldaño.",
+          "plain": "Ningún cambio del reto 2 toca la defensa; sigue sin armadura ni evasión y con parte del pozo en un maná que se vacía."
+        },
+        "advice": {
+          "voice": "Lo mismo que te dije: evasión primero.",
+          "plain": "+1000 de evasión global = +11.2% de EHP (la mayor subida medida); después vida o ES."
+        },
+        "check": "pob_breakdown {build: \"escalera-2\", what: \"defence\"} → EHP ≥ 26,250"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "resistencias elementales",
+        "data": "pob_breakdown defence: fire/cold/lightning 75% (tope); golpe máximo elemental 37,503 frente a 10,501 físico",
+        "voice": "Tus resistencias ya visten de gala, Oveco: el fuego, el frío y el rayo te pegan un tercio de lo que te pega un puñetazo. Ni un punto más ahí.",
+        "plain": "Las resistencias elementales están al tope y el golpe máximo elemental (37,503) triplica al físico (10,501); no gastar nada ahí."
+      },
+      {
+        "what": "soportes de Orb of Storms",
+        "data": "pob_overview: +127.9% sobre el daño propio del orbe con 5 soportes, pero el orbe es el 3.4% del daño del ciclo (pob_rotation).",
+        "voice": "Vestir el orbe de gala ahora es adornar la vaina sin tener espada.",
+        "plain": "Los soportes del orbe darían +127.9% a algo que es el 3.4% del ciclo; esperar a tener el maná y las infusiones resueltas."
+      },
+      {
+        "what": "Archmage",
+        "data": "pob_rotation probe-mago-2-noarch: 536,540 DPS, maná 1.229 s, 469 de daño por maná frente a 550.",
+        "voice": "Archmage paga lo que cobra; déjalo en su sitio.",
+        "plain": "Sin Archmage el maná sigue sin aguantar y rinde menos por maná (469 frente a 550)."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "rotation",
+        "data": "Spark Base solo (521,459, 38 s) rinde más que el orbe sin infusiones (486,010, 41 s); en la idea del cuaderno se compara el ciclo con Spark solo (+39%) pero no se dice que ese +39% es entero de las infusiones.",
+        "check": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}], boss_life: 20000000}",
+        "voice": "Tu orbe sin infusiones es un mal negocio, y eso no lo cuentas.",
+        "plain": "Sin infusiones el orbe baja el ciclo por debajo de Spark solo; todo el +39% es de las infusiones sin comprobar."
+      },
+      {
+        "kind": "config_unsourced",
+        "data": "enemy Shocked puesta a mano; fuente medida: Spark Cold-Infused, 32.1% por golpe (pob_read), que son 2 de 9 usos del ciclo; las tools no dan la cifra de Spark Base. Sin shock el ciclo baja un 16.7%. Si las infusiones no salen, la única fuente con cifra desaparece.",
+        "check": "pob_measure {build: \"escalera-2\", target: rotation (la del JSON), variants: [config conditionEnemyShocked false]}",
+        "voice": "Tu shock se apoya en las heladas, y las heladas en tu fe.",
+        "plain": "El shock (16.7% del ciclo) se justifica con Spark Cold-Infused, que depende de las infusiones; falta la cifra de Spark Base."
+      },
+      {
+        "kind": "zero_not_useless",
+        "data": "To do: Flask 1 y Flask 2 vacíos, justificados con 'no cambian ni el ciclo ni el EHP de PoB'. pob_rotation no cuenta frascos: el único hueco del To do que apunta al peor problema de la build no se puede medir ahí. Ultimate Mana Flask: 310 de maná por uso, 10 de 75 cargas → 7 usos, 2,170 de maná.",
+        "check": "pob_lookup {name: \"Ultimate Mana Flask\", kind: \"base\"}",
+        "voice": "Dejas las faltriqueras vacías porque PoB no las ve, y el maná es justo lo que te falta. No es mucho, pero es tuyo.",
+        "plain": "Los frascos no salen en PoB, pero un frasco de maná sí da maná: unos 2,170 por pelea (7 usos de 310). Poco frente al gasto, pero no es cero; contarlo a mano."
+      },
+      {
+        "kind": "other",
+        "data": "PoB cuenta un golpe por orbe (71,830 por uso); la gema dice que el orbe dispara hasta 6 rayos. Si cada rayo pega al jefe, el orbe haría hasta ~431,000 por ciclo en vez de 71,830 (deducción, sin medir).",
+        "check": "pob_lookup {name: \"Orb of Storms\"}",
+        "voice": "Tu orbe quizá pega más de lo que el motor cree; no lo cuentes hasta verlo.",
+        "plain": "El daño del orbe en PoB es de un golpe por orbe; podría ser hasta 6. Sin medir: no contarlo."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"escalera-2\"}",
+        "result": "NOT finished, 8 things to fill; Spark [Cold-Infused] 1,211,722, Orb of Storms 266,669 sueltos; enemy Shocked -17% sin él; Orb of Storms +127.9% con soportes; EHP 19,785.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}, {skill: \"Spark\", part: \"Cold-Infused\", times: 2}], boss_life: 20000000}",
+        "result": "725,295 DPS → 28 s outstanding; 3,809 por ciclo de 2.888 s; maná dura 1.054 s.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}], boss_life: 20000000}",
+        "result": "486,010 DPS → 41 s good; maná dura 0.878 s.",
+        "matches_builder": null,
+        "note": "Rotación prudente sin infusiones."
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-2\", sequence: [{skill: \"Spark\", part: \"Base\"}], boss_life: 20000000}",
+        "result": "521,459 DPS → 38 s very good; maná dura 0.986 s.",
+        "matches_builder": true,
+        "note": "El constructor la cita (521,459) en su cuaderno."
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-2-noarch\", sequence: [{skill: \"Orb of Storms\"}, {skill: \"Spark\", part: \"Base\", times: 6}, {skill: \"Spark\", part: \"Cold-Infused\", times: 2}], boss_life: 20000000}",
+        "result": "Sin Archmage: 536,540 DPS → 37 s; 3,307 por ciclo; maná 1.229 s.",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_breakdown {build: \"escalera-2\", what: \"defence\"}",
+        "result": "EHP 19,785 = 4.66 golpes; pozo 9,531 con 1,111 de maná; golpe máximo physical 10,501.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_measure {build: \"escalera-2\", target: rotation (la del JSON), variants: [config conditionEnemyShocked false]}",
+        "result": "Sin shock -16.7% al ciclo.",
+        "matches_builder": true,
+        "note": "Él declaró -17% sobre Spark Cold-Infused."
+      },
+      {
+        "call": "pob_lookup {name: \"Spark\" | \"Orb of Storms\" | \"Mana Remnants\" | \"Archmage\" | \"Efficiency II\" | \"Lightning Mastery\" | \"Elemental Focus\" | \"Clarity I\"}",
+        "result": "Spark: 'Consumes a Cold Infusion if possible' (descripción); regla de 0.66 s not in PoB's calc; Cold-Infused 16 proyectiles en círculo, +0.5 s de lanzamiento. Orb of Storms: deja un Lightning Infusion Remnant al caducar (descripción); 'fires a bolt ... when you cast a Spell near the Orb', 'expires after firing 6 bolts' y 'Limit 1' not in PoB's calc. Mana Remnants: 1 de 5 parámetros en el cálculo; un remanente cada 2 s al hacer crítico a un enemigo con ailment elemental (no calculado), 281 + 40 de maná. Archmage: +6.1% del maná máximo al coste de cada hechizo. Efficiency II: 40% less Cost. Lightning Mastery: +1 nivel. Clarity I: +30% de regeneración de maná, 10 de espíritu.",
+        "matches_builder": null,
+        "note": "También search_tree_nodes (Stormweaver, Elemental Equilibrium, Eldritch Battery, Mind Over Matter): Elemental Equilibrium 'Create Cold Infusion Remnants instead of Lightning' [PoB: no]; Storm's Recollection 'Remnants you create reappear once, 3 seconds after being collected' [PoB: no]; Multiplying Squalls '+2 to Limit for Elemental Skills' [PoB: calc]; Eldritch Battery 'Mana Costs are Doubled' [PoB: calc]; Mind Over Matter '50% less Mana Recovery Rate' [PoB: calc]. pob_search 'cold infusion': Frozen Limit '+1 to maximum Cold Infusions' [PoB: no]; el tope base no está en los datos."
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "forced": false,
+      "reason": {
+        "voice": "Otra vuelta, Oveco: el maná del reto 1 sigue igual de seco, la piel igual de fina, y tus heladas siguen siendo un juramento. Por mi lanza que me gustaría verlas.",
+        "plain": "Otra ronda: el maná dura 1.054 s, el EHP es 19,785 y las infusiones de las que sale el +39% no están comprobadas."
+      }
+    }
+  }
+}

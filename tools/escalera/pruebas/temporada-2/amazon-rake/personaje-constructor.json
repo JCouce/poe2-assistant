@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Ansúrez",
+  "gender": "m",
+  "epithet": "el Medio Tuerto",
+  "archetype": "cazador de recompensas",
+  "origin": "Es de Torrelobos, un pueblo con más murallas que vecinos.",
+  "personality": "Curioso como una urraca, meticuloso y fanfarrón",
+  "virtue": "honradez",
+  "flaw": "despiste",
+  "motto": "Ningún jefe es eterno si el acero es honrado.",
+  "speech": "termina con \"y que conste en acta\"",
+  "portrait": {
+    "seed": 252127106,
+    "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+  },
+  "motivation": "Sube para que su nombre deje de ir detrás del de su hermano mayor; quiere demostrar que no se rinde cuando las cuentas salen mal."
+}

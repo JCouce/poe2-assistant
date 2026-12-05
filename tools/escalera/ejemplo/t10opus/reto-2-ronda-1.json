@@ -1,0 +1,681 @@
+{
+  "schema_version": 2,
+  "run_id": "t10opus",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler, nivel 92",
+  "challenge": {
+    "number": 2,
+    "boss_life": 20000000
+  },
+  "round": 1,
+  "build": {
+    "name": "t10opus-amazon-rake-bloodhunt",
+    "file": "builds/t10opus-amazon-rake-bloodhunt.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Oria",
+    "gender": "f",
+    "epithet": "la Remendada",
+    "archetype": "matadragones aprendiza",
+    "origin": "Aprendió el oficio en la frontera de los Siete Vados.",
+    "personality": "Incapaz de admitir un error a la primera y curiosa como una urraca",
+    "virtue": "generosidad",
+    "flaw": "envidia",
+    "motto": "Lo que no se mide, se sueña.",
+    "speech": "exagera las cifras de su pasado, nunca las de hoy",
+    "portrait": {
+      "seed": 722708497,
+      "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+    },
+    "motivation": "Sube porque en su gremio la tienen por aprendiza eterna; quiere demostrar que aprende más rápido de lo que cae."
+  },
+  "herald": "Oria la Remendada, matadragones aprendiza, se presenta ante vos contra la bestia de 20 M. Mi ciclo da 373.463, mas el maná me dura 2,3 s y la cuenta sale a 610 s. Suspenso, sí, mas no por culpa de la lanza.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake"
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "consumes": "Bleed"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Un tajo de Rake para dejarla sangrando y al punto Blood Hunt [Explosion] que revienta y se come el Bleed; y vuelta a empezar, uno y uno, como quien reza.",
+      "plain": "Ciclo 1:1: un Rake para aplicar Bleed y un Blood Hunt [Explosion] que lo consume; se repite."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Rake",
+            "times": 2
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          }
+        ],
+        "dps": 247907,
+        "seconds_real": 852,
+        "why_not": "2:1 baja a 247,907 DPS y a 852 s con el maná: el segundo Rake gasta maná y añade menos daño del que cuesta."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          }
+        ],
+        "dps": 72077,
+        "seconds_real": 498,
+        "why_not": "Solo Rake da 72,077 DPS (498 s con el maná): sin Blood Hunt no hay explosión, que es el 90.7% del daño del ciclo."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Blood Hunt [Explosion]",
+        "assumes": "Cada Blood Hunt explota porque el Rake de justo antes deja Blood Loss en el enemigo: 1 Rake basta para 1 Blood Hunt.",
+        "source": "pob_read detail full, texto de Blood Hunt: \"Hitting an enemy that has suffered Blood Loss will cause a blood explosion and also Consume Bleeding\"; la config lo da por hecho con enemy Bleeding."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 373463,
+      "dps_sustained": 31494,
+      "seconds_pob": 53.6,
+      "grade_pob": "weak",
+      "seconds_real": 610,
+      "grade_real": "fail"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "part": null,
+        "hit_dps": 33951,
+        "dot_dps": 38127
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "hit_dps": 1178168,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spear Throw",
+        "part": "Explosion",
+        "hit_dps": 150605,
+        "dot_dps": 18989
+      },
+      {
+        "skill": "Spear Stab",
+        "part": null,
+        "hit_dps": 146399,
+        "dot_dps": 13427
+      }
+    ],
+    "defence": {
+      "ehp": 23353,
+      "life": 2542,
+      "lowest_max_hit": {
+        "value": 2542,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 0
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 2.3,
+      "spent_per_s": 205.1,
+      "back_per_s": 17.3
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 3,
+    "impossible_pieces": 1,
+    "unfilled": [
+      {
+        "line": "passive points: 129 used, 115 available at this level (over by 14)",
+        "reason": "Pendiente: no he decidido qué 14 puntos soltar; el número de daño y EHP los cuenta todos."
+      },
+      {
+        "line": "You are exceeding augment limit with: Soul Core of Vizoma",
+        "reason": "Pendiente: es la misma pieza de abajo; al quitar un Soul Core se arregla."
+      },
+      {
+        "line": "Weapon 1 Blood Fang, Spiked Spear cannot exist — fix: at most 1 Soul Core of Vizoma",
+        "reason": "Pendiente: no he medido con qué runa sustituir el segundo Soul Core."
+      },
+      {
+        "line": "4 empty slots: Charm 1, Charm 2, Flask 1, Flask 2 (the belt opens 2 charm slots)",
+        "reason": "Los dejo vacíos: no cambian ni el ciclo ni el EHP de PoB."
+      },
+      {
+        "line": "4 filler pieces still on (plain life and resistances, no damage): Helmet, Body Armour, Boots, Belt",
+        "reason": "Relleno de vida y resistencias; no he buscado piezas reales todavía."
+      },
+      {
+        "line": "3 of 3 allocated jewel sockets empty (add_item slot_name \"Jewel 46882\", \"Jewel 54127\", \"Jewel 60735\"; which jewel: pob_slot slot \"Jewel\")",
+        "reason": "Pendiente: no he medido joyas (pob_slot Jewel)."
+      },
+      {
+        "line": "3 skills short of supports (of 5): damage Rake 3, Wind Dancer 0 · utility Attrition 0",
+        "reason": "Rake aporta el 9.4% del ciclo; no he priorizado sus soportes."
+      },
+      {
+        "line": "Spirit free: 80 of 140 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "reason": "Pendiente: no he medido qué poner con el espíritu libre."
+      },
+      {
+        "line": "4 active gems under level or quality (a level 92 character): Rake q0, Blood Hunt q0, Attrition q0, Wind Dancer q0",
+        "reason": "La calidad la dejo para el final."
+      },
+      {
+        "line": "Amulet Blood Charm, Bloodstone Amulet not anointed: {enchant}Allocates <notable> in its text",
+        "reason": "Pendiente: no he medido el anoint."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Wind Dancer Stacks 3",
+      "comes_from": "skill Wind Dancer",
+      "impact": "without it EHP 18,730 (-20%)"
+    },
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "passive Bleeding Chance on Critical; passive Bleeding Chance; skill Rake",
+      "impact": "without it 603,822 DPS (-49%)"
+    },
+    {
+      "option": "enemy has Open Weakness",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 784,605 DPS (-33%)"
+    },
+    {
+      "option": "Enemy Open Weakness Presence",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 984,496 DPS (-16%)"
+    },
+    {
+      "option": "conditionAtCloseRange",
+      "comes_from": "nothing: puesta a mano",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Rake",
+      "what": "\"Deals up to 100% more Damage, based on the distance travelled (shown, not calculated)\"",
+      "handling": "ignored",
+      "note": "Rake es el 9.3% del daño del ciclo: aunque doblara su golpe, el ciclo sube como mucho un 6.5% (21,342 de golpe por ciclo de 329,507). No cambia la nota."
+    },
+    {
+      "skill": "Blood Hunt",
+      "what": "\"Enemies lose Life equal to 25% of Consumed Blood Loss (not in PoB's calc)\"; \"10% more area of effect per 381 Blood Loss Consumed, up to 500% (not in PoB's calc)\"",
+      "handling": "test_in_game",
+      "note": "En el juego: contar los segundos contra el mismo jefe con y sin consumir el Bleed. El área no importa contra un jefe solo."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Concoct II en Rake",
+      "source": "personaje real milanochka (poe.ninja), importado como ref-rake-amazon-milanochka: lleva Concoct II en Rake",
+      "promised": "pob_compare dice que en su build Concoct II da x2.11 more Bleed magnitude",
+      "measured": "pob_measure {target: rotation 1:1, add_gem Rake Concoct II} → +0.0% al ciclo",
+      "kept": false,
+      "affects": [
+        "gem:Concoct II"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_measure",
+      "what_happened": "No da el maná de una variante: no se puede ver con él si una runa de leech arregla el maná del ciclo.",
+      "workaround": "Copia de la build con la runa puesta (otro nombre) y pob_rotation sobre la copia."
+    }
+  ],
+  "changes_since_previous": [
+    "Sin entrega del reto 1 en este ejemplo: es la build tal como la dio por terminada el constructor t10opus, sin cambios."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo más flaco, y bien que me pesa decirlo, es el maná: 433 que se me van en 2,3 s, y luego la lanza espera 9,6 s por ciclo. Antaño maté dragones sin una gota; hoy la cuenta es esa.",
+      "plain": "El maná: el ciclo gasta 205.1/s y vuelven 17.3/s; se acaba a los 2.3 s y después el ciclo solo sostiene 31,494 DPS. La pelea con el maná dura 610 s."
+    },
+    "next": {
+      "voice": "Quitaré el segundo Soul Core of Vizoma y soltaré los 14 puntos de más, y luego buscaré leech de maná para que la lanza no calle.",
+      "plain": "Hacer la build legal (arma y 14 puntos) y después resolver el maná."
+    }
+  },
+  "validated": {
+    "at": "2026-12-05T23:36:15.105Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "b9cd85165f983a077b2b9300dfdaabe6addfb31b72ee6824d066473964dc5af1",
+    "calls": [
+      "pob_read {\"build\":\"t10opus-amazon-rake-bloodhunt\"}",
+      "pob_rotation {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"sequence\":[{\"skill\":\"Rake\"},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":20000000}",
+      "pob_rotation {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"sequence\":[{\"skill\":\"Rake\",\"times\":2},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":20000000}",
+      "pob_rotation {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"sequence\":[{\"skill\":\"Rake\"}],\"boss_life\":20000000}"
+    ],
+    "warnings": [
+      "la build tiene 3 problemas del motor y 1 piezas imposibles."
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 373463,
+        "dps_sustained": 31494,
+        "seconds_pob": 53.6,
+        "grade_pob": "weak",
+        "seconds_real": 610,
+        "grade_real": "fail",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": 373897,
+        "seconds": 53.6,
+        "grade": "weak",
+        "line": "Challenge, 20M-life boss: 610 s with the mana → fail (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail). PoB with infinite mana: 54 s → weak."
+      },
+      "defence": {
+        "ehp": 23353,
+        "life": 2542,
+        "lowest_max_hit": {
+          "value": 2542,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 0
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 2.3,
+        "spent_per_s": 205.1,
+        "back_per_s": 17.3,
+        "damage_per_mana": 1820,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [
+        "+100 maximum mana → 486 s to kill (mana lasts 2.9 s, then 39,140 sustained)",
+        "20% increased Mana Cost Efficiency → 505 s to kill (mana lasts 2.8 s, then 37,752 sustained)",
+        "12 x Spear Stab (costs no mana) added at the end of the cycle → 231 s to kill (mana lasts 13 s, then 78,904 sustained)"
+      ],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 3,
+        "impossible_pieces": 1,
+        "to_fill": 20
+      },
+      "skills": [
+        {
+          "skill": "Rake",
+          "part": null,
+          "total": 72077,
+          "hit": 33951,
+          "dot": 38127,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Blood Hunt",
+          "part": "Explosion",
+          "total": 1178168,
+          "hit": 1178168,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spear Throw",
+          "part": "Explosion",
+          "total": 169594,
+          "hit": 150605,
+          "dot": 18989,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Spear Stab",
+          "part": null,
+          "total": 159826,
+          "hit": 146399,
+          "dot": 13427,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 111846,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Rake",
+              "times": 2
+            },
+            {
+              "skill": "Blood Hunt",
+              "part": "Explosion",
+              "consumes": "Bleed"
+            }
+          ],
+          "dps": 247907,
+          "dps_sustained": 22817,
+          "seconds_pob": 80.7,
+          "seconds_real": 852,
+          "grade_real": "fail"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Rake"
+            }
+          ],
+          "dps": 72077,
+          "dps_sustained": 39958,
+          "seconds_pob": 277.5,
+          "seconds_real": 498,
+          "grade_real": "fail"
+        }
+      ],
+      "todo": [
+        "passive points: 129 used, 115 available at this level (over by 14)",
+        "You are exceeding augment limit with: Soul Core of Vizoma",
+        "Weapon 1 Blood Fang, Spiked Spear cannot exist — fix: at most 1 Soul Core of Vizoma",
+        "4 empty slots: Charm 1, Charm 2, Flask 1, Flask 2 (the belt opens 2 charm slots)",
+        "4 filler pieces still on (plain life and resistances, no damage): Helmet, Body Armour, Boots, Belt",
+        "3 of 3 allocated jewel sockets empty (add_item slot_name \"Jewel 46882\", \"Jewel 54127\", \"Jewel 60735\"; which jewel: pob_slot slot \"Jewel\")",
+        "3 skills short of supports (of 5): damage Rake 3, Wind Dancer 0 · utility Attrition 0",
+        "Spirit free: 80 of 140 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "4 active gems under level or quality (a level 92 character): Rake q0, Blood Hunt q0, Attrition q0, Wind Dancer q0",
+        "Amulet Blood Charm, Bloodstone Amulet not anointed: {enchant}Allocates <notable> in its text"
+      ],
+      "config": [
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 18,730 (-20%)",
+        "enemy Bleeding [conditionEnemyBleeding]: applied by passive Bleeding Chance on Critical; passive Bleeding Chance; skill Rake → without it 603,822 DPS (-49%)",
+        "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct → without it 784,605 DPS (-33%)",
+        "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct → without it 984,496 DPS (-16%)",
+        "OFF you are surrounded: passive Focused Thrust gives nothing now → on (conditionSurrounded: true): Blood Hunt [Explosion] +12.4%",
+        "OFF you have Dodge Rolled Recently: passive Catlike Agility gives nothing now → on (conditionDodgeRolledRecently: true): EHP +5.0%",
+        "Also set: conditionAtCloseRange=true"
+      ],
+      "not_calculated": [
+        "Rake: \"Deals up to 100% more Damage, based on the distance travelled (shown, not calculated)\"",
+        "Blood Hunt: \"Enemies lose Life equal to 25% of Consumed Blood Loss (not in PoB's calc)\"; \"10% more area of effect per 381 Blood Loss Consumed, up to 500% (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Ricimer",
+      "gender": "m",
+      "epithet": "el del Cuervo Cojo",
+      "archetype": "astrólogo de alquiler",
+      "origin": "Viene del delta de Marjalverde, tierra de mosquitos y juramentos.",
+      "personality": "Leal hasta lo absurdo y tozudo",
+      "virtue": "honradez",
+      "flaw": "envidia",
+      "motto": "El jefe no lee tus notas.",
+      "speech": "mete latinajos inventados",
+      "portrait": {
+        "seed": 153062623,
+        "palette": "arena y turquesa: #c2a878 #2a9d8f #f6efe0"
+      },
+      "motivation": "Está aquí por una promesa hecha a un rey que no lo escuchó; quiere demostrar que cualquiera sube si se le enseña a mirar."
+    },
+    "reply_to_herald": {
+      "voice": "Oria la Remendada, decís que el suspenso no es culpa de la lanza. Ego vidi lanceam: lleva dos Soul Core of Vizoma donde el mundo admite uno, y ni una gota de leech. Dejadla legal con una runa que beba y la pelea baja de 610 a 411 s. La culpa, mi señora, también es suya.",
+      "plain": "Sí es culpa de la lanza: tiene 2 Soul Core of Vizoma (solo cabe 1) y no recupera maná. Con 1 Soul Core y Perfect Mind Rune la pelea con el maná baja de 610 a 411 s (pob_rotation sobre una copia)."
+    },
+    "fight": {
+      "voice": "Veo la escena en las estrellas, que alquilo por horas. Oria embiste: Rake, Blood Hunt, y la bestia de 20.000.000 sangra a 373.463 por segundo. A los 2,3 s el maná (433) se agota; desde ahí cada ciclo espera 9,6 s a que el maná vuelva y la lanza sostiene 31.494 por segundo. La bestia cae a los 610 s. Diez minutos con 23.353 de EHP y 2.542 de golpe físico máximo: basta un mal golpe. Mors certa, mana nulla.",
+      "plain": "pob_rotation: 610 s con el maná (fail); 54 s solo si el maná fuera infinito. El maná se acaba a los 2.3 s y después el ciclo solo se juega el 8.4% del tiempo (31,494 DPS). Con 23,353 de EHP, aguantar diez minutos es dudoso."
+    },
+    "areas": {
+      "damage": {
+        "grade": "fail",
+        "data": "pob_rotation 1:1, boss_life 20000000: 610 s con el maná (fail); 53.6 s con maná infinito (weak); DPS de ciclo 373,463, sostenido 31,494.",
+        "voice": "Con maná infinito serías floja; con el maná que tienes, la bestia te ve envejecer.",
+        "plain": "Suspenso: 610 s con el maná. Con maná infinito serían 53.6 s (flojo), pero ese maná no existe."
+      },
+      "toughness": {
+        "grade": "fail",
+        "data": "pob_read: EHP 23,353 (x0.67 de 35,000); golpe máximo más bajo 2,542 physical; pob_breakdown defence: 5.5 golpes medios de 4,246.",
+        "voice": "Tu piel es de pergamino fino, aprendiza: dos tercios de lo que pide el dueño.",
+        "plain": "EHP 23,353, un 33% por debajo de 35,000; el punto débil es el físico (2,542)."
+      },
+      "sustain": {
+        "grade": "fail",
+        "data": "pob_rotation: MANA NOT SUSTAINABLE; gasta 205.1/s y vuelven 17.3/s (leech 0); 433 de maná duran 2.3 s, frente a una pelea de 610 s.",
+        "voice": "Tu lanza calla a los dos segundos. Silentium lanceae.",
+        "plain": "El maná dura 2.3 s y la pelea 610 s: bloquea."
+      },
+      "validity": {
+        "grade": "fail",
+        "data": "pob_read: NOT finished, 3 problems: 14 passive points de más (129 de 115) y Weapon 1 Blood Fang cannot exist (2 Soul Core of Vizoma, máximo 1).",
+        "voice": "Has construido con piedras que no existen y con catorce peldaños que no tienes.",
+        "plain": "La build no se puede montar en el juego: 14 puntos de más y un arma imposible."
+      },
+      "completeness": {
+        "grade": "fail",
+        "data": "pob_read: 10 líneas en To do (20 cosas por llenar): 4 huecos vacíos, 4 piezas de relleno, 3 joyas, soportes, 80 de espíritu libre, calidad 0, sin anoint.",
+        "voice": "Media armadura es de feria y la otra media, de aire.",
+        "plain": "Quedan 10 líneas del To do; entre ellas 80 de espíritu libre que valen daño y aguante."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Tu build no existe, Oria: ni la lanza ni los 14 puntos de más.",
+          "plain": "La build no es montable: arma imposible y 14 puntos de más."
+        },
+        "why": {
+          "voice": "Mientras cuentes con lo que no existe, cada número que midas es un sueño. Lo que no se mide, se sueña: vuestro propio lema.",
+          "plain": "Todos los números incluyen un segundo Soul Core of Vizoma y 14 pasivas que el personaje no tiene; con la lanza legal el ciclo ya baja un 7.2%."
+        },
+        "advice": {
+          "voice": "Quita un Soul Core of Vizoma y pon en su engaste una runa que trabaje; suelta 14 puntos con pob_tree, empezando por los que no dan daño ni aguante.",
+          "plain": "Weapon 1 con un solo Soul Core of Vizoma (el tercer engarce para una runa útil, p. ej. Perfect Mind Rune, ver prioridad 2) y quitar 14 puntos guiándose por pob_tree."
+        },
+        "check": "pob_read {build: \"t10opus-amazon-rake-bloodhunt\"} → 0 problems"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Tu maná muere a los 2,3 s y tu lanza pasa el resto de la pelea esperando.",
+          "plain": "El maná se acaba a los 2.3 s; después el ciclo solo se juega el 8.4% del tiempo."
+        },
+        "why": {
+          "voice": "Gastas 205 por segundo y vuelven 17: ni leech ni frasco, que Flask 1 y Flask 2 están vacíos.",
+          "plain": "Gasta 205.1/s y recupera 17.3/s, todo de regeneración: la build no tiene leech de maná."
+        },
+        "advice": {
+          "voice": "Bebe de la herida y no pagues cada golpe: Perfect Mind Rune en el engarce que libera la prioridad 1, y Spear Stab, que no cuesta maná, al final de cada ciclo. Las estrellas dicen 82 s con cuatro estocadas.",
+          "plain": "Perfect Mind Rune en la lanza (copia medida: 411 s con el maná) y meter Spear Stab (no cuesta maná) en el ciclo: con 4 Spear Stab al final la tool da 82 s (línea What moves it). Prueba 2, 4 y 6 y quédate con la que mate antes."
+        },
+        "check": "pob_rotation {build, sequence: [Rake, Blood Hunt Explosion consumes Bleed, Spear Stab x4], boss_life: 20000000}"
+      },
+      {
+        "rank": 3,
+        "problem": {
+          "voice": "80 de espíritu duermen sin oficio, y con ellos tu daño y tu piel.",
+          "plain": "80 de espíritu libre sin usar; ahí está lo que falta de daño y de EHP."
+        },
+        "why": {
+          "voice": "El dueño pide 35.000 de piel y bien con la bestia; tú tienes 23.353 y 53.5 s, y el remedio más barato está en tu cinturón de espíritu.",
+          "plain": "Con 80 de espíritu libre caben dos skills de 30: medidas en PoB, War Banner da +26.4% al ciclo y Defiance Banner +24.7% de EHP, y juntas suman las dos cosas."
+        },
+        "advice": {
+          "voice": "Planta los dos estandartes y mídelos juntos; mas no te fíes de que el juego los deje plantados a la vez: Glory y 9.8 s de duración son cosa de PoB a medias.",
+          "plain": "Añadir War Banner y Defiance Banner (pob_measure: juntos +26.4% ciclo y EHP 29,126). Sin comprobar: si el juego deja tener los dos plantados a la vez y cuánto tiempo (Glory y la duración no los calcula PoB); probarlo en el juego."
+        },
+        "check": "pob_measure {build, target: rotation 1:1, variants: [War Banner + Defiance Banner, config bannerPlanted]}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "más Rakes por cada Blood Hunt",
+        "data": "pob_rotation: 2:1 247,907 DPS y 852 s con el maná, frente a 610 s del 1:1",
+        "voice": "No metas más tajos por explosión, Oria: dos por uno gasta más maná y mata más tarde. Ese camino ya lo pisé por ti.",
+        "plain": "El 2:1 es peor que el 1:1 en DPS y con el maná (852 s frente a 610); no gastes tiempo ahí."
+      },
+      {
+        "what": "resistencias elementales",
+        "data": "pob_read: fire/cold/lightning 75% (tope); golpe máximo elemental 9,079 frente a 2,542 físico",
+        "voice": "Tus resistencias están al tope y tu golpe elemental máximo triplica al físico. Ni un punto más ahí: non plus ultra ignis.",
+        "plain": "Las resistencias elementales están al tope y no son el punto débil; el físico sí."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "rotation",
+        "data": "pob_rotation con boss_life 20000000: solo Rake 498 s con el maná frente a 610 s del 1:1; el 1:1 gana con maná infinito (53.6 s frente a 277 s) y pierde con el maná.",
+        "check": "pob_rotation {build, sequence: [Rake], boss_life: 20000000}",
+        "voice": "Descartaste el tajo solo por su DPS, mas con el maná contado llega antes que tu uno y uno. El maná manda.",
+        "plain": "Con el maná contado, solo Rake (498 s) mata antes que el 1:1 (610 s). Las rotaciones se comparan por el tiempo con el maná, no por DPS."
+      },
+      {
+        "kind": "zero_not_useless",
+        "data": "Concoct II medía +0.0% porque consume cargas de Life Flask y Flask 1/2 están vacíos (pob_lookup Concoct II). Con un Ultimate Life Flask: Bleed de Rake +66.0%, ciclo +1.9%.",
+        "check": "pob_measure {build, target: dot Rake Bleed, variants: [equip Flask 1 Ultimate Life Flask + add_gem Rake Concoct II]}",
+        "voice": "Tu cuaderno dice que Concoct II no da nada. Nihil ex nihilo: no da nada porque no tienes frasco que darle. Con frasco, tu sangrado sube un 66%.",
+        "plain": "Concoct II no es inútil: necesita un frasco de vida y la build no tiene. Con frasco, el Bleed de Rake sube un 66% (el ciclo, un 1.9%)."
+      },
+      {
+        "kind": "damage_path",
+        "data": "pob_compare con milanochka (Rake): su Bleed de Rake 533,050 frente a 38,127 aquí (x13.97), casi todo magnitud de Bleed (x19.71). pob_overview: el Bleed de Rake es el cajón con más hueco (x5.39).",
+        "check": "pob_paths {build: \"t10opus-amazon-rake-bloodhunt\"}",
+        "voice": "La jugadora que copiaste vive del sangrado de Rake, no del reventón. Tú juegas otro camino: decide cuál con los dos medidos.",
+        "plain": "La referencia saca el daño del Bleed de Rake (533k); esta build, del golpe de Blood Hunt. Comparar los dos caminos con pob_paths antes de seguir escalando."
+      },
+      {
+        "kind": "config_unsourced",
+        "data": "conditionAtCloseRange=true sin fuente (comes_from: nada); medido: +0.0% al ciclo (pob_measure config false). OFF \"you are surrounded\": +12.4% si se encendiera; contra un jefe solo no se enciende.",
+        "check": "pob_measure {build, target: rotation 1:1, variants: [config conditionAtCloseRange false]}",
+        "voice": "Ese conditionAtCloseRange que pusiste sin padre no mueve nada (0.0%); quítalo o dale linaje. Y no enciendas el surrounded: la bestia viene sola.",
+        "plain": "conditionAtCloseRange no mueve el número (0.0%); quitarlo o justificarlo. No encender \"surrounded\" contra un jefe solo."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"t10opus-amazon-rake-bloodhunt\"}",
+        "result": "NOT finished, 3 problems, 20 things to fill; mejor rotación por DPS 1:1; débil: physical 2,542",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build, sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 20000000}",
+        "result": "610 s con el maná (fail); 54 s con maná infinito; 373,463 DPS, sostenido 31,494; maná 2.3 s",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build, sequence: [2x Rake, Blood Hunt Explosion consumes Bleed], boss_life: 20000000}",
+        "result": "247,907 DPS; 852 s con el maná",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build, sequence: [Rake], boss_life: 20000000}",
+        "result": "72,077 DPS; 498 s con el maná",
+        "matches_builder": true,
+        "note": "El constructor lo descartó por DPS; con el maná mata antes que el 1:1."
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-mindrune\", sequence 1:1, boss_life: 20000000}",
+        "result": "411 s con el maná; leech 73.9/s; What moves it: 4 x Spear Stab al final → 82 s",
+        "matches_builder": null,
+        "note": "Copia con Perfect Mind Rune en lugar del segundo Soul Core of Vizoma."
+      },
+      {
+        "call": "pob_breakdown {build, what: \"defence\"}",
+        "result": "EHP 23,353 = 5.5 golpes de 4,246; +1000 evasion → EHP +18.9%; +10% life → +9.5%",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_measure {build, target: rotation 1:1, variants: [Weapon 1 con 1 Soul Core of Vizoma; Concoct II; Flask 1 + Concoct II; conditionAtCloseRange false; War Banner + Defiance Banner]}",
+        "result": "-7.2%; +0.0%; +1.9% (+66.0% Bleed de Rake); +0.0%; +26.4% y EHP 29,126",
+        "matches_builder": true,
+        "note": "El +0.0% de Concoct II cuadra con su cuaderno, pero el motivo es la falta de frasco."
+      },
+      {
+        "call": "pob_compare {build, reference: \"ref-rake-amazon-milanochka\", skill: \"Rake\"}",
+        "result": "Bleed de Rake 38,127 frente a 533,050 (x13.97); magnitud de Bleed x19.71",
+        "matches_builder": null
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "forced": false,
+      "reason": {
+        "voice": "Vuelve, Oria, que la bestia aún no te ha visto en serio: haz que tu build exista, que tu lanza beba y no pague cada golpe, y que tu espíritu trabaje. Ronda dos. El jefe no lee tus notas.",
+        "plain": "Otra ronda: la build no es montable, la pelea con el maná dura 610 s y el EHP está en 23,353. Atender las tres prioridades por orden.",
+        "short": "Build imposible y sin maná: 610 s con el maná. Otra ronda."
+      }
+    },
+    "damage_basis": {
+      "dps": 373463,
+      "seconds": 610,
+      "grade": "fail",
+      "basis": "tool_real",
+      "how": "Línea Challenge de pob_rotation (validated.measured.cycle.seconds_real): 610 s with the mana → fail. Lo que la tool no cuenta no cambia el veredicto (ver uncounted)."
+    },
+    "tool_issues": [
+      {
+        "tool": "pob_measure",
+        "what_happened": "No da el maná de una variante, así que no dice si un arreglo de maná funciona.",
+        "workaround": "Copia probe-mago-mindrune.xml con Perfect Mind Rune en lugar del segundo Soul Core of Vizoma y pob_rotation sobre la copia: 411 s con el maná."
+      },
+      {
+        "tool": "pob_measure",
+        "what_happened": "Con target rotation su línea base es 373,897, la aritmética anterior: no recalcula los ailments para las aplicaciones del ciclo (pob_rotation da 373,463).",
+        "workaround": "Los porcentajes de pob_measure se leen como relativos (0.1% de diferencia en la base); los tiempos, siempre de pob_rotation."
+      }
+    ],
+    "uncounted": [
+      {
+        "what": "frascos de maná",
+        "changes_verdict": false,
+        "why": "Flask 1 y Flask 2 están vacíos (pob_read, To do): no hay frasco que contar."
+      },
+      {
+        "what": "recuperación al matar y Mana Remnants",
+        "changes_verdict": false,
+        "why": "Contra un jefe solo no hay muertes que den maná; pob_read no lista nada que dé Mana Remnants."
+      },
+      {
+        "what": "leech que sigue entrando tras el último golpe",
+        "changes_verdict": false,
+        "why": "La build tiene leech 0 (pob_rotation: leech and on-hit 0.0/s): no hay nada que siga entrando."
+      }
+    ]
+  }
+}

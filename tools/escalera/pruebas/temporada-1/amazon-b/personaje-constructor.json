@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Ermengol",
+  "gender": "m",
+  "epithet": "el Buen Diente",
+  "archetype": "exlegionario con deudas",
+  "origin": "Es de Robledal, donde se juzga a la gente por sus botas.",
+  "personality": "Optimista sin motivo, fanfarrón y seco de palabra",
+  "virtue": "valor",
+  "flaw": "suspicacia",
+  "motto": "Ni un paso sin saber por qué.",
+  "speech": "pone nombre propio a sus armas y les habla",
+  "portrait": {
+    "seed": 1930208263,
+    "palette": "ocre y musgo: #b5762a #4f6b3a #e8dcc0"
+  }
+}

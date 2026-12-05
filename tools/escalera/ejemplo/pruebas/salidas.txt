@@ -1,0 +1,38 @@
+$ node validate.mjs t10opus/reto-2-ronda-1.json
+OK: reto-2-ronda-1.json cumple el contrato y sus números cuadran con PoB.
+  pelea con el maná 610 s (fail); con maná infinito 53.6 s (weak) · ciclo 373,463 DPS, sostenido 31,494 · EHP 23,353 · maná dura 2.3 s
+  aviso: la build tiene 3 problemas del motor y 1 piezas imposibles.
+  Escrito el bloque 'validated'. Ahora para y espera al mago.
+exit 0
+
+$ node validate.mjs t10opus/reto-2-ronda-1.json --mago
+OK: el bloque del mago cumple el contrato (decisión: revise).
+exit 0
+
+$ node validate.mjs pruebas/falta-campo/reto-2-ronda-1.json
+NO VALE (1):
+- /rotation: falta el campo 'alternatives'. Añádelo (ver contract.md).
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+
+$ node validate.mjs pruebas/dps-cambiado/reto-2-ronda-1.json
+NO VALE (1):
+- /numbers/cycle/dps: declaras 420000, PoB mide 373463 (tolerancia 2%). Regenera con --skeleton.
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+
+$ node validate.mjs pruebas/todo-cambiado/reto-2-ronda-1.json
+NO VALE (2):
+- /validity/unfilled: faltan líneas del 'To do' (una entrada con el texto exacto y su motivo por cada una; --skeleton las pone):
+    · 4 empty slots: Charm 1, Charm 2, Flask 1, Flask 2 (the belt opens 2 charm slots)
+    · Amulet Blood Charm, Bloodstone Amulet not anointed: {enchant}Allocates <notable> in its text
+- /validity/unfilled: ya no están en el 'To do': '4 empty slots: Charm 1, Charm 2'. Quítalas o regenera con --skeleton.
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+
+$ node validate.mjs pruebas/mago-nota-inflada/reto-2-ronda-1.json --mago
+NO VALE (1):
+- /mago/damage_basis/seconds: pob_rotation da 610 s de pelea con el maná (validated.measured.cycle.seconds_real).
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+

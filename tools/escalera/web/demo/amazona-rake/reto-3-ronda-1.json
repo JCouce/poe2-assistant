@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "run_id": "amazona-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler",
+  "challenge": {
+    "number": 3,
+    "boss_life": 40000000
+  },
+  "round": 1,
+  "build": {
+    "name": "amazona-rake-r3",
+    "file": "builds/amazona-rake-r3.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Mencía",
+    "gender": "f",
+    "epithet": "la Requemada",
+    "archetype": "contrabandista de reliquias",
+    "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+    "personality": "Puntillosa con las cuentas, melancólica los martes y teatrera",
+    "virtue": "buen ojo",
+    "flaw": "avaricia",
+    "motto": "Hoy forja, mañana gesta.",
+    "speech": "cuenta todo en raciones de pan",
+    "portrait": {
+      "seed": 1300928471,
+      "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+    }
+  },
+  "herald": "Maestro... el Dragón de Ceniza sigue vivo, y yo casi no. Me ha chamuscado hasta las ideas. Fragua sin carbón, espada sin filo.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake",
+        "times": 3
+      },
+      {
+        "skill": "Blood Hunt",
+        "consumes": "Bleeding"
+      },
+      {
+        "wait": 0.3
+      }
+    ],
+    "how_to_play": {
+      "voice": "Tres zarpazos de Rake para abrir la herida y Blood Hunt para cobrársela, una y otra vez hasta que la bestia hinque la rodilla.",
+      "plain": "Tres Rake para aplicar Bleeding y Blood Hunt para consumirlo; repetir."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 335000,
+      "seconds": 119.4,
+      "grade": "fail",
+      "source": "pob_rotation {build: \"amazona-rake-r3\", boss_life: 40000000}"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "hit_dps": 90000,
+        "dot_dps": 140000,
+        "source": "pob_rotation {build, skill: Rake}"
+      },
+      {
+        "skill": "Blood Hunt",
+        "hit_dps": 105000,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Blood Hunt}"
+      }
+    ],
+    "defence": {
+      "ehp": 36100,
+      "life": 4010,
+      "lowest_max_hit": {
+        "value": 6100,
+        "type": "fire"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 12
+      },
+      "source": "pob_read {build: \"amazona-rake-r3\"}"
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "source": "pob_rotation {build: \"amazona-rake-r3\"}"
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 1,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "what": "Hueco de amuleto vacío",
+        "reason": "No encontré uno con vida y crítico a la vez"
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "Rake (aplica Bleeding al golpear)",
+      "impact": "-49% DPS"
+    },
+    {
+      "option": "Frenzy Charges: 3",
+      "comes_from": "nodo Coursing Blood del árbol",
+      "impact": "-18% DPS"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Blood Hunt",
+      "what": "El tiempo de viaje del salto",
+      "handling": "ignored",
+      "note": "Son 0,2 s por ciclo; no cambia la nota en ningún reto."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Cambiar el soporte de Rake por Brutality",
+      "source": "https://poe.ninja/poe2/builds/forbidden-rites/character/ejemplo/Lanzadora",
+      "promised": "+25% de daño físico",
+      "measured": "pob_measure {gem: Brutality} → +11% ciclo",
+      "kept": true
+    },
+    {
+      "idea": "Pasar a dos manos con una lanza grande",
+      "source": "Hilo del foro oficial \"Amazon spear guide\", respuesta 14",
+      "promised": "Doblar el daño de golpe",
+      "measured": "pob_measure {weapon: two-hand} → +6% ciclo, -38% EHP",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Pechera de armadura en vez de evasión",
+    "Quitado un nodo de daño por uno de vida"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Cambié lanza por coraza y ahora no corto ni pan.",
+      "plain": "Al subir defensa bajó el daño un 24%."
+    },
+    "next": {
+      "voice": "Recuperar el filo sin perder la coraza.",
+      "plain": "Recuperar daño sin bajar el EHP."
+    }
+  },
+  "validated": {
+    "at": "2026-12-05T12:00:00Z",
+    "tolerance": {
+      "dps": 0.02,
+      "ehp": 0.02
+    },
+    "build_sha256": "a3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0de",
+    "calls": [
+      "pob_rotation {build: \"amazona-rake-r3\", boss_life: 40000000}",
+      "pob_read {build: \"amazona-rake-r3\"}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 335000,
+        "seconds": 119.4
+      },
+      "defence": {
+        "ehp": 36100
+      },
+      "mana": {
+        "sustainable": true
+      },
+      "verdict": {
+        "value": "not_finished"
+      },
+      "skills": [],
+      "todo": [
+        "Hueco de amuleto vacío"
+      ],
+      "config": [
+        "enemy Bleeding",
+        "Frenzy Charges: 3"
+      ],
+      "not_calculated": [
+        "El tiempo de viaje del salto"
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-05T13:00:00Z",
+    "character": {
+      "role": "mago",
+      "name": "Ermengol",
+      "gender": "m",
+      "epithet": "el de la Lanza Prestada",
+      "archetype": "examinador de aprendices",
+      "origin": "Se crió entre los carros de una caravana de quesos.",
+      "personality": "Meticuloso y cariñoso a su manera",
+      "virtue": "valor",
+      "flaw": "despiste",
+      "motto": "Mil años de torre y aún me sorprende un escudero.",
+      "speech": "cuenta todo en raciones de pan",
+      "portrait": {
+        "seed": 749639974,
+        "palette": "púrpura de corte: #3d1f4f #b08ea2 #f1e4d8"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "¿Casi no? Pequeña, has cambiado tu lanza por una olla. Resistente, sí. Afilada, no.",
+      "plain": "Ganaste aguante pero perdiste demasiado daño."
+    },
+    "fight": {
+      "voice": "Ciento diecinueve segundos. El Dragón se aburre, vuela dos vueltas, vuelve, y tú sigues rascándole las escamas. Aguantas, eso sí; tu coraza humea pero no cede.",
+      "plain": "119 s contra 40 M: suspenso. El EHP ya llega a la referencia, pero el daño se queda corto."
+    },
+    "areas": {
+      "damage": {
+        "grade": "fail",
+        "data": "335.000 DPS, 119 s (pob_rotation)",
+        "voice": "Rascas, no cortas.",
+        "plain": "Daño insuficiente."
+      },
+      "toughness": {
+        "grade": "very_good",
+        "data": "36.100 EHP (pob_read)",
+        "voice": "Por fin, una muralla.",
+        "plain": "EHP por encima de 35.000."
+      },
+      "sustain": {
+        "grade": "outstanding",
+        "data": "Maná sostenible",
+        "voice": "El pozo bien.",
+        "plain": "Bien."
+      },
+      "validity": {
+        "grade": "weak",
+        "data": "1 problema del motor; amuleto vacío",
+        "voice": "Hay un agujero en tu cuello.",
+        "plain": "Build sin terminar."
+      },
+      "completeness": {
+        "grade": "weak",
+        "data": "Un hueco sin llenar",
+        "voice": "Te dejas cosas.",
+        "plain": "Falta el amuleto."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Un amuleto vacío es un grito al vacío.",
+          "plain": "Hueco de amuleto vacío."
+        },
+        "why": {
+          "voice": "Ahí cabe tu daño perdido.",
+          "plain": "Un amuleto con crítico recupera buena parte del daño."
+        },
+        "advice": {
+          "voice": "Cualquier amuleto con crítico, aunque sea humilde.",
+          "plain": "Poner un amuleto con crítico."
+        },
+        "check": "pob_measure {build, item: amulet}"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Cambiaste un nodo de daño por vida sin pesarlo.",
+          "plain": "Nodo de daño cambiado sin medir."
+        },
+        "why": {
+          "voice": "Ese nodo valía más de lo que crees.",
+          "plain": "Valía un 9% de daño."
+        },
+        "advice": {
+          "voice": "Devuélvelo y busca la vida en otra parte.",
+          "plain": "Recuperar el nodo de daño."
+        },
+        "check": "pob_measure {build, node}"
+      },
+      {
+        "rank": 3,
+        "problem": {
+          "voice": "La coraza no la toques.",
+          "plain": "Mantener la pechera."
+        },
+        "why": {
+          "voice": "Te ha dado la muralla.",
+          "plain": "Es la que sube el EHP."
+        },
+        "advice": {
+          "voice": "Construye daño alrededor.",
+          "plain": "Subir daño con otras piezas."
+        },
+        "check": "pob_read {build}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "La pechera de armadura",
+        "data": "+6.700 EHP (pob_measure)",
+        "voice": "Esa olla te ha salvado la vida. Quédatela.",
+        "plain": "La pechera nueva es la que sube el EHP; no quitarla."
+      },
+      {
+        "what": "El anillo de maná",
+        "data": "Sostiene el maná",
+        "voice": "El pozo tampoco.",
+        "plain": "No quitar el anillo de maná."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "empty_box",
+        "data": "Amuleto vacío",
+        "check": "pob_read {build}",
+        "voice": "¿No lo viste, o no quisiste verlo?",
+        "plain": "Hay un hueco de amuleto vacío."
+      },
+      {
+        "kind": "damage_path",
+        "data": "Crítico sin escalar: 5% base",
+        "check": "pob_breakdown {build}",
+        "voice": "El crítico duerme en tu árbol.",
+        "plain": "El crítico está sin escalar."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_rotation {build, boss_life: 40000000}",
+        "result": "334.700 DPS, 119,5 s",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_read {build}",
+        "result": "1 problem: amulet slot empty",
+        "matches_builder": null,
+        "note": "El constructor no lo declaró como problema del motor"
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "reason": {
+        "voice": "Vuelve con filo. El Dragón no va a ninguna parte.",
+        "plain": "Repetir el reto 3 con más daño."
+      },
+      "forced": false
+    }
+  }
+}

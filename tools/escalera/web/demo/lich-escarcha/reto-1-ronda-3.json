@@ -1,0 +1,276 @@
+{
+  "schema_version": 1,
+  "run_id": "lich-escarcha",
+  "brief": "Lich con Frost Bomb y Cold Snap, bastón, sin únicos caros",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 3,
+  "build": {
+    "name": "lich-escarcha-r1",
+    "file": "builds/lich-escarcha-r1.xml"
+  },
+  "date": "2026-12-04",
+  "character": {
+    "role": "constructor",
+    "name": "Íñigo",
+    "gender": "m",
+    "epithet": "el de Cien Mapas",
+    "archetype": "capitán de una mesnada de cinco",
+    "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+    "personality": "Generoso con lo ajeno y pomposo",
+    "virtue": "lealtad",
+    "flaw": "suspicacia",
+    "motto": "Tres veces mido, una vez pego.",
+    "speech": "se ríe solo de sus propias metáforas",
+    "portrait": {
+      "seed": 1881655214,
+      "palette": "lapislázuli: #1d3a6e #5c7fb8 #e6e1d3"
+    }
+  },
+  "herald": "Tercera vez. Ya no tengo más bastones. Murió, creo.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Frost Bomb"
+      },
+      {
+        "skill": "Cold Snap",
+        "times": 2
+      }
+    ],
+    "how_to_play": {
+      "voice": "Siembro la bomba, espero el frío, y rompo el hielo dos veces.",
+      "plain": "Frost Bomb y luego dos Cold Snap."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 96000,
+      "seconds": 52.1,
+      "grade": "weak",
+      "source": "pob_rotation {build: \"lich-escarcha-r1\", boss_life: 5000000}"
+    },
+    "skills": [
+      {
+        "skill": "Frost Bomb",
+        "hit_dps": 33600,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Frost Bomb}"
+      },
+      {
+        "skill": "Cold Snap",
+        "hit_dps": 62400,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Cold Snap}"
+      }
+    ],
+    "defence": {
+      "ehp": 21100,
+      "life": 2900,
+      "lowest_max_hit": {
+        "value": 3100,
+        "type": "chaos"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 61,
+        "chaos": -20
+      },
+      "source": "pob_read {build: \"lich-escarcha-r1\"}"
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "source": "pob_rotation {build: \"lich-escarcha-r1\"}"
+    }
+  },
+  "validity": {
+    "verdict": "finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": []
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Chilled",
+      "comes_from": "Frost Bomb",
+      "impact": "-22% DPS"
+    },
+    {
+      "option": "Power Charges: 3",
+      "comes_from": "nothing",
+      "impact": "-15% DPS"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Frost Bomb",
+      "what": "Retraso de la detonación",
+      "handling": "test_in_game",
+      "note": "Cronometrar 10 detonaciones en el juego y comparar con 1,5 s."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Usar Cast on Freeze",
+      "source": "Vídeo \"Lich frost league start\" [00:12:40]",
+      "promised": "Doble lanzamiento gratis",
+      "measured": "pob_measure {gem: Cast on Freeze} → +3% ciclo",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Soporte de penetración de frío"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "El daño. Doce mil por golpe no asustan a nadie.",
+      "plain": "Daño bajo."
+    },
+    "next": {
+      "voice": "Mejor bastón.",
+      "plain": "Cambiar el bastón."
+    }
+  },
+  "validated": {
+    "at": "2026-12-04T12:00:00Z",
+    "tolerance": {
+      "dps": 0.02,
+      "ehp": 0.02
+    },
+    "build_sha256": "a3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0de",
+    "calls": [
+      "pob_rotation {build: \"lich-escarcha-r1\", boss_life: 5000000}",
+      "pob_read {build: \"lich-escarcha-r1\"}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 96000,
+        "seconds": 52.1
+      },
+      "defence": {
+        "ehp": 21100
+      },
+      "mana": {
+        "sustainable": true
+      },
+      "verdict": {
+        "value": "finished"
+      },
+      "skills": [],
+      "todo": [],
+      "config": [
+        "enemy Chilled",
+        "Power Charges: 3"
+      ],
+      "not_calculated": [
+        "Retraso de la detonación"
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-04T13:00:00Z",
+    "character": {
+      "role": "mago",
+      "name": "Ermesenda",
+      "gender": "f",
+      "epithet": "la Sangre Fría",
+      "archetype": "hechicera de corte jubilada",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Pomposa, con prisa por todo y irónica",
+      "virtue": "temple",
+      "flaw": "pereza",
+      "motto": "Mil años de torre y aún me sorprende un escudero.",
+      "speech": "habla en susurros cuando algo le importa",
+      "portrait": {
+        "seed": 1177042868,
+        "palette": "bosque de noche: #14281d #355834 #c9b79c"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "¿Crees? ¿No lo sabes? Yo sí lo sé. A duras penas.",
+      "plain": "Respuesta al herald."
+    },
+    "fight": {
+      "voice": "¿Cuánto tardas? 52 segundos. ¿Es mucho? Lo es.",
+      "plain": "52 s contra 5 M."
+    },
+    "areas": {
+      "damage": {
+        "grade": "weak",
+        "data": "96000 DPS",
+        "voice": "Escarcha floja.",
+        "plain": "Daño bajo."
+      },
+      "toughness": {
+        "grade": "fail",
+        "data": "21100 EHP; caos -20%",
+        "voice": "De cristal.",
+        "plain": "EHP muy bajo y caos negativo."
+      },
+      "sustain": {
+        "grade": "outstanding",
+        "data": "Maná sostenible",
+        "voice": "Bien.",
+        "plain": "Bien."
+      },
+      "validity": {
+        "grade": "outstanding",
+        "data": "0 problemas",
+        "voice": "Válida.",
+        "plain": "Válida."
+      },
+      "completeness": {
+        "grade": "good",
+        "data": "Completa",
+        "voice": "Bien.",
+        "plain": "Bien."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "¿Penetración? Ninguna.",
+          "plain": "Sin penetración de frío."
+        },
+        "why": {
+          "voice": "El jefe resiste y tú no lo atraviesas.",
+          "plain": "El jefe tiene resistencia al frío."
+        },
+        "advice": {
+          "voice": "Penetración, ya.",
+          "plain": "Añadir penetración de frío."
+        },
+        "check": "pob_measure {build, gem: Cold Penetration}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "Frost Bomb",
+        "data": "Da el Chill que vale 22%",
+        "voice": "La bomba es tu mejor amiga.",
+        "plain": "Mantener Frost Bomb."
+      }
+    ],
+    "missed": [],
+    "checked": [
+      {
+        "call": "pob_rotation {build, boss_life: 5000000}",
+        "result": "96000 DPS",
+        "matches_builder": true
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "reason": {
+        "voice": "Sube. No porque lo merezcas: porque se acabaron las rondas.",
+        "plain": "Avanza forzado: tercera ronda."
+      },
+      "forced": true
+    }
+  }
+}

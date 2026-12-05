@@ -1,0 +1,17 @@
+{
+  "role": "mago",
+  "name": "Ermesenda",
+  "gender": "f",
+  "epithet": "la Sangre Fría",
+  "archetype": "hechicera de corte jubilada",
+  "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+  "personality": "Pomposa, con prisa por todo y irónica",
+  "virtue": "temple",
+  "flaw": "pereza",
+  "motto": "Mil años de torre y aún me sorprende un escudero.",
+  "speech": "habla en susurros cuando algo le importa",
+  "portrait": {
+    "seed": 1177042868,
+    "palette": "bosque de noche: #14281d #355834 #c9b79c"
+  }
+}

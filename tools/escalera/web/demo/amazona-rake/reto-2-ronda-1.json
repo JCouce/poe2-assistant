@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "run_id": "amazona-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler",
+  "challenge": {
+    "number": 2,
+    "boss_life": 20000000
+  },
+  "round": 1,
+  "build": {
+    "name": "amazona-rake-r2",
+    "file": "builds/amazona-rake-r2.xml"
+  },
+  "date": "2026-12-04",
+  "character": {
+    "role": "constructor",
+    "name": "Mencía",
+    "gender": "f",
+    "epithet": "la Requemada",
+    "archetype": "contrabandista de reliquias",
+    "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+    "personality": "Puntillosa con las cuentas, melancólica los martes y teatrera",
+    "virtue": "buen ojo",
+    "flaw": "avaricia",
+    "motto": "Hoy forja, mañana gesta.",
+    "speech": "cuenta todo en raciones de pan",
+    "portrait": {
+      "seed": 1300928471,
+      "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+    }
+  },
+  "herald": "Maestro, el Gólem de Hierro me ha tenido bailando un buen rato, pero aquí estoy, entera. A martillo terco, yunque paciente.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake",
+        "times": 3
+      },
+      {
+        "skill": "Blood Hunt",
+        "consumes": "Bleeding"
+      },
+      {
+        "wait": 0.3
+      }
+    ],
+    "how_to_play": {
+      "voice": "Tres zarpazos de Rake para abrir la herida y Blood Hunt para cobrársela, una y otra vez hasta que la bestia hinque la rodilla.",
+      "plain": "Tres Rake para aplicar Bleeding y Blood Hunt para consumirlo; repetir."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 290000,
+      "seconds": 69,
+      "grade": "weak",
+      "source": "pob_rotation {build: \"amazona-rake-r2\", boss_life: 20000000}"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "hit_dps": 80000,
+        "dot_dps": 121000,
+        "source": "pob_rotation {build, skill: Rake}"
+      },
+      {
+        "skill": "Blood Hunt",
+        "hit_dps": 89000,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Blood Hunt}"
+      }
+    ],
+    "defence": {
+      "ehp": 26800,
+      "life": 3620,
+      "lowest_max_hit": {
+        "value": 4500,
+        "type": "lightning"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 12
+      },
+      "source": "pob_read {build: \"amazona-rake-r2\"}"
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 41,
+      "source": "pob_rotation {build: \"amazona-rake-r2\"}"
+    }
+  },
+  "validity": {
+    "verdict": "finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": []
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "Rake (aplica Bleeding al golpear)",
+      "impact": "-49% DPS"
+    },
+    {
+      "option": "Frenzy Charges: 3",
+      "comes_from": "nodo Coursing Blood del árbol",
+      "impact": "-18% DPS"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Blood Hunt",
+      "what": "El tiempo de viaje del salto",
+      "handling": "ignored",
+      "note": "Son 0,2 s por ciclo; no cambia la nota en ningún reto."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Cambiar el soporte de Rake por Brutality",
+      "source": "https://poe.ninja/poe2/builds/forbidden-rites/character/ejemplo/Lanzadora",
+      "promised": "+25% de daño físico",
+      "measured": "pob_measure {gem: Brutality} → +11% ciclo",
+      "kept": true
+    },
+    {
+      "idea": "Pasar a dos manos con una lanza grande",
+      "source": "Hilo del foro oficial \"Amazon spear guide\", respuesta 14",
+      "promised": "Doblar el daño de golpe",
+      "measured": "pob_measure {weapon: two-hand} → +6% ciclo, -38% EHP",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Brutality en Rake en vez de Martial Tempo",
+    "Anillo nuevo con vida y resistencia al rayo"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "El maná me abandona antes que el valor.",
+      "plain": "El maná dura 41 s y la pelea dura más."
+    },
+    "next": {
+      "voice": "Un anillo con regeneración de maná, si el herrero lo tiene.",
+      "plain": "Buscar regeneración de maná."
+    }
+  },
+  "validated": {
+    "at": "2026-12-04T12:00:00Z",
+    "tolerance": {
+      "dps": 0.02,
+      "ehp": 0.02
+    },
+    "build_sha256": "a3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0dea3f1c0de",
+    "calls": [
+      "pob_rotation {build: \"amazona-rake-r2\", boss_life: 20000000}",
+      "pob_read {build: \"amazona-rake-r2\"}"
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 290000,
+        "seconds": 69
+      },
+      "defence": {
+        "ehp": 26800
+      },
+      "mana": {
+        "sustainable": false
+      },
+      "verdict": {
+        "value": "finished"
+      },
+      "skills": [],
+      "todo": [],
+      "config": [
+        "enemy Bleeding",
+        "Frenzy Charges: 3"
+      ],
+      "not_calculated": [
+        "El tiempo de viaje del salto"
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-04T13:00:00Z",
+    "character": {
+      "role": "mago",
+      "name": "Ermengol",
+      "gender": "m",
+      "epithet": "el de la Lanza Prestada",
+      "archetype": "examinador de aprendices",
+      "origin": "Se crió entre los carros de una caravana de quesos.",
+      "personality": "Meticuloso y cariñoso a su manera",
+      "virtue": "valor",
+      "flaw": "despiste",
+      "motto": "Mil años de torre y aún me sorprende un escudero.",
+      "speech": "cuenta todo en raciones de pan",
+      "portrait": {
+        "seed": 749639974,
+        "palette": "púrpura de corte: #3d1f4f #b08ea2 #f1e4d8"
+      }
+    },
+    "reply_to_herald": {
+      "voice": "¿Bailando? Yo diría tropezando con elegancia. Entera, sí; con el zurrón vacío, también.",
+      "plain": "Llegas, pero con problemas de maná."
+    },
+    "fight": {
+      "voice": "Sesenta y nueve segundos de forcejeo. A los cuarenta y uno se te seca el maná y te quedas mirando al Gólem como quien mira llover. Lo terminas a golpes de voluntad, que PoB no cuenta.",
+      "plain": "69 s contra 20 M (flojo). El maná se agota a los 41 s, así que en la práctica tardarías más."
+    },
+    "areas": {
+      "damage": {
+        "grade": "weak",
+        "data": "290.000 DPS, 69 s (pob_rotation)",
+        "voice": "La lanza ya no basta para hierro.",
+        "plain": "Daño flojo para 20 M."
+      },
+      "toughness": {
+        "grade": "weak",
+        "data": "26.800 EHP (pob_read)",
+        "voice": "Algo mejor; todavía de barro cocido.",
+        "plain": "EHP aún bajo la referencia."
+      },
+      "sustain": {
+        "grade": "fail",
+        "data": "Maná dura 41 s, la pelea 69 s (pob_read)",
+        "voice": "El pozo se seca a media pelea.",
+        "plain": "Maná insostenible: suspende."
+      },
+      "validity": {
+        "grade": "outstanding",
+        "data": "0 problemas (pob_read)",
+        "voice": "Válida.",
+        "plain": "Válida."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "Dos ideas probadas, una descartada con medida",
+        "voice": "Ahora sí lees.",
+        "plain": "Buen cuaderno."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Te quedas sin maná a los 41 segundos.",
+          "plain": "Maná insostenible."
+        },
+        "why": {
+          "voice": "Sin maná no hay zarpazo, y sin zarpazo no hay sangre.",
+          "plain": "Sin maná se para la rotación y el DPS real cae."
+        },
+        "advice": {
+          "voice": "Un soporte de coste o regeneración en el anillo.",
+          "plain": "Añadir regeneración de maná o reducir coste."
+        },
+        "check": "pob_read {build}"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Tu Blood Hunt pega sin la bendición del frenesí.",
+          "plain": "Blood Hunt sin escalar con Frenzy Charges."
+        },
+        "why": {
+          "voice": "Dejas un tercio del daño en la mesa.",
+          "plain": "Un 30% de daño sin usar."
+        },
+        "advice": {
+          "voice": "Mira los nodos de cargas cerca de tu racimo.",
+          "plain": "Coger nodos de Frenzy cercanos."
+        },
+        "check": "pob_measure {build, node: Frenzy}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "El buckler actual",
+        "data": "Da el 60% del bloqueo (pob_breakdown)",
+        "voice": "Ese escudito es tu madre. No lo vendas.",
+        "plain": "El buckler sostiene el bloqueo; no cambiarlo."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "config_unsourced",
+        "data": "Frenzy Charges: 3 sin generador en la rotación",
+        "check": "pob_read {build}",
+        "voice": "Cuentas cargas que nadie te da, pequeña.",
+        "plain": "La config supone 3 cargas que nada genera."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_rotation {build, boss_life: 20000000}",
+        "result": "289.900 DPS, 69 s",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_read {build}",
+        "result": "mana lasts 41 s",
+        "matches_builder": true
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "reason": {
+        "voice": "Vuelve cuando tu pozo tenga fondo.",
+        "plain": "Repetir: arreglar el maná."
+      },
+      "forced": false
+    }
+  }
+}

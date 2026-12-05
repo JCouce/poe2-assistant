@@ -1,0 +1,18 @@
+{
+  "role": "mago",
+  "name": "Ricimer",
+  "gender": "m",
+  "epithet": "el del Cuervo Cojo",
+  "archetype": "astrólogo de alquiler",
+  "origin": "Viene del delta de Marjalverde, tierra de mosquitos y juramentos.",
+  "personality": "Leal hasta lo absurdo y tozudo",
+  "virtue": "honradez",
+  "flaw": "envidia",
+  "motto": "El jefe no lee tus notas.",
+  "speech": "mete latinajos inventados",
+  "portrait": {
+    "seed": 153062623,
+    "palette": "arena y turquesa: #c2a878 #2a9d8f #f6efe0"
+  },
+  "motivation": "Está aquí por una promesa hecha a un rey que no lo escuchó; quiere demostrar que cualquiera sube si se le enseña a mirar."
+}

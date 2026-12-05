@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "run_id": "amazona-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler",
+  "challenge": {
+    "number": 3,
+    "boss_life": 40000000
+  },
+  "round": 2,
+  "build": {
+    "name": "amazona-rake-r3",
+    "file": "builds/amazona-rake-r3.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Mencía",
+    "gender": "f",
+    "epithet": "la Requemada",
+    "archetype": "contrabandista de reliquias",
+    "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+    "personality": "Puntillosa con las cuentas, melancólica los martes y teatrera",
+    "virtue": "buen ojo",
+    "flaw": "avaricia",
+    "motto": "Hoy forja, mañana gesta.",
+    "speech": "cuenta todo en raciones de pan",
+    "portrait": {
+      "seed": 1300928471,
+      "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+    }
+  },
+  "herald": "Maestro, he recuperado el filo y no he soltado la coraza. El Dragón ya no vuela: lo he dejado en el suelo. Clavo que se resiste, clavo que se dobla.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake",
+        "times": 3
+      },
+      {
+        "skill": "Blood Hunt",
+        "consumes": "Bleeding"
+      },
+      {
+        "wait": 0.3
+      }
+    ],
+    "how_to_play": {
+      "voice": "Tres zarpazos de Rake para abrir la herida y Blood Hunt para cobrársela, una y otra vez hasta que la bestia hinque la rodilla.",
+      "plain": "Tres Rake para aplicar Bleeding y Blood Hunt para consumirlo; repetir."
+    }
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 905000,
+      "seconds": 44.2,
+      "grade": "good",
+      "source": "pob_rotation {build: \"amazona-rake-r3\", boss_life: 40000000}"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "hit_dps": 262000,
+        "dot_dps": 371000,
+        "source": "pob_rotation {build, skill: Rake}"
+      },
+      {
+        "skill": "Blood Hunt",
+        "hit_dps": 272000,
+        "dot_dps": 0,
+        "source": "pob_rotation {build, skill: Blood Hunt}"
+      }
+    ],
+    "defence": {
+      "ehp": 35800,
+      "life": 3990,
+      "lowest_max_hit": {
+        "value": 6000,
+        "type": "fire"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 12
+      },
+      "source": "pob_read {build: \"amazona-rake-r3\"}"
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "source": "pob_rotation {build: \"amazona-rake-r3\"}"
+    }
+  },
+  "validity": {
+    "verdict": "finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": []
+  },
+  "config_assumptions": [
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "Rake (aplica Bleeding al golpear)",
+      "impact": "-49% DPS"
+    },
+    {
+      "option": "Frenzy Charges: 3",
+      "comes_from": "nodo Coursing Blood del árbol",
+      "impact": "-18% DPS"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Blood Hunt",
+      "what": "El tiempo de viaje del salto",
+      "handling": "ignored",
+      "note": "Son 0,2 s por ciclo; no cambia la nota en ningún reto."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Cambiar el soporte de Rake por Brutality",
+      "source": "https://poe.ninja/poe2/builds/forbidden-rites/character/ejemplo/Lanzadora",
+      "promised": "+25% de daño físico",
+      "measured": "pob_measure {gem: Brutality} → +11% ciclo",
+      "kept": true
+    },
+    {
+      "idea": "Pasar a dos manos con una lanza grande",
+      "source": "Hilo del foro oficial \"Amazon spear guide\", respuesta 14",
+      "promised": "Doblar el daño de golpe",
+      "measured": "pob_measure {weapon: two-hand} → +6% ciclo, -38% EHP",
+      "kept": false
+    }
+  ],
+  "changes_since_previous": [
+    "Amuleto con crítico",
+    "Recuperado el nodo de daño",
+    "Tres nodos de crítico"
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Mi armadura es de papel mojado, maestro: un mal golpe de rayo y me recogen con cuchara.",
+      "plain": "El aguante es lo más flojo: el golpe máximo de rayo es bajo."
+    },
+    "next": {
+      "voice": "Buscaría un escudo con más bloqueo antes de ir a por la bestia siguiente.",
+      "plain": "Siguiente paso: subir bloqueo con el buckler."
+    }
+  }
+}

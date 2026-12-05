@@ -1,0 +1,257 @@
+{
+  "schema_version": 2,
+  "run_id": "todo-cambiado",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler, nivel 92",
+  "challenge": {
+    "number": 2,
+    "boss_life": 20000000
+  },
+  "round": 1,
+  "build": {
+    "name": "t10opus-amazon-rake-bloodhunt",
+    "file": "builds/t10opus-amazon-rake-bloodhunt.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Oria",
+    "gender": "f",
+    "epithet": "la Remendada",
+    "archetype": "matadragones aprendiza",
+    "origin": "Aprendió el oficio en la frontera de los Siete Vados.",
+    "personality": "Incapaz de admitir un error a la primera y curiosa como una urraca",
+    "virtue": "generosidad",
+    "flaw": "envidia",
+    "motto": "Lo que no se mide, se sueña.",
+    "speech": "exagera las cifras de su pasado, nunca las de hoy",
+    "portrait": {
+      "seed": 722708497,
+      "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+    },
+    "motivation": "Sube porque en su gremio la tienen por aprendiza eterna; quiere demostrar que aprende más rápido de lo que cae."
+  },
+  "herald": "Oria la Remendada, matadragones aprendiza, se presenta ante vos contra la bestia de 20 M. Mi ciclo da 373.463, mas el maná me dura 2,3 s y la cuenta sale a 610 s. Suspenso, sí, mas no por culpa de la lanza.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake"
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "consumes": "Bleed"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Un tajo de Rake para dejarla sangrando y al punto Blood Hunt [Explosion] que revienta y se come el Bleed; y vuelta a empezar, uno y uno, como quien reza.",
+      "plain": "Ciclo 1:1: un Rake para aplicar Bleed y un Blood Hunt [Explosion] que lo consume; se repite."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Rake",
+            "times": 2
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          }
+        ],
+        "dps": 247907,
+        "seconds_real": 852,
+        "why_not": "2:1 baja a 247,907 DPS y a 852 s con el maná: el segundo Rake gasta maná y añade menos daño del que cuesta."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          }
+        ],
+        "dps": 72077,
+        "seconds_real": 498,
+        "why_not": "Solo Rake da 72,077 DPS (498 s con el maná): sin Blood Hunt no hay explosión, que es el 90.7% del daño del ciclo."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Blood Hunt [Explosion]",
+        "assumes": "Cada Blood Hunt explota porque el Rake de justo antes deja Blood Loss en el enemigo: 1 Rake basta para 1 Blood Hunt.",
+        "source": "pob_read detail full, texto de Blood Hunt: \"Hitting an enemy that has suffered Blood Loss will cause a blood explosion and also Consume Bleeding\"; la config lo da por hecho con enemy Bleeding."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 373463,
+      "dps_sustained": 31494,
+      "seconds_pob": 53.6,
+      "grade_pob": "weak",
+      "seconds_real": 610,
+      "grade_real": "fail"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "part": null,
+        "hit_dps": 33951,
+        "dot_dps": 38127
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "hit_dps": 1178168,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spear Throw",
+        "part": "Explosion",
+        "hit_dps": 150605,
+        "dot_dps": 18989
+      },
+      {
+        "skill": "Spear Stab",
+        "part": null,
+        "hit_dps": 146399,
+        "dot_dps": 13427
+      }
+    ],
+    "defence": {
+      "ehp": 23353,
+      "life": 2542,
+      "lowest_max_hit": {
+        "value": 2542,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 0
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 2.3,
+      "spent_per_s": 205.1,
+      "back_per_s": 17.3
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 3,
+    "impossible_pieces": 1,
+    "unfilled": [
+      {
+        "line": "passive points: 129 used, 115 available at this level (over by 14)",
+        "reason": "Pendiente: no he decidido qué 14 puntos soltar; el número de daño y EHP los cuenta todos."
+      },
+      {
+        "line": "You are exceeding augment limit with: Soul Core of Vizoma",
+        "reason": "Pendiente: es la misma pieza de abajo; al quitar un Soul Core se arregla."
+      },
+      {
+        "line": "Weapon 1 Blood Fang, Spiked Spear cannot exist — fix: at most 1 Soul Core of Vizoma",
+        "reason": "Pendiente: no he medido con qué runa sustituir el segundo Soul Core."
+      },
+      {
+        "line": "4 empty slots: Charm 1, Charm 2",
+        "reason": "Los dejo vacíos: no cambian ni el ciclo ni el EHP de PoB."
+      },
+      {
+        "line": "4 filler pieces still on (plain life and resistances, no damage): Helmet, Body Armour, Boots, Belt",
+        "reason": "Relleno de vida y resistencias; no he buscado piezas reales todavía."
+      },
+      {
+        "line": "3 of 3 allocated jewel sockets empty (add_item slot_name \"Jewel 46882\", \"Jewel 54127\", \"Jewel 60735\"; which jewel: pob_slot slot \"Jewel\")",
+        "reason": "Pendiente: no he medido joyas (pob_slot Jewel)."
+      },
+      {
+        "line": "3 skills short of supports (of 5): damage Rake 3, Wind Dancer 0 · utility Attrition 0",
+        "reason": "Rake aporta el 9.4% del ciclo; no he priorizado sus soportes."
+      },
+      {
+        "line": "Spirit free: 80 of 140 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "reason": "Pendiente: no he medido qué poner con el espíritu libre."
+      },
+      {
+        "line": "4 active gems under level or quality (a level 92 character): Rake q0, Blood Hunt q0, Attrition q0, Wind Dancer q0",
+        "reason": "La calidad la dejo para el final."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Wind Dancer Stacks 3",
+      "comes_from": "skill Wind Dancer",
+      "impact": "without it EHP 18,730 (-20%)"
+    },
+    {
+      "option": "enemy Bleeding",
+      "comes_from": "passive Bleeding Chance on Critical; passive Bleeding Chance; skill Rake",
+      "impact": "without it 603,822 DPS (-49%)"
+    },
+    {
+      "option": "enemy has Open Weakness",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 784,605 DPS (-33%)"
+    },
+    {
+      "option": "Enemy Open Weakness Presence",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 984,496 DPS (-16%)"
+    },
+    {
+      "option": "conditionAtCloseRange",
+      "comes_from": "nothing: puesta a mano",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Rake",
+      "what": "\"Deals up to 100% more Damage, based on the distance travelled (shown, not calculated)\"",
+      "handling": "ignored",
+      "note": "Rake es el 9.3% del daño del ciclo: aunque doblara su golpe, el ciclo sube como mucho un 6.5% (21,342 de golpe por ciclo de 329,507). No cambia la nota."
+    },
+    {
+      "skill": "Blood Hunt",
+      "what": "\"Enemies lose Life equal to 25% of Consumed Blood Loss (not in PoB's calc)\"; \"10% more area of effect per 381 Blood Loss Consumed, up to 500% (not in PoB's calc)\"",
+      "handling": "test_in_game",
+      "note": "En el juego: contar los segundos contra el mismo jefe con y sin consumir el Bleed. El área no importa contra un jefe solo."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Concoct II en Rake",
+      "source": "personaje real milanochka (poe.ninja), importado como ref-rake-amazon-milanochka: lleva Concoct II en Rake",
+      "promised": "pob_compare dice que en su build Concoct II da x2.11 more Bleed magnitude",
+      "measured": "pob_measure {target: rotation 1:1, add_gem Rake Concoct II} → +0.0% al ciclo",
+      "kept": false,
+      "affects": [
+        "gem:Concoct II"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_measure",
+      "what_happened": "No da el maná de una variante: no se puede ver con él si una runa de leech arregla el maná del ciclo.",
+      "workaround": "Copia de la build con la runa puesta (otro nombre) y pob_rotation sobre la copia."
+    }
+  ],
+  "changes_since_previous": [
+    "Sin entrega del reto 1 en este ejemplo: es la build tal como la dio por terminada el constructor t10opus, sin cambios."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo más flaco, y bien que me pesa decirlo, es el maná: 433 que se me van en 2,3 s, y luego la lanza espera 9,6 s por ciclo. Antaño maté dragones sin una gota; hoy la cuenta es esa.",
+      "plain": "El maná: el ciclo gasta 205.1/s y vuelven 17.3/s; se acaba a los 2.3 s y después el ciclo solo sostiene 31,494 DPS. La pelea con el maná dura 610 s."
+    },
+    "next": {
+      "voice": "Quitaré el segundo Soul Core of Vizoma y soltaré los 14 puntos de más, y luego buscaré leech de maná para que la lanza no calle.",
+      "plain": "Hacer la build legal (arma y 14 puntos) y después resolver el maná."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+// Local static server for the escalera page.
+//   node serve.mjs [--port N] <runs-dir> [<runs-dir>...]
+// /                  -> this folder (the page)
+// /data/<i>/...      -> the i-th runs folder, read-only
+// /data/index.json   -> built on every request (contract checks cached per file mtime),
+//                       so new deliveries show up when the page reloads its data.
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { buildIndex } from './build-index.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const args = process.argv.slice(2);
+const pi = args.indexOf('--port');
+const port = pi >= 0 ? Number(args.splice(pi, 2)[1]) : 4747;
+// --lan: accept connections from the local network (read-only, only these folders). Default: this machine only.
+const li = args.indexOf('--lan');
+const lan = li >= 0;
+if (lan) args.splice(li, 1);
+const host = lan ? '0.0.0.0' : '127.0.0.1';
+const dirs = (args.length ? args : [path.join(HERE, 'demo')]).map((d) => path.resolve(d));
+
+for (const d of dirs) {
+  if (!fs.existsSync(d) || !fs.statSync(d).isDirectory()) {
+    console.error(`No existe la carpeta de pruebas: ${d}`);
+    process.exit(2);
+  }
+}
+
+const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
+
+function send(res, status, body, type = 'text/plain; charset=utf-8') {
+  res.writeHead(status, { 'content-type': type, 'cache-control': 'no-store' });
+  res.end(body);
+}
+
+function serveFile(res, base, rel) {
+  const abs = path.resolve(base, '.' + rel);
+  if (!abs.startsWith(base + path.sep)) return send(res, 403, 'Prohibido');
+  fs.stat(abs, (err, st) => {
+    if (err || !st.isFile()) return send(res, 404, 'No encontrado');
+    res.writeHead(200, { 'content-type': TYPES[path.extname(abs)] || 'application/octet-stream', 'cache-control': 'no-store' });
+    fs.createReadStream(abs).pipe(res);
+  });
+}
+
+const server = http.createServer(async (req, res) => {
+  if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Solo lectura');
+  const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  try {
+    if (p === '/data/index.json') return send(res, 200, JSON.stringify(await buildIndex(dirs)), TYPES['.json']);
+    const m = /^\/data\/(\d+)(\/.+)$/.exec(p);
+    if (m) return dirs[m[1]] ? serveFile(res, dirs[m[1]], m[2]) : send(res, 404, 'No encontrado');
+    if (/\.(xml|mjs|sh|md)$/.test(p)) return send(res, 404, 'No encontrado');
+    return serveFile(res, HERE, p === '/' ? '/index.html' : p);
+  } catch (err) {
+    send(res, 500, String(err?.message || err));
+  }
+});
+
+server.on('error', (err) => {
+  console.error(err.code === 'EADDRINUSE' ? `El puerto ${port} está ocupado. Prueba con otro: PORT=4750 ./serve.sh` : String(err));
+  process.exit(1);
+});
+server.listen(port, host, () => {
+  console.log(`La escalera: http://127.0.0.1:${port}/`);
+  if (lan) console.log(`  abierta a la red local, solo lectura: http://<ip-de-este-equipo>:${port}/ (ciérrala al acabar)`);
+  for (const d of dirs) console.log(`  pruebas de ${d}`);
+});

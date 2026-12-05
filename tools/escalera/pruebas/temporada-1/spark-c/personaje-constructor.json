@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Oveco",
+  "gender": "m",
+  "epithet": "el Sin Prisa",
+  "archetype": "desertor con buen oído",
+  "origin": "Pasó su infancia en el faro de Punta Mustia.",
+  "personality": "Fanfarrón, desconfiado y leal hasta lo absurdo",
+  "virtue": "memoria",
+  "flaw": "suspicacia",
+  "motto": "Quien corre sin maná, corre poco.",
+  "speech": "trata de \"vuesa merced\" hasta a las piedras",
+  "portrait": {
+    "seed": 365181451,
+    "palette": "cobre viejo: #6b3e26 #3f8f83 #e7d7c1"
+  }
+}

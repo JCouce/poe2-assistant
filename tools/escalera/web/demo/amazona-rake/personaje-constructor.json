@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Mencía",
+  "gender": "f",
+  "epithet": "la Requemada",
+  "archetype": "contrabandista de reliquias",
+  "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+  "personality": "Puntillosa con las cuentas, melancólica los martes y teatrera",
+  "virtue": "buen ojo",
+  "flaw": "avaricia",
+  "motto": "Hoy forja, mañana gesta.",
+  "speech": "cuenta todo en raciones de pan",
+  "portrait": {
+    "seed": 1300928471,
+    "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+  }
+}

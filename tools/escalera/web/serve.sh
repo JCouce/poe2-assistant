@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Opens the escalera page on a local server.
+#   ./serve.sh                     -> ../pruebas and ../ejemplo (the real runs)
+#   ./serve.sh demo                -> the demo data in ./demo
+#   ./serve.sh <dir> [<dir>...]    -> any folders of runs
+#   ./serve.sh --lan [...]        -> same, reachable from the local network (read-only)
+# Port: PORT=5000 ./serve.sh
+set -euo pipefail
+here="$(cd "$(dirname "$0")" && pwd)"
+lan=()
+if [ "${1:-}" = "--lan" ]; then lan=(--lan); shift; fi
+if [ "$#" -eq 0 ]; then
+  set -- "$here/../pruebas" "$here/../ejemplo"
+elif [ "$#" -eq 1 ] && [ "$1" = "demo" ]; then
+  set -- "$here/demo"
+fi
+exec node "$here/serve.mjs" --port "${PORT:-4747}" ${lan[@]+"${lan[@]}"} "$@"

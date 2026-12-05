@@ -1,0 +1,518 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "escalera/submission.schema.json",
+  "title": "La escalera: entrega de un reto",
+  "description": "Un archivo por reto y ronda: pruebas/temporada-<t>/<run>/reto-<n>-ronda-<k>.json. Dos versiones: schema_version 1 (temporada 1) y 2 (la actual; lo marcado 'v2' es obligatorio en ella). En la v2 el esqueleto lo escribe validate.mjs --skeleton; el constructor rellena los huecos de juicio. 'validated' lo escribe el validador y 'mago' el revisor. Sin pesos ni probabilidades de aparición de mods, ni popularidad; el mago, además, sin precios.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version"],
+  "properties": {
+    "schema_version": { "enum": [1, 2] },
+    "run_id": { "$ref": "#/definitions/text", "description": "Nombre de la carpeta de la prueba." },
+    "brief": { "$ref": "#/definitions/text", "description": "El encargo literal (v2: el de run.json)." },
+    "challenge": {
+      "type": "object",
+      "required": ["number", "boss_life"],
+      "additionalProperties": false,
+      "properties": {
+        "number": { "type": "integer", "enum": [1, 2, 3, 4] },
+        "boss_life": { "type": "integer", "enum": [5000000, 20000000, 40000000, 100000000], "description": "Reto 1: 5 M, 2: 20 M, 3: 40 M, 4: 100 M." }
+      }
+    },
+    "round": { "type": "integer", "minimum": 1, "maximum": 3, "description": "1 = entrega; 2 y 3 = rondas de revisión (como mucho 2)." },
+    "build": {
+      "type": "object",
+      "required": ["name", "file"],
+      "additionalProperties": false,
+      "properties": {
+        "name": { "type": "string", "pattern": "^[^/\\\\]+$", "description": "Nombre sin ruta ni .xml: el que se pasa a las tools." },
+        "file": { "$ref": "#/definitions/text", "description": "v2: relativo a la carpeta de la prueba, 'builds/<name>.xml'. v1: cualquier ruta." }
+      }
+    },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}" },
+    "character": { "$ref": "#/definitions/character", "description": "El personaje del constructor, copiado tal cual. Solo afecta a la voz." },
+    "herald": { "type": "string", "minLength": 1, "maxLength": 280, "pattern": "\\S", "description": "1-2 frases de aire medieval con las que el constructor se presenta ante el mago. Números y nombres del juego, limpios." },
+    "rotation": {
+      "type": "object",
+      "required": ["sequence", "how_to_play"],
+      "additionalProperties": false,
+      "properties": {
+        "sequence": { "$ref": "#/definitions/sequence", "description": "Tal cual se pasa a pob_rotation." },
+        "how_to_play": { "$ref": "#/definitions/voiced" },
+        "alternatives": {
+          "type": "array",
+          "description": "v2 (al menos una): otras rotaciones probadas, su DPS de ciclo (lo mide el esqueleto) y por qué se descartaron.",
+          "items": {
+            "type": "object",
+            "required": ["sequence", "dps", "why_not"],
+            "additionalProperties": false,
+            "properties": {
+              "sequence": { "$ref": "#/definitions/sequence" },
+              "dps": { "type": "number", "minimum": 0 },
+              "seconds_real": { "type": ["number", "null"] },
+              "why_not": { "$ref": "#/definitions/text" }
+            }
+          }
+        },
+        "assumptions": {
+          "type": "array",
+          "description": "v2 (puede ir vacío): supuestos del ciclo que no son config. 'Este paso consume un recurso que genera tal otro, en tal proporción, según tal fuente' (infusiones, cargas, Glory). Obligatorio uno por cada paso que pob_rotation marca en 'Consumes, not checked' (el esqueleto pone el step).",
+          "items": {
+            "type": "object",
+            "required": ["assumes", "source"],
+            "additionalProperties": false,
+            "properties": {
+              "step": { "type": "string", "description": "El paso de la secuencia al que toca, p. ej. 'Spark [Cold-Infused]'." },
+              "assumes": { "$ref": "#/definitions/text" },
+              "source": { "$ref": "#/definitions/text", "description": "De dónde sale: texto de pob_lookup, una medida, el juego." }
+            }
+          }
+        }
+      }
+    },
+    "numbers": {
+      "type": "object",
+      "required": ["cycle", "defence", "mana"],
+      "additionalProperties": false,
+      "description": "v2: lo escribe el esqueleto; el constructor no lo toca.",
+      "properties": {
+        "cycle": {
+          "type": "object",
+          "required": ["dps"],
+          "additionalProperties": false,
+          "properties": {
+            "dps": { "type": "number", "exclusiveMinimum": 0 },
+            "seconds": { "type": "number", "exclusiveMinimum": 0, "description": "v1." },
+            "grade": { "$ref": "#/definitions/grade", "description": "v1." },
+            "dps_sustained": { "type": "number", "minimum": 0, "description": "v2: DPS sostenido una vez acabado el maná (pob_rotation, 'then N sustained'); igual a dps si el maná aguanta." },
+            "seconds_pob": { "type": "number", "exclusiveMinimum": 0, "description": "v2: segundos con maná infinito (boss_life / dps). Solo de referencia." },
+            "grade_pob": { "$ref": "#/definitions/grade", "description": "v2: nota con maná infinito." },
+            "seconds_real": { "type": ["number", "null"], "description": "v2: segundos de la pelea con el maná, de la línea Challenge de pob_rotation. null: no lo mata nunca (el maná se acaba y no vuelve)." },
+            "grade_real": { "$ref": "#/definitions/grade", "description": "v2: LA NOTA OFICIAL del reto, la de la pelea con el maná." },
+            "source": { "$ref": "#/definitions/source" }
+          }
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["skill", "hit_dps", "dot_dps"],
+            "additionalProperties": false,
+            "properties": {
+              "skill": { "$ref": "#/definitions/text" },
+              "part": { "type": ["string", "null"] },
+              "hit_dps": { "type": "number", "minimum": 0 },
+              "dot_dps": { "type": "number", "minimum": 0 },
+              "source": { "$ref": "#/definitions/source" }
+            }
+          }
+        },
+        "defence": {
+          "type": "object",
+          "required": ["ehp"],
+          "additionalProperties": false,
+          "properties": {
+            "ehp": { "type": "number", "exclusiveMinimum": 0 },
+            "life": { "type": ["number", "null"], "minimum": 0 },
+            "lowest_max_hit": {
+              "type": ["object", "null"],
+              "required": ["value", "type"],
+              "additionalProperties": false,
+              "properties": { "value": { "type": "number", "minimum": 0 }, "type": { "enum": ["physical", "fire", "cold", "lightning", "chaos"] } }
+            },
+            "resistances": {
+              "type": ["object", "null"],
+              "required": ["fire", "cold", "lightning", "chaos"],
+              "additionalProperties": false,
+              "properties": { "fire": { "type": "number" }, "cold": { "type": "number" }, "lightning": { "type": "number" }, "chaos": { "type": "number" } }
+            },
+            "source": { "$ref": "#/definitions/source" }
+          }
+        },
+        "mana": {
+          "type": "object",
+          "required": ["sustainable"],
+          "additionalProperties": false,
+          "properties": {
+            "sustainable": { "type": "boolean" },
+            "lasts_seconds": { "type": ["number", "null"], "minimum": 0, "description": "Segundos que dura el maná sin reservar si no aguanta." },
+            "spent_per_s": { "type": ["number", "null"], "description": "v2: maná que gasta el ciclo por segundo." },
+            "back_per_s": { "type": ["number", "null"], "description": "v2: maná que vuelve por segundo (leech, on-hit y regeneración)." },
+            "source": { "$ref": "#/definitions/source" }
+          }
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "required": ["verdict", "engine_problems", "impossible_pieces", "unfilled"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "enum": ["finished", "not_finished"] },
+        "engine_problems": { "type": "integer", "minimum": 0 },
+        "impossible_pieces": { "type": "integer", "minimum": 0 },
+        "unfilled": {
+          "type": "array",
+          "description": "Una entrada por línea del 'To do' de pob_read. v2: 'line' es el texto exacto de la línea (lo pone el esqueleto) y 'reason' el motivo (constructor). v1: 'what' + 'reason'.",
+          "items": {
+            "type": "object",
+            "required": ["reason"],
+            "additionalProperties": false,
+            "properties": {
+              "line": { "$ref": "#/definitions/text" },
+              "what": { "$ref": "#/definitions/text" },
+              "reason": { "$ref": "#/definitions/text" }
+            }
+          }
+        }
+      }
+    },
+    "config_assumptions": {
+      "type": "array",
+      "description": "Cada opción de la config que mueve el número (bloque Config de pob_read, y las claves de 'Also set'). v2: 'option' e 'impact' los pone el esqueleto; 'comes_from' lo pone si la tool lo dice, si no el constructor.",
+      "items": {
+        "type": "object",
+        "required": ["option", "comes_from", "impact"],
+        "additionalProperties": false,
+        "properties": {
+          "option": { "$ref": "#/definitions/text" },
+          "comes_from": { "$ref": "#/definitions/text", "description": "Qué de la build la pone. 'nothing' si nada." },
+          "impact": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "not_calculated": {
+      "type": "array",
+      "description": "Lo que PoB no calcula de las skills del ciclo. v2: solo lo nuevo respecto a las entregas anteriores de la prueba (el validador acumula); 'skill' y 'what' los pone el esqueleto, 'handling' y 'note' el constructor.",
+      "items": {
+        "type": "object",
+        "required": ["skill", "what", "handling", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "skill": { "$ref": "#/definitions/text" },
+          "what": { "$ref": "#/definitions/text" },
+          "handling": { "enum": ["ignored", "estimated", "test_in_game"] },
+          "note": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
+    "ideas": {
+      "type": "array",
+      "description": "Cuaderno de ideas de fuera. v2: solo las nuevas o las que cambian de estado en esta entrega (la página y el mago acumulan; la última entrada de una misma 'idea' manda).",
+      "items": {
+        "type": "object",
+        "required": ["idea", "source", "promised", "measured", "kept"],
+        "additionalProperties": false,
+        "properties": {
+          "idea": { "$ref": "#/definitions/text" },
+          "source": { "$ref": "#/definitions/text" },
+          "promised": { "$ref": "#/definitions/text" },
+          "measured": { "$ref": "#/definitions/text" },
+          "kept": { "type": "boolean" },
+          "affects": {
+            "type": "array",
+            "minItems": 1,
+            "description": "v2: a qué toca. Hueco de PoB ('Weapon 1', 'Belt', 'Jewel 46882'…), 'gem:<nombre>', 'tree:<nodo>', 'spirit', 'config' o 'rotation'.",
+            "items": { "type": "string", "pattern": "^((gem|tree):.+|spirit|config|rotation|Weapon [12]( Swap)?|Helmet|Body Armour|Gloves|Boots|Amulet|Ring [1-3]|Belt|Flask [12]|Charm [1-3]|Jewel.*)$" }
+          }
+        }
+      }
+    },
+    "tool_issues": {
+      "type": "array",
+      "description": "v2 (puede ir vacío): problemas de la herramienta, distintos de lo que PoB no calcula: qué tool, qué pasó, cómo se esquivó.",
+      "items": { "$ref": "#/definitions/tool_issue" }
+    },
+    "changes_since_previous": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+    "self_assessment": {
+      "type": "object",
+      "required": ["weakest", "next"],
+      "additionalProperties": false,
+      "properties": { "weakest": { "$ref": "#/definitions/voiced" }, "next": { "$ref": "#/definitions/voiced" } }
+    },
+    "validated": { "$ref": "#/definitions/validated" },
+    "mago": { "$ref": "#/definitions/mago" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "schema_version": { "const": 1 } } },
+      "then": {
+        "required": ["run_id", "brief", "challenge", "round", "build", "date", "character", "herald", "rotation", "numbers", "validity", "config_assumptions", "not_calculated", "ideas", "changes_since_previous", "self_assessment"],
+        "properties": {
+          "numbers": { "properties": { "cycle": { "required": ["dps", "seconds", "grade"] } } },
+          "validity": { "properties": { "unfilled": { "items": { "required": ["what", "reason"] } } } }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "schema_version": { "const": 2 } } },
+      "then": {
+        "required": ["run_id", "brief", "challenge", "round", "build", "date", "character", "herald", "rotation", "numbers", "validity", "config_assumptions", "not_calculated", "ideas", "tool_issues", "changes_since_previous", "self_assessment"],
+        "properties": {
+          "build": { "properties": { "file": { "pattern": "^builds/[^/]+\\.xml$" } } },
+          "character": { "required": ["motivation"] },
+          "rotation": { "required": ["sequence", "how_to_play", "alternatives", "assumptions"], "properties": { "alternatives": { "minItems": 1 } } },
+          "numbers": { "properties": { "cycle": { "required": ["dps", "dps_sustained", "seconds_pob", "grade_pob", "seconds_real", "grade_real"] }, "mana": { "required": ["sustainable", "lasts_seconds", "spent_per_s", "back_per_s"] } } },
+          "validity": { "properties": { "unfilled": { "items": { "required": ["line", "reason"] } } } },
+          "ideas": { "items": { "required": ["affects"] } },
+          "mago": {
+            "required": ["tool_issues", "damage_basis", "uncounted"],
+            "properties": {
+              "character": { "required": ["motivation"] },
+              "decision": { "properties": { "reason": { "required": ["voice", "plain", "short"] } } }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "definitions": {
+    "text": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "source": { "type": "string", "pattern": "^[a-z][a-z0-9_]*( |$)", "description": "La llamada: nombre de la tool del MCP y sus argumentos ('pob_rotation {…}', 'find_path_to_node {…}')." },
+    "grade": { "enum": ["outstanding", "very_good", "good", "weak", "fail"], "description": "≤30 s outstanding, ≤40 very_good, ≤50 good, ≤90 weak, >90 fail." },
+    "voiced": {
+      "type": "object",
+      "required": ["voice", "plain"],
+      "additionalProperties": false,
+      "properties": {
+        "voice": { "$ref": "#/definitions/text", "description": "Con la voz del personaje. Números, llamadas y nombres del juego, limpios." },
+        "plain": { "$ref": "#/definitions/text", "description": "Lo mismo en llano." }
+      }
+    },
+    "step": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "skill": { "type": "string", "minLength": 1 },
+        "part": { "type": "string" },
+        "times": { "type": "integer", "minimum": 1 },
+        "add_parts": { "type": "array", "items": { "type": "string" } },
+        "consumes": { "type": "string" },
+        "wait": { "type": "number", "exclusiveMinimum": 0 }
+      },
+      "oneOf": [{ "required": ["skill"] }, { "required": ["wait"] }]
+    },
+    "sequence": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/step" } },
+    "character": {
+      "type": "object",
+      "description": "Personaje de rol de un agente (personaje.mjs). Solo cambia la voz; nunca las decisiones, las medidas ni las notas.",
+      "required": ["role", "name", "gender", "epithet", "archetype", "origin", "personality", "virtue", "flaw", "motto", "speech", "portrait"],
+      "additionalProperties": false,
+      "properties": {
+        "role": { "enum": ["constructor", "mago"] },
+        "name": { "$ref": "#/definitions/text" },
+        "gender": { "enum": ["f", "m"] },
+        "epithet": { "$ref": "#/definitions/text" },
+        "archetype": { "$ref": "#/definitions/text" },
+        "origin": { "$ref": "#/definitions/text" },
+        "personality": { "$ref": "#/definitions/text" },
+        "virtue": { "$ref": "#/definitions/text" },
+        "flaw": { "$ref": "#/definitions/text" },
+        "motto": { "$ref": "#/definitions/text" },
+        "speech": { "$ref": "#/definitions/text" },
+        "portrait": {
+          "type": "object",
+          "required": ["seed", "palette"],
+          "additionalProperties": false,
+          "properties": { "seed": { "type": "integer", "minimum": 0 }, "palette": { "$ref": "#/definitions/text" } }
+        },
+        "motivation": { "type": "string", "minLength": 1, "maxLength": 220, "pattern": "\\S", "description": "v2: por qué sube la escalera (o la vigila) y qué quiere demostrar; tercera persona, sin números ni nombres del juego." }
+      }
+    },
+    "tool_issue": {
+      "type": "object",
+      "required": ["tool", "what_happened", "workaround"],
+      "additionalProperties": false,
+      "properties": {
+        "tool": { "type": "string", "pattern": "^[a-z][a-z0-9_]*$" },
+        "what_happened": { "$ref": "#/definitions/text" },
+        "workaround": { "$ref": "#/definitions/text" },
+        "correction": {
+          "type": "object",
+          "description": "Si el fallo cambia un número: el de la tool, el corregido y con qué medida.",
+          "required": ["number", "tool_value", "corrected_value", "measured_with"],
+          "additionalProperties": false,
+          "properties": {
+            "number": { "$ref": "#/definitions/text", "description": "Qué número: 'cycle dps', 'ehp'…" },
+            "tool_value": { "type": "number" },
+            "corrected_value": { "type": "number" },
+            "measured_with": { "$ref": "#/definitions/source" }
+          }
+        }
+      }
+    },
+    "validated": {
+      "type": "object",
+      "description": "Lo escribe validate.mjs al dar OK.",
+      "required": ["at", "tolerance", "build_sha256", "calls", "measured"],
+      "properties": {
+        "at": { "type": "string" },
+        "tolerance": { "type": "object" },
+        "build_sha256": { "type": "string" },
+        "calls": { "type": "array", "items": { "type": "string" } },
+        "warnings": { "type": "array", "items": { "type": "string" } },
+        "measured": {
+          "type": "object",
+          "required": ["cycle", "defence", "mana", "verdict", "skills", "todo", "config", "not_calculated"],
+          "properties": {
+            "cycle": { "type": "object", "description": "dps, dps_sustained, seconds_pob, grade_pob, seconds_real (null: nunca), grade_real (nota oficial), limited_by, dps_nonstop_ailments, la línea Challenge; seconds/grade = los de maná infinito, por compatibilidad." },
+            "defence": { "type": "object" },
+            "mana": { "type": "object" },
+            "verdict": { "type": "object" },
+            "skills": { "type": "array" },
+            "alternatives": { "type": "array" },
+            "levers": { "type": "array", "items": { "type": "string" }, "description": "'What moves it (measured)' de pob_rotation." },
+            "consumes_unchecked": { "type": "array", "items": { "type": "string" }, "description": "'Consumes, not checked' de pob_rotation." },
+            "todo": { "type": "array", "items": { "type": "string" } },
+            "config": { "type": "array", "items": { "type": "string" } },
+            "not_calculated": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "area": {
+      "type": "object",
+      "required": ["grade", "data", "voice", "plain"],
+      "additionalProperties": false,
+      "properties": {
+        "grade": { "$ref": "#/definitions/grade" },
+        "data": { "$ref": "#/definitions/text" },
+        "voice": { "$ref": "#/definitions/text" },
+        "plain": { "$ref": "#/definitions/text" }
+      }
+    },
+    "mago": {
+      "type": "object",
+      "description": "Lo escribe el revisor (mago.md) tras el OK del validador. No toca la build.",
+      "required": ["at", "character", "reply_to_herald", "fight", "areas", "priorities", "do_not_touch", "missed", "checked", "decision"],
+      "additionalProperties": false,
+      "properties": {
+        "at": { "type": "string" },
+        "character": { "$ref": "#/definitions/character" },
+        "reply_to_herald": { "$ref": "#/definitions/voiced" },
+        "fight": { "$ref": "#/definitions/voiced" },
+        "damage_basis": {
+          "type": "object",
+          "description": "v2: el número con el que se pone la nota de daño y de dónde sale.",
+          "required": ["dps", "seconds", "grade", "basis", "how"],
+          "additionalProperties": false,
+          "properties": {
+            "dps": { "type": "number", "minimum": 0, "description": "DPS del ciclo usado (el de la tool o el corregido)." },
+            "seconds": { "type": "number", "exclusiveMinimum": 0, "description": "Segundos de la pelea con el maná (9999 si no lo mata nunca)." },
+            "grade": { "$ref": "#/definitions/grade" },
+            "basis": { "enum": ["tool_real", "corrected"], "description": "tool_real: la pelea con el maná que da pob_rotation (validated.measured.cycle.seconds_real). corrected: sobre un número corregido por un fallo de la tool o por algo que la tool no cuenta y cambia el veredicto (con su mago.tool_issues y su correction)." },
+            "how": { "$ref": "#/definitions/text" }
+          }
+        },
+        "areas": {
+          "type": "object",
+          "required": ["damage", "toughness", "sustain", "validity", "completeness"],
+          "additionalProperties": false,
+          "properties": {
+            "damage": { "$ref": "#/definitions/area" },
+            "toughness": { "$ref": "#/definitions/area" },
+            "sustain": { "$ref": "#/definitions/area" },
+            "validity": { "$ref": "#/definitions/area" },
+            "completeness": { "$ref": "#/definitions/area" }
+          }
+        },
+        "priorities": {
+          "type": "array",
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": ["rank", "problem", "why", "advice", "check"],
+            "additionalProperties": false,
+            "properties": {
+              "rank": { "type": "integer", "minimum": 1, "maximum": 3 },
+              "problem": { "$ref": "#/definitions/voiced" },
+              "why": { "$ref": "#/definitions/voiced" },
+              "advice": { "$ref": "#/definitions/voiced" },
+              "check": { "$ref": "#/definitions/source" }
+            }
+          }
+        },
+        "do_not_touch": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["what", "data", "voice", "plain"],
+            "additionalProperties": false,
+            "properties": {
+              "what": { "$ref": "#/definitions/text" },
+              "data": { "$ref": "#/definitions/text" },
+              "voice": { "$ref": "#/definitions/text" },
+              "plain": { "$ref": "#/definitions/text" }
+            }
+          }
+        },
+        "missed": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["kind", "data", "check", "voice", "plain"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["damage_path", "rotation", "empty_box", "zero_not_useless", "config_unsourced", "other"] },
+              "data": { "$ref": "#/definitions/text" },
+              "check": { "$ref": "#/definitions/source" },
+              "voice": { "$ref": "#/definitions/text" },
+              "plain": { "$ref": "#/definitions/text" }
+            }
+          }
+        },
+        "checked": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["call", "result", "matches_builder"],
+            "additionalProperties": false,
+            "properties": {
+              "call": { "$ref": "#/definitions/source" },
+              "result": { "$ref": "#/definitions/text" },
+              "matches_builder": { "type": ["boolean", "null"] },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "tool_issues": { "type": "array", "description": "v2 (puede ir vacío): fallos de la herramienta que ha visto el mago, con el número corregido si cambia alguno.", "items": { "$ref": "#/definitions/tool_issue" } },
+        "uncounted": {
+          "type": "array",
+          "description": "v2 (puede ir vacío): lo que pob_rotation dice que no cuenta (frascos de maná, recuperación al matar, Mana Remnants, leech tras el último golpe, lo que se consume sin comprobar) y si cambia el veredicto.",
+          "items": {
+            "type": "object",
+            "required": ["what", "changes_verdict", "why"],
+            "additionalProperties": false,
+            "properties": {
+              "what": { "$ref": "#/definitions/text" },
+              "changes_verdict": { "type": "boolean" },
+              "why": { "$ref": "#/definitions/text", "description": "El dato que lo decide, con su llamada." },
+              "check": { "$ref": "#/definitions/source" }
+            }
+          }
+        },
+        "decision": {
+          "type": "object",
+          "required": ["value", "reason", "forced"],
+          "additionalProperties": false,
+          "properties": {
+            "value": { "enum": ["advance", "revise"] },
+            "reason": {
+              "type": "object",
+              "required": ["voice", "plain"],
+              "additionalProperties": false,
+              "properties": {
+                "voice": { "$ref": "#/definitions/text" },
+                "plain": { "$ref": "#/definitions/text" },
+                "short": { "type": "string", "minLength": 1, "maxLength": 90, "pattern": "\\S", "description": "v2: el motivo en una línea de ≤90 caracteres, para el mapa." }
+              }
+            },
+            "forced": { "type": "boolean", "description": "true si avanza sin estar lista: ronda 3, o el constructor ya entregó el reto siguiente." }
+          }
+        }
+      }
+    }
+  }
+}

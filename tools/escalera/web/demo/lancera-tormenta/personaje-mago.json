@@ -1,0 +1,17 @@
+{
+  "role": "mago",
+  "name": "Ermengol",
+  "gender": "m",
+  "epithet": "el de la Lanza Prestada",
+  "archetype": "examinador de aprendices",
+  "origin": "Se crió entre los carros de una caravana de quesos.",
+  "personality": "Meticuloso y cariñoso a su manera",
+  "virtue": "valor",
+  "flaw": "despiste",
+  "motto": "Mil años de torre y aún me sorprende un escudero.",
+  "speech": "cuenta todo en raciones de pan",
+  "portrait": {
+    "seed": 749639974,
+    "palette": "púrpura de corte: #3d1f4f #b08ea2 #f1e4d8"
+  }
+}

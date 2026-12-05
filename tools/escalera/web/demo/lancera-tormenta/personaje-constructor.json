@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Ostrogia",
+  "gender": "f",
+  "epithet": "la del Puente Roto",
+  "archetype": "peregrina armada hasta los dientes",
+  "origin": "Nació en un asedio y dice que por eso no sabe estarse quieta la gente.",
+  "personality": "Optimista sin motivo y puntillosa con las cuentas",
+  "virtue": "humor",
+  "flaw": "terquedad",
+  "motto": "Quien corre sin maná, corre poco.",
+  "speech": "mete latinajos inventados",
+  "portrait": {
+    "seed": 738871784,
+    "palette": "escarcha: #2e4057 #8fb8de #f4f7fb"
+  }
+}

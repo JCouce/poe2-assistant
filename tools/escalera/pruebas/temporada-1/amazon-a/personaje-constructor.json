@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Brunilda",
+  "gender": "f",
+  "epithet": "la Que Cuenta Dos Veces",
+  "archetype": "intendenta de asedio",
+  "origin": "Nació en un asedio y dice que por eso no sabe estarse quieta la gente.",
+  "personality": "Puntillosa con las cuentas y desconfiada",
+  "virtue": "franqueza",
+  "flaw": "despiste",
+  "motto": "Ningún jefe es eterno si el acero es honrado.",
+  "speech": "cuenta todo en raciones de pan",
+  "portrait": {
+    "seed": 1459921860,
+    "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "role": "constructor",
+  "name": "Íñigo",
+  "gender": "m",
+  "epithet": "el de Cien Mapas",
+  "archetype": "capitán de una mesnada de cinco",
+  "origin": "Nació en una posada de Valdecuervos la noche que ardió el granero.",
+  "personality": "Generoso con lo ajeno y pomposo",
+  "virtue": "lealtad",
+  "flaw": "suspicacia",
+  "motto": "Tres veces mido, una vez pego.",
+  "speech": "se ríe solo de sus propias metáforas",
+  "portrait": {
+    "seed": 1881655214,
+    "palette": "lapislázuli: #1d3a6e #5c7fb8 #e6e1d3"
+  }
+}
