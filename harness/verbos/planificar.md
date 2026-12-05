@@ -30,44 +30,27 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
   - cuánto cuesta en el trade y qué ocupa;
   - su daño y su EHP en PoB con equipo mínimo (centro, sección 6).
 - Si la ficha solo trae una forma, se busca otra antes de responder, o se dice que no la hay.
-- **Mínimos antes de decidir de dónde sale el daño.** Una build puede tener varias fuentes (un golpe y el ailment que deja, dos skills, una skill y su explosión). Antes de quedarse con una o descartar otra:
-  - **Toda skill que haga daño se mide con sus cinco soportes puestos.** Los soportes de una gema no le quitan nada a otra.
-  - **Ninguna fuente se descarta medida pelada.** Primero se le ponen los cajones que son solo suyos (sus soportes, su keystone, las joyas y engarces que solo la alimentan a ella) y entonces se compara.
-  - **Antes de descartar se pregunta qué cuesta.** Si se llena con huecos que la fuente principal no usa, es casi gratis y se lleva además, no en lugar de. Solo compite lo que gasta lo mismo: puntos del árbol, mods de una misma pieza, el mismo hueco de soporte.
-  - Lo que comparten las fuentes (el arma, el daño plano, los niveles, el increased, el crítico) rinde dos veces: se dice cuáles son.
+- **De dónde sale el daño lo dice `pob_paths`, no una medida pelada.** Con más de una skill de daño o un ailment, se llama sobre la build mínima antes de elegir: monta cada camino con el mismo mínimo y dice cuáles compiten y cuáles se suman. Lo que se suma se lleva además, no en lugar de.
 
 **Al empezar cada capa**
-- **Se vuelve a medir la decisión de la capa anterior con lo que hay ahora.** Lo que se eligió con todo vacío puede no ser lo mejor con los cajones puestos. Si la medida nueva la contradice, se dice arriba y se reabre.
-- **Lo que PoB no calcula se cuenta a mano antes de seguir**, no al final: se lee qué hace (`pob_lookup`), se hace la cuenta con sus números y se dice qué da por supuesto. Si no se puede contar, se dice cómo se prueba en el juego y no se da por pequeño.
+- Se vuelve a llamar a `pob_paths` con lo que hay ahora. Si contradice lo elegido, se dice arriba y se reabre.
+- **Lo que las tools marcan como no calculado por PoB no se da por pequeño**: se cuenta a mano con los números de `pob_lookup` y se dice qué da por supuesto, o se dice cómo se prueba en el juego.
 
 **Capa 2, cajones**
-- Antes de nada, **de qué tipo es la build según cómo escala su daño** (`investigacion/herramientas/escalado.md`: ataque de golpe, hechizo de golpe, ailment que sale de un golpe, DoT propio, minions, lo que pega por ti). Su ficha dice de qué cajones vive, cuáles no le afectan, cuáles van juntos y su kit base por huecos. Es la lista de comprobación de esta capa: un ailment hereda todo lo que sube el golpe del que sale, y los nodos con el nombre del ailment son solo una parte.
-- Se parte del PoB de la forma elegida en la capa 1 (importado o creado).
-- `pob_breakdown` sobre la skill principal dice qué hay en cada cajón, quién lo llena y cuánto rinde añadirle. La tabla de cajones sale de ahí, no de memoria.
-- Defensa: `pob_sources probes` (el desglose aún no cubre el EHP).
-- **Repaso antes de dar los cajones por cerrados.** No es opcional; cada punto se contesta con una medida o con un motivo:
-  - **El espíritu se gasta entero.** Hay 100 de la campaña como mínimo. Qué skills reservadas dan daño o defensa a esta build (`pob_search`, y lo que lleva la gente); espíritu sin usar es un cajón vacío.
-  - **Una marca o una maldición sobre el jefe**: se evalúa al menos una, medida.
-  - **Más de un botón.** Pocas builds lo son de uno solo. Se evalúan las skills que preparan, rematan o dan un buff, y se dice el papel de cada una. El daño de usarlas juntas se mide con `pob_rotation`, probando varias proporciones; no se calcula a mano.
-  - **Cada parte de cada skill.** Las que tienen varias (una explosión, un tercer golpe, proyectiles) se leen y se miden por parte; la que PoB enseña por defecto no es necesariamente la que mata.
-  - **Lo que PoB no mide no se da por menor.** Se lee entero con `pob_lookup`, se mira si la gente lo lleva y se cuenta a mano si se puede. Si puede ser lo que hace el daño, se dice arriba.
-  - **Antes de descartar algo por su condición** ("pide matar"), se lee la gema entera: puede dar además un buff. Y si lo lleva la mayoría, no se descarta sin saber para qué lo llevan.
-  - **El crítico** no se deja fuera por defecto: un golpe mayor es un sangrado, un ignite o un veneno mayor.
-- Techo: cuartiles de EHP de quien juega esa forma de defenderse al nivel objetivo, frente a los mínimos del brain. Si el techo no llega, se dice aquí y no después de equiparlo.
+- **De qué tipo es la build según cómo escala** (`investigacion/herramientas/escalado.md`): de qué cajones vive y cuáles no le afectan. Un ailment hereda todo lo que sube el golpe del que sale.
+- La tabla de cajones sale de `pob_breakdown` sobre el PoB de la capa 1: daño por skill, y defensa con `what: "defence"` (de qué está hecho el EHP y su punto débil).
+- Lo que ninguna tool propone sola y hay que evaluar, medido: **una marca o maldición sobre el jefe**, **cada parte de cada skill** (la que PoB enseña por defecto no es necesariamente la que mata) y **el crítico entero** (un golpe mayor es un ailment mayor; un nodo suelto mide casi nada, se compara el paquete contra no llevarlo).
+- Antes de descartar algo por su condición ("pide matar") se lee la gema entera: puede dar además un buff.
+- Techo de aguante: la vara de `pob_read` (35.000 de EHP). Si la forma de defenderse no llega, se dice aquí.
 - Si es una versión de presupuesto: qué pieza se ha cambiado. Si es la que hace el daño o la que lo habilita, es otra build (brain).
 
 **Capa 3, escalar**
-- Verbo ESCALAR sobre el PoB del diseño, hasta el presupuesto.
-- **Apilar hasta agotar.** Para cada cajón que rinde se listan todas sus fuentes con `pob_search` (su bloque por hueco dice dónde sale y dónde no) y se llenan todas antes de pasar al siguiente cajón. "Seis mejoras" es lo que cabe arriba en la respuesta, no donde se para el trabajo.
-- **Antes de equipar un hueco se mide todo lo que puede dar** con `pob_slot` (mods normales, engarces, desecrated, esencias y las runas que abren otros mods), y la pieza se busca en el trade por lo que sale arriba. Parte del poder no existe como mod normal.
-- **Los únicos que cambian las reglas no salen midiendo mods.** Antes de dar un hueco por lleno se leen en `catalogo/objetos.md` los habilitadores de ese hueco y del tipo de build, y los que encajan se miden puestos. Los marcados "PoB: no" medirán 0: se cuentan a mano.
-- **Lo que se multiplica entre sí se mide junto.** El crítico es probabilidad por bonus: un nodo suelto mide casi nada y montado entero puede doblar el daño. Si se va a crítico, se va entero, y se compara el paquete contra no llevarlo.
-- **El árbol se justifica contra los cajones.** Por cada cajón que pesa se buscan y se leen los nodos que lo alimentan (`pob_search` con `kinds` de árbol, `search_tree_nodes`), no los que llevan el nombre de la skill o del ailment. Se mide con `pob_tree`: lo que gana cada nodo sin coger, lo que aporta cada uno de los cogidos, las permutas y los paquetes. Un árbol no se da por bueno sin esa pasada.
-- **No se termina con huecos a medias:** ninguna pieza de relleno, ninguna joya vacía, ningún hueco de soporte sin poner en las skills que hacen daño, todo el espíritu gastado, y las gemas a su nivel y a 20 de calidad. Lo que quede sin llenar se dice y por qué. Lo dice `pob_read`: mientras su estado no sea `complete`, cada línea de "Not filled yet" se llena o se justifica.
-- Al acabar, la build queda montada entera y guardada (`pob_create` o `add_item` + `lua_save_build`), y la respuesta da su `pob_read`: daño, EHP, golpe máximo, resistencias y problemas. Una lista de cambios medidos por separado no es una build.
+- **El bucle lo lleva `pob_next`**: se llama, se monta lo de arriba con la tool que nombra cada línea (`pob_supports`, `pob_tree`, `pob_slot`), y se vuelve a llamar, hasta que lo mayor que queda es pequeño o se acaba el presupuesto. El objetivo de las medidas es el ciclo o el camino elegido, no la skill que PoB enseña primero.
+- **Las piezas son las que se venden.** `pob_slot` dice qué mods pedir; se buscan en el trade (`search_trade_items`) y se monta lo encontrado. Una pieza escrita a mano solo vale como techo, dicho así.
+- **Se termina cuando `pob_read` dice `complete`**, con la build guardada. Cada línea de huecos, problemas o supuestos sin fuente que quede se llena o se justifica en la respuesta. El número final es el de esa lectura (y el del ciclo, `pob_rotation`).
 
 **Contraste, con la build ya montada**
-- Solo ahora se mira lo que lleva la gente: `ninja_builds` (o la skill `poe-ninja` con navegador) y, si hay un personaje real importado, `pob_compare` contra él sobre la misma skill.
+- Solo ahora se mira lo que lleva la gente: `ninja_builds` (o la skill `poe-ninja` con navegador) y, si hay un personaje real importado, `pob_compare` contra él.
 - Lo que sale se trata como preguntas, no como respuestas: cada cajón donde la referencia va muy por delante se revisa con su propia medida. Si la referencia saca el daño de otra skill o de otro tipo de daño, se dice arriba y se reabre el planteamiento.
 
 **Capa 4, adaptar**
