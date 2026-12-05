@@ -94,15 +94,15 @@ Precios: poe.ninja, liga Forbidden Rites, ~404 exalts por divine (2026-12-03). "
 
 # Únicos habilitadores (2026-12-05)
 
-Únicos que **cambian una regla**: no salen nunca comparando piezas por números en PoB. Cada entrada: hueco · tipos de build que lo aprovechan (A ataque de golpe, B hechizo de golpe, C ailment de golpe, D DoT propio, E minions, F lo que pega por ti; ver [`../investigacion/herramientas/escalado.md`](../investigacion/herramientas/escalado.md)) · si PoB calcula la línea que habilita. **"PoB: no" significa que al medirlo saldrá 0 sin ser inútil.** Prueba: la línea de `pob_lookup` (variante actual). Al final, uso en poe.ninja del 2026-12-05. Sin precios: el precio es el del trade con enlace; **caro** marca los que suelen costar decenas de divines o más.
+Únicos que **cambian una regla**: no salen nunca comparando piezas por números en PoB. Cada entrada: hueco · tipos de build que lo aprovechan (A ataque de golpe, B hechizo de golpe, C ailment de golpe, D DoT propio, E minions, F lo que pega por ti; ver [`../investigacion/herramientas/escalado.md`](../investigacion/herramientas/escalado.md)) · si PoB calcula la línea que habilita. **"PoB: no" significa que al medirlo saldrá 0 sin ser inútil.** Estas marcas son de cuando se escribió la lista: la que vale es la que da en vivo `pob_slot` o `pob_lookup {kind: "enablers"}`. Prueba: la línea de `pob_lookup` (variante actual). Al final, uso en poe.ninja del 2026-12-05. Sin precios: el precio es el del trade con enlace; **caro** marca los que suelen costar decenas de divines o más.
 
 ## Huecos y engarces que cuentan como otro
 
-- **Darkness Enthroned** (cinturón) · A, B, C · PoB: no para el "como si", sí para el +efecto
+- **Darkness Enthroned** (cinturón) · A, B, C · PoB: sí
   - Sus 2 engarces dan lo que darían en casco, pechera, guantes, botas o escudo (una variante por hueco), con 50-100% más de efecto. Saca del cinturón, que no da daño, lo que dan los engarces de otro hueco. Prueba: `This item gains bonuses from Socketed Items as though it was Gloves`, `(50-100)% increased effect of Socketed Augment Items`. Uso 4,68% · 2026-12-05.
-- **Atziri's Splendour** (pechera) · cualquiera · PoB: no para el "como si"
+- **Atziri's Splendour** (pechera) · cualquiera · PoB: sí
   - 6 engarces solo de Soul Cores, que además dan lo que darían en botas, guantes, casco o escudo; +1 a las gemas corruptas y sin requisitos de atributos. Prueba: `This item gains bonuses from Socketed Soul Cores as though it was also Gloves`. Uso 1,02% · 2026-12-05.
-- **The Bringer of Rain** (casco) · A · PoB: sí (armas) / no (engarces)
+- **The Bringer of Rain** (casco) · A · PoB: sí
   - Armas de dos manos (hacha, maza, espada) en una mano, a cambio de no llevar pechera; el casco tiene 4 engarces que cuentan como de pechera. Prueba: `You can wield Two-Handed Axes, Maces and Swords in one hand`, `Has 4 Augment Sockets`. Uso 0,09% · 2026-12-05.
 - **Greymake** (casco) · cualquiera · PoB: no
   - 4 engarces en un casco (lo normal son 3), a cambio de −1 a todos los atributos por nivel. Prueba: `Has 4 Augment Sockets`. Uso <0,07% · 2026-12-05.
