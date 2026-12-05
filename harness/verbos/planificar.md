@@ -22,7 +22,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 
 **Capa 1, planteamiento**
 - poe.ninja: con navegador, la skill `poe-ninja`, y lo leído se guarda en `state/ninja/` con su fecha. Sin navegador, se lee lo que haya en `state/ninja/` y se dice de cuándo es; si no hay nada, se dice.
-- Si el encargo impone algo que va contra lo que hace casi todo el mundo ("sin crítico"), se cumple, y se dice arriba lo que cuesta esa imposición.
+- **Lo que Javier impone se cumple, pero el objetivo sigue siendo la mejor build.** Si una imposición va contra lo que las medidas dicen que es mejor, se hace como pide y se enseña al lado la alternativa sin ella, con los dos números. Lo que se hereda de una ficha anterior no es una imposición: se comprueba antes de darlo por bueno.
 - Qué builds se miran en poe.ninja: las que llevan la skill como la que más pega, agrupadas por cómo resuelven el problema (un keystone, un único, una ascendencia). Tres grupos como mucho. De cada uno, cuánta gente es y una ficha leída entera: la de la mediana de EHP, no la mejor.
 - Para cada forma de resolverlo (las de la ficha de la skill y las de esos grupos):
   - cuánta gente la juega así, y si es la misma build o es otra;
@@ -35,6 +35,10 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
   - **Ninguna fuente se descarta medida pelada.** Primero se le ponen los cajones que son solo suyos (sus soportes, su keystone, las joyas y engarces que solo la alimentan a ella) y entonces se compara.
   - **Antes de descartar se pregunta qué cuesta.** Si se llena con huecos que la fuente principal no usa, es casi gratis y se lleva además, no en lugar de. Solo compite lo que gasta lo mismo: puntos del árbol, mods de una misma pieza, el mismo hueco de soporte.
   - Lo que comparten las fuentes (el arma, el daño plano, los niveles, el increased, el crítico) rinde dos veces: se dice cuáles son.
+
+**Al empezar cada capa**
+- **Se vuelve a medir la decisión de la capa anterior con lo que hay ahora.** Lo que se eligió con todo vacío puede no ser lo mejor con los cajones puestos. Si la medida nueva la contradice, se dice arriba y se reabre.
+- **Lo que PoB no calcula se cuenta a mano antes de seguir**, no al final: se lee qué hace (`pob_lookup`), se hace la cuenta con sus números y se dice qué da por supuesto. Si no se puede contar, se dice cómo se prueba en el juego y no se da por pequeño.
 
 **Capa 2, cajones**
 - Antes de nada, **de qué tipo es la build según cómo escala su daño** (`investigacion/herramientas/escalado.md`: ataque de golpe, hechizo de golpe, ailment que sale de un golpe, DoT propio, minions, lo que pega por ti). Su ficha dice de qué cajones vive, cuáles no le afectan, cuáles van juntos y su kit base por huecos. Es la lista de comprobación de esta capa: un ailment hereda todo lo que sube el golpe del que sale, y los nodos con el nombre del ailment son solo una parte.
