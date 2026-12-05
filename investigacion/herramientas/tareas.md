@@ -1,0 +1,51 @@
+# Tareas tras contrastar la Amazon de Rake con una build real
+
+Fecha: 2026-12-05. Origen: un Amazon de Rake real (nivel 91, 26.700 de EHP) hace 533.050 de sangrado; la del agente, con el mismo keystone, 7.036. Las 75 veces se reparten en seis cajones a medio llenar: magnitud del sangrado ×5,0; increased físico del árbol ×2,4; crítico ×2,0; nivel de gema ×2,0; físico plano ×1,4; soportes ×1,2.
+
+Objetivo: que el agente llegue lo más cerca posible de una build real **sin mirar poe.ninja**, y use poe.ninja solo al final para ver qué se dejó.
+
+Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la frecuencia con que sale un mod).
+
+## Tanda 1. Saber qué existe
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 18 | Completar las fuentes de mods que no conocemos: alloys, bonded de las runas, orbe de sacrificio, lo que liste poe2db y PoB no traiga | Si no se sabe que existe, no se puede aplicar | En marcha |
+| 2, 21 | Mods posibles de una base, en local desde PoB, con todas sus fuentes (normales, desecrated, esencias, corruptos, engarces). Lo que haya que traer de poe2db se guarda bajo demanda | Sin la lista de lo que puede salir no se puede contestar "de cuántos sitios lo saco" | En marcha |
+| 1, 4 | Tabla inversa: para cada tipo de poder, de qué huecos sale y cuánto como máximo. En el brain y devuelta por la búsqueda por efecto | Sabía que un nivel de gema daba +6,6% y cogió 3 de los 11 que llevaba el real | En marcha |
+| 5 | Elegir la parte de una skill al crear, medir y desglosar | La explosión de Blood Hunt (487%) no se veía y dio la skill por menor | En marcha |
+
+## Tanda 2. Saber cómo escala
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 6, 19 | Investigar los tipos de build (ataque de golpe, hechizo de golpe, daño en el tiempo, minions, lo que pega por ti) y el kit base de cada uno: de qué cajones vive y dónde se llenan | El árbol lo hizo a ojo: fue a nodos con "sangrado" en el nombre e ignoró físico y crítico, que suben el golpe del que sale el sangrado | Pendiente |
+
+## Tanda 3. Decidir bien
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 14 | Que la máquina mida todos los mods posibles de un hueco, rápido y con todas las fuentes, y diga "medidos N de N" | No nos fiamos de que el agente lea 50 mods por pieza; que lea un ranking ya medido | Pendiente |
+| 7 | Apilar hasta agotar: para cada cajón que rinde, todas sus fuentes antes de pasar al siguiente | Se paró en seis mejoras | Pendiente |
+| 8, 17 | Ningún hueco con relleno, joya vacía ni soporte sin poner al terminar | Acabó con cero joyas, medio equipo de relleno y Blood Hunt con 2 soportes de 5 | Pendiente |
+| 20 | Gemas a su nivel y a 20 de calidad | Las del real van a 20 de calidad; las nuestras, a 0 | Pendiente |
+| 9 | Lo que se multiplica entre sí se mide junto. Si vas a crítico, vas a muerte | Un nodo de crítico suelto daba +4% y lo descartó | Pendiente |
+| 10, 16 | Árbol contra los cajones: por cada cajón que pesa, buscar y leer los nodos que lo alimentan; y una tool con lo que vale cada nodo según PoB | Eligió por el nombre del racimo | Pendiente |
+
+## Tanda 4. Únicos y contraste
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 11 | Lista de únicos habilitadores, generada desde lo que lleva la gente y lo que cuesta, con una línea por objeto diciendo qué regla cambia. Vive en `catalogo/objetos.md` | El cinturón que cuenta como guantes no sale mejorando hueco a hueco | Pendiente |
+| 12 | Contraste con poe.ninja como último paso: importar una build real y comparar cajón a cajón | Llegar sin mirar, y mirar después | Pendiente |
+| 13 | Leer poe.ninja sin navegador | Para que el contraste lo haga el agente solo | Pendiente |
+
+## Sin decidir
+
+| # | Tarea | Duda |
+|---|---|---|
+| 15 | Medidor de llenado por cajón ("llevas +3 niveles de +17 posibles") | Javier lo quitó pensando que el máximo salía de poe.ninja. Sale de los datos del juego. Pendiente de que confirme si se queda fuera |
+
+## Hecho antes de esta lista
+
+Repaso obligatorio de cajones en PLANIFICAR (espíritu, marca, más de un botón, partes, lo que PoB no mide, crítico), la capa 3 acaba con la build montada, referencia de daño frente a un jefe de 5 millones, caché de poe.ninja en `state/ninja/`, y el documento `huecos.md` con lo que da cada hueco.
