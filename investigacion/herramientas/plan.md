@@ -224,3 +224,21 @@ Entre tanda y tanda: juntar, pasar tests, commit y relanzar los cuatro encargos 
 - **Los jefes de PoE2.** No están en PoB.
 - **Probabilidades de crafteo.** No están en PoB.
 - **poe.ninja en tiempo real sin navegador**, salvo que el experimento D2 salga.
+
+## 8. Lo que salió al contrastar la Amazon con poe.ninja (2026-12-05, de madrugada)
+
+La Amazon de Rake que hizo el agente en tres capas dio 20.550 de sangrado y 27.659 de EHP: más de cuatro minutos por jefe de 5 millones de vida. Los 65 Amazon de Rake de poe.ninja llevan otra cosa. Qué falló y cómo se arregla:
+
+| Qué falló | Por qué | Arreglo | Estado |
+|---|---|---|---|
+| Ni una skill de espíritu | Nada le obligaba a gastar el espíritu | Repaso obligatorio en PLANIFICAR: el espíritu se gasta entero | **Hecho** |
+| Build de un solo botón, sin marca | Solo montó las dos skills del encargo | Repaso: evaluar marca o maldición y skills de apoyo, con el papel de cada una | **Hecho** |
+| Trató Rake como la skill de daño y Blood Hunt como remate | PoB enseña por defecto el golpe de Blood Hunt (243%) y no su explosión (487%), que es otra parte de la skill | **Las tools no dejan elegir la parte de una skill.** Hay que añadirlo a `pob_create`, `pob_measure`, `pob_breakdown` y `lua_get_skill_dps`, y que `pob_read` liste el daño de cada parte | Pendiente, tamaño pequeño-medio |
+| Descartó Herald of Blood "porque pide matar" | Leyó la descripción y no los parámetros: además da un buff de daño físico que PoB sí calcula | Repaso: leer la gema entera antes de descartar, y no descartar lo que lleva la mayoría sin saber para qué | **Hecho** (depende de tener poe.ninja) |
+| No pudo contrastar con la gente | Sin navegador | Caché en `state/ninja/`, que rellena una sesión con navegador. La de Amazon con Rake ya está | **Hecho** a mano; falta automatizarlo (D1) o leer poe.ninja desde el MCP (D2) |
+| "Nada de crítico" en el encargo | Lo puse yo en el prompt de prueba; saca de lo que hace el 100% | Regla: lo impuesto se cumple y se dice arriba lo que cuesta | **Hecho** |
+| No montó la build final | Midió cambios sueltos y sumó | Regla en el centro y en PLANIFICAR: la capa 3 acaba con la build entera en PoB | **Hecho** |
+| El daño no se sitúa | No había referencia | En el centro: DPS y segundos por jefe de 5 millones; por debajo de 100.000 no llega | **Hecho**, provisional |
+| Parte de la explosión de Blood Hunt y la de Herald of Blood dependen de la "pérdida de sangre" acumulada | PoB no lo modela | No tiene arreglo en la tool. Se razona a mano y se prueba en el juego; el repaso obliga a decirlo arriba | Sin arreglo |
+
+**Lo siguiente por orden:** elegir la parte de una skill en las tools (es lo que hizo ver a Blood Hunt como menor), y poe.ninja para sesiones sin navegador.
