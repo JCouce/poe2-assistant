@@ -30,6 +30,11 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
   - cuánto cuesta en el trade y qué ocupa;
   - su daño y su EHP en PoB con equipo mínimo (centro, sección 6).
 - Si la ficha solo trae una forma, se busca otra antes de responder, o se dice que no la hay.
+- **Mínimos antes de decidir de dónde sale el daño.** Una build puede tener varias fuentes (un golpe y el ailment que deja, dos skills, una skill y su explosión). Antes de quedarse con una o descartar otra:
+  - **Toda skill que haga daño se mide con sus cinco soportes puestos.** Los soportes de una gema no le quitan nada a otra.
+  - **Ninguna fuente se descarta medida pelada.** Primero se le ponen los cajones que son solo suyos (sus soportes, su keystone, las joyas y engarces que solo la alimentan a ella) y entonces se compara.
+  - **Antes de descartar se pregunta qué cuesta.** Si se llena con huecos que la fuente principal no usa, es casi gratis y se lleva además, no en lugar de. Solo compite lo que gasta lo mismo: puntos del árbol, mods de una misma pieza, el mismo hueco de soporte.
+  - Lo que comparten las fuentes (el arma, el daño plano, los niveles, el increased, el crítico) rinde dos veces: se dice cuáles son.
 
 **Capa 2, cajones**
 - Antes de nada, **de qué tipo es la build según cómo escala su daño** (`investigacion/herramientas/escalado.md`: ataque de golpe, hechizo de golpe, ailment que sale de un golpe, DoT propio, minions, lo que pega por ti). Su ficha dice de qué cajones vive, cuáles no le afectan, cuáles van juntos y su kit base por huecos. Es la lista de comprobación de esta capa: un ailment hereda todo lo que sube el golpe del que sale, y los nodos con el nombre del ailment son solo una parte.
