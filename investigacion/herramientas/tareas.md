@@ -19,7 +19,7 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 
 | # | Tarea | Por qué | Estado |
 |---|---|---|---|
-| 6, 19 | Investigar los tipos de build (ataque de golpe, hechizo de golpe, daño en el tiempo, minions, lo que pega por ti) y el kit base de cada uno: de qué cajones vive y dónde se llenan | El árbol lo hizo a ojo: fue a nodos con "sangrado" en el nombre e ignoró físico y crítico, que suben el golpe del que sale el sangrado | En marcha |
+| 6, 19 | Investigar los tipos de build (ataque de golpe, hechizo de golpe, daño en el tiempo, minions, lo que pega por ti) y el kit base de cada uno: de qué cajones vive y dónde se llenan | El árbol lo hizo a ojo: fue a nodos con "sangrado" en el nombre e ignoró físico y crítico, que suben el golpe del que sale el sangrado | **Hecho**: `escalado.md` |
 
 ## Tanda 3. Decidir bien
 
