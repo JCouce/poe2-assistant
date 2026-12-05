@@ -37,8 +37,8 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 | # | Tarea | Por qué | Estado |
 |---|---|---|---|
 | 11 | Lista de únicos habilitadores, generada desde lo que lleva la gente y lo que cuesta, con una línea por objeto diciendo qué regla cambia. Vive en `catalogo/objetos.md` | El cinturón que cuenta como guantes no sale mejorando hueco a hueco | Pendiente |
-| 12 | Contraste con poe.ninja como último paso: importar una build real y comparar cajón a cajón | Llegar sin mirar, y mirar después | Pendiente |
-| 13 | Leer poe.ninja sin navegador | Para que el contraste lo haga el agente solo | Pendiente |
+| 12 | Contraste con poe.ninja como último paso: importar una build real y comparar cajón a cajón | Llegar sin mirar, y mirar después | **Hecho**: `pob_compare` y paso de contraste en PLANIFICAR |
+| 13 | Leer poe.ninja sin navegador | Para que el contraste lo haga el agente solo | **No se puede**: poe.ninja pide un desafío antibot. Hecho el respaldo por archivo (`ninja_builds`) y los precios (`ninja_uniques`) |
 
 ## Sin decidir
 

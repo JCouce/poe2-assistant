@@ -56,6 +56,10 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - **No se termina con huecos a medias:** ninguna pieza de relleno, ninguna joya vacía, ningún hueco de soporte sin poner en las skills que hacen daño, todo el espíritu gastado, y las gemas a su nivel y a 20 de calidad. Lo que quede sin llenar se dice y por qué.
 - Al acabar, la build queda montada entera y guardada (`pob_create` o `add_item` + `lua_save_build`), y la respuesta da su `pob_read`: daño, EHP, golpe máximo, resistencias y problemas. Una lista de cambios medidos por separado no es una build.
 
+**Contraste, con la build ya montada**
+- Solo ahora se mira lo que lleva la gente: `ninja_builds` (o la skill `poe-ninja` con navegador) y, si hay un personaje real importado, `pob_compare` contra él sobre la misma skill.
+- Lo que sale se trata como preguntas, no como respuestas: cada cajón donde la referencia va muy por delante se revisa con su propia medida. Si la referencia saca el daño de otra skill o de otro tipo de daño, se dice arriba y se reabre el planteamiento.
+
 **Capa 4, adaptar**
 - Cada pieza que Javier ya tiene se mide puesta y sin poner en el PoB del diseño. Se dice cuánto se ahorra y cuánto se pierde.
 
