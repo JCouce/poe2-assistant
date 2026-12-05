@@ -36,6 +36,7 @@ Para todas:
 - **Sin recortar lo que cambia la compra.** Si una pieza solo sirve con un mod concreto, o corrupta, va arriba.
 - **Arriba no hay tablas de medidas.** Solo el número que contesta. El resto, debajo o a la ficha.
 - **Si no se puede resolver, se dice arriba**: "No puedo resolverlo porque falta <dato>", y qué haría falta. No se rellena con lo que sí se tiene.
+- **Si se resuelve a medias, se da lo resuelto y se marca lo que falta**, arriba. Una forma que no se ha podido comprobar se enseña como forma, con "sin comprobar" y cómo comprobarla; ni se esconde ni se da por buena.
 - **La investigación se hace entera** aunque arriba queden cinco líneas. Debajo de la raya puede ser largo.
 
 ## 3. Cómo se razona una build
@@ -62,11 +63,12 @@ Una build se piensa por capas y en este orden. Vale igual para diseñar una nuev
 - Prueba: ¿sin esto se puede usar sin parar? Si sí, no es planteamiento. **Todo lo que mejora ese mínimo es escalar**, aunque sea el mismo recurso o la misma pieza.
 - Sale de "Qué hay que resolver" de la ficha de la skill. Sin ficha, ESTUDIAR hace antes esa parte.
 - Si la skill ya se usa sin parar, el planteamiento es **por dónde escala** (qué tipo de daño hace y cuál es su multiplicador grande) y **qué fallos de diseño trae**, medido con equipo mínimo y comparado con una skill popular con ese mismo equipo.
-- Se buscan todas las formas de conseguirlo. **Las que funcionan se enseñan todas, con su coste, y elige Javier.** Solo se descartan las que no funcionan, y el motivo es un hecho (una cuenta, una medida), no una opinión. Lo que se pasa del presupuesto no se descarta: se enseña con "se pasa de tu tope". Se recomienda una si Javier lo pide.
+- Se buscan todas las formas de conseguirlo (`pob_search`: qué da o hace eso en gemas, únicos, runas, mods y árbol). **Las que funcionan se enseñan todas, con su coste, y elige Javier.** Solo se descartan las que no funcionan, y el motivo es un hecho (una cuenta, una medida), no una opinión. Lo que se pasa del presupuesto no se descarta: se enseña con "se pasa de tu tope". Se recomienda una si Javier lo pide.
+- **La ascendencia es una decisión del planteamiento, como un único.** Si el encargo no la fija, se leen los nodos de las candidatas (`search_tree_nodes` con la ascendencia) y se proponen las que encajan con de qué va la build, diciendo qué nodo lo justifica. Entre las que encajan, la misma build medida con cada una.
 
-**2. Cajones.** Qué cajones de daño y de defensa cuentan en esta build (los define el brain; cuáles pesan lo dicen las etiquetas de la skill) y con qué tipo de cosa se llena cada uno: el arma, un amuleto, la ascendencia, el árbol. Antes de seguir se mira el techo: qué EHP tiene la gente que juega esa misma forma de defenderse (cuartiles, no el mejor). Si hay más de una forma de defenderse que funciona, elige Javier, como en la capa 1.
+**2. Cajones.** Qué cajones de daño y de defensa cuentan en esta build (los define el brain; cuáles pesan lo dicen las etiquetas de la skill) y con qué tipo de cosa se llena cada uno: el arma, un amuleto, la ascendencia, el árbol. Antes de seguir se mira el techo: qué EHP tiene la gente que juega esa misma forma de defenderse (cuartiles, no el mejor). Si hay más de una forma de defenderse que funciona, elige Javier, como en la capa 1. **El aguante se da en EHP**, el mismo número que enseña poe.ninja, junto al golpe máximo. Referencia de Javier: con 35.000 de EHP su Legionario hace el contenido más duro; por debajo, se dice cuánto falta.
 
-**3. Escalar.** Exprimir cada cajón, el más vacío primero, ordenado por lo que rinde frente a lo que cuesta, hasta el presupuesto o el objetivo. Aquí, y solo aquí, entran los +1, las runas y los nodos sueltos. Aquí ordena y recomienda el agente.
+**3. Escalar.** Exprimir cada cajón, el más vacío primero, ordenado por lo que rinde frente a lo que cuesta (lo que gana en PoB por cada divine), hasta el presupuesto o el objetivo. Aquí, y solo aquí, entran los +1, las runas y los nodos sueltos. Aquí ordena y recomienda el agente.
 
 **4. Adaptar.** Qué de lo que Javier ya tiene sirve y qué se pierde por usarlo.
 
@@ -89,7 +91,7 @@ Reglas del orden:
 
 - **Un precio que llega a Javier se ha visto hoy en el trade oficial** y va con el enlace a la búsqueda. Se busca con las tools de trade del MCP `pob2` (`search_trade_items`), sin navegador. Solo buscar y leer: nunca comprar, ofertar ni escribir a vendedores. La búsqueda lleva puestos los mods obligatorios, para que lo que salga sirva tal cual.
 - Se da el anuncio más barato de compra directa que cumple y cuántos anuncios hay. Si el primero está muy lejos de los siguientes, se dan los dos.
-- **Sin trade no hay cifra.** Se dice "no lo he mirado" y se le da qué buscar. poe.ninja sirve para ordenar por dentro qué merece mirarse; sus cifras no se le dan a Javier.
+- **Sin trade no hay cifra.** Se dice "no lo he mirado" y se le da qué buscar. poe.ninja sirve para ordenar por dentro qué merece mirarse; sus cifras no se le dan a Javier, salvo el tipo de cambio entre divisas, que sí sale de ahí.
 - **El coste no es solo divisas.** También lo que ocupa: un hueco de equipo, un soporte, puntos, espíritu. Se dice qué sale para que eso entre.
 - **Frente a su presupuesto, si lo ha dicho**, sin juzgar si es viable: "65 div; tu tope eran 60". Sin presupuesto dicho es ilimitado y el coste se da igual.
 - Lo que vale menos de un exalt no se cuenta, salvo en cantidad. Gemas y engarces sí se cuentan.

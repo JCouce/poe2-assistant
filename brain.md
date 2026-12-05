@@ -22,14 +22,14 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - **Mitigación**: lo que encoge cada golpe que entra. Armadura, resistencias y sus máximas, "armour applies to elemental", daño recibido reducido.
   - **Evitar**: los golpes que no entran. Bloqueo, evasión, deflexión, "chance to avoid". Es suerte: baja el daño medio pero no el golpe que sí entra.
   - **Recuperar**: lo que rellena el colchón. Regeneración, leech, recoup, frascos, vida al bloquear.
-- **Dos números, no uno**: el **EHP** de PoB junta colchón, mitigación y evitar; el **golpe máximo** solo colchón y mitigación. Un cajón de evitar muy lleno sube el EHP y deja igual el golpe que te mata de una. Recuperar no sale en ninguno de los dos: PoB no lo ve.
+- **Dos números, no uno**: el **EHP** de PoB junta colchón, mitigación y evitar; el **golpe máximo** solo colchón y mitigación. Un cajón de evitar muy lleno sube el EHP y deja igual el golpe que te mata de una. Recuperar no entra en ninguno de los dos. PoB sí calcula regeneración neta, recoup y leech, pero aparte: no los suma al EHP ni al golpe máximo.
 - **Cómo se lee qué cajón está vacío**: igual que en daño, con una sonda por cajón (`pob_sources`, sitio `probes`). Lo que más sube por unidad es lo que falta. Una sonda que da 0 dice que el cajón está al tope (resistencias capadas) o que hay otro tope por encima (bloqueo máximo).
 - **Dato** `[0.5]`, Legionario (`javier4`): +100 de vida, +5,2% de EHP y +4,0% de golpe máximo; +1.000 de armadura o de evasión (Iron Reflexes), +13,3% y +4,7%; +10% a resistencias elementales o de caos, 0 (capadas); +1% a las máximas, +1,6%; 10% de bloqueo aumentado, 0, pero +3% al bloqueo máximo, +1,1% (está en su tope). Fuente: *medido (`pob_sources probes`)*.
 - **Qué entrada de abajo es de qué cajón**: colchón → "Los colchones que no dependen del golpe…", "El maná como colchón". Mitigación → "La armadura rinde menos…", "X% of Armour also applies…", "Resistencias por encima del tope", "Your Maximum Resistances…", "Iron Reflexes…". Evitar → "Evitar golpes baja el daño medio…".
 
 ### La armadura rinde menos contra golpes grandes
 - **Principio**: la reducción de la armadura depende del tamaño del golpe. El EHP de PoB se calcula contra golpes grandes, así que doblar la armadura no dobla el EHP. Contra los golpes normales de un mapa, la armadura rinde más de lo que dice el EHP.
-- **Dato** `[0.5]`: reducción = armadura / (armadura + 10 × daño del golpe). Con un golpe de 4.000: 7.959 de armadura paran ~17% y 12.634 paran ~24%. Fuente: *por verificar* (fórmula dicha de memoria; las cifras de EHP sí están medidas).
+- **Dato** `[0.5]`: reducción = armadura / (armadura + 10 × daño del golpe). Con un golpe de 4.000: 7.959 de armadura paran ~17% y 12.634 paran ~24%. Fuente: *código de PoB* (`calcs.armourReductionF` en `CalcDefence.lua`, con `ArmourRatio` = 10; comprobado el 2026-12-05).
 
 ### Los colchones que no dependen del golpe suben el golpe máximo
 - **Principio**: el escudo de energía y el Runic Ward se suman a la vida como colchón fijo. Suben el golpe máximo aguantado más que la armadura del mismo coste.
@@ -300,7 +300,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - Lectura: por debajo de 10.000 es el grupo más frágil; 15.000-20.000, lo mínimo habitual; 25.000, la media; 35.000 o más, cómodo.
   - El EHP de poe.ninja y el de PoB salen parecidos: `kjhdg` da 28.000 en poe.ninja y 29.196 en PoB. Es un solo punto de calibración.
   - Legionario de Javier: 36.709 (por encima del 60%). Stormweaver: 8.499 (entre el 10% y el 14% más bajo).
-- **Golpes de referencia** `[0.5]`, nivel de zona 82, lo que PoB usa para el EHP: un boss normal pega ~480 por tipo de daño y golpe; un pinnacle, ~965 con 15% de penetración; un enemigo normal, ~120. Los golpes de habilidad de un boss son varias veces eso. El "golpe máximo" de PoB se compara con esto, no con el EHP. Fuente: *código de PoB (`Data.lua`, `ConfigOptions.lua`, tablas de `Misc.lua`)*.
+- **Golpes de referencia** `[0.5]`, nivel de zona 82, lo que PoB usa para el EHP: un boss normal pega ~480 por tipo de daño y golpe; un pinnacle, ~965 con 3% de penetración elemental (un uber, 8%); un enemigo normal, ~120. Los golpes de habilidad de un boss son varias veces eso. El "golpe máximo" de PoB se compara con esto, no con el EHP. Fuente: *código de PoB (`Data.lua`, `ConfigOptions.lua`, tablas de `Misc.lua`)*.
 - **Daño**: sin dato de población (poe.ninja no calcula bien el daño). Referencias propias:
   - Un monstruo normal de zona 80 tiene ~31.000 de vida base. Fuente: *`Misc.lua`*.
   - Legionario con 149.000-165.000 de PoB (daño en el tiempo mantenido): Arbiter of Ash en 1:15.
@@ -345,6 +345,15 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Trade: `securable`, no `online`
 - **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `pob2`, sección del trade.
+
+
+## Lo que PoB calcula y lo que no
+
+- **Principio**: PoB no entiende el juego: lee cada texto y lo compara con patrones escritos a mano por sus autores. Lo que no casa con ninguno se ignora en silencio. Un "0%" al medir puede ser que no sirve o que PoB no lo lee; `pob_lookup` y `pob_search` lo marcan.
+- **Principio**: en PoB una carga (Power, Frenzy, Endurance) no hace nada por sí sola. Solo alimenta lo que dice "por carga" y lo que las consume, y solo cuenta si se activa en la config. **Ninguna fuente de cargas se calcula** ("25% de ganar una Power Charge al crítico", "ganas Power en vez de Frenzy", "los tótems no necesitan Endurance Charges"). Por eso se mide con las cargas al máximo y cuántas entran por segundo se razona aparte.
+- **Dato** `[0.5]`, PoB del 2026-12-01: 579 de 6.058 líneas del árbol no las reconoce. Afecta a 221 de 984 notables, 74 de 404 nodos de ascendencia y 10 de 33 keystones. Fuente: *medido en el motor*.
+- **Principio**: no todo número de PoB es del juego. El golpe de un jefe es la tabla de daño de monstruo del juego por un multiplicador puesto por los autores de PoB, y sus archivos de jefes son de PoE1: no trae ningún jefe de PoE2.
+- **Dato** `[0.5]`: constantes que PoB lee de los datos del juego: resistencia máxima 75 (tope 90); bloqueo 50 (tope 90); evasión, tope 95; sangrado 15% del golpe por segundo durante 5 s; ignite 20% durante 4 s; poison 20% durante 2 s; Shock base 20%; 3 cargas máximas; Rage máximo 30. Fuente: *código de PoB (`Data/Misc.lua`)*.
 
 ---
 
