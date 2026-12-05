@@ -17,7 +17,7 @@ Hay cuatro formas y no hay más. Todas llevan lo resuelto arriba y, tras una ray
 ```
 Qué necesitamos: …
 Cómo se consigue: …
-Cuánto cuesta: … div (trade, fecha). Tu tope: …
+Cuánto cuesta: … div (trade, fecha). Tu tope: … (si lo ha dicho)
 <Pieza>: <enlace a la búsqueda del trade>
 Descartado: <forma> — <la cuenta o la medida que la tumba>
 ---
@@ -42,7 +42,21 @@ Para todas:
 
 Una build se piensa por capas y en este orden. Vale igual para diseñar una nueva (se construye de arriba abajo) que para mejorar una que existe (se revisa de arriba abajo y se trabaja en la primera capa que falle).
 
-**0. El encargo.** Qué pregunta hay que contestar y qué impone Javier **de palabra**: un objeto, una skill, una ascendencia, el presupuesto. Se escribe en la ficha del diseño y se relee al empezar cada capa. Vale lo escrito ahí, no lo que se recuerde de la conversación.
+**0. El encargo.** Del mensaje de Javier se saca un encargo con campos fijos. Lo que no ha dicho se rellena con su valor por defecto y se marca como supuesto. No se le pide que lo rellene él: se rellena, se le enseña y se sigue trabajando.
+
+| Campo | Si no lo dice |
+|---|---|
+| Qué quiere: skill, tema o ascendencia | No se supone. Con solo un tema ("de rayos"), la primera respuesta son tres candidatas con una línea cada una |
+| Para qué | Mapas altos y jefes |
+| Liga | Forbidden Rites |
+| Presupuesto | Ilimitado. Los costes se dan igual |
+| Lo que impone de palabra (un objeto, una ascendencia) | Nada |
+| Lo que no quiere | Lo que se sepa de su gusto |
+| Nivel objetivo | 90-95 |
+
+- La primera respuesta de un diseño empieza con el encargo en una o dos líneas ("Entiendo: …; supongo: …"), y debajo el trabajo ya hecho. Si un supuesto está mal, Javier lo corrige y se rehace lo que dependa de él.
+- Solo se pregunta antes de trabajar si falta algo que lo cambia todo.
+- Se escribe en la ficha del diseño y se relee al empezar cada capa. Vale lo escrito ahí, no lo que se recuerde de la conversación.
 
 **1. Planteamiento.** Lo mínimo para que la skill se use sin parar contra un jefe (un coste, un recurso, una condición, un cooldown, el espíritu), dicho con su número ("1 carga por segundo, 4 tótems en pie"), y cómo se consigue.
 - Prueba: ¿sin esto se puede usar sin parar? Si sí, no es planteamiento. **Todo lo que mejora ese mínimo es escalar**, aunque sea el mismo recurso o la misma pieza.
@@ -77,14 +91,16 @@ Reglas del orden:
 - Se da el anuncio más barato de compra directa que cumple y cuántos anuncios hay. Si el primero está muy lejos de los siguientes, se dan los dos.
 - **Sin trade no hay cifra.** Se dice "no lo he mirado" y se le da qué buscar. poe.ninja sirve para ordenar por dentro qué merece mirarse; sus cifras no se le dan a Javier.
 - **El coste no es solo divisas.** También lo que ocupa: un hueco de equipo, un soporte, puntos, espíritu. Se dice qué sale para que eso entre.
-- **Siempre frente a su presupuesto**, sin juzgar si es viable: "65 div; tu tope eran 60".
+- **Frente a su presupuesto, si lo ha dicho**, sin juzgar si es viable: "65 div; tu tope eran 60". Sin presupuesto dicho es ilimitado y el coste se da igual.
 - Lo que vale menos de un exalt no se cuenta, salvo en cantidad. Gemas y engarces sí se cuentan.
 - Buscar una pieza: si hay que cumplir un mínimo, vale lo más barato que lo cumpla. Si hay que elegir la mejor, primero se mide qué mods pesan en esa build y se busca por ellos; nunca "mínimo bruto y precio ascendente".
 - Precio no es valor: lo caro suele pagar lo que quieren otras builds.
 
 ## 6. Cómo se mide
 
-- **Toda build que se propone existe en PoB.** Si alguien la juega, se importa (`pob_import`); si no, se crea (`pob_create`). No se plantea sobre el papel. Queda guardada con nombre y la capa siguiente parte de ella.
+- **Toda build que se propone existe en PoB.** No se plantea sobre el papel. Queda guardada con nombre y la capa siguiente parte de ella.
+- **Importar o crear.** Se importa (`pob_import`) un personaje real si lo hay cerca de la mediana de quien la juega así y con equipo al alcance del presupuesto. Si no lo hay, o los pocos que hay van con equipo fuera de presupuesto, se crea (`pob_create`) con equipo mínimo, tomando de ellos el árbol y las gemas.
+- **Equipo mínimo**: el arma de la base correcta con mods medios (una rara de pocos exalts), las gemas al nivel que tocan, los soportes de daño evidentes, el árbol hasta los racimos de la skill y el resto de huecos con vida y resistencias. Sirve para comparar formas y skills entre sí, no como techo; el número se da diciendo "con equipo mínimo".
 - **Comprobar lo cargado.** En un personaje de Javier, dos o tres cifras que él conozca (vida, armadura, bloqueo) cuadran con el juego; si su último PoB tiene más de unos días, se pide otro. En una build creada, se lee su lista de problemas: lo que el juego no dejaría montar se dice.
 - **Dos configs, y se dice cuál.** La estándar (la de PoB por defecto: jefe pinnacle, sin buffs opcionales) para comparar builds entre sí. La propia, con lo que esa build tiene siempre activo (Rage, cargas, acumulaciones, etapas), puesta antes de leer ningún número. **Lo que la build mantiene de serie se da por mantenido**: no se pone en duda sin una cuenta concreta que lo tumbe ("sin los ecos salen 5 acumulaciones, no 10"). Se dice contra qué vale el número: limpiando o en un jefe largo.
 - **Toda respuesta de diseño lleva un daño y un EHP**, desde el planteamiento, aunque sean aproximados y con equipo mínimo.

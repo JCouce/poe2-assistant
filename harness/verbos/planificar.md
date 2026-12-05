@@ -21,15 +21,18 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - Con vídeo o guía: transcripción y build del autor. Se saca qué resuelve, con qué y qué prioriza el autor.
 
 **Capa 1, planteamiento**
-- Para cada forma de resolverlo que recoja la ficha de la skill:
+- Qué builds se miran en poe.ninja: las que llevan la skill como la que más pega, agrupadas por cómo resuelven el problema (un keystone, un único, una ascendencia). Tres grupos como mucho. De cada uno, cuánta gente es y una ficha leída entera: la de la mediana de EHP, no la mejor.
+- Para cada forma de resolverlo (las de la ficha de la skill y las de esos grupos):
   - cuánta gente la juega así, y si es la misma build o es otra;
   - si aguanta el ritmo: la cuenta hecha o la medida, y qué da por supuesto;
-  - cuánto cuesta en el trade y qué ocupa.
+  - cuánto cuesta en el trade y qué ocupa;
+  - su daño y su EHP en PoB con equipo mínimo (centro, sección 6).
 - Si la ficha solo trae una forma, se busca otra antes de responder, o se dice que no la hay.
 
 **Capa 2, cajones**
-- PoB de referencia: un personaje real que lo resuelva de la forma elegida, cerca de la mediana de su grupo. No el mejor: el mejor enseña su equipo, no la build.
-- `pob_sources probes` sobre ese PoB dice qué cajones pesan.
+- Se parte del PoB de la forma elegida en la capa 1 (importado o creado).
+- `pob_breakdown` sobre la skill principal dice qué hay en cada cajón, quién lo llena y cuánto rinde añadirle. La tabla de cajones sale de ahí, no de memoria.
+- Defensa: `pob_sources probes` (el desglose aún no cubre el EHP).
 - Techo: cuartiles de EHP de quien juega esa forma de defenderse al nivel objetivo, frente a los mínimos del brain. Si el techo no llega, se dice aquí y no después de equiparlo.
 - Si es una versión de presupuesto: qué pieza se ha cambiado. Si es la que hace el daño o la que lo habilita, es otra build (brain).
 

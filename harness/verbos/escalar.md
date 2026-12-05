@@ -30,7 +30,8 @@ Un único que deja el espíritu a 0, o cualquier contrapartida que PoB no ve, se
    - Qué da por hecho el número de PoB que el juego no garantiza.
    - Si Javier corrige un papel ("la principal es otra"), manda lo que él diga.
 3. **Cajones: ¿cuál está vacío?**
-   - `pob_sources probes` (lleno, medio o vacío, y qué rinde una unidad) y `counters` (qué cuenta la build).
+   - Daño: `pob_breakdown` (qué hay en cada cajón, de qué fuente y qué rinde añadirle; también los DoT, con sus supuestos aparte). Tarda segundos.
+   - Defensa y lo que cruza cajones: `pob_sources probes` y `counters`.
    - Techo: sus números frente a los cuartiles de quien juega su misma forma de defenderse. **Si está en la mediana y sigue flojo, no se arregla comprando**: se dice, y lo que toca es PLANIFICAR.
 4. **Escalar.** Solo para los cajones que rinden, los ocho sitios del brain, uno por llamada de `pob_sources` (`affixes`, `sockets`, `supports`, `tree`, `anoint`, `ascendancy`) y `pob_scan_uniques`. Los lentos se acotan con `filter`. Si Javier acota ("solo árbol"), solo esos.
 5. **Lo que mide 0 y debería sumar** se mira en los datos de PoB: o no le llega (etiquetas) o PoB no lo modela. Son cosas distintas y se dicen distinto.

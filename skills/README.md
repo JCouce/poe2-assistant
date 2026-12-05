@@ -1,6 +1,6 @@
 # skills/
 
-Biblioteca de skills: lo que sabemos de cada una y un PoB donde probarla. El juego en general va en [`../brain.md`](../brain.md); los personajes de Javier, en [`../state/`](../state/README.md).
+Biblioteca de skills: lo que PoB no da de cada una, y un PoB donde medir lo demás. El juego en general va en [`../brain.md`](../brain.md); los personajes de Javier, en [`../state/`](../state/README.md).
 
 Una ficha por skill, `skills/<skill>.md`. La **receta** de una skill es su PoB de referencia: una build concreta que la juega, guardada en `pob2-mcp/builds/`. Una receta no es la mejor forma de jugar la skill, es una forma que funciona y se puede medir. Si aparece otra mejor, se añade al lado.
 
@@ -11,10 +11,11 @@ Una ficha por skill, `skills/<skill>.md`. La **receta** de una skill es su PoB d
 3. **Qué hay que resolver**: lo que hace falta para usarla sin parar contra un jefe (coste, recurso, condición) y las formas conocidas de resolverlo. De aquí salen los cimientos de PLANIFICAR.
 4. **Por qué interesa**: qué tiene que se pueda explotar.
 5. **Receta**: el PoB de referencia (origen, fecha, XML), cómo hay que configurarlo en PoB y el papel de cada skill que la acompaña.
-6. **Números**: los de la receta, con su config.
-7. **Lo que PoB no ve**: lo que hay que mirar jugando.
+6. **Lo que PoB no mide**: lo que hay que mirar jugando, y si se ha pedido añadirlo al MCP.
 
-Una ficha no habla del personaje de Javier: eso va en `state/` y en la fase 4 de PLANIFICAR.
+Los números no se guardan: salen de la receta con `pob_breakdown` y `pob_measure` en segundos, y guardados se quedan viejos. En las fichas anteriores al 2026-12-05 la sección "Números" vale como foto de ese día.
+
+Una ficha no habla del personaje de Javier: eso va en `state/` y en la capa 4 de PLANIFICAR.
 
 Cómo se hace una ficha: verbo [ESTUDIAR](../harness/verbos/estudiar.md).
 

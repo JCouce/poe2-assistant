@@ -35,11 +35,11 @@ Secciones "Qué es", "Cómo se juega" y "Qué hay que resolver" de la ficha.
 - La ficha se marca "sin receta medida". Con esto todavía no se dice si es de golpe o de DoT, ni cuánto pega.
 
 ### C. Para los cajones
-Secciones "Receta", "Números" y "Lo que PoB no ve".
+Secciones "Receta" y "Lo que PoB no mide". Los números no se guardan en la ficha: se sacan de la receta con `pob_breakdown` cuando hacen falta.
 - Receta: un personaje de poe.ninja de la forma elegida, de nivel 92-95 y cerca de la mediana de su grupo. Se apuntan los cuartiles. Se importa como `ref-<skill>-<forma>`.
 - Configurar PoB como se juega antes de leer nada: etapas (`skillStageCount`; el export trae 1), parte de la skill, acumulaciones. Flameblast: 76.230 con 1 etapa, 2,4 millones con 10.
-- `pob_sources roles`. Del número principal: golpe medio, usos por segundo, crítico, y qué parte es golpe y qué parte DoT.
-- Lo que PoB mide 0, lo que depende de mantener algo y lo que no se ha podido confirmar va a la ficha tal cual.
+- `pob_breakdown` sobre la receta: de qué sale el número, qué parte es golpe y qué parte DoT, y qué da PoB por supuesto. `pob_sources roles` para el papel de cada skill que la acompaña.
+- Lo que PoB mide 0 o no modela va a la ficha, y además a `fallos.md` como candidato a añadirlo al MCP: que hoy no se mida no quiere decir que no se pueda.
 
 ## Casos
 - Sin jugadores en poe.ninja: la receta sale de una guía o se monta a mano, y se dice.
