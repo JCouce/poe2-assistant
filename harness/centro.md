@@ -82,7 +82,7 @@ Reglas del orden:
 - **Se mide para decidir, no para enseñar.** Una medida que no cambia la respuesta no sale arriba.
 - **Una skill no se describe** (golpe o DoT, papel, cuánto pega) sin receta medida en su ficha de `skills/`.
 - **Los nombres de un vídeo** se contrastan en poe2db antes de citarlos.
-- **Qué mira cada sitio**: Path of Building, cuánto pega y cuánto aguanta. poe.ninja, qué lleva la gente y cuánta; nunca cuánto pega ni cuánto cuesta. El trade, cuánto cuesta. Los datos de PoB y poe2db, qué dice una gema o un objeto.
+- **Qué mira cada sitio**: Path of Building, cuánto pega y cuánto aguanta. poe.ninja, qué lleva la gente y cuánta; nunca cuánto pega ni cuánto cuesta. El trade, cuánto cuesta. `pob_lookup`, qué dice una gema o un objeto (son los datos de PoB); poe2db, solo si PoB no lo trae.
 - **Popular no es bueno.** Que mucha gente lleve algo no dice para qué lo lleva.
 
 ## 5. Cómo se da un precio

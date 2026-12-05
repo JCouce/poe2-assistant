@@ -26,7 +26,7 @@ Sin ficha y sin PoB. Es la respuesta a "analiza esto".
 
 ### B. Para el planteamiento
 Secciones "Qué es", "Cómo se juega" y "Qué hay que resolver" de la ficha.
-- Leer la gema en los datos de PoB (`Data/Gems.lua`, `Data/Skills/*.lua`): etiquetas, coste y de qué recurso, cooldown, partes, constantes de escalado (etapas, proyectiles, duración).
+- Leer la gema con `pob_lookup` (MCP `pob2`): descripción entera, etiquetas, coste y de qué recurso, cooldown, partes, sus parámetros en texto y qué modela PoB de ella y qué no. Lo mismo para cada soporte antes de ponerlo, y para únicos, bases y runas. No se rebusca en archivos.
 - Lo que la gema exige para usarse (lo que gasta, lo que pide tener, su límite) es lo que hay que resolver.
 - Cada efecto de la gema (empuja, aturde, consume, te mueve, te ata a una animación): ¿ayuda o estorba a usarla sin parar y a que pegue?
 - Si son varias skills: qué le da cada una a la otra, con la línea de la gema que lo dice. Si no hay nada, se dice "solo comparten arma".
