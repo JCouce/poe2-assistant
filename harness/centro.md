@@ -107,7 +107,7 @@ Reglas del orden:
 - **Dos configs, y se dice cuál.** La estándar (la de PoB por defecto: jefe pinnacle, sin buffs opcionales) para comparar builds entre sí. La propia, con lo que esa build tiene siempre activo (Rage, cargas al máximo, acumulaciones, etapas), puesta antes de leer ningún número. Mantenerlo es cosa de quien la juega. **Lo que la build mantiene de serie se da por mantenido**: no se pone en duda sin una cuenta concreta que lo tumbe ("sin los ecos salen 5 acumulaciones, no 10"). Se dice contra qué vale el número: limpiando o en un jefe largo.
 - **Toda respuesta de diseño lleva un daño y un EHP**, desde el planteamiento, aunque sean aproximados y con equipo mínimo.
 - **Primero el desglose, luego la medida.** `pob_breakdown` dice qué hay en cada cajón y cuánto rinde añadirle. Cada idea concreta se mide puesta y sin poner (`pob_measure`), sola contra la línea base; las mejores, juntas al final. Las del mismo cajón se pisan; las de cajones distintos se multiplican. Lo que no se ha medido se escribe "sin medir".
-- **Piezas reales.** Se miden las que se venden, tal cual se venden, con sus engarces. No se inventan piezas ni se da por mejora el mejor mod posible de un hueco.
+- **Piezas.** Al diseñar, el equipo se escribe con lo mejor que cada hueco admite y que puede existir: es el techo de la build y se dice así. Cuando se da un coste o se ajusta a un presupuesto, se miden las que se venden, tal cual se venden, con sus engarces.
 - **Si PoB no puede medirlo, se levanta la mano**: qué no modela (ritmo, uptime, recuperación, copias), cómo se prueba en el juego, y una fila en `fallos.md` como candidato a arreglar en el MCP. No se rellena.
 
 ## 7. Qué verbo toca

@@ -69,3 +69,10 @@ Estado: **abierto** (el harness aún no lo evita) o **cerrado** (el cambio está
 | # | Qué pasó | Causa | Cambio en el harness | Estado |
 |---|---|---|---|---|
 | 36 | El daño del bucle Rake + Blood Hunt hubo que hacerlo a mano en cada variante; `pob_sources tree` tardó 955 s; `pob_measure` con `add_skill {name}` falla ("reading 'replace'"); la sesión no tenía Claude in Chrome, WebFetch ni permiso para copiar un XML de `builds/` | `pob_measure` no tiene `skill` y suma Spear Stab y Spear Throw (concedidas por el arma) como si se usaran; PoB no elige la parte de Blood Hunt | MCP `pob2`: `skill` en `pob_measure`, excluir de la suma las skills concedidas por el arma, `add_skill` por nombre, una tool para duplicar una build | Abierto |
+
+## 2026-12-05 · Tanda de tools del MCP `pob2`
+
+| # | Qué pasó | Causa | Cambio | Estado |
+|---|---|---|---|---|
+| 37 | Se descartó Darkness Enthroned porque medía 0 y el catálogo decía "PoB: no"; se dio por buena la regla "un soporte por personaje"; se dijo que una build no generaba Rage sin mirarlo | Afirmaciones heredadas de una etiqueta o de memoria, sin medida | La marca de si PoB calcula algo sale en vivo de la tool (`pob_slot`, `pob_lookup`), no del catálogo escrito; las reglas del juego se comprueban contra personajes reales importados | Hecho |
+| 38 | El agente abandonaba el sangrado, daba por terminada una build a medias y montaba piezas imposibles, aunque PLANIFICAR lo prohibía | Reglas escritas que no se leen; lo que la tool enseña por defecto manda | El proceso pasa a la tool: `pob_paths`, `pob_next`, estado y `Next:` en `pob_read`, validador que rechaza piezas imposibles. PLANIFICAR podado | Hecho |

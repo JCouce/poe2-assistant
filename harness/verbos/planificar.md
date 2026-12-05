@@ -46,7 +46,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 
 **Capa 3, escalar**
 - **El bucle lo lleva `pob_next`**: se llama, se monta lo de arriba con la tool que nombra cada línea (`pob_supports`, `pob_tree`, `pob_slot`), y se vuelve a llamar, hasta que lo mayor que queda es pequeño o se acaba el presupuesto. El objetivo de las medidas es el ciclo o el camino elegido, no la skill que PoB enseña primero.
-- **Las piezas son las que se venden.** `pob_slot` dice qué mods pedir; se buscan en el trade (`search_trade_items`) y se monta lo encontrado. Una pieza escrita a mano solo vale como techo, dicho así.
+- **Al construir, el equipo va sin restricción**: piezas escritas con lo mejor que el hueco admite (`pob_slot` dice qué mods), siempre que puedan existir (la tool rechaza las que no). El número que sale es el techo y se dice así. Ajustarlo a lo que se vende y a un presupuesto es un paso posterior, cuando Javier lo pida.
 - **Se termina cuando `pob_read` dice `complete`**, con la build guardada. Cada línea de huecos, problemas o supuestos sin fuente que quede se llena o se justifica en la respuesta. El número final es el de esa lectura (y el del ciclo, `pob_rotation`).
 
 **Contraste, con la build ya montada**
