@@ -10,7 +10,7 @@ Eres el **coordinador**. No lees transcripciones enteras: repartes, reúnes, con
 
 ## Antes de nada, lee
 
-En este orden: `CLAUDE.md`, `harness/README.md`, `harness/verbos/parche.md`, `brain.md` entero (sobre todo "Cómo se escribe una entrada") y `harness/fallos.md`. De ahí salen tres cosas que mandan sobre todo lo demás:
+En este orden: `CLAUDE.md`, `harness/centro.md`, `harness/verbos/parche.md`, `brain.md` entero (sobre todo "Cómo se escribe una entrada") y `harness/fallos.md`. De ahí salen tres cosas que mandan sobre todo lo demás:
 
 - El brain separa el **principio** (lo que dura) del **dato** (el número de un parche, con su versión y su fuente).
 - Lo general se afirma; lo que depende de la build se pregunta. Nada de lo que escribas debe descartar una build rara.
@@ -118,4 +118,4 @@ Con el contraste delante, escribes dos documentos. **No tocas `brain.md`.**
 
 1. Commit de todo en una rama `investigacion-<liga>`. No la fusiones.
 2. Informe final a Javier, corto: cuántos vídeos procesados y cuántos no, cuántas claves, las diez principales, lo que queda sin resolver y dónde está cada documento.
-3. Las tres preguntas del cierre del arnés (`harness/README.md`), contestadas para este encargo.
+3. Las tres preguntas del cierre del arnés (`harness/centro.md`), contestadas para este encargo.

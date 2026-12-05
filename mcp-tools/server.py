@@ -1,7 +1,7 @@
 """MCP server for poe2-assistant (Path of Exile 2).
 
 Tools: `download_transcript` + PoE 2 data sources (Mobalytics,
-poe.ninja, poe2db). Extend below with new `@mcp.tool()` functions.
+poe2db). Extend below with new `@mcp.tool()` functions.
 """
 
 from __future__ import annotations
@@ -18,11 +18,6 @@ sys.path.insert(0, str(Path(__file__).parent))
 import httpx  # noqa: E402
 
 from mobalytics import fetch_build as _fetch_mobalytics_build  # noqa: E402
-from poe_ninja_builds import (  # noqa: E402
-    current_challenge_league_url,
-    fetch_build_search,
-    format_build_search,
-)
 from poe2db import search as _search_poe2db  # noqa: E402
 from youtube import fetch_video, TranscriptUnavailableError  # noqa: E402
 
@@ -141,40 +136,6 @@ def fetch_mobalytics_build(url: str, force_refresh: bool = False) -> str:
         return f"Error: {exc}"
     except httpx.HTTPError as exc:
         return f"HTTP error fetching Mobalytics: {exc}"
-
-
-@mcp.tool()
-def fetch_poeninja_builds(
-    league_url: str | None = None,
-    class_: str | None = None,
-    skills: str | None = None,
-    items: str | None = None,
-    top_n: int = 15,
-) -> str:
-    """Fetch the aggregated build meta from poe.ninja/poe2/builds.
-
-    Hits the internal protobuf endpoint /poe2/api/builds/{ver}/search
-    and returns a markdown summary of the most-played classes,
-    skills, items, keystones, etc. for the chosen league.
-
-    Args:
-        league_url: e.g. "vaal" (Fate of the Vaal). Defaults to the
-            current challenge softcore league.
-        class_: optional filter slug (ascendancy display name).
-        skills: optional skill filter.
-        items: optional item filter.
-        top_n: max entries shown per category (default 15).
-    """
-    try:
-        url = league_url or current_challenge_league_url()
-        result = fetch_build_search(
-            url, class_=class_, skills=skills, items=items
-        )
-        return format_build_search(result, top_n=top_n)
-    except ValueError as exc:
-        return f"Error: {exc}"
-    except httpx.HTTPError as exc:
-        return f"HTTP error fetching poe.ninja: {exc}"
 
 
 @mcp.tool()

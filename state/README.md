@@ -1,10 +1,10 @@
 # state/
 
-Lo que cambia entre sesiones: el estado de Javier, no el del juego. El juego va en [`../brain.md`](../brain.md); los procesos, en [`../harness/`](../harness/README.md).
+Lo que cambia entre sesiones: el estado de Javier, no el del juego. El juego va en [`../brain.md`](../brain.md); los procesos, en [`../harness/centro.md`](../harness/centro.md).
 
 ## Personajes (`personajes/<nombre>.md`)
 
-Una ficha por personaje. El archivo se llama `<ascendencia>-<skill principal>-<liga>.md`, en minúsculas y con guiones: `stormweaver-spark-forbidden-rites.md`, `gemling-legionnaire-fortifying-cry-forbidden-rites.md`. La skill principal es la que define la build (la que Javier diría si le preguntan "qué juegas"), no necesariamente la que más pega en PoB. Los verbos AJUSTAR, ESCALAR, EQUIPAR, RUTA y TASAR la leen antes de empezar y la actualizan al cerrar.
+Una ficha por personaje. El archivo se llama `<ascendencia>-<skill principal>-<liga>.md`, en minúsculas y con guiones: `stormweaver-spark-forbidden-rites.md`, `gemling-legionnaire-fortifying-cry-forbidden-rites.md`. La skill principal es la que define la build (la que Javier diría si le preguntan "qué juegas"), no necesariamente la que más pega en PoB. Los verbos PLANIFICAR, ESCALAR y TASAR la leen antes de empezar y la actualizan al cerrar.
 
 Secciones, siempre en este orden:
 

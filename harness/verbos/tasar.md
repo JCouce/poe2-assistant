@@ -27,4 +27,4 @@ Javier pega un objeto copiado desde el juego (Ctrl+C) y quiere saber cuánto val
 - Recomendación: vender, quedárselo (con su efecto medido) o mejorarlo antes de vender si compensa.
 
 ## Cierre
-El del [README](../README.md#cierre-obligatorio-de-todo-verbo).
+El del centro (sección 8).

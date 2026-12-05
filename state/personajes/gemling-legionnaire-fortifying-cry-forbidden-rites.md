@@ -105,3 +105,10 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - 2026-12-03 · nivel 90. Perfidy corrupta (Jiquani + Warding Rune of Heart) en lugar de Tabula Rasa, Idol of Greust en el Svalinn, Herald of Blood 14→19 y Virtuous Barrier 19→20 · Twisted Pact 164.801 → 149.028 (−9,6%), EHP 15.267 → 37.477 (×2,45), armadura 4.524 → 11.966, bloqueo 52 → 56%.
 - 2026-12-03 · Arbiter of Ash en 1:15, primer intento.
 - 2026-12-02 · nivel 87 con Tabula Rasa (https://pobb.in/Th_34AyVJfma) · 164.801 DPS, 3.009 vida, 15.267 EHP.
+
+## Notas para adaptar a Ancestral Warrior Totem (fase 4 de PLANIFICAR, 2026-12-04)
+- Encaja con lo que tiene: maza a dos manos y escudo, armadura, Iron Reflexes, Svalinn. Sunder es Slam: le vale un Jiquani's Soul Core de slams.
+- Ya maneja las dos piezas que la build necesita: Rage (lo genera con gritos) y Endurance Charges.
+- Su árbol (`javier6`) queda a 3-5 puntos de todo el racimo de tótems: Ancestral Bond 4, Ancestral Unity 3, Thirst for Endurance 3, Endurance 3, Watchtowers 4, Fortified Location 5. Resonance, a 22: solo por joya.
+- Lo que no tiene: espíritu (100; con Bond da para un tótem), una maza con daño físico (la Woe Crusher está hecha para gritos) y, si va por cargas, la Redflare y la Flesh Crucible.
+- El 62% de los Gemling con este tótem lleva Mageblood.

@@ -18,7 +18,6 @@ Pega una URL de YouTube en el chat. Claude descargará el transcript con `downlo
 
 - `download_transcript(url)` — transcript de YouTube + links de Mobalytics de la descripción.
 - `fetch_mobalytics_build(url)` — TODO: parsear build de Mobalytics.
-- `fetch_poeninja_builds(query?)` — TODO: agregado del meta en poe.ninja/poe2/builds.
 - `search_poe2db(term)` — TODO: lookup de items/skills/mods en poe2db.tw.
 
 ## Estructura

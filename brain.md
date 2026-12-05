@@ -89,6 +89,13 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: antes de recomendar runas, se mira su precio. Las "Perfect" suelen ser caras y rinden poco donde la pieza ya tiene mucho "% increased".
 - **Dato** `[0.5]`: Perfect Iron Rune ~6 div (+0,9% de EHP sobre Perfidy); Soul Core of Jiquani 0,06 div (+5% de vida); Idol of Greust 0,05 div (+10,9% de EHP en el escudo). Fuente: *medido + poe.ninja*.
 
+### Hay únicos que valen por su nombre y únicos que hay que leer línea a línea
+- **Principio**: la mayoría de los únicos traen siempre las mismas líneas y entre dos ejemplares solo cambia la tirada de cada una: ahí el nombre basta y lo que se mira es la tirada. Otros cambian de líneas de un ejemplar a otro (los Legacies del Mageblood siempre; la Loreweave a veces; la skill de un Prism of Belief; la semilla de un Timeless Jewel): dos con el mismo nombre pueden servir a builds opuestas. En estos se lee cada línea y se dice qué cajón llena, y para ver quién lo juega se filtra por esas líneas, no por el nombre. Lo primero ante un único impuesto es saber de cuál de los dos tipos es. Fuente del matiz: *Javier, 2026-12-04*; no hay lista cerrada de los del segundo tipo.
+- **Dato** `[0.5]`, Mageblood: lleva cuatro Legacies de catorce. Amethyst +45% de caos; Bismuth +45% a elementales; Ruby, Sapphire y Topaz +60% a su elemento y +5% a su máxima; Basalt 150% de armadura aumentada; Granite +2.000 de armadura; Stibnite 150% de evasión aumentada; Jade +2.000 de evasión; Sulphur 60% de daño aumentado; Diamond 75% de probabilidad de crítico aumentada; Silver 30% de velocidad de skill, de grito y de tótem; Quicksilver 30% de movimiento; Gold 45% de rareza. Repetir un Legacy sube el efecto de todos (línea "per duplicate"). Fuente: *código de PoB (`CalcPerform.lua`, tabla `legacies`)*.
+- **Dato** `[0.5]`, poe.ninja, nivel 90+ (2026-12-04): 45.517 personajes con Mageblood; los Legacies más llevados son Bismuth 54%, Quicksilver 53%, Gold 43%, Silver 37% y Diamond 35%. El de Javier (Ruby, Amethyst, Basalt, Sulphur; corrupto) es de los raros: Basalt 10%, Ruby 3%. Con Basalt y Sulphur a la vez hay 388: Gemling Legionnaire 41%, Titan 11%, Oracle 7%, Infernalist 6%, Shaman 6%.
+- **Lectura**: Basalt solo rinde si la mitigación es armadura (o evasión pasada por Iron Reflexes); Sulphur va al cajón de increased, así que rinde más cuanto más vacío esté. Ese cinturón elige la defensa, no la skill.
+- **Por verificar**: si los Legacies de un Mageblood corrupto se pueden cambiar.
+
 ### Runeforging y Legacy runes
 - **Principio**: algunas bases y únicos tienen versión "Runemastered"/"Runeforged" (más Runic Ward y otros cambios). Algunos únicos se convierten en una Legacy rune con su efecto.
 - **Dato** `[0.5]`: Legacy of Blackbraid = Aldur's Legacy + Blackbraid en la forja (Aldur's Legacy ~900 div). Fuente: *poe2db / wiki; Javier para el precio*.
@@ -110,7 +117,39 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - **Ritmo**: cuántas veces por segundo se aplica (velocidad, cooldown, duración, acumulaciones mantenidas, crítico). PoB lo ve en golpes y casi nunca en DoTs con tope.
 - **Consecuencia**: la pregunta útil no es "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Llenar un cajón vacío rinde mucho; seguir llenando uno lleno, casi nada. El verbo [ESCALAR](harness/verbos/escalar.md) mide cómo de lleno está cada uno con una sonda (`pob_sources`, sitio `probes`). La defensa funciona igual, con sus propios cajones: [La defensa son cuatro cajones](#la-defensa-son-cuatro-cajones).
 - **Dato** `[0.5]`, Legionario de gritos: con ~437% de increased, 72% de físico del árbol dieron +13,4%; un soporte con 35% more en un hueco que no daba nada, +35%; +1 nivel de gema, +16,4%; 6% de daño recibido por el enemigo, +5,5%. Fuente: *medido*.
+- **Golpe o DoT**: los cajones se llenan distinto según cuál sea; ver la entrada siguiente.
 - **Qué entrada de abajo es de qué cajón**: base → "Niveles de gema", "Corrupciones que dan niveles o daño". Increased → "Qué nodos del árbol le llegan…", "Gemling…". More → "Qué soportes llegan…", "Rage como multiplicador…", "Menos acumulaciones…". Ritmo → "Cómo escala un DoT con tope…".
+
+### Golpe y daño en el tiempo: los mismos cajones, tres diferencias
+- **Principio**: un golpe y un DoT se calculan con los mismos cinco cajones, pero cambian tres cosas, y de ellas sale cómo se escala cada uno.
+
+  | | Golpe | DoT |
+  |---|---|---|
+  | **De dónde sale la base** | Del arma y el daño añadido (ataques) o del nivel de gema (hechizos) | Depende de la familia (abajo) |
+  | **Qué hace el ritmo** | Multiplica directo: el doble de velocidad es el doble de daño. Puede hacer crítico | Sirve para llegar al tope de acumulaciones y mantenerlo; pasado el tope no suma. Un DoT propio no hace crítico |
+  | **Qué le llega** | "with Hits", "attack damage", efectos al golpear, leech, disparadores (Cast on Critical) | Nada de eso: lo genérico, su tipo de daño y "damage over time" |
+
+- **Dos familias de DoT**:
+  - **Ailments** (ignite, bleed, poison): su base es el golpe que los aplica. Por debajo son builds de golpe.
+  - **DoT propio** (Corrupted Blood, suelos): su base es el nivel de gema. Se escala con "+nivel" y poco más.
+- **Consecuencias**:
+  - Un golpe tiene dos multiplicadores que un DoT con tope no tiene (velocidad y crítico): con presupuesto hay más sitios donde meter daño. Un DoT con el tope mantenido solo crece por la base.
+  - PoB ve el ritmo de un golpe (daño × golpes por segundo × crítico) y no el de un DoT con tope, que da por mantenido. En un DoT, el número de PoB es un techo y la verdad la dice el kill time.
+  - El DoT deja moverse mientras hace daño; el golpe obliga a seguir pegando. Ninguno es mejor: son dos formas de pagar el daño.
+- **Dónde suele estar lo "oculto"** de una build, sea de lo que sea: en las etiquetas (qué le llega a qué), en las condiciones que PoB trae apagadas y en lo que PoB no modela. Las tres listas se pueden hacer por build; lo que quede va a "Pendiente en el juego" de la ficha.
+- **Dato** `[0.5]`, Legionario (DoT propio con tope de 10): velocidad de grito, cooldown y duración, 0% en PoB; "Empowered Attacks" 0; Vulnerability no le hace nada; +1 nivel, +16,4%. Fuente: *medido*; ver "Cómo escala un DoT con tope…" y "Las etiquetas deciden…".
+- **Por verificar**: que la armadura del enemigo reduzca los golpes físicos y no el DoT (dicho de memoria). Falta el contraste medido con una build de golpe: no hemos tenido ninguna.
+- Fuente: *síntesis de las medidas del Legionario + reglas generales del juego, 2026-12-04*.
+
+### Qué hace interesante a una skill (borrador)
+- **Principio**: una skill merece estudio cuando tiene algo que se pueda explotar, no cuando pega mucho de base. Lo que hemos visto hasta ahora:
+  - **Un coste o un límite que algo permite saltarse.** Grim Pillars cuesta Runic Ward y un tótem la lanza sin pagarlo.
+  - **Un solo golpe muy grande.** Es lo que quiere un ailment: Flameblast acumula etapas y el daño lo pone el ignite de esa explosión.
+  - **Etapas o acumulaciones**: un multiplicador que no ocupa huecos de soporte.
+  - **Una segunda activación** (lanzas que se rompen y explotan, muros, cadáveres).
+  - **Una etiqueta que abre fuentes** (Nova en Fortifying Cry, Flameblast y Grim Pillars: +1 nivel por un engarce).
+- **Lo contrario también enseña**: una skill "normal" (un proyectil que llega y explota) solo escala por los cajones de siempre.
+- Lista abierta: cada ficha de [`skills/`](skills/README.md) puede añadir o quitar un criterio. Fuente: *fichas de Flameblast y Grim Pillars + Palsteron, 2026-12-04*.
 
 ### Cada skill engarzada tiene un papel, y no siempre es el daño
 - **Principio**: en una build casi nunca hacen daño todas las skills. Las demás dan un recurso, defienden, mueven o solo están para que algo las cuente. Los soportes de una skill tienen que servir a su papel; soportes de daño en una skill que no hace daño son huecos perdidos. No hay lista cerrada de papeles: una build puede inventarse uno.
@@ -278,7 +317,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: lo que vale menos de un exalt (abrir huecos, calidad, orbes sueltos) no se cuenta como coste salvo que haga falta en cantidad grande.
 
 ### Divisas en PoE2
-- Exalted Orb es la divisa común; Divine Orb, la alta. Ver el glosario del `CLAUDE.md`.
+- Exalted Orb es la divisa común; Divine Orb, la alta. Ver el glosario, al final.
 - **Dato** `[0.5]`: ~425 exalts por divine en Forbidden Rites (diciembre de 2026). Fuente: *poe.ninja*.
 
 ## Herramientas (lo que hay que saber de ellas)
@@ -306,3 +345,37 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Trade: `securable`, no `online`
 - **Dato** `[0.5]`: con `status: online` la API devuelve 0. Más gotchas en la skill `poe-trade`.
+
+---
+
+## Glosario
+
+- **Spirit** — recurso permanente (se reserva, no se gasta). Fundamental en PoE 2, no existía en PoE 1.
+- **Ascendancy** — subclase con pasivas únicas; habilita arquetipos.
+- **Meta gem** — gema que envuelve una skill y la dispara bajo condición (Cast on Crit, Cast on Freeze…).
+- **Timeless Jewel** — jewel única que reemplaza los notables de su radio según semilla (Vorana, Maxarius, etc.). Sistema heredado de PoE 1.
+- **Cultivation orb** — currency que aplica a uniques para intercambiar un modifier por otro de un pool fijo.
+- **Rune** — consumible que se encaja en socket para añadir un modifier fijo.
+- **Soul Core** — versión más potente de Rune; drop del Trial of Chaos.
+- **Elemental ailments** — ignite, chill, freeze, shock, **electrocute** (electrocute es nuevo en PoE 2).
+- **Non-elemental ailments** — bleed, poison. Rara vez cubiertos por "ailment immunity" (importante al interpretar specs de resistencias).
+- **Weapon swap** — dos loadouts de arma intercambiables; cada set tiene sus propias pasivas asignadas en el árbol.
+- **Waystone** — mapa endgame (equivalente al "map" de PoE 1). Tier 1-16, abren mapas del Atlas.
+- **Uncut gem** — gemas sin asignar; eliges qué tallar. Variantes: Uncut Skill Gem, Uncut Support Gem, Uncut Spirit Gem.
+- **Citadel** — fortaleza endgame en el Atlas (Iron, Copper, Stone). Sueltan fragmentos de pinnacle bosses.
+- **Trial of the Sekhemas** / **Trial of Chaos** — las dos vías para subir ascendancy points en PoE 2 (sustituyen al Labyrinth de PoE 1).
+- **Charges** — Power / Frenzy / Endurance. Heredadas de PoE 1.
+
+### Currency (⚠ roles invertidos respecto a PoE 1)
+
+- **Exalted Orb** — currency común de crafteo: añade un mod a un rare. **NO es gama alta** como en PoE 1. Si alguien dice "cuesta 5 ex" es presupuesto medio.
+- **Chaos Orb** — elimina un mod aleatorio (no rerollea todo).
+- **Divine Orb** — rerollea valores de mods existentes. Divisa de cambio alta.
+- **Mirror of Kalandra** — la más rara; duplica items.
+
+### Lo que no existe en PoE 2
+
+No se inventan equivalentes:
+- `Spell Suppression` no existe.
+- `Phase Run / Vaal X` no existe.
+- Flasks no son pociones-on-hotkey; en PoE 2 son consumibles base distintos (Magic Flask + Charm slots para los efectos activos).

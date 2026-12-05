@@ -200,7 +200,7 @@ Solo cuando las notas del parche lo confirmen. Hasta entonces, cada entrada afec
 ### Herramientas
 - **PoB / MCP `pob2`**: hace falta PoB-PoE2 con los datos de la 1.0 (árbol, supports, Corrupted Blood). Hasta entonces, `pob_sources` y `pob_stat_weights` medirán con 0.5. Lectura: de salida, PoB probablemente no modele stealth, Ready Stance, Darkness, shades, el Squire ni los fiends; habrá que comprobarlo uno por uno.
 - **poe2db**: ya mezcla datos de 1.0 (Eclipse, Ethereal Knives, Crimson Iron, Soul Extraction, Intimidate, Oro's Sacrifice) con supports que siguen en valores de 0.4/0.5 (Chain I, Brutality I). Cada consulta hay que leerla sabiendo eso. Infiltrator, Assassin y Knight existen solo como placeholders "[DNT-UNUSED]".
-- **poe.ninja / trade**: las skills `poe-ninja` y `poe-trade` y `fetch_poeninja_builds` tienen como liga por defecto Forbidden Rites (o "vaal" en el `CLAUDE.md`), así que hay que cambiarla. Para C-11 hará falta el filtro de fractured del trade.
+- **poe.ninja / trade**: las skills `poe-ninja` y `poe-trade` tienen como liga por defecto Forbidden Rites (o "vaal" en el `CLAUDE.md`), así que hay que cambiarla. Para C-11 hará falta el filtro de fractured del trade.
 
 ### Personajes
 - **Legionario** (Gemling Legionnaire, gritos con Corrupted Blood): le toca de lleno C-34. También C-30 (Brutality III en Fortifying), C-28, C-25 y C-57 (árbol en su zona), C-12 (Corrupted Blood como mod de blood vial) y C-68 (Intimidate). C-44 solo le afecta si mezclara Darkness; C-70 no, porque lleva maza. Lectura: es el personaje que más se mueve con la 1.0 y conviene no invertir en él antes de leer las notas.
