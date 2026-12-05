@@ -21,6 +21,8 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - Con vídeo o guía: transcripción y build del autor. Se saca qué resuelve, con qué y qué prioriza el autor.
 
 **Capa 1, planteamiento**
+- poe.ninja: con navegador, la skill `poe-ninja`, y lo leído se guarda en `state/ninja/` con su fecha. Sin navegador, se lee lo que haya en `state/ninja/` y se dice de cuándo es; si no hay nada, se dice.
+- Si el encargo impone algo que va contra lo que hace casi todo el mundo ("sin crítico"), se cumple, y se dice arriba lo que cuesta esa imposición.
 - Qué builds se miran en poe.ninja: las que llevan la skill como la que más pega, agrupadas por cómo resuelven el problema (un keystone, un único, una ascendencia). Tres grupos como mucho. De cada uno, cuánta gente es y una ficha leída entera: la de la mediana de EHP, no la mejor.
 - Para cada forma de resolverlo (las de la ficha de la skill y las de esos grupos):
   - cuánta gente la juega así, y si es la misma build o es otra;
@@ -33,6 +35,14 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - Se parte del PoB de la forma elegida en la capa 1 (importado o creado).
 - `pob_breakdown` sobre la skill principal dice qué hay en cada cajón, quién lo llena y cuánto rinde añadirle. La tabla de cajones sale de ahí, no de memoria.
 - Defensa: `pob_sources probes` (el desglose aún no cubre el EHP).
+- **Repaso antes de dar los cajones por cerrados.** No es opcional; cada punto se contesta con una medida o con un motivo:
+  - **El espíritu se gasta entero.** Hay 100 de la campaña como mínimo. Qué skills reservadas dan daño o defensa a esta build (`pob_search`, y lo que lleva la gente); espíritu sin usar es un cajón vacío.
+  - **Una marca o una maldición sobre el jefe**: se evalúa al menos una, medida.
+  - **Más de un botón.** Pocas builds lo son de uno solo. Se evalúan las skills que preparan, rematan o dan un buff, y se dice el papel de cada una.
+  - **Cada parte de cada skill.** Las que tienen varias (una explosión, un tercer golpe, proyectiles) se leen y se miden por parte; la que PoB enseña por defecto no es necesariamente la que mata.
+  - **Lo que PoB no mide no se da por menor.** Se lee entero con `pob_lookup`, se mira si la gente lo lleva y se cuenta a mano si se puede. Si puede ser lo que hace el daño, se dice arriba.
+  - **Antes de descartar algo por su condición** ("pide matar"), se lee la gema entera: puede dar además un buff. Y si lo lleva la mayoría, no se descarta sin saber para qué lo llevan.
+  - **El crítico** no se deja fuera por defecto: un golpe mayor es un sangrado, un ignite o un veneno mayor.
 - Techo: cuartiles de EHP de quien juega esa forma de defenderse al nivel objetivo, frente a los mínimos del brain. Si el techo no llega, se dice aquí y no después de equiparlo.
 - Si es una versión de presupuesto: qué pieza se ha cambiado. Si es la que hace el daño o la que lo habilita, es otra build (brain).
 
