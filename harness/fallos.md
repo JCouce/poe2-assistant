@@ -63,3 +63,9 @@ Estado: **abierto** (el harness aún no lo evita) o **cerrado** (el cambio está
 | # | Qué pasó | Causa | Cambio en el harness | Estado |
 |---|---|---|---|---|
 | 35 | El planteamiento salió sin poe.ninja ni poe2db, y con tres cosas que PoB no calcula: el "up to 100% more" por distancia de Rake, la explosión y el 25% de Blood Loss de Blood Hunt (`pob_breakdown` mide solo el pinchazo de 243%), y el uptime de Open Weakness | La sesión no tenía Claude in Chrome ni permiso de WebFetch o curl; PoB no modela esas líneas | Candidatos para el MCP `pob2`: elegir la parte de Blood Hunt (explosión) al medir, una opción de config para la distancia de Rake. Dar a la sesión no interactiva una vía a poe.ninja | Abierto |
+
+## 2026-12-05 · PLANIFICAR Rake + Blood Hunt, segunda pasada
+
+| # | Qué pasó | Causa | Cambio en el harness | Estado |
+|---|---|---|---|---|
+| 36 | El daño del bucle Rake + Blood Hunt hubo que hacerlo a mano en cada variante; `pob_sources tree` tardó 955 s; `pob_measure` con `add_skill {name}` falla ("reading 'replace'"); la sesión no tenía Claude in Chrome, WebFetch ni permiso para copiar un XML de `builds/` | `pob_measure` no tiene `skill` y suma Spear Stab y Spear Throw (concedidas por el arma) como si se usaran; PoB no elige la parte de Blood Hunt | MCP `pob2`: `skill` en `pob_measure`, excluir de la suma las skills concedidas por el arma, `add_skill` por nombre, una tool para duplicar una build | Abierto |

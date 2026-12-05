@@ -19,6 +19,8 @@ Estado: **para el planteamiento, sin receta medida** (2026-12-05). Sin poe.ninja
 
 ## Con Blood Hunt
 - Blood Hunt consume el sangrado ("Consume Bleeding") y no puede sangrar. Su explosión (487%) y "Enemies lose Life equal to 25% of Consumed Blood Loss" no están en el cálculo de PoB, que mide solo el pinchazo (243%).
+- Blood Loss es el daño de sangrado recibido por el enemigo (deducción del nombre de los stats en los datos de PoB; sin contrastar en poe2db). Blood Hunt pega 730% del arma en dos golpes frente al 181% de Rake: alternando, la mayor parte del daño son golpes de Blood Hunt, no el sangrado. Por eso el crítico pesa (poe.ninja: 86% con crítico).
+- Bloodhound's Mark: el Blood Loss acumula Heavy Stun (300%) y al aturdir dispara una explosión (408%, hasta 100% more). PoB no lo calcula.
 
 ## Lo que PoB no mide
 - La distancia de Rake, la explosión y el Blood Loss de Blood Hunt, quién abre y cuánto dura Open Weakness (Amazon). Apuntado en `harness/fallos.md`.

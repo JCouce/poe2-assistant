@@ -10,8 +10,8 @@ Estado: **capa 1 planteada, a falta de que Javier elija forma** (2026-12-05). Si
 | Para qué | Jefes pinnacle (dicho) |
 | Liga | Forbidden Rites (supuesto) |
 | Presupuesto | Ilimitado (supuesto) |
-| Impuesto de palabra | Lanza y buckler. El daño sale del sangrado, sin invertir en crítico. No depender de mantener Frenzy Charges. EHP mínimo 30.000 |
-| No quiere | Crítico, Frenzy Charges, slams lentos |
+| Impuesto de palabra | Lanza y buckler. EHP mínimo 30.000. (2026-12-05, segunda pasada: Javier levanta "sin crítico" y "sin Frenzy Charges"; eran de otra prueba) |
+| No quiere | Slams lentos |
 | Nivel objetivo | 92 (dicho) |
 
 Lo impuesto deja fuera de la ascendencia: Critical Strike (crítico), Elemental Surge y Surging Avatar (consumir cargas). Penetrate cuelga de Critical Strike (4 puntos): cogerlo obliga a pasar por el nodo de crítico.
@@ -47,8 +47,46 @@ Lo impuesto deja fuera de la ascendencia: Critical Strike (crítico), Elemental 
 - Buckler: Desert Buckler raro, 744 evasión, 121 vida: 1 ex (916 anuncios).
 - Resto, relleno `evasion` de `pob_create`.
 
+## Capa 1 revisada (2026-12-05, segunda pasada)
+
+Javier repite el encargo (solo "Amazon, Rake con Blood Hunt, pinnacle, lanza y buckler"). Se mantiene lo impuesto arriba; **está por confirmar si "sin crítico" sigue en pie**. Con poe.ninja en caché (`state/ninja/amazon-rake-forbidden-rites.md`) y Blood Hunt leída entera.
+
+- **Blood Loss es el daño de sangrado que ha recibido el enemigo** (deducción del nombre del stat en los datos de PoB: `hunters_mark_%_of_phys_damage_over_time_as_build_up`, `skill_track_enemy_blood_loss`). Blood Hunt son dos golpes, pinchazo 243% y explosión 487%, más el 25% del sangrado consumido.
+- **El bucle es de golpe, no de sangrado.** Config propia (Open Weakness, In for the Kill, enemigo sangrando), `dis-rake-amazon-crimson`: Rake 0,81 s por uso, golpe 1.594, sangrado 6.835/s; Blood Hunt 0,56 s, pinchazo 3.406 (medido), explosión unos 6.830 (cuenta: x487/243). Ciclo 1:1 de 1,36 s: 16.570 de daño, unos **12.200/s**, el 71% golpes. PoB solo ve Rake: 8.811/s.
+- Forma B con la misma config: sangrado 6.931/s durante 4,07 s. Bucle 1:1 unos 11.200/s; 3 Rake por Blood Hunt, unos 10.000/s. La proporción Rake:Blood Hunt casi no mueve el número.
+- **Sin crítico va contra todos**: 100% de los 65 de poe.ninja llevan Critical Strike y el 86% crítico. Sin medir cuánto se pierde: haría falta una versión con crítico montada (árbol y precisión). Critical Strike suelto, sin nada más, +4,2%.
+- Maná del bucle: unos 64/s. Lanza de 4 ex con 8,35% de leech de maná en el trade (2026-12-05): 8% de 11.800 de golpes por ciclo sobra, a falta del tope de ritmo de leech (cuenta, sin medir).
+- Frente a un pinnacle de 5 M: 12.200/s son unos 7 minutos con equipo mínimo. La capa 3 de la primera pasada (sangrado x4, 55 div + 75 ex) no se ha vuelto a medir con el bucle.
+
+## Capa 2 revisada (2026-12-05, segunda pasada)
+
+Forma A confirmada. Build de trabajo: **`dis-rake-amazon-crit`** (Predatory Instinct, Stalking Panther, Critical Strike, Penetrate; Wind Dancer; config: Open Weakness, enemigo sangrando, Wind Dancer 3 etapas). `dis-rake-amazon-crimson` queda como la versión sin crítico.
+
+**Cuarto notable de ascendencia, por decidir** (bucle por cuenta, equipo mínimo; EHP sin Wind Dancer)
+- Sin crítico (In for the Kill + Stalking Panther): 12.200/s, 27.832.
+- Crítico + Stalking Panther: 13.300/s, 27.832 (34.885 con Wind Dancer a 3 etapas).
+- Crítico + In for the Kill: 14.900/s, 22.148.
+- El crítico hoy casi no pesa: 10,25% de probabilidad (6 de la lanza + 4,3 de Critical Strike). Lo que suma es Penetrate: +44 de físico con 173 de precisión en la lanza. +400 de precisión plana en un anillo: +0,2%.
+
+**Cajones de daño** (`pob_breakdown` y `pob_sources probes` sobre Blood Hunt)
+- Reparto del bucle: golpes de Blood Hunt 58%, sangrado y su 25% 33%, golpe de Rake 9%.
+- Base: lanza 180-331 más 44 de Penetrate. +1 nivel, +11,4%; 20-30 físico, +9,2%.
+- Increased 157%, todo árbol: +30%, +13%.
+- More: Brutality III, Heft, Open Weakness 1,5. Blood Hunt lleva 2 soportes de 5 y Rake 3 de 5.
+- Crítico: vacío (30% de probabilidad aumentada, +3,1%; 30% de bonus, +3,1%).
+- Ritmo: 10% de velocidad, +6,5% al golpe.
+- Enemigo: la armadura del jefe se come el 13% de Blood Hunt y el 21% del golpe de Rake; nada montado contra ella.
+
+**Repaso**
+- Espíritu (100): Wind Dancer 30, EHP +25,3% a 3 etapas (se pierden al recibir un golpe; una cada 1,12 s). Herald of Blood 30: solo explota al matar, 0 contra un jefe. Quedan 40-70 sin asignar; War Banner, Berserk y Herald of Plague sin medir.
+- Marca: Bloodhound's Mark no la calcula PoB (Heavy Stun = 300% del Blood Loss; explosión al aturdir). Sin comprobar cuánto tarda en aturdir a un pinnacle. Sniper's Mark: un crítico cada 6 s; con 10% de crítico, poco (cuenta).
+- Más botones: Spearfield (Maim; 83% la lleva), Parry + Disengage (shockwave de 490% y 3 Frenzy Charges, cooldown 1,5 s). Nada en la build consume Frenzy todavía.
+- Árbol: Aggravation (6 puntos) mide -0,3% al quitarla. Candidatos: Coated Arms +23,8% (4 p), Maiming Strike +18,6% (3 p), sobre Blood Hunt.
+
+**Defensa**: igual que en la primera pasada. Techo: Amazon con Rake en poe.ninja, EHP 14.000 / 27.000 / 46.000 (cuartiles, 65 personajes).
+
 ## Pendiente
-- Elegir forma (A o B) y cómo se paga el maná.
+- Elegir el cuarto notable (Stalking Panther o In for the Kill).
 - poe.ninja: quién juega Rake en Amazon, cuartiles de EHP con lanza y buckler.
 - En el juego: qué es Blood Loss y cuánto devuelve Blood Hunt; uptime de Open Weakness en un pinnacle; si Rake pegado al jefe recorre distancia.
 
