@@ -7,9 +7,9 @@
 
 ## Esqueleto (deducido del inventario, 2026-12-03)
 - **Chaos Inoculation + Eldritch Battery + Cloak of Defiance**: vida 1; el energy shield del equipo se convierte en maná y el maná hace de vida. El 100% del daño tiene que ir al maná: Cloak of Defiance 50%, el anoint Mental Perseverance 10%, Lucidity 8% y el resto del árbol. Si falta una sola de esas fuentes, el EHP cae un 99%.
-- **Amuleto Sol Braid (Absent Amulet)**: su base concede **Archmage sin reservar espíritu**, a cambio de un prefijo y un sufijo. Archmage es el 52% del daño. El personaje tiene 100 de espíritu y Archmage y Cast on Critical piden 100 cada uno: el amuleto es lo que permite llevar los dos. Lleva además el anoint Mental Perseverance, que es de los que sostienen el EHP. Intocable; solo se mejora con otro Absent Amulet de Archmage. **Precio (trade, 2026-12-03)**: la base sola con Archmage 14 vale 9 chaos (836 anuncios), pero con +2 a hechizos los anuncios empiezan en 50 div y con +3 en 100. Es, con mucha probabilidad, la pieza más cara del personaje.
-- **Varita Gloom Edge**: +4 y +1 a hechizos (un 39% y un 12% del daño), 42% de daño de hechizos, +208 de maná, 28% de velocidad de casteo, 24% de daño como rayo extra. Intocable.
-- **Foco Skull Wish**: +2 a hechizos (22% del daño), +185 de maná, 23% de velocidad de casteo, ES. Intocable.
+- **Amuleto Sol Braid (Absent Amulet)**: su base concede **Archmage sin reservar espíritu**, a cambio de un prefijo y un sufijo. Archmage es el 52% del daño. El personaje tiene 100 de espíritu y Archmage y Cast on Critical piden 100 cada uno: el amuleto es lo que permite llevar los dos. Lleva además el anoint Mental Perseverance, que es de los que sostienen el EHP. Dentro de la defensa de maná con Archmage solo se mejora con otro Absent Amulet de Archmage; si se cambia de defensa, deja de hacer falta. **Precio (trade, 2026-12-03)**: la base sola con Archmage 14 vale 9 chaos (836 anuncios), pero con +2 a hechizos los anuncios empiezan en 50 div y con +3 en 100. Es, con mucha probabilidad, la pieza más cara del personaje.
+- **Varita Gloom Edge**: +4 y +1 a hechizos (un 39% y un 12% del daño), 42% de daño de hechizos, +208 de maná, 28% de velocidad de casteo, 24% de daño como rayo extra.
+- **Foco Skull Wish**: +2 a hechizos (22% del daño), +185 de maná, 23% de velocidad de casteo, ES.
 - Gemas: el Archmage que sale como gema con Lightning Mastery es el del amuleto con su soporte; PoB lo importa dos veces y por eso marca 91 de espíritu de más.
 
 ## Equipo (línea a línea, `pob_sources inventory`, 2026-12-03)
@@ -62,7 +62,7 @@ Presupuesto de Javier: 6-10 div. Lo que hay a 1-3 div, medido tal cual se vende:
 - **Guantes** (ES ≥ 110, maná ≥ 90, fuego y frío ≥ 25; 17 anuncios): Eagle Hold, Grim Claw y Foe Grip dan los tres +2,3% de daño y +0,2-0,4% de EHP. Los guantes actuales ya están cerca de lo que hay.
 - **Anillo 2** (velocidad de casteo ≥ 18, maná ≥ 120, resistencias): Dread Gyre +10,1% de daño y −3,5% de EHP con las resistencias al tope; Victory Eye +8,8% pero deja fuego en 69 y frío en 55; Hypnotic Twirl +5,8% y frío en 64. El anillo actual es difícil de batir en maná (131 + 5%) y resistencias a la vez.
 - No existen anillos con "+1 a hechizos" (0 anuncios): el dato salía de las tablas de PoB y no se da en el juego.
-- Conclusión provisional: el equipo no es el problema barato. A 1-3 div por pieza se gana daño a cambio de aguante, no las dos cosas.
+- Conclusión del 2026-12-03, corregida el 2026-12-07: a 1-3 div por pieza, cambiando una pieza sola, se gana daño a cambio de aguante. No vale como conclusión general: esas medidas eran de piezas sueltas sobre la defensa de todo al maná, donde cualquier cambio suelto sale mal (ver abajo).
 
 ### Defensa física (sondas, 2026-12-03)
 Cada línea añadida a un anillo, sobre 3.594 de golpe máximo físico y 8.499 de EHP:
@@ -73,6 +73,12 @@ Cada línea añadida a un anillo, sobre 3.594 de golpe máximo físico y 8.499 d
 - +1.500 de evasión: EHP +22,2%, golpe físico igual (es suerte, no aguante).
 - "Daño físico recibido como elemental" no sale en raros (peso 0 en las tablas de PoB); en el árbol solo hay 5% en Molten Being y en Catalysis.
 - Force of Will (ascendencia) da el 20% de "daño al maná antes que a la vida": es de los que sostienen el EHP, aunque su parte de Arcane Surge no haga nada a maná lleno.
+
+## Nada es intocable (Javier, 2026-12-06)
+- Dicho por Javier: ninguna pieza está fijada; lo que lleva es la opción de coste cero de cada hueco y se cambia si hay algo mejor por el dinero. No vende nada (105 div el 2026-12-06).
+- **La Cloak of Defiance está ahí por una sola línea** (50% del daño al maná) y por su regeneración de maná. Medido el 2026-12-07 sobre `comet-5` (sin Chaos Inoculation, 13.353 de EHP): pechera rara de nivel medio con vida y 30% al maná, +8,5% de EHP y −190/s de regeneración; Mind Over Matter + pechera rara con vida, +13,2% de EHP y la regeneración de 741 a 301/s (y 7 puntos de árbol de más, sin cuadrar); Mind Over Matter con la Cloak, +1%.
+- **Las mejoras de esta build son paquetes, no piezas sueltas**: Lightning Coil sola −21% de EHP, cuatro raros con vida solos +12%, todo junto +34% (17.850), a cambio de −33% de daño de Comet y la regeneración a la mitad. Cualquier medida de una pieza sola sobre esta defensa engaña.
+- **El daño de Comet por Cast on Critical no está en ningún número de PoB**, ni el maná de Mana Remnants ni las Infusions. Builds guardadas: `storm-8` (aguante, sin Comet), `comet-5` (Comet, 6 div gastados), `ref-storm-es` (jugador real de nivel 94, 14.108 de EHP).
 
 ## Pendiente en el juego
 - ¿Qué le mata: un golpe gordo (físico) o daño sostenido?
