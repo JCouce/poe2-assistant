@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Gotina",
+  "gender": "f",
+  "epithet": "la de la Niebla Larga",
+  "archetype": "cazadora de recompensas",
+  "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+  "personality": "Desconfiada, meticulosa y muy de fiar en lo grande y nada en lo pequeño",
+  "virtue": "franqueza",
+  "flaw": "orgullo",
+  "motto": "Primero el golpe, luego la canción.",
+  "speech": "pregunta \"¿me sigues?\" y no espera respuesta",
+  "portrait": {
+    "seed": 867259244,
+    "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+  },
+  "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+}

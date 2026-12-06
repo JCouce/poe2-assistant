@@ -1,0 +1,72 @@
+# [POE2] 화염파 유저 99% 몰랐던 점화&인화성 메커니즘  l 1.0 대비
+Channel: 춘삼_CHOONSAM
+Date: 2026-11-18
+Duration: 797s
+Language: en-US (subtítulos manuales del autor; el vídeo se habla en coreano)
+URL: https://www.youtube.com/watch?v=uSrQT6CVr4Y
+
+---
+
+[00:00:07] Hello! I'm Choonsam. Today we're covering Ignite, a damaging ailment in POE2. The in-game descriptions can be confusing, especially the calculation order. If you're unsure which modifiers work best, this video is for you. Critical Strike Chance nodes are confirmed to be removed in 1.0, and ailments may get buffed, so knowing the current mechanics helps.
+
+[00:00:32] Fair warning: today's topic may be challenging. I rewrote the script dozens of times without AI to make it easy to follow. Watch it a few times if needed. Before we begin, to the 10,000 viewers who've watched five episodes without subscribing: I'd really appreciate it if you'd subscribe now! Ignite is a fire damage-over-time ailment lasting 4 seconds by default.
+
+[00:00:58] The chance to Ignite on hit is determined by Flammability magnitude. On a single hit, Flammability is calculated first, then Ignite chance is rolled. For example, hit a monster with no Flammability using Fireball. The fire hit first applies 40% Flammability, then rolls a 40% chance to Ignite and a 60% chance not to.
+
+[00:01:28] Higher Flammability magnitude could Ignite with one hit. Let's examine Flammability. It depends on fire damage and the monster's Elemental Ailment Threshold. That determines the Flammability magnitude, expressed as a percentage. More fire damage generally means higher magnitude. Support gems and passives can also increase Flammability magnitude.
+
+[00:01:48] But magnitude only raises Ignite chance, not Ignite damage. So increasing fire damage may look more efficient, since it also boosts Ignite damage. However, some mechanics need Flammability magnitude. Specifically, mechanics that deal fire damage without hitting, such as YouTuber Kebu's Flameblast and Oil Grenade Ignited Ground, or the vortex absorbing Ignited Ground from Choonsam's Explosive Spear, or Flame Wall, and effects like Radiant Grief that deal fire damage without a hit need Flammability magnitude.
+
+[00:02:26] Here's why. Even without a hit, fire damage first applies Flammability, then checks for Ignite, just like before. With hits, 40% Flammability means about four Ignites in ten attempts. But non-hit Ignite effects cannot Ignite below 50% Flammability. At 50% or more, they Ignite automatically. At first glance, it seems great to reach just 50% Flammability for guaranteed Ignite.
+
+[00:03:01] But against monsters with a high Elemental Ailment Threshold, you cannot Ignite on the very first tick. That doesn't mean you'll never Ignite them. Ticks occur every 0.25 seconds, and each Flammability lasts 8 seconds. You can accumulate 50% within 31 ticks before the first stack expires. But that takes time.
+
+[00:03:22] So how much fire damage is needed to apply 50% Flammability? For fire damage equal to 5% of a monster's Elemental Ailment Threshold, you apply 1% Flammability. Thus, fire damage equal to 250% of that threshold would exceed 50%, letting you Ignite in one application. In POE1, the monster's ailment threshold is half its life, but POE2 uses a separate table, independent of life.
+
+[00:03:53] You don't need to memorize it all; just remember endgame damage requirements. For a rare monster in a Tier 16 map, the base Elemental Ailment Threshold is 27,796. Now suppose the map grants 70% increased Elemental Ailment Threshold, Delirium adds 50%, an enraged Azmeri Bull adds 100%, and a monster modifier adds 100%.
+
+[00:04:17] This might sound extreme, but in the endgame you can encounter monsters like this 50 times a day. And I haven't even included 50% from Expedition. That's 320% increased threshold, bringing it to 116,743. You need fire damage equal to 250% of that. Multiply by 2.5, and you get 291,858. Let's round it to 300,000.
+
+[00:04:41] You need 300,000 fire damage, which is harder to reach than it sounds. 300,000 DPS including attack or cast speed won't do. You need 300,000 damage from a single hit. And you must exclude increased damage taken on the monster. That includes ignoring or reversing elemental resistances, or increased damage taken from Shock. You need 300,000 before those apply.
+
+[00:05:06] We'll cover the Ignite and Flammability calculations later, so keep watching. 300,000 is not an easy number to reach. You may barely get there with critical hits, leaving too little investment for Ignite magnitude. Let's look at rank 50 among the top 100 Flameblast Gemling builds on Ninja in 0.5.5. This player doesn't invest in critical strikes, focusing instead on Ignite magnitude.
+
+[00:05:27] Their Flameblast deals 210,000 fire damage per hit. That's 30% short. Rather than increase fire damage by 30%, spend three passive points or one support gem to gain 100% increased Flammability magnitude, doubling it. That gets you over the 300,000 equivalent for a one-tick Ignite, while freeing resources to invest in Ignite magnitude. That's more efficient.
+
+[00:05:48] But here's a question. Flameblast's gem quality grants more ailment magnitude. Wouldn't that also boost Flammability? No, Flammability isn't included in ailment magnitude. Flammability is a debuff representing Ignite chance, not an ailment itself. However, increased ailment chance from passives does increase Flammability magnitude.
+
+[00:06:12] Because Ignite chance is determined by Flammability, that modifier applies. Another question: if Flammability is applied every 0.25 seconds, why insist on Igniting on the first tick? Consider another skill. Imagine a Lightning Arrow build attacking four times per second. That's one hit every 0.25 seconds, just like Ignited Ground ticks.
+
+[00:06:37] What if your first arrow could never kill an enemy? How would mapping feel? Obviously terrible. You'd also get hit by monsters much more often. That's why non-hit fire-damage mechanics should invest enough in Flammability magnitude to reach that 50% threshold. Now let's look at fire damage that hits, such as Fireball or Ember Fusillade.
+
+[00:06:57] Suppose your fire-damage setup applies 70% Flammability: three in ten hits won't Ignite. But a second hit brings it to 140%, guaranteeing Ignite. Still, needing two hits feels bad. Should you keep stacking fire damage to boost both Flammability and Ignite damage? If you specifically need an Ignite build for some other mechanic, that may be optimal. But generally, the best approach here is something that doesn't affect Flammability magnitude at all: take the fire damage you've already built up and lower enemy elemental resistance, penetrate it, or equip Rakiata's Flow.
+
+[00:07:37] Wait, does that mean you don't use Ignite? Right. Flammability stacks up, but Ignite doesn't stack damage; only the strongest Ignite deals damage. So weaker fire skills like Fireball and Ember Fusillade can stack Flammability to inflict Ignite, but they can't produce a powerful Ignite. They gain little from Ignite, so Rakiata's Flow is better for hit damage.
+
+[00:08:00] By contrast, Flameblast or Explosive Spear can deliver huge conditional fire damage, then snapshot that damage and keep it going. These builds can separate an Ignite-damage preset from a speed preset, which is valuable. Earlier, I repeatedly said elemental resistance doesn't affect Flammability magnitude.
+
+[00:08:17] Now let's look closely at the calculation. This is where people get confused. Ordinary elemental ailments such as Chill, Freeze, Shock, and Electrocute use damage after monster resistance and modifiers to damage taken or mitigation are applied. That resulting damage is compared against the Elemental Ailment Threshold. Confusing, right?
+
+[00:08:37] Put simply, if you lower monster resistance with Elemental Weakness or reverse it with Rakiata's Flow, or the monster is already Shocked and takes 20% increased damage, Chill, Freeze, Shock, and Electrocute become easier to inflict. Conversely, high resistance or reduced damage taken makes them harder to inflict.
+
+[00:08:58] But damaging ailments like Ignite, Bleeding, and Poison use damage before the monster's resistance, increased damage taken, or mitigation are calculated. In other words, monsters with -100% and +70% fire resistance receive the same Flammability magnitude. Why? The reason is simple. You mustn't calculate those effects twice.
+
+[00:09:21] Ignite, Bleeding, and Poison are damage over time, and resistance and damage-taken modifiers apply to that damage in real time. If a monster takes 100 DPS and its resistance falls, the DPS rises accordingly. What if we calculated damage over time like ordinary elemental ailments? Suppose you deal 1,000 fire damage, and Elemental Weakness lowers the monster's resistance to -50%, increasing the hit to 1,500, which we then use as the Ignite base.
+
+[00:09:49] When the Ignite deals damage, the monster's resistance is applied again. That would be far too efficient. So increased or reduced damage taken by the monster should only be calculated once, and is excluded from the initial Ignite and Flammability calculations. Let's see an example. In my earlier damage calculation guide, I showed how to calculate player damage.
+
+[00:10:10] After weapon and skill damage, first and second conversions, gain, increased and more modifiers, and critical strikes, suppose you cast Fireball with 1,000 fire damage. Flammability and Ignite magnitude are based on that 1,000. Let's continue. It hits a monster with 50% fire resistance. First, calculate Flammability.
+
+[00:10:30] Compare the 1,000 damage against the monster's Elemental Ailment Threshold. Then roll Ignite chance based on Flammability magnitude. Let's assume it Ignites. Ignite deals 20% of fire damage per second. It lasts 4 seconds, so 20% of 1,000 is 200 Ignite DPS. The monster has 50% elemental resistance, so that damage is halved, meaning it takes 100 Ignite DPS for 4 seconds.
+
+[00:10:58] Fireball's hit damage is calculated separately from the 1,000. After 50% resistance, it deals 500 hit damage. But here's an important warning. Resistance penetration does not affect Ignite. Penetration only applies to hit damage. Suppose we add 50% elemental penetration to that same example. Our 1,000 fire-damage Fireball hits the monster.
+
+[00:11:21] It has 200 base Ignite DPS, and the monster has 50% resistance. But Ignite is damage over time, not a hit. It doesn't hit the enemy every second. So penetration never applies to Ignite. The 200 Ignite DPS is reduced by 50% resistance to 100 DPS. Fireball's 1,000 hit damage penetrates all 50% resistance, making it 0%, so it deals 1,000.
+
+[00:11:45] Thus penetration has no value for Ignite damage itself. Rakiata's Flow likewise reverses resistance on hit, so it doesn't benefit Ignite damage. Finally, let's discuss Compounding Ignite. In the current version it's barely worth studying, so I'll keep it short. Maybe it'll be improved in 1.0. Incinerate and Flame Breath have Compounding Ignite built in.
+
+[00:12:10] With these skills, the newest Ignite absorbs the previous Ignite. If you channel and Ignite ten times, their damage combines into ten times the Ignite damage. That's powerful, but only Ignites from that skill can combine. So there's no easy exploit: you have to use Incinerate or Flame Breath as your main skill, and their damage and mapping performance aren't great, so there's little reason to build around them now.
+
+[00:12:36] That's our overview of Ignite. These core mechanics are unlikely to change in 1.0. The buffs will probably come through multipliers or added effects. You should now have an idea of how to optimize your own build. Even when following someone else's Ignite build, you'll understand the modifiers and can customize it.
+
+[00:12:56] Thanks for watching this long video! If it helped, please subscribe and leave a like. Using your three weekly Hypes would help me a lot too. And thank you so much to everyone who joined the channel membership!

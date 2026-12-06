@@ -50,7 +50,8 @@ Si el constructor ya entregó el reto siguiente sin esperarte, revisas igual cad
    - un cajón vacío que `pob_reach` canta;
    - algo que mide 0 por un motivo distinto de "no sirve": un soporte que necesita un frasco, una carga o una condición que la build no tiene o la config tiene apagada, o un nodo de sangrado medido contra el golpe. Comprueba el motivo con `pob_lookup` y vuelve a medir con la condición puesta;
    - un supuesto de la config sin fuente (`comes_from` = nada), una opción `OFF` que la build lee, o un supuesto del ciclo (`rotation.assumptions`) sin fuente;
-   - una idea del cuaderno descartada por un cero sin mirar por qué.
+   - una idea del cuaderno descartada por un cero sin mirar por qué;
+   - una justificación de `validity.pending` que no aguanta: vuelve a medir la llamada de su `measured` (un "no mueve nada" se comprueba con esa misma tool) y, si mueve, es prioridad.
 4. **Juzga lo que la tool no cuenta.** `pob_rotation` lo dice ("Not counted": frascos de maná, recuperación al matar, Mana Remnants, leech que sigue entrando tras el último golpe; y "Consumes, not checked": lo que un paso consume sin que nada del ciclo lo genere). Por cada cosa que afecte a esta build, una entrada en `mago.uncounted`: ¿cambia el veredicto?, con el dato que lo decide. Lo que consume sin comprobar se mira contra `rotation.assumptions` del constructor: si su fuente no lo sostiene, el ciclo es ficticio y es prioridad.
 5. **Desconfía de la herramienta.** Si un número no cuadra con lo que debería dar (un ailment contado dos veces, una parte sumada que no se suma), mídelo por otro camino: la skill sola, `pob_breakdown`, quitar el paso sospechoso. Si la tool se equivoca, lo apuntas en `mago.tool_issues` con `correction` (el número de la tool, el corregido y con qué llamada lo mediste), y **la nota se pone sobre el corregido** (`damage_basis.basis: "corrected"`).
 6. **Pon nota a cada área** con la escala de abajo y el dato en limpio con su llamada.

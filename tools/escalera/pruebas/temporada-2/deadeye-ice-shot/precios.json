@@ -1,0 +1,149 @@
+{
+ "Weapon 1": {
+  "amount": 80,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62T3W6DMAyF3yXXCJEA_XuVCVVpMFsklqDgtKsQ7z6nrTQYqhq05SqJz2fZR_bAepToe3YYmO1QW8MOrAflnTy1wMbkFqfw28Dw2gFFlfUGWcLOsvUQuE9NECdpo1sEdxfrmqTw1bVaaUxDkiMXmcgzvtnmC7oYx-TBNE4q9A7qNVANVLOTGEdVgftrNyXfib3YbooFnKfl03YiKeqlwZWM8wZWAb9Ne4H9i2u8zPY8L4TYLek8ez4FkdjMt1gIjPqQZmWBP27HEosZfcFVYzWx8279cfKeXBVlfbfuOtviC8jOmvRkL2GNnXQa5wL6og0P5xvCGKY4BgQAAA",
+  "date": "2026-12-06",
+  "note": "Woe Thirst, Obliterator Bow; búsqueda +4 proyectiles, +3,5% crítico, 130% físico: 114 anuncios, el más barato"
+ },
+ "Weapon 2": {
+  "amount": 5,
+  "currency": "chaos",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63UbWuDMBAH8O-S11JyidatX2VIyWIcAa3uvJQW8bsvWQfzYV3Trb5S734x9wczsJ4UuZ7tBtZ2ZNsD27HeaIfqtTZsTD7rvvwyMDp3xld16w7EEnZUtTPBNdYj8K2VrcngpdmWvtWcutpqS5uwyB4EF5LDNpc_6DH5MhUqTQ5NeQ8qjd8zKopTRXD_nUbmkHIuc_600iK7Ok6k8rNUdKdZZnCDPSQEAc8pQAoc1t_g31uzzR_QIrlINUsu0iyTu8EekhyIFLYikzxbaXk9hEg1CyHSrH-hX1kxFpMZL3nsJ8-TW-0XfWvxPDtjFDatw827s0eD4ZxBhZbmPf6VP4LC9QG7HMUWpwQAAA",
+  "date": "2026-12-06",
+  "note": "Rift Dart, Visceral Quiver; búsqueda +1 proyectiles, crit 20%, bonus crit 25%, daño de arco 30%: 331 anuncios"
+ },
+ "Helmet": {
+  "amount": 2,
+  "currency": "exalted",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63V7WqDMBQG4HvJbymapKi9lVFKFo9rwC-OyVgR731xHUwNdset_lJznkTzcsjAequs69lpYG1nTduwE-tBO1SvFbAx-hr3wy8Ds7cO_KhuXWNZxN5V5WBytfEo8aWlqSzgvdgUvhQ-uspoYw_TJBfB81zINJYi0Fk8jtE3MvUfUIlKW4dQ7FIaVWl3Gmj0VTX7vg5dA7tAAT4DVNRvO0_wv_FIzuOYpzmXgebHrXiIaBUPUS3iIZpFPETzEw8RrOP5hT0lHiFSfuSSyzRcY7t7aGjdPTS17B6aWXYPzcy6hwaC7nnMnhNPLPwySZYlod5uBKKa7QANBDvwmJ3H8-wH75txmT3PbrWf9K3F2-LAUFi3Dg9XqGqw06GBCo1d1vhX_jyZrk9fi8SRdAYAAA",
+  "date": "2026-12-06",
+  "note": "Foe Ward, Desert Cap; búsqueda vida 80, frío 25, fuego 20, Deflection 15%: 770 anuncios. Runa Perfect Desert añadida por mí en su engarce vacío (sin tasar)"
+ },
+ "Body Armour": {
+  "amount": 1,
+  "currency": "chaos",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR0QqCUAyGXyV2041ERZL5BPUMIXI6Thjo0eZOJHLevZldGN3krjb-_9vg3wCdGPEdpAM0rVDjIIUOrWdzqxBC9NZVvg4gfYuq2sY7gQgepvI4cjUptFNrSZUgT2Yq1IrPtiJLshmX5Pt4GyfJIT4df-k4hOgDlWyseMZiEWXZlLKQYe9wEVCgRsPm3ztZyGahTAHms3nWsmGS_usL3tFdFwatCJypx-zPPTOtu9WFVXgB-FbOWLwBAAA",
+  "date": "2026-12-06",
+  "note": "Hyrri's Ire con 16% de frío extra; búsqueda extra frío 15%: 3.126 anuncios"
+ },
+ "Gloves": {
+  "amount": 25,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WS3Q6CMAyF36XXhAAqJL6KIWaOoksGI6UzEsK726kX-BuNu9p2ztfuLB2hZ8W-h_UIrmPjWlhDj9qT2lmEKbroIm9G4KFDUbXzLUMER2U9Bq4xAqVirY1lpKvZVGLFU2eNNhyHIts0S7JFkubF4gU9RTemJqXZE1a_QBXKm0nxd1QZuH_TFEmxXBV5nj3By7dhvmKw1QfV_tLlMf1HqJzKWbbrP2xn59lWS8m9o-FuOBQ1zlO8t-6IfRgQUmT43iNXMjthnQFkNDoHYAIAAA",
+  "date": "2026-12-06",
+  "note": "Viper Caress, Blacksteel Gauntlets; búsqueda +1 proyectiles y leech de maná 4%: 156 anuncios. Runa Perfect Glacial añadida por mí en su engarce vacío (sin tasar)"
+ },
+ "Boots": {
+  "amount": 2,
+  "currency": "exalted",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63U4WqDMBAH8HfJZylqKtq-ypCSxnMLaCLnZayI796zHUwr3eI2P6l3vxDvLxlET4p8L46DcB0ZZ8VR9KA9qnMDYoxudS6_DIIuHXBVO29JROJdNR4m1xpGCbfWpiHAe7OpuBU-usZoQ7tpkVOaZnEmZZ7lKy3jcYw-kWl_gWpUmjxCtUlpVDVtNGD1m7LbdofewiZQAWeAKnRv5QT_Go9MDwe5z-O9XOniaTyB6CGeQLWIJ9As4gk0X_EEgsd4fmD_E08s-QdIiiJZ6-z5pMPUbAJhYDWB71k5lrMPvA_jNHue3Wpe9NXhZXEiKWydx93ZOT6LeFao0NCyhV_xeTVdVy6TzjfUBAAA",
+  "date": "2026-12-06",
+  "note": "Eagle Spark, Drakeskin Boots; búsqueda MS 30%, vida 80, Deflection 15%: 5.285 anuncios"
+ },
+ "Amulet": {
+  "amount": 150,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U226DMAyG3yXXqIIATddXmVCVBbNF4qTgTKsQ7z6nrcRJ6wIbVxD_X_zbWO5ZhxJtx849a1rUTc3OrANljXwrgQ3BLU7h157htQWKqsbWyAL2KUsLjqs0QRFJC10imLtY5ySFr7bUSuPBXXKJeMjjMDqKeEXHwxA8mMJIhdZAvgXKgTwbiX5U5ri_VhO_nCKehEIcV3SSjs7mEBdhwnnKU_EU0tWOTIvG7aM8DVKvC9yYCWr1IettNRlbwyZjI-CZYTk5O7Ff7P3LxKUnkcQ00-ka_vmH-kFj2_z0y_KfU9mQTYq7N-Iy-Z68KrrzvTHX2T6SSkHX0elBVrYEdGvJSKNxLqMj2lju-Qb6GdL01gQAAA",
+  "date": "2026-12-06",
+  "note": "Entropy Gorget, Lunar Amulet; búsqueda +3 proyectiles, espíritu 45, crítico 15%: 93 anuncios, el más barato con 50 de espíritu"
+ },
+ "Ring 1": {
+  "amount": 1,
+  "currency": "exalted",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62TbYuDMAzHv0tfy6hO3W1fZcjo1bgruCppetwQv_ul2174wDG9rVBok_xC8g_phCNF3olDJ5qWTGPFQTjQHtVnDaKPbn52HztB1xbYqxtvSUTiW9UeAncxDMUcWpmaAO_BpuRQ-Glrow1tQpJTKvOdzJM0Sed01vfRA6pQafII5SqqBK4aFS3EigC-2tA22cd59iF32YxO5J8NLaS4mYpWMlMRnmBvESGWmeSbbudC54PSzOUf0ES5hdRIuYUMWP2l7Lrq0FtYBUzH8wQr-mKg_n1Sp8F_8NSc9NzgdbTGSmtwjq0bNPYcdhkVGhoHsYnXPJxfoa9aSQsEAAA",
+  "date": "2026-12-06",
+  "note": "Glyph Finger, Emerald Ring; búsqueda frío a ataques 15, frío 20%, maná 60: 1.483 anuncios"
+ },
+ "Ring 2": {
+  "amount": 1,
+  "currency": "exalted",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U_2qDMBCA3yV_S4k11dFXGVKyeHYBG-VyGSviu-9sC_MH2-I2IaC5-8J5X7heeNIUvDj2ou3Itk4chQcTUL80IIbkFufwcy_o2gFHTRsciUS86SbAyF0sQymn1rYhwHuyrTgV3rvGGku78ZCTknkh873aqzV9GIbkAdWoDQWEahNVAVeNmiKxcgT_-kNpXqRZkWeqWNGZ_CzNXn4BLboQSXEHatrIgDOv2m2rDoODTcBSzw_Y_-iRB8lLZesr8PS1njhoqSeOmuuJY-Z64piJnjhgped7rBzKSffvpk6T78mr4UPPLV5nA0YbA97z7g6tO49TBjVamifxFg-g8fkAn_HDaqUEAAA",
+  "date": "2026-12-06",
+  "note": "Golem Circle, Topaz Ring; búsqueda frío a ataques 15, rayo 30%, maná 80: 6.630 anuncios"
+ },
+ "Belt": {
+  "amount": 125,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA1WNQQqAIBRE7zJrT9AdOkFEfOsXgmnpdxHi3bPa2KxmeAMvIwpJiugy_CHGO3SIPKdA2jKKennFQ4ZcB1dKboHCaqxweMBYxmZ-t6nZTQ0UjFw_V3LmTFVUo-Bofww9bayt9wvKDZ0m2nugAAAA",
+  "date": "2026-12-06",
+  "note": "Mageblood (Bismuth, Silver, Diamond, Jade); 6.333 anuncios, el más barato"
+ },
+ "Flask 1": {
+  "amount": 1,
+  "currency": "aug",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLA6Wjq5VKKgtSgbKJeSlKOkppmTklqUUgidjaWBSuDkxhaE5JZm5iSaqCT2ZaqoJbTmJxtlItAKG85XpxAAAA",
+  "date": "2026-12-06",
+  "note": "Undiluted Ultimate Life Flask of the Bottomless; 10.000+ anuncios"
+ },
+ "Flask 2": {
+  "amount": 1,
+  "currency": "aug",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLA6Wjq5VKKgtSgbKJeSlKOkppmTklqUUgidjaWBSuDkxhaE5JZm5iSaqCb2JeooJbTmJxtlItAHMAuBVxAAAA",
+  "date": "2026-12-06",
+  "note": "Ultimate Mana Flask of the Foliage; 10.000+ anuncios"
+ },
+ "Megalomaniac": {
+  "amount": 11,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62RwQ6CMAyG36VnYkRBhXfwCQwhdRZtMgaOzkiQd3eoBzQhenCnLf_Xdt_WQSMoroG0g6oWrgyk0JByFveaoA8euY93HUhbk09V5YxAABfUjoa6kn1R6NGCtZB9wnzwKF1rzYplNjTJF0kcheFqHS1uq-VmOffdX1xhUYmzdPgGKouFfMfIqBOaybHZAP7RJlwncfyLzQc4ZfOBTdm8sKzPRpd9iuWj82hr0bK0b3_tDJ-9eO9XAAbL4U22dERdlWgYFfR3bhLqmyMCAAA",
+  "date": "2026-12-06",
+  "note": "Marked for Sickness + Careful Consideration; 1 anuncio en toda la búsqueda (precio de un solo vendedor)"
+ },
+ "Heart of the Well": {
+  "amount": 8,
+  "currency": "chaos",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WRwYqDMBCGX0XmLEWL7rZ9gr5BD4vINI40kEY7TpYW8d07bvegRfeyOSX83_zMR3roBCV0cOihacU2Hg7QkQmMZ0cwxD-5xl89yKMlTU0TvEAM3-gCjXNXq0OporV1QvyCbaUo3VtnjZXNWFJu8yTf7bJ8_6m9v0TNaCQwVeuIYazlL4CDp_W0ItVhXGwoRuq_WlmapJn2bT9WtZaQmdYS8L74lCmGYrLXy6GcvCdXRrbymP1v8PamjoOeGDxeR_0jIUvU1JFcKDqRczA8AXvUXWQcAgAA",
+  "date": "2026-12-06",
+  "note": "13% frío extra, 16% eficiencia de maná, +1% frío máximo; búsqueda frío extra + eficiencia: 827 anuncios"
+ },
+ "Prism of Belief": {
+  "amount": 88,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA1WOywqDQAxFf0WyHgoVK-qyX9B9EUlrhMDMaOdRFDv_3lg3Nps8TnJvVvABQ_TQrDBOgUcLDXh6RocPTZDUjwu-rxCWiYSi7UHBwDqQ2wH3MqZ50vzkcNoOuqKoLnVe1tWnPMv2G3WkzcOwGOQKDM6SU2pTe9DaPbpDfygdOg7L36PR8kt0k4QCi2Z77-bYm2wcsitppgHSF-qaKdjjAAAA",
+  "date": "2026-12-06",
+  "note": "+2 a Ice Shot; búsqueda exactamente +2: 11 anuncios, el más barato (+3 desde 670 div en 9 anuncios)"
+ },
+ "Spirit Prism": {
+  "amount": 30,
+  "currency": "chaos",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; búsqueda daño a raros 12% + bonus crit ataque 12%: 33 anuncios"
+ },
+ "Eagle Glisten": {
+  "amount": 1,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; misma búsqueda, 33 anuncios"
+ },
+ "Phoenix Shine": {
+  "amount": 1,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; misma búsqueda, 33 anuncios"
+ },
+ "Bramble Hope": {
+  "amount": 1,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; búsqueda daño a raros 12% + crit ataque 10%: 23 anuncios"
+ },
+ "Glyph Delirium": {
+  "amount": 1,
+  "currency": "divine",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; misma búsqueda, 23 anuncios"
+ },
+ "Pandemonium Glisten": {
+  "amount": 14,
+  "currency": "chaos",
+  "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+  "date": "2026-12-06",
+  "note": "Diamond rara; misma búsqueda, 23 anuncios"
+ }
+}

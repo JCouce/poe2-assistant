@@ -1,0 +1,350 @@
+{
+  "schema_version": 3,
+  "run_id": "pendiente-sin-justificar",
+  "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92",
+  "challenge": {
+    "number": 3,
+    "boss_life": 40000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-3",
+    "file": "builds/escalera-3.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Gotina",
+    "gender": "f",
+    "epithet": "la de la Niebla Larga",
+    "archetype": "cazadora de recompensas",
+    "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+    "personality": "Desconfiada, meticulosa y muy de fiar en lo grande y nada en lo pequeño",
+    "virtue": "franqueza",
+    "flaw": "orgullo",
+    "motto": "Primero el golpe, luego la canción.",
+    "speech": "pregunta \"¿me sigues?\" y no espera respuesta",
+    "portrait": {
+      "seed": 867259244,
+      "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+    },
+    "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+  },
+  "herald": "Gotina la de la Niebla Larga encara a la bestia de 40 M con orbe, chasquido y dos chispas heladas por ronda: 809.713 de ciclo, 49 s y el pozo aguanta 119. Bien, por un pelo, ¿me sigues?; la escarcha sale de la letra de las gemas, no de mi deseo.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Orb of Storms"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "times": 6
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Snap",
+        "part": "Lightning",
+        "consumes": "Shock"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Orbe junto a la bestia, seis chispas que lo agotan, chispa helada con su escarcha; luego el chasquido se come la descarga y deja otra escarcha, una chispa pelada mientras la recojo y la segunda helada.",
+      "plain": "Orb of Storms, 6 Spark [Base] (el orbe expira y deja remanente, Cold por Elemental Equilibrium), Spark [Cold-Infused], Snap (consume el Shock de Spark y deja otro remanente, Cold por EE), 1 Spark [Base] mientras se recoge, Spark [Cold-Infused]. Ciclo 4,2 s, limitado por el cooldown de Snap (4 s)."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Orb of Storms"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 6
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 719158,
+        "seconds_real": 55.6,
+        "why_not": "Sin Snap (orbe 6:1, la rotación del reto 2): 719.158 DPS y 55,6 s. Es el suelo si Snap no encuentra el jefe shockeado."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Orb of Storms"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 33
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 621765,
+        "seconds_real": 64.3,
+        "why_not": "Orbe 33:1 sin Snap, el suelo del suelo (un orbe cada 12 s si no dispara por hechizo): 621.765 DPS y 64,3 s."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Spark",
+            "part": "Base"
+          }
+        ],
+        "dps": 590433,
+        "seconds_real": 67.7,
+        "why_not": "Solo Spark [Base]: 590.433 DPS y 67,7 s; sin infusiones se pierde el 53% del daño del ciclo."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Spark [Cold-Infused]",
+        "assumes": "Las 2 Spark [Cold-Infused] del ciclo consumen 2 Cold Infusion: una del Orb of Storms (expira a los 6 rayos, uno por cada Spark lanzada cerca, y deja Lightning Infusion Remnant que Elemental Equilibrium crea como Cold) y otra del Snap (deja un Infusion Remnant del ailment consumido, Shock → Lightning → Cold por EE). Se recoge cada remanente andando hasta él; Spark se lanza en movimiento.",
+        "source": "pob_lookup {name: \"Orb of Storms\"}: \"Fires a bolt ... when you cast a Spell near the Orb\", \"Orb expires after firing 6 bolts\", \"leaves behind a Lightning Infusion Remnant\"; pob_lookup {name: \"Snap\"}: \"creating an elemental blast that leaves behind an Infusion Remnant\"; search_tree_nodes {query: \"Elemental Equilibrium\"}: \"Create Cold Infusion Remnants instead of Lightning\"."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap consume el Shock que Spark deja en el jefe (Shaper of Storms: todo el daño de los golpes cuenta para la probabilidad de Shock; Strike Twice: dos Shocks a la vez; Spark lanza 2,9 veces por segundo con 46% de crítico). No consume Freeze ni Ignite: la build no congela ni quema. Sin comprobar en el juego que el jefe esté siempre shockeado cuando Snap sale del cooldown; si no lo está, el suelo es el ciclo sin Snap (55,6 s).",
+        "source": "pob_lookup {name: \"Snap\"}: \"Consume the elemental energy from a Frozen, Shocked or Ignited enemy\"; search_tree_nodes {ascendancy: \"Stormweaver\"}: Shaper of Storms \"All Damage from Hits Contributes to Shock Chance\", Strike Twice \"Targets can be affected by two of your Shocks at the same time\"."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap consume el Shock que Spark deja en el jefe (Shaper of Storms: todo el daño de los golpes cuenta para la probabilidad de Shock; Strike Twice: dos Shocks a la vez; Spark lanza 2,9 veces por segundo con 46% de crítico). No consume Freeze ni Ignite: la build no congela ni quema. Sin comprobar en el juego que el jefe esté siempre shockeado cuando Snap sale del cooldown; si no lo está, el suelo es el ciclo sin Snap (55,6 s).",
+        "source": "pob_lookup {name: \"Snap\"}: \"Consume the elemental energy from a Frozen, Shocked or Ignited enemy\"; search_tree_nodes {ascendancy: \"Stormweaver\"}: Shaper of Storms \"All Damage from Hits Contributes to Shock Chance\", Strike Twice \"Targets can be affected by two of your Shocks at the same time\"."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap consume el Shock que Spark deja en el jefe (Shaper of Storms: todo el daño de los golpes cuenta para la probabilidad de Shock; Strike Twice: dos Shocks a la vez; Spark lanza 2,9 veces por segundo con 46% de crítico). No consume Freeze ni Ignite: la build no congela ni quema. Sin comprobar en el juego que el jefe esté siempre shockeado cuando Snap sale del cooldown; si no lo está, el suelo es el ciclo sin Snap (55,6 s).",
+        "source": "pob_lookup {name: \"Snap\"}: \"Consume the elemental energy from a Frozen, Shocked or Ignited enemy\"; search_tree_nodes {ascendancy: \"Stormweaver\"}: Shaper of Storms \"All Damage from Hits Contributes to Shock Chance\", Strike Twice \"Targets can be affected by two of your Shocks at the same time\"."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 809713,
+      "dps_sustained": 778738,
+      "seconds_pob": 49.4,
+      "grade_pob": "good",
+      "seconds_real": 49.4,
+      "grade_real": "good"
+    },
+    "skills": [
+      {
+        "skill": "Orb of Storms",
+        "part": null,
+        "hit_dps": 140895,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "hit_dps": 590433,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused",
+        "hit_dps": 1497544,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Snap",
+        "part": "Lightning",
+        "hit_dps": 27835,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Snap",
+        "part": "Cold",
+        "hit_dps": 84900,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 27421,
+      "life": 1335,
+      "lowest_max_hit": {
+        "value": 12207,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 119,
+      "spent_per_s": 534.3,
+      "back_per_s": 513.9
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "support",
+        "where": "Orb of Storms",
+        "reason": "Skill de apoyo: sus soportes apenas mueven el ciclo.",
+        "measured": "pob_supports {\"build\":\"escalera-3\",\"skill\":\"Orb of Storms\",\"target\":\"rotation\"}: el mejor juego de 5 sube el ciclo +0,4%"
+      },
+      {
+        "kind": "support",
+        "where": "Snap",
+        "reason": "Skill de apoyo: sus soportes apenas mueven el ciclo.",
+        "measured": "pob_supports {\"build\":\"escalera-3\",\"skill\":\"Snap\",\"target\":\"rotation\"}: el mejor juego de 5 sube el ciclo +0,9%"
+      },
+      {
+        "kind": "support",
+        "where": "Archmage",
+        "reason": "Skill de apoyo: sus soportes apenas mueven el ciclo.",
+        "measured": "pob_supports {\"build\":\"escalera-3\",\"skill\":\"Archmage\"}: ningún soporte mueve Spark más de +0,0%"
+      },
+      {
+        "kind": "support",
+        "where": "Mana Remnants",
+        "reason": "Skill de apoyo: sus soportes apenas mueven el ciclo.",
+        "measured": "pob_supports {\"build\":\"escalera-3\",\"skill\":\"Mana Remnants\"}: ningún soporte mueve Spark más de +0,0%"
+      },
+      {
+        "kind": "support",
+        "where": "Elemental Conflux",
+        "reason": "Skill de apoyo: sus soportes apenas mueven el ciclo.",
+        "measured": "pob_supports {\"build\":\"escalera-3\",\"skill\":\"Elemental Conflux\"}: ningún soporte mueve Spark más de +0,0%"
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "you have Crit Recently [conditionCritRecently]",
+      "comes_from": "from Spark [Cold-Infused] crits 46.1% of its hits",
+      "impact": "without it 1,404,902 DPS (-6%)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Spark",
+      "what": "\"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "PoB cuenta un solo impacto de Spark por lanzamiento (golpe medio x lanzamientos/s). En el juego varias chispas de un mismo lanzamiento pueden volver a dar al jefe cada 0,66 s mientras duran (2 s): el daño real puede ser mayor. No lo sumo: es al alza y depende de cómo se mueven las chispas."
+    },
+    {
+      "skill": "Orb of Storms",
+      "what": "\"Fires a bolt every 4 seconds, and when you cast a Spell near the Orb (not in PoB's calc)\"; \"Orb expires after firing 6 bolts (not in PoB's calc)\"; \"Limit 1 Orb of Storms (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "PoB no calcula los rayos del orbe ni que expire a los 6: en el ciclo solo cuenta su golpe al lanzarlo (34.313, el 2,2%). Los rayos reales sumarían algo de daño; la expiración es la base del supuesto de infusión, con el suelo 33:1 medido como alternativa."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Sufijos de resistencia sobrantes por crítico y corrupciones",
+      "source": "revisión de la maga (reto 1 y 2): fuego y rayo 68 por encima del tope; pob_reach {skill: Spark}: crit damage bonus y corrupciones de anillos/varita",
+      "promised": "Crit damage bonus +39-49% por pieza, 30% increased Damage por corrupción",
+      "measured": "pob_measure contra el ciclo: amuleto +8,3%, Ring 1 +10,1%, Ring 2 +3,7%, varita +3,7%, focus +3,7% (EHP -0,9%)",
+      "kept": true,
+      "affects": [
+        "Amulet",
+        "Ring 1",
+        "Ring 2",
+        "Weapon 1",
+        "Weapon 2",
+        "Boots"
+      ]
+    },
+    {
+      "idea": "Snap como segunda fuente de Cold Infusion",
+      "source": "pob_search 'elemental infusion': Snap deja un Infusion Remnant al consumir Shock/Freeze/Ignite",
+      "promised": "Una infusión más cada 4 s (cooldown)",
+      "measured": "pob_rotation 40M: 59 s (orbe 6:1) → 53 s con Snap",
+      "kept": true,
+      "affects": [
+        "gem:Snap",
+        "rotation"
+      ]
+    },
+    {
+      "idea": "Deadly Force e Ingenuity por Elemental Force y Practiced Signs",
+      "source": "pob_tree con target rotation: Deadly Force +14,8% (5 puntos), Ingenuity +2,1% (1)",
+      "promised": "+17% al ciclo",
+      "measured": "update_tree_delta con prune: 40M de 53 a 49 s; EHP igual",
+      "kept": true,
+      "affects": [
+        "tree:Deadly Force",
+        "tree:Ingenuity",
+        "tree:Elemental Force",
+        "tree:Practiced Signs"
+      ]
+    },
+    {
+      "idea": "Supercritical en Spark",
+      "source": "pob_reach: crit damage bonus el cajón con más techo (+100% con un soporte)",
+      "promised": "+100% crit damage bonus",
+      "measured": "pob_measure: -10,0% por Deliberation, -13,6% por Elemental Focus",
+      "kept": false,
+      "affects": [
+        "gem:Supercritical"
+      ]
+    },
+    {
+      "idea": "Casco Int→Cold y guantes Cold→34% crit damage",
+      "source": "pob_reach: guantes +34% crit damage",
+      "promised": "+4,1% al ciclo",
+      "measured": "pob_measure: EHP 25.673, por debajo de 26.250",
+      "kept": false,
+      "affects": [
+        "Helmet",
+        "Gloves"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_rotation",
+      "what_happened": "Snap con consumes Shock avisa de que ningún paso del ciclo deja Shock, aunque Spark shockea (Shaper of Storms): la tool no ve los ailments que causa el golpe de Spark como fuente del consumo.",
+      "workaround": "Justificado en rotation.assumptions con el texto de la ascendencia; suelo medido sin Snap (55,6 s)."
+    },
+    {
+      "tool": "lua_get_stats",
+      "what_happened": "Con category offense no devuelve la probabilidad de Shock de Spark: no hay número firme de cuántas veces el jefe queda shockeado.",
+      "workaround": "Supuesto declarado y suelo sin Snap como alternativa."
+    }
+  ],
+  "changes_since_previous": [
+    "Equipo: amuleto +18% all res → 39% Critical Damage Bonus; Ring 1 +16% all res → 29% Critical Spell Damage Bonus; corrupciones 30% increased Damage en los dos anillos y 30% increased Spell Damage en varita y focus; botas +33 Int → +45% Cold Resistance.",
+    "Skills: Snap (20/20) como segunda fuente de Cold Infusion.",
+    "Árbol: fuera Elemental Force y Practiced Signs con su camino; dentro Deadly Force (con For the Jugular de paso) e Ingenuity. Sin tocar ES ni nodos de maná.",
+    "Rotación: Orb + 6 Base + CI + Snap + Base + CI. 40M en 49 s (escalera-2 con su 6:1 daría ~76 s)."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Dos supuestos en fila: que el orbe dispare con cada chispa y que el jefe esté siempre shockeado para el chasquido. Si fallan, vuelvo a 56 o 64 s. Y la coraza sigue en veintisiete mil.",
+      "plain": "El 49 s depende de dos supuestos sin comprobar en el juego (rayos del orbe por hechizo y Shock para Snap); suelos medidos 55,6 s y 64,3 s. EHP 27.421, sin armadura ni evasión."
+    },
+    "next": {
+      "voice": "Para la bestia de 100 M hace falta el doble y medio: o más escarcha o un multiplicador que aún no tengo.",
+      "plain": "Reto 4 (100M): con 809.713 DPS salen ~124 s; hace falta ~x2,5 para bajar de 50 s. Mirar Infused Spell Damage/Empowering Infusions ahora que hay dos infusiones por ciclo de 4,2 s, más fuentes de crit damage, y los cajones de pob_reach; sin tocar ES ni maná."
+    }
+  }
+}

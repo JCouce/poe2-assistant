@@ -1,8 +1,12 @@
 {
   "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92",
   "started": "2026-12-06",
-  "ended": null,
-  "status": "running",
+  "ended": "2026-12-06",
+  "status": "finished",
   "season": 2,
-  "last": null
+  "last": {
+    "challenge": 4,
+    "round": 3,
+    "validated_at": "2026-12-06T00:40:51.325Z"
+  }
 }

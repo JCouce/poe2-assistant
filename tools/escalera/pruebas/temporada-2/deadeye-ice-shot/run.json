@@ -1,8 +1,12 @@
 {
   "brief": "Ranger Deadeye con Ice Shot, arco y aljaba, nivel 92",
   "started": "2026-12-06",
-  "ended": null,
-  "status": "running",
+  "ended": "2026-12-06",
+  "status": "finished",
   "season": 2,
-  "last": null
+  "last": {
+    "challenge": 4,
+    "round": 1,
+    "validated_at": "2026-12-06T00:25:40.079Z"
+  }
 }

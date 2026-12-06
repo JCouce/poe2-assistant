@@ -36,3 +36,23 @@ NO VALE (1):
 Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
 exit 1
 
+
+# v3 (pendientes): necesitan un pob2-mcp con el bloque 'Pending' de pob_read (POB2_MCP_DIR si el principal es anterior).
+
+$ node validate.mjs pruebas/pendiente-sin-justificar/reto-3-ronda-1.json
+NO VALE (1):
+- /validity/pending: 4 pendientes de la build sin llenar ni justificar. Llénalo con la tool que dice cada uno, o justifícalo (kind y where tal cual, reason y measured con la medida):
+    · socket Helmet (3) → pob_slot {"build":"escalera-3","slot":"Helmet","source":["socket"]}
+    · socket Body Armour (4) → pob_slot {"build":"escalera-3","slot":"Body Armour","source":["socket"]}
+    · socket Gloves (3) → pob_slot {"build":"escalera-3","slot":"Gloves","source":["socket"]}
+    · socket Boots (3) → pob_slot {"build":"escalera-3","slot":"Boots","source":["socket"]}
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+
+$ node validate.mjs pruebas/pendiente-justificado/reto-3-ronda-1.json
+OK: reto-3-ronda-1.json cumple el contrato y sus números cuadran con PoB.
+  pelea con el maná 49.4 s (good); con maná infinito 49.4 s (good) · ciclo 809,713 DPS, sostenido 778,738 · EHP 27,421 · maná dura 119 s
+  aviso: pob_rotation no comprueba lo que consumen: Spark [Cold-Infused] consumes Cold Infusion: 2 uses per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes elemental energy: 1 use per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes Freeze: 1 use per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes Ignite: 1 use per cycle, nothing in the cycle is checked to give it.
+  Escrito el bloque 'validated'. Ahora para y espera al mago.
+exit 0
+

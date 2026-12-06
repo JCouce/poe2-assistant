@@ -153,7 +153,9 @@ export function normalize(raw, meta = {}) {
       problems: num(verdict.engine_problems) ?? 0,
       impossible: num(verdict.impossible_pieces) ?? 0,
       toFill: num(verdict.to_fill),
-      unfilled: arr(raw.validity?.unfilled).map((u) => ({ what: str(u.what || u.line), reason: str(u.reason) })),
+      unfilled: arr(raw.validity?.unfilled).map((u) => ({ what: str(u.what || u.line), reason: str(u.reason) }))
+        // v3: validity.pending (kind, where, reason, measured)
+        .concat(arr(raw.validity?.pending).map((p) => ({ what: str(`${p.kind} ${p.where}`), reason: str(`${p.reason ?? ''}${p.measured ? ` (${p.measured})` : ''}`) }))),
       todo: arr(vm?.todo).map(str),
     },
     config: arr(raw.config_assumptions).map((c) => ({ option: str(c.option), comesFrom: str(c.comes_from), impact: str(c.impact ?? c.weight) })),

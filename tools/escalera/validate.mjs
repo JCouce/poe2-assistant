@@ -7,10 +7,11 @@
 //     node validate.mjs <json> --schema-only [--character <json>] [--mago-character <json>]
 //   El mago, tras escribir su bloque (forma + reglas del mago; cierra run.json en el reto 4 si avanza):
 //     node validate.mjs <json> --mago
-//   El esqueleto (v2): escribe el JSON con todo lo que sale de las tools; el constructor rellena los huecos "".
+//   El esqueleto (v3): escribe el JSON con todo lo que sale de las tools; el constructor rellena los huecos "".
 //     node validate.mjs --skeleton <run> --build <nombre> --challenge <n> [--round <k>] --sequence '<json>' [--alt '<json>' ...] [--out <json>]
 //
-// v2: las builds se leen de <run>/builds y los personajes de <run>/personaje-*.json si no se pasan.
+// v2 y v3: las builds se leen de <run>/builds y los personajes de <run>/personaje-*.json si no se pasan.
+// v3: los pendientes de la build (líneas TODO de pob_read) van en validity.pending, cada uno llenado o justificado con medida.
 // v1 (temporada 1): el segundo argumento suelto sigue valiendo como carpeta de builds.
 import fs from "node:fs";
 import path from "node:path";
@@ -42,6 +43,17 @@ export const BANNED = new RegExp(
 );
 
 const num = (s) => Number(String(s).replace(/,/g, ""));
+// Cabecera fija del bloque de pendientes de pob_read (pob2-mcp, create.ts PENDING_HEADER).
+export const PENDING_HEADER = "Pending, one per line";
+// Una justificación de un pendiente lleva una medida: la tool y su número, o "no se puede: <por qué>".
+const MEASURE_TOOL = /\b(pob_[a-z_]+|lua_[a-z_]+|add_item|add_gem|set_gem|update_tree_delta|search_tree_nodes|find_path_to_node)\b/;
+export function hasMeasure(s) {
+  const t = String(s ?? "").trim();
+  if (/^no se puede\s*:\s*\S.{4,}/i.test(t)) return true;
+  return MEASURE_TOOL.test(t) && /\d/.test(t.replace(MEASURE_TOOL, ""));
+}
+const pendingKey = (p) => `${p.kind}|${norm(p.where)}`;
+const pendingName = (p) => `${p.kind} ${p.where}${p.count > 1 ? ` (${p.count})` : ""}`;
 const near = (a, b, pct, abs = 0) => typeof a === "number" && typeof b === "number" && Math.abs(a - b) <= Math.max((Math.abs(b) * pct) / 100, abs);
 const norm = (s) => String(s ?? "").replace(/\s+/g, " ").trim().toLowerCase();
 const round1 = (x) => (x == null || !Number.isFinite(x) ? null : +x.toFixed(1));
@@ -63,7 +75,7 @@ function bulletLines(lines, from) {
 
 export function parseRead(txt) {
   const lines = txt.split("\n");
-  const out = { finished: null, problems: 0, toFill: 0, impossible: 0, skills: [], todo: [], config: [], options: [], notCalc: [] };
+  const out = { finished: null, problems: 0, toFill: 0, impossible: 0, skills: [], todo: [], config: [], options: [], notCalc: [], pending: null };
   const head = lines.find((l) => /— (NOT finished|finished)/.test(l)) ?? "";
   out.finished = /— finished/.test(head);
   out.problems = num(head.match(/(\d+) problems?/)?.[1] ?? 0);
@@ -103,6 +115,15 @@ export function parseRead(txt) {
     // "Wind Dancer Stacks 3 [windDancerStacks]": etiqueta y, desde pob2-mcp posterior a 3aa65d6, la clave de PoB.
     const km = label.trim().match(/^(.*?)\s*\[(\w+)\]$/);
     out.options.push({ option: label.trim(), label: km ? km[1] : label.trim(), key: km ? km[2] : null, comes_from: from, impact: `without it ${rest.split("→ without it")[1].trim()}`, line: l });
+  }
+  // Pendientes como datos (pob2-mcp con el bloque "Pending"): una línea "TODO {json}" cada uno. Sin el bloque, null.
+  const pi = lines.findIndex((l) => l.startsWith(PENDING_HEADER));
+  if (pi >= 0) {
+    out.pending = [];
+    for (const l of lines.slice(pi + 1)) {
+      if (!l.startsWith("TODO ")) break;
+      out.pending.push(JSON.parse(l.slice(5)));
+    }
   }
   const life = txt.match(/Defence: life ([\d,]+)/);
   out.life = life ? num(life[1]) : null;
@@ -234,7 +255,8 @@ function walkStrings(v, p, out) {
 
 function coherenceErrors(doc, file) {
   const e = [];
-  const v2 = doc.schema_version === 2;
+  const v2 = doc.schema_version >= 2;
+  const v3 = doc.schema_version >= 3;
   const n = doc.challenge?.number;
   const runDir = path.dirname(path.resolve(file));
   if (n && doc.challenge.boss_life !== BOSS_LIFE[n]) e.push(`/challenge/boss_life: el reto ${n} es contra ${BOSS_LIFE[n].toLocaleString("en")} de vida, no ${doc.challenge.boss_life}.`);
@@ -267,7 +289,10 @@ function coherenceErrors(doc, file) {
     if (c && c.source && !/^pob_rotation /.test(c.source)) e.push(`/numbers/cycle/source: el DPS del ciclo sale de pob_rotation (con boss_life).`);
     if (m && m.source && !/^pob_rotation /.test(m.source)) e.push(`/numbers/mana/source: el maná del ciclo sale de pob_rotation.`);
   }
-  if (doc.validity?.verdict === "not_finished" && !doc.validity.unfilled?.length) e.push(`/validity/unfilled: la build no está terminada; una entrada por línea del 'To do' con su motivo.`);
+  if (!v3 && doc.validity?.verdict === "not_finished" && !doc.validity.unfilled?.length) e.push(`/validity/unfilled: la build no está terminada; una entrada por línea del 'To do' con su motivo.`);
+  if (v3) (doc.validity?.pending ?? []).forEach((p, i) => {
+    if (String(p.measured ?? "").trim() && !hasMeasure(p.measured)) e.push(`/validity/pending/${i}/measured: '${p.kind} ${p.where}' sin medida. Escribe la llamada y su número ("pob_slot {…}: mejor runa +0,0% daño, +0,1% EHP") o "no se puede: <por qué>"; si no, llénalo.`);
+  });
   for (const [p, s] of walkStrings(doc, "", [])) if (BANNED.test(s)) e.push(`${p}: habla de pesos o probabilidades de aparición, drops o popularidad ("${s.match(BANNED)[0]}"); eso no va en la escalera. Las estadísticas del juego (crítico, shock, sangrado) sí valen.`);
   if (v2) {
     const ideas = (doc.ideas ?? []).map((x) => norm(x.idea));
@@ -325,7 +350,8 @@ const findSkill = (list, skill, part) =>
 function measuredErrors(doc, rd, rt, alts, prev) {
   const e = [];
   const T = TOLERANCE;
-  const v2 = doc.schema_version === 2;
+  const v2 = doc.schema_version >= 2;
+  const v3 = doc.schema_version >= 3;
   const life = doc.challenge.boss_life;
   const c = doc.numbers.cycle;
   if (!(rt.dps > 0)) e.push(`pob_rotation no dio CYCLE DPS con esa sequence. Pásala tal cual a pob_rotation y corrige lo que diga.`);
@@ -370,7 +396,8 @@ function measuredErrors(doc, rd, rt, alts, prev) {
   if (v.verdict !== verdict) e.push(`/validity/verdict: pob_read dice '${verdict}'.`);
   if (v.engine_problems !== rd.problems) e.push(`/validity/engine_problems: pob_read cuenta ${rd.problems} problemas.`);
   if (v.impossible_pieces !== rd.impossible) e.push(`/validity/impossible_pieces: pob_read cuenta ${rd.impossible} piezas que no pueden existir.`);
-  if (v2) {
+  if (v3) e.push(...pendingErrors(v.pending ?? [], rd.pending));
+  else if (v2) {
     const lines = v.unfilled.map((u) => norm(u.line));
     const missing = rd.todo.filter((t) => !lines.includes(norm(t)));
     const extra = v.unfilled.filter((u) => !rd.todo.some((t) => norm(t) === norm(u.line)));
@@ -391,6 +418,26 @@ function measuredErrors(doc, rd, rt, alts, prev) {
     if (!got || !(got.dps >= 0)) e.push(`/rotation/alternatives/${i}: pob_rotation no midió esa secuencia.`);
     else if (!near(a.dps, got.dps, T.dps_pct, 1)) e.push(`/rotation/alternatives/${i}/dps: declaras ${a.dps}, pob_rotation mide ${got.dps}.`);
   });
+  return e;
+}
+
+/**
+ * v3: cada pendiente real de la build (líneas TODO de pob_read) está en validity.pending con su justificación;
+ * ninguno sobra. Lo llenado ya no sale en pob_read. La config no entra: va en config_assumptions.
+ */
+export function pendingErrors(declared, real) {
+  if (real == null) return [`pob_read no da el bloque 'Pending' de pendientes: el pob2-mcp que mide es anterior. Actualízalo (o POB2_MCP_DIR) y vuelve a validar.`];
+  const e = [];
+  const byKey = new Map(declared.map((p) => [pendingKey(p), p]));
+  const loose = real.filter((p) => !byKey.has(pendingKey(p)));
+  if (loose.length) e.push(`/validity/pending: ${loose.length} ${loose.length === 1 ? "pendiente" : "pendientes"} de la build sin llenar ni justificar. Llénalo con la tool que dice cada uno, o justifícalo (kind y where tal cual, reason y measured con la medida):\n    ${loose.map((p) => `· ${pendingName(p)} → ${p.fill}`).join("\n    ")}`);
+  const realKeys = new Set(real.map(pendingKey));
+  const extra = declared.filter((p) => !realKeys.has(pendingKey(p)));
+  if (extra.length) e.push(`/validity/pending: ya no están pendientes en pob_read: ${extra.map((p) => `'${p.kind} ${p.where}'`).join(", ")}. Quítalos o regenera con --skeleton.`);
+  for (const p of declared.filter((x) => realKeys.has(pendingKey(x)))) {
+    const fill = real.find((r) => pendingKey(r) === pendingKey(p))?.fill;
+    if (!String(p.reason ?? "").trim() || !hasMeasure(p.measured)) e.push(`/validity/pending: '${pendingName(p)}' sin justificar con medida (reason + measured). Mídelo (${fill}) y escribe el número, o llénalo.`);
+  }
   return e;
 }
 
@@ -437,6 +484,7 @@ function measuredBlock(doc, rd, rt, alts, calls, buildPath) {
       skills: [...rt.alone.map((x) => ({ ...x, from: "pob_rotation" })), ...rd.skills.filter((s) => !findSkill(rt.alone, s.skill, s.part)).map((x) => ({ ...x, from: "pob_read" }))],
       alternatives: alts.map((a, i) => ({ sequence: doc.rotation.alternatives[i].sequence, dps: a.dps, dps_sustained: a.sustainedDps, seconds_pob: round1(life / a.dps), ...(({ seconds, grade }) => ({ seconds_real: seconds, grade_real: grade }))(realOf(a, life)) })),
       todo: rd.todo,
+      ...(rd.pending ? { pending: rd.pending } : {}),
       config: rd.config,
       not_calculated: rt.notCalc.map((x) => `${x.skill}: ${x.text}`),
     },
@@ -487,7 +535,7 @@ async function skeleton(opts) {
   const v = (o) => ({ voice: o?.voice ?? "", plain: o?.plain ?? "" });
   const sustainable = rt.sustainable;
   const doc = {
-    schema_version: 2,
+    schema_version: 3,
     run_id: path.basename(runDir),
     brief: run.brief ?? old?.brief ?? "",
     challenge: { number: n, boss_life: life },
@@ -524,7 +572,10 @@ async function skeleton(opts) {
       verdict: rd.finished ? "finished" : "not_finished",
       engine_problems: rd.problems,
       impossible_pieces: rd.impossible,
-      unfilled: rd.todo.map((t) => ({ line: t, reason: keep(old?.validity?.unfilled, "line", t)?.reason ?? "" })),
+      pending: (rd.pending ?? []).map((p) => {
+        const o = old?.validity?.pending?.find((x) => pendingKey(x) === pendingKey(p));
+        return { kind: p.kind, where: p.where, reason: o?.reason ?? "", measured: o?.measured ?? "" };
+      }),
     },
     config_assumptions: rd.options.map((o) => ({
       option: o.option,
@@ -540,9 +591,9 @@ async function skeleton(opts) {
     changes_since_previous: old?.changes_since_previous ?? [n === 1 && k === 1 ? "Primera entrega." : ""],
     self_assessment: { weakest: v(old?.self_assessment?.weakest), next: v(old?.self_assessment?.next) },
   };
-  // validated y mago se conservan si la build no ha cambiado (mismo sha256) y los números son los mismos.
+  // validated y mago se conservan si la build no ha cambiado (mismo sha256), los números son los mismos y la versión también.
   const sha = crypto.createHash("sha256").update(fs.readFileSync(buildPath)).digest("hex");
-  if (old?.validated?.build_sha256 === sha && near(old.validated.measured?.cycle?.dps, rt.dps, 0, 0.5) && JSON.stringify(old.rotation?.sequence) === JSON.stringify(seq)) {
+  if (old?.schema_version === doc.schema_version && old?.validated?.build_sha256 === sha && near(old.validated.measured?.cycle?.dps, rt.dps, 0, 0.5) && JSON.stringify(old.rotation?.sequence) === JSON.stringify(seq)) {
     doc.validated = old.validated;
     if (old.mago) doc.mago = old.mago;
   }
@@ -554,6 +605,8 @@ async function skeleton(opts) {
   if (rt.levers.length) console.log(`  qué lo mueve (la tool): ${rt.levers.join("; ")}`);
   if (rt.consumes.length) console.log(`  consume sin comprobar (va a rotation.assumptions): ${rt.consumes.map((k) => k.text).join("; ")}`);
   console.log(`  maná ${sustainable ? "aguanta" : `dura ${rt.lasts} s`} · EHP ${rd.ehp.toLocaleString("en")} · ${rd.todo.length} líneas en el To do · ${altSeqs.length} alternativas medidas`);
+  if (rd.pending == null) console.log(`  AVISO: pob_read no da el bloque 'Pending' (pob2-mcp anterior): validity.pending queda vacío y el validador lo rechazará.`);
+  else if (rd.pending.length) console.log(`  pendientes (llénalos o justifícalos con medida en validity.pending):\n${rd.pending.map((p) => `    · ${pendingName(p)} → ${p.fill}`).join("\n")}`);
   console.log(todo.length ? `Te falta escribir (${todo.length}):\n${todo.map((t) => `- ${t}`).join("\n")}` : "No falta nada: pásale el validador.");
 }
 
@@ -591,7 +644,8 @@ async function main() {
   try { doc = readJson(file); }
   catch (err) { console.log(`NO VALE\n- ${file}: no se puede leer como JSON (${err.message}).`); process.exitCode = 1; return; }
   const runDir = path.dirname(path.resolve(file));
-  const v2 = doc.schema_version === 2;
+  const v2 = doc.schema_version >= 2;
+  const v3 = doc.schema_version >= 3;
 
   const errors = [...(await schemaErrors(doc))];
   if (!errors.length) errors.push(...coherenceErrors(doc, file));

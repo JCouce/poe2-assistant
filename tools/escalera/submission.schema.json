@@ -2,12 +2,12 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "escalera/submission.schema.json",
   "title": "La escalera: entrega de un reto",
-  "description": "Un archivo por reto y ronda: pruebas/temporada-<t>/<run>/reto-<n>-ronda-<k>.json. Dos versiones: schema_version 1 (temporada 1) y 2 (la actual; lo marcado 'v2' es obligatorio en ella). En la v2 el esqueleto lo escribe validate.mjs --skeleton; el constructor rellena los huecos de juicio. 'validated' lo escribe el validador y 'mago' el revisor. Sin pesos ni probabilidades de aparición de mods, ni popularidad; el mago, además, sin precios.",
+  "description": "Un archivo por reto y ronda: pruebas/temporada-<t>/<run>/reto-<n>-ronda-<k>.json. Tres versiones: schema_version 1 (temporada 1), 2 (temporada 2) y 3 (la actual: la 2 con 'validity.pending' en lugar de 'validity.unfilled'). En la v2 el esqueleto lo escribe validate.mjs --skeleton; el constructor rellena los huecos de juicio. 'validated' lo escribe el validador y 'mago' el revisor. Sin pesos ni probabilidades de aparición de mods, ni popularidad; el mago, además, sin precios.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version"],
   "properties": {
-    "schema_version": { "enum": [1, 2] },
+    "schema_version": { "enum": [1, 2, 3] },
     "run_id": { "$ref": "#/definitions/text", "description": "Nombre de la carpeta de la prueba." },
     "brief": { "$ref": "#/definitions/text", "description": "El encargo literal (v2: el de run.json)." },
     "challenge": {
@@ -145,7 +145,7 @@
     },
     "validity": {
       "type": "object",
-      "required": ["verdict", "engine_problems", "impossible_pieces", "unfilled"],
+      "required": ["verdict", "engine_problems", "impossible_pieces"],
       "additionalProperties": false,
       "properties": {
         "verdict": { "enum": ["finished", "not_finished"] },
@@ -162,6 +162,21 @@
               "line": { "$ref": "#/definitions/text" },
               "what": { "$ref": "#/definitions/text" },
               "reason": { "$ref": "#/definitions/text" }
+            }
+          }
+        },
+        "pending": {
+          "type": "array",
+          "description": "v3. Una entrada por cada pendiente que la build deja (líneas 'TODO' de pob_read, sin la config, que va en config_assumptions): 'kind' y 'where' tal cual los da la tool (lo pone el esqueleto), 'reason' y 'measured' el constructor. Lo que se llena desaparece de pob_read y se quita de aquí.",
+          "items": {
+            "type": "object",
+            "required": ["kind", "where", "reason", "measured"],
+            "additionalProperties": false,
+            "properties": {
+              "kind": { "enum": ["problem", "impossible", "slot", "filler", "jewel", "socket", "support", "spirit", "gem", "points", "anoint", "resist"] },
+              "where": { "$ref": "#/definitions/text", "description": "El hueco, la skill o el texto del problema, como lo da la tool." },
+              "reason": { "$ref": "#/definitions/text", "description": "Por qué se deja." },
+              "measured": { "$ref": "#/definitions/text", "description": "La medida que lo sostiene: la llamada y su número ('pob_slot {\"slot\":\"Helmet\",\"source\":[\"socket\"]}: mejor runa +0,0% daño, +0,1% EHP'), o 'no se puede: <por qué>'." }
             }
           }
         }
@@ -240,7 +255,7 @@
         "required": ["run_id", "brief", "challenge", "round", "build", "date", "character", "herald", "rotation", "numbers", "validity", "config_assumptions", "not_calculated", "ideas", "changes_since_previous", "self_assessment"],
         "properties": {
           "numbers": { "properties": { "cycle": { "required": ["dps", "seconds", "grade"] } } },
-          "validity": { "properties": { "unfilled": { "items": { "required": ["what", "reason"] } } } }
+          "validity": { "required": ["unfilled"], "properties": { "unfilled": { "items": { "required": ["what", "reason"] } } } }
         }
       }
     },
@@ -253,7 +268,28 @@
           "character": { "required": ["motivation"] },
           "rotation": { "required": ["sequence", "how_to_play", "alternatives", "assumptions"], "properties": { "alternatives": { "minItems": 1 } } },
           "numbers": { "properties": { "cycle": { "required": ["dps", "dps_sustained", "seconds_pob", "grade_pob", "seconds_real", "grade_real"] }, "mana": { "required": ["sustainable", "lasts_seconds", "spent_per_s", "back_per_s"] } } },
-          "validity": { "properties": { "unfilled": { "items": { "required": ["line", "reason"] } } } },
+          "validity": { "required": ["unfilled"], "properties": { "unfilled": { "items": { "required": ["line", "reason"] } } } },
+          "ideas": { "items": { "required": ["affects"] } },
+          "mago": {
+            "required": ["tool_issues", "damage_basis", "uncounted"],
+            "properties": {
+              "character": { "required": ["motivation"] },
+              "decision": { "properties": { "reason": { "required": ["voice", "plain", "short"] } } }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "schema_version": { "const": 3 } } },
+      "then": {
+        "required": ["run_id", "brief", "challenge", "round", "build", "date", "character", "herald", "rotation", "numbers", "validity", "config_assumptions", "not_calculated", "ideas", "tool_issues", "changes_since_previous", "self_assessment"],
+        "properties": {
+          "build": { "properties": { "file": { "pattern": "^builds/[^/]+\\.xml$" } } },
+          "character": { "required": ["motivation"] },
+          "rotation": { "required": ["sequence", "how_to_play", "alternatives", "assumptions"], "properties": { "alternatives": { "minItems": 1 } } },
+          "numbers": { "properties": { "cycle": { "required": ["dps", "dps_sustained", "seconds_pob", "grade_pob", "seconds_real", "grade_real"] }, "mana": { "required": ["sustainable", "lasts_seconds", "spent_per_s", "back_per_s"] } } },
+          "validity": { "required": ["pending"], "not": { "required": ["unfilled"] } },
           "ideas": { "items": { "required": ["affects"] } },
           "mago": {
             "required": ["tool_issues", "damage_basis", "uncounted"],

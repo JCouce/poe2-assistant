@@ -1,0 +1,484 @@
+{
+  "schema_version": 2,
+  "run_id": "deadeye-ice-shot",
+  "brief": "Ranger Deadeye con Ice Shot, arco y aljaba, nivel 92",
+  "challenge": {
+    "number": 4,
+    "boss_life": 100000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Somnia",
+    "gender": "f",
+    "epithet": "la de Cien Mapas",
+    "archetype": "mercenaria venida a menos",
+    "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+    "personality": "Tozuda, desconfiada y con prisa por todo",
+    "virtue": "memoria",
+    "flaw": "bocazas",
+    "motto": "Lo que no se mide, se sueña.",
+    "speech": "mete latinajos inventados",
+    "portrait": {
+      "seed": 1566163118,
+      "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+    },
+    "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que nadie le regaló nada."
+  },
+  "herald": "Somnia la de Cien Mapas sube al último peldaño ante la bestia de 100 M: 6.738.714 de ciclo, cae en 14,8 s con el maná; y si me vacían el pozo al primer golpe, en 29. Sobresaliente, ¡finis coronat!",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Ice Shot",
+        "part": "Arrow"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Flecha de hielo sin parar hasta el final, estandarte plantado y la marca del sabueso por Called Shots; si me pegan y el pozo se vacía, sigo tirando al ritmo que el maná me deja.",
+      "plain": "Ice Shot [Arrow] sin parar, con War Banner plantado, Bloodhound's Mark aplicada por Called Shots y Herald of Ice, Elemental Conflux y Wind Dancer activos; si el maná se acaba, al ritmo que paga la regeneración y el leech."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Ice Shot",
+            "part": "Arrow",
+            "times": 3
+          },
+          {
+            "skill": "Bow Shot"
+          }
+        ],
+        "dps": 5349765,
+        "seconds_real": 18.7,
+        "why_not": "3 Ice Shot + 1 Bow Shot: 5.349.765 DPS y 18,7 s con el maná; el maná dura 31 s y la pelea 14,8 s, así que Bow Shot solo quita usos de Ice Shot."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Ice Shot",
+            "part": "Shards"
+          }
+        ],
+        "dps": 7179018,
+        "seconds_real": 13.9,
+        "why_not": "Shards: 7.179.018 DPS (13,9 s), pero las esquirlas salen en cono desde el impacto de la flecha y no se puede dar por hecho que golpeen al mismo jefe; cuento solo la flecha."
+      }
+    ],
+    "assumptions": []
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 6738714,
+      "dps_sustained": 3430566,
+      "seconds_pob": 14.8,
+      "grade_pob": "outstanding",
+      "seconds_real": 14.8,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Ice Shot",
+        "part": "Arrow",
+        "hit_dps": 6738714,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Ice Shot",
+        "part": "Shards",
+        "hit_dps": 7179018,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Bow Shot",
+        "part": null,
+        "hit_dps": 713075,
+        "dot_dps": 6860
+      },
+      {
+        "skill": "Gale Force",
+        "part": null,
+        "hit_dps": 191937,
+        "dot_dps": 483
+      }
+    ],
+    "defence": {
+      "ehp": 56815,
+      "life": 2452,
+      "lowest_max_hit": {
+        "value": 4082,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 26
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 31,
+      "spent_per_s": 251.5,
+      "back_per_s": 200.6
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "line": "4 skills short of supports (of 5): damage Herald of Ice 0, Wind Dancer 0 · utility Elemental Conflux 0, War Banner 0",
+        "reason": "Son buffs persistentes (Herald of Ice por Coming Calamity, Elemental Conflux, Wind Dancer y War Banner): sus soportes no cambian el golpe de Ice Shot; Herald of Ice no explota porque Elemental Focus impide congelar."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Is Banner Planted [bannerPlanted]",
+      "comes_from": "skill War Banner: se planta al llenar 200 de Glory y dura 9,8 s; PoB lo da por plantado todo el tiempo",
+      "impact": "without it 5,743,218 DPS (-20%)"
+    },
+    {
+      "option": "Wind Dancer Stacks 3 [windDancerStacks]",
+      "comes_from": "skill Wind Dancer: una etapa cada 1,12 s, se gastan todas al recibir un golpe",
+      "impact": "without it EHP 45,507 (-20%)"
+    },
+    {
+      "option": "Tailwind Stacks 10 [multiplierTailwind]",
+      "comes_from": "ascendencia Gathering Winds (Tailwind al usar una skill); se pierde entera al recibir un golpe: sin Tailwind ni Wind Dancer el EHP es 34.926",
+      "impact": "without it 6,427,289 DPS (-10%), EHP 43,617 (-23%)"
+    },
+    {
+      "option": "conditionStunnedRecently",
+      "comes_from": "puesta a mano en false: PoB la pedía por el EHP; no cambia el daño",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [],
+  "ideas": [],
+  "tool_issues": [
+    {
+      "tool": "pob_rotation",
+      "what_happened": "La pelea con el maná no cuenta lo que se lleva cada golpe recibido con Mind Over Matter (1.491 de maná sin acumulaciones) ni el frasco de maná; el peor caso hay que sacarlo a mano.",
+      "workaround": "Peor caso a mano con los números de la tool: maná vaciado al empezar → ciclo sostenido 3.430.566 DPS → 100 M en 29,2 s."
+    }
+  ],
+  "changes_since_previous": [
+    "Sin cambios en la build: escalera-4 es escalera-3 guardada con otro nombre. No hay hueco para más maná sin quitar vida o evasión (EHP), y la maga pide no tocar daño, rotación ni Mind Over Matter."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo flaco, y lo canto yo antes que nadie: con Mind Over Matter un golpe me vacía casi el pozo. Peor caso, 29 s, a un suspiro del notable. El frasco de maná ayudaría, mas la balanza no lo cuenta.",
+      "plain": "Peor caso: un golpe al principio quita 1.491 de los 1.563 de maná y el ciclo cae a lo sostenido (3.430.566 DPS): 100 M en 29,2 s. El Ultimate Mana Flask que llevo no lo cuenta pob_rotation. Caos 26%."
+    },
+    "next": {
+      "voice": "Si hubiera otro peldaño: más maná máximo o más eficiencia sin quitar piel, y algo de caos.",
+      "plain": "Si siguiera: más maná máximo o eficiencia de coste sin bajar el EHP, y subir la resistencia al caos desde 26%."
+    }
+  },
+  "validated": {
+    "at": "2026-12-06T00:25:40.079Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "c134535ba55f4cfcb052e83de8d69ece9a9009857e33d2a1da080d9195833207",
+    "calls": [
+      "pob_read {\"build\":\"escalera-4\"}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Ice Shot\",\"part\":\"Arrow\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Ice Shot\",\"part\":\"Arrow\",\"times\":3},{\"skill\":\"Bow Shot\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Ice Shot\",\"part\":\"Shards\"}],\"boss_life\":100000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 6738714,
+        "dps_sustained": 3430566,
+        "seconds_pob": 14.8,
+        "grade_pob": "outstanding",
+        "seconds_real": 14.8,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": null,
+        "seconds": 14.8,
+        "grade": "outstanding",
+        "line": "Challenge, 100M-life boss: 15 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 56815,
+        "life": 2452,
+        "lowest_max_hit": {
+          "value": 4082,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 26
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 31,
+        "spent_per_s": 251.5,
+        "back_per_s": 200.6,
+        "damage_per_mana": 26795,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 4
+      },
+      "skills": [
+        {
+          "skill": "Ice Shot",
+          "part": "Arrow",
+          "total": 6738714,
+          "hit": 6738714,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Ice Shot",
+          "part": "Shards",
+          "total": 7179018,
+          "hit": 7179018,
+          "dot": 0,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Bow Shot",
+          "part": null,
+          "total": 719936,
+          "hit": 713075,
+          "dot": 6860,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 192420,
+          "hit": 191937,
+          "dot": 483,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Herald of Ice",
+          "part": "Explosion",
+          "total": 145259,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Blood Explosion",
+          "part": null,
+          "total": 76536,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Ice Shot",
+              "part": "Arrow",
+              "times": 3
+            },
+            {
+              "skill": "Bow Shot"
+            }
+          ],
+          "dps": 5349765,
+          "dps_sustained": 5349765,
+          "seconds_pob": 18.7,
+          "seconds_real": 18.7,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Ice Shot",
+              "part": "Shards"
+            }
+          ],
+          "dps": 7179018,
+          "dps_sustained": 3654717,
+          "seconds_pob": 13.9,
+          "seconds_real": 13.9,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "4 skills short of supports (of 5): damage Herald of Ice 0, Wind Dancer 0 · utility Elemental Conflux 0, War Banner 0"
+      ],
+      "config": [
+        "Is Banner Planted [bannerPlanted]: comes with skill War Banner → without it 5,743,218 DPS (-20%)",
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 45,507 (-20%)",
+        "Tailwind Stacks 10 [multiplierTailwind]: source not determined → without it 6,427,289 DPS (-10%), EHP 43,617 (-23%)",
+        "Also set: conditionStunnedRecently=false (decided)"
+      ],
+      "not_calculated": []
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Somnia, tu peor caso de 29,2 s es honrado, por mi lanza: lo he medido por otro camino y aguanta. Hasta sin Tailwind, que también te quita el golpe, el ritmo sostenido sigue en 3.430.566, porque lo que falta entonces es maná, no prisa. A un suspiro del notable, sí; pero sobresaliente.",
+      "plain": "El peor caso es correcto: con el maná vaciado al empezar, 100 M / 3.430.566 = 29,2 s. Medido sobre una copia sin Tailwind (lo que también se pierde al recibir el golpe): el sostenido no cambia (3.430.566), porque en ese régimen manda el maná, no la velocidad."
+    },
+    "fight": {
+      "voice": "La bestia de cien cae en 14,8 s si no te tocan; el pozo duraría 31. Si un golpe te vacía el pozo al primer segundo, tiras al ritmo que paga el maná, 3.430.566 por segundo, y la tumbas en unos 29. Los golpes que entren después ya encuentran el pozo casi seco: cada uno te cuesta como mucho un ciclo, y el frasco de maná (2.604) paga varios. Aguantas 13,4 golpes medios con viento y 8,2 sin él.",
+      "plain": "pob_rotation: 14,8 s con el maná (outstanding); el maná dura 31 s y luego sostiene 3.430.566 DPS. Peor caso por cuenta: 29,2 s. Golpes posteriores en el régimen sostenido solo pueden quitar el maná que haya (unos 133 por ciclo de 0,51 s de espera); el Ultimate Mana Flask, no contado, da 2.604 de maná."
+    },
+    "damage_basis": {
+      "dps": 6738714,
+      "seconds": 14.8,
+      "grade": "outstanding",
+      "basis": "tool_real",
+      "how": "pob_rotation {build: escalera-4, sequence: [Ice Shot Arrow], boss_life: 100000000}: Challenge 15 s (14.8) → outstanding; coincide con validated.measured.cycle.seconds_real. El peor caso por golpes recibidos (29.2 s) también es outstanding: no se corrige la nota."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation boss_life 100000000: 14.8 s con el maná; peor caso (maná vaciado al empezar) 100,000,000 / 3,430,566 = 29.2 s; copia sin Tailwind: 17 s, sostenido 3,430,566.",
+        "voice": "Sobresaliente en el mejor caso y en el peor, aunque el peor roza la raya.",
+        "plain": "14,8 s; el peor caso, 29,2 s, sigue por debajo de 30."
+      },
+      "toughness": {
+        "grade": "outstanding",
+        "data": "pob_read: EHP 56,815 (x1.62 de 35,000); golpe máximo más bajo 4,082 physical; sin acumulaciones 34,926.",
+        "voice": "Piel buena, sin cambios.",
+        "plain": "EHP 56.815; 34.926 sin acumulaciones."
+      },
+      "sustain": {
+        "grade": "weak",
+        "data": "pob_rotation: MANA NOT SUSTAINABLE; 251.5/s gastado, 200.6/s vuelve; dura 31 s frente a 14.8 s de pelea.",
+        "voice": "Dura el doble que la pelea, si no te pegan.",
+        "plain": "No sostenible, pero dura 31 s y la pelea 14,8 s: aviso."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_read: 0 problemas, 0 piezas imposibles; escalera-4.xml idéntica a escalera-3.xml (cmp).",
+        "voice": "La misma build válida de ayer.",
+        "plain": "Válida; sin cambios desde el reto 3."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "pob_read To do: 1 línea (soportes de buffs persistentes).",
+        "voice": "La línea de siempre.",
+        "plain": "1 línea en el To do."
+      }
+    },
+    "priorities": [],
+    "do_not_touch": [
+      {
+        "what": "Mind Over Matter (Flesh Crucible)",
+        "data": "constructor, reto 3: sin él EHP sin acumulaciones 23,282 (desde 34,926); con él el peor caso sigue en 29.2 s",
+        "voice": "El crisol se queda: el peor caso aún aprueba con nota y la piel sin él se hunde.",
+        "plain": "Quitarlo cuesta un tercio del EHP sin acumulaciones para arreglar un peor caso que ya es sobresaliente."
+      },
+      {
+        "what": "daño y rotación",
+        "data": "pob_rotation 100 M: 14.8 s; Bow Shot mezclado 18.7 s",
+        "voice": "Ice Shot sola, como en los cuatro retos.",
+        "plain": "No hay nada que ganar ahí."
+      }
+    ],
+    "missed": [],
+    "checked": [
+      {
+        "call": "pob_read {build: \"escalera-4\"}",
+        "result": "0 problemas, 0 imposibles; EHP 56,815; vida 2,452; golpe máximo físico 4,082.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-4\", sequence: [{\"skill\":\"Ice Shot\",\"part\":\"Arrow\"}], boss_life: 100000000}",
+        "result": "14.8 s (15) con el maná → outstanding; 6,738,714; sostenido 3,430,566; maná dura 31 s; frasco de maná no contado: 2,604 de maná.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-sintailwind\", sequence: [{\"skill\":\"Ice Shot\",\"part\":\"Arrow\"}], boss_life: 100000000}",
+        "result": "Copia con multiplierTailwind 0: 17 s con el maná; 6,033,090 de ciclo; sostenido 3,430,566 (igual que con Tailwind).",
+        "matches_builder": null,
+        "note": "Comprueba que el peor caso del constructor no empeora al perder también Tailwind con el golpe."
+      }
+    ],
+    "tool_issues": [
+      {
+        "tool": "pob_rotation",
+        "what_happened": "La pelea con el maná no cuenta el maná que se lleva cada golpe recibido con Mind Over Matter ni el frasco de maná (lo dice el constructor y lo confirmo).",
+        "workaround": "Peor caso por cuenta con el sostenido de la tool: 100,000,000 / 3,430,566 = 29.2 s; comprobado que sin Tailwind el sostenido es el mismo (copia probe-mago-sintailwind). No cambia la nota."
+      }
+    ],
+    "uncounted": [
+      {
+        "what": "Golpes recibidos que salen del maná (Mind Over Matter)",
+        "changes_verdict": false,
+        "why": "Peor caso: maná vaciado al empezar → 29.2 s al sostenido de 3,430,566 (pob_rotation), outstanding. Golpes posteriores solo quitan el maná que haya en régimen sostenido (unos 133 por ciclo).",
+        "check": "pob_rotation {build: \"probe-mago-sintailwind\", sequence: [{skill: \"Ice Shot\", part: \"Arrow\"}], boss_life: 100000000}"
+      },
+      {
+        "what": "Frasco de maná (Ultimate Mana Flask)",
+        "changes_verdict": false,
+        "why": "pob_rotation: 2,604 de maná (7 usos de 372); repone más de un pozo vaciado: solo mejora el peor caso."
+      },
+      {
+        "what": "Lose all Tailwind when Hit",
+        "changes_verdict": false,
+        "why": "Copia sin Tailwind: 17 s con el maná y el mismo sostenido 3,430,566."
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "reason": {
+        "voice": "Subes el último peldaño, Somnia: 14,8 s, y 29,2 en el peor de los casos, que he medido y es verdad. La build es válida y la piel aguanta. El número no tiene vanidad, y este te sienta bien.",
+        "plain": "Avanza y cierra la prueba: 14,8 s con el maná contra 100 M (outstanding), peor caso por golpes recibidos 29,2 s (también outstanding, comprobado sin Tailwind), 0 problemas y EHP 56.815.",
+        "short": "14,8 s contra 100 M; peor caso 29,2 s comprobado; prueba cerrada"
+      },
+      "forced": false
+    }
+  }
+}

@@ -1,0 +1,585 @@
+{
+  "schema_version": 2,
+  "run_id": "amazon-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler, nivel 92",
+  "challenge": {
+    "number": 4,
+    "boss_life": 100000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Ansúrez",
+    "gender": "m",
+    "epithet": "el Medio Tuerto",
+    "archetype": "cazador de recompensas",
+    "origin": "Es de Torrelobos, un pueblo con más murallas que vecinos.",
+    "personality": "Curioso como una urraca, meticuloso y fanfarrón",
+    "virtue": "honradez",
+    "flaw": "despiste",
+    "motto": "Ningún jefe es eterno si el acero es honrado.",
+    "speech": "termina con \"y que conste en acta\"",
+    "portrait": {
+      "seed": 252127106,
+      "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+    },
+    "motivation": "Sube para que su nombre deje de ir detrás del de su hermano mayor; quiere demostrar que no se rinde cuando las cuentas salen mal."
+  },
+  "herald": "Ansúrez el Medio Tuerto sube al último peldaño ante la bestia de 100 M, con la bolsa llena y la lanza corrompida a conciencia: ciclo de 3.933.124, cae en 25,4 s. Sobresaliente, y que conste en acta.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake"
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "consumes": "Bleed"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Planto los estandartes al llenar la Glory y luego Rake y Blood Hunt, uno y uno, sin soltar, hasta que la bestia se desangra, y que conste en acta.",
+      "plain": "Plantar Defiance Banner y War Banner; ciclo 1:1: Rake aplica Bleed y Blood Hunt [Explosion] (con Garukhan's Resolve) lo consume y deja Poison."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Rake",
+            "times": 2
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          }
+        ],
+        "dps": 2653638,
+        "seconds_real": 39,
+        "why_not": "2:1 da 2.653.638 DPS y 39 s: el segundo Rake añade menos que otra explosión de Blood Hunt."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          }
+        ],
+        "dps": 716883,
+        "seconds_real": 158,
+        "why_not": "Solo Rake da 716.883 DPS y 158 s: sin Blood Hunt se pierden la explosión y su Poison."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          },
+          {
+            "skill": "Spear Stab"
+          }
+        ],
+        "dps": 3113914,
+        "seconds_real": 32.1,
+        "why_not": "1:1 + 1 Spear Stab da 3.113.914 DPS y 32,1 s: el maná del 1:1 dura 34 s y la pelea 25,4 s, así que la estocada gratis solo resta daño."
+      }
+    ],
+    "assumptions": []
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 3933124,
+      "dps_sustained": 2290402,
+      "seconds_pob": 25.4,
+      "grade_pob": "outstanding",
+      "seconds_real": 25.4,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "part": null,
+        "hit_dps": 281526,
+        "dot_dps": 435357
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "hit_dps": 3073873,
+        "dot_dps": 4144783
+      },
+      {
+        "skill": "Spear Stab",
+        "part": null,
+        "hit_dps": 257433,
+        "dot_dps": 189443
+      },
+      {
+        "skill": "Spear Throw",
+        "part": "Explosion",
+        "hit_dps": 245082,
+        "dot_dps": 197884
+      }
+    ],
+    "defence": {
+      "ehp": 35827,
+      "life": 3174,
+      "lowest_max_hit": {
+        "value": 3768,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 77,
+        "cold": 77,
+        "lightning": 77,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 34,
+      "spent_per_s": 231.7,
+      "back_per_s": 200.1
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "line": "2 empty slots: Flask 1, Flask 2",
+        "reason": "Los dejo vacíos: PoB no los cuenta en el ciclo ni en el EHP con esta config, y la pelea con el maná de la tool no cuenta frascos (un frasco de maná solo alargaría los 34 s de maná, que ya pasan de la pelea)."
+      },
+      {
+        "line": "3 skills short of supports (of 5): damage Wind Dancer 0 · utility Defiance Banner 0, War Banner 1",
+        "reason": "Wind Dancer está por su buff de evasión y los estandartes por su aura; su daño no entra en el ciclo. War Banner lleva Daresso's Passion (menos Glory; PoB no lo calcula)."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Is Banner Planted [bannerPlanted]",
+      "comes_from": "skill War Banner; skill Defiance Banner. PoB no comprueba la Glory (100 con Daresso's Passion) ni la duración de 9,8 s. Copia sin bannerPlanted: 100 M en 33 s (very good), EHP 29.564.",
+      "impact": "without it 5,607,290 DPS (-22%), EHP 29,564 (-17%)"
+    },
+    {
+      "option": "Wind Dancer Stacks 3 [windDancerStacks]",
+      "comes_from": "skill Wind Dancer",
+      "impact": "without it EHP 29,564 (-17%)"
+    },
+    {
+      "option": "enemy Bleeding [conditionEnemyBleeding]",
+      "comes_from": "skill Rake",
+      "impact": "without it 4,749,429 DPS (-34%)"
+    },
+    {
+      "option": "enemy has Open Weakness [conditionEnemyHasOpenWeakness]",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 4,798,991 DPS (-34%)"
+    },
+    {
+      "option": "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 6,238,571 DPS (-14%)"
+    },
+    {
+      "option": "conditionBeenHitRecently",
+      "comes_from": "Supuesto de pelea contra jefe, en contra mía: no cuento evasión condicionada a no ser golpeado. Medido en el reto 2: quitarlo da +0,0% de daño y de EHP.",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [],
+  "ideas": [],
+  "tool_issues": [
+    {
+      "tool": "pob_measure",
+      "what_happened": "En el reto 2 las corrupciones en pechera y guantes bajaban el EHP un 2-3%; ahora las de amuleto, anillos y guantes dan 0,0% de EHP. No sé qué cambió (quizá la pechera, que ya no toco).",
+      "workaround": "Medir cada corrupción en su pieza antes de ponerla y comprobar el EHP con pob_read después."
+    }
+  ],
+  "changes_since_previous": [
+    "Amuleto: +149 vida cambiado por +189 maná máximo (prioridad 1 de la maga): el maná pasa a sostenerse con el ciclo de antes; EHP 37.734 -> 35.827.",
+    "Garukhan's Resolve pasa de Rake a Blood Hunt (por Bloodlust); Rake lleva Heft: +7,4% al ciclo (pob_supports + pob_measure).",
+    "Corrupciones: amuleto +1 a todas las skills, anillos 30% increased Damage, guantes +1 melee: +34,4% al ciclo sin mover el EHP. El maná vuelve a no sostenerse pero dura 34 s, más que la pelea (25,4 s).",
+    "Resultado contra 100 M: 40 s -> 25,4 s con el maná; sin bannerPlanted 33 s. Evasión, resistencias y Spear Stab sin tocar."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Los estandartes y Garukhan's Resolve: PoB da los primeros siempre plantados (sin ellos 33 s) y lee el segundo a su manera, sin comprobar en el juego; y el golpe físico máximo, 3.768, y que conste en acta.",
+      "plain": "bannerPlanted vale un 22% (sin él 33 s); Garukhan's Resolve está medido con la lectura de PoB (bifurcar el crítico), no comprobada en el juego; golpe físico máximo 3.768."
+    },
+    "next": {
+      "voice": "Si hubiera otro peldaño: probar Garukhan's en el juego, y buscar vida para el golpe físico sin soltar la bolsa de maná.",
+      "plain": "Comprobar en el juego Garukhan's Resolve y el uptime de los estandartes; subir vida para el golpe físico máximo sin perder el maná."
+    }
+  },
+  "validated": {
+    "at": "2026-12-06T00:20:55.391Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "1dc44695d1db9006732c59e7b3b16e8e311e3d542ca0defc383287749fc6b399",
+    "calls": [
+      "pob_read {\"build\":\"escalera-4\"}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Rake\"},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Rake\",\"times\":2},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Rake\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Rake\"},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"},{\"skill\":\"Spear Stab\"}],\"boss_life\":100000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 3933124,
+        "dps_sustained": 2290402,
+        "seconds_pob": 25.4,
+        "grade_pob": "outstanding",
+        "seconds_real": 25.4,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": 5518964,
+        "seconds": 25.4,
+        "grade": "outstanding",
+        "line": "Challenge, 100M-life boss: 25 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 35827,
+        "life": 3174,
+        "lowest_max_hit": {
+          "value": 3768,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 77,
+          "cold": 77,
+          "lightning": 77,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 34,
+        "spent_per_s": 231.7,
+        "back_per_s": 200.1,
+        "damage_per_mana": 16974,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 5
+      },
+      "skills": [
+        {
+          "skill": "Rake",
+          "part": null,
+          "total": 716883,
+          "hit": 281526,
+          "dot": 435357,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Blood Hunt",
+          "part": "Explosion",
+          "total": 7218655,
+          "hit": 3073873,
+          "dot": 4144783,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spear Stab",
+          "part": null,
+          "total": 446876,
+          "hit": 257433,
+          "dot": 189443,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Spear Throw",
+          "part": "Explosion",
+          "total": 442966,
+          "hit": 245082,
+          "dot": 197884,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 368709,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Rake",
+              "times": 2
+            },
+            {
+              "skill": "Blood Hunt",
+              "part": "Explosion",
+              "consumes": "Bleed"
+            }
+          ],
+          "dps": 2653638,
+          "dps_sustained": 1551957,
+          "seconds_pob": 37.7,
+          "seconds_real": 39,
+          "grade_real": "very_good"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Rake"
+            }
+          ],
+          "dps": 716883,
+          "dps_sustained": 604953,
+          "seconds_pob": 139.5,
+          "seconds_real": 158,
+          "grade_real": "fail"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Rake"
+            },
+            {
+              "skill": "Blood Hunt",
+              "part": "Explosion",
+              "consumes": "Bleed"
+            },
+            {
+              "skill": "Spear Stab"
+            }
+          ],
+          "dps": 3113914,
+          "dps_sustained": 3113914,
+          "seconds_pob": 32.1,
+          "seconds_real": 32.1,
+          "grade_real": "very_good"
+        }
+      ],
+      "todo": [
+        "2 empty slots: Flask 1, Flask 2",
+        "3 skills short of supports (of 5): damage Wind Dancer 0 · utility Defiance Banner 0, War Banner 1"
+      ],
+      "config": [
+        "Is Banner Planted [bannerPlanted]: comes with skill War Banner; skill Defiance Banner → without it 5,607,290 DPS (-22%), EHP 29,564 (-17%)",
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 29,564 (-17%)",
+        "enemy Bleeding [conditionEnemyBleeding]: applied by skill Rake → without it 4,749,429 DPS (-34%)",
+        "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct → without it 4,798,991 DPS (-34%)",
+        "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct → without it 6,238,571 DPS (-14%)",
+        "OFF you are surrounded: passive Focused Thrust gives nothing now → on (conditionSurrounded: true): Blood Hunt [Explosion] +12.8%",
+        "OFF you have dealt a Non-Crit Recently: passive Moment of Truth gives nothing now → on (conditionNonCritRecently: true): Blood Hunt [Explosion] +5.1%",
+        "Also set: conditionBeenHitRecently=true"
+      ],
+      "not_calculated": [
+        "Rake: \"Deals up to 100% more Damage, based on the distance travelled (shown, not calculated)\"",
+        "Blood Hunt: \"Enemies lose Life equal to 25% of Consumed Blood Loss (not in PoB's calc)\"; \"10% more area of effect per 381 Blood Loss Consumed, up to 500% (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Ansúrez, la de 100 M en 25,4 s: lo he contado y cuadra, por mi lanza. Cambiaste vida por bolsa como te dije y aún te quedas sobre 35.000. Y haces bien en dudar de Garukhan: pesa un 28% de tu ciclo y es la lectura de PoB. Sobresaliente, sí, con esa letra pequeña.",
+      "plain": "Cuadra: 25,4 s contra 100 M (Challenge 25 s), EHP 35.827. Sin bannerPlanted 33 s y EHP 29.564. Garukhan's Resolve vale -28,3% del ciclo si se quita (pob_measure): PoB sí lo calcula (cap 50% y bifurcar el crítico), pero no está contrastado en el juego."
+    },
+    "fight": {
+      "voice": "Rake, Blood Hunt, a 3.933.124 por segundo: la de 100 M cae a los 25,4 s y la bolsa, de 1.062, aguanta 34. Si se secara, quedarías a 2.290.402. Aguantas 8,44 golpes medios; tu talón físico, 3.768.",
+      "plain": "pob_rotation 100M: 25,4 s con el maná, 3.933.124 DPS; el maná (1.062) dura 34 s, después 2.290.402 sostenidos. pob_overview: 8,44 golpes medios de 4.246 (3,29 impactan); físico máximo 3.768."
+    },
+    "damage_basis": {
+      "dps": 3933124,
+      "seconds": 25.4,
+      "grade": "outstanding",
+      "basis": "tool_real",
+      "how": "Línea Challenge de pob_rotation (100M): 25 s with the mana → outstanding (validated 25.4). Sin bannerPlanted 33 s (very good)."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation {build: \"escalera-4\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}: 25.4 s; 3,933,124 DPS. Sin estandartes (probe-mago-sinbanner4): 33 s.",
+        "voice": "25,4 s contra la mayor. Ahí lo tienes.",
+        "plain": "Sobresaliente; sin estandartes, muy bien (33 s)."
+      },
+      "toughness": {
+        "grade": "good",
+        "data": "pob_overview: EHP 35,827 (≥35,000); sin bannerPlanted 29,564 (pob_read probe-mago-sinbanner4); físico máximo 3,768; vida 3,174.",
+        "voice": "Sobre el listón por 827. Justito, pero dentro.",
+        "plain": "EHP 35.827: good; sin estandartes 29.564 (weak)."
+      },
+      "sustain": {
+        "grade": "weak",
+        "data": "pob_rotation {build: \"escalera-4\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}: spends 231.7/s, gets back 200.1/s; 1,062 de maná duran 34 s frente a 25.4 s de pelea.",
+        "voice": "La bolsa dura 34 s y la pelea 25. Suficiente.",
+        "plain": "No aguanta pero dura más que la pelea: aviso."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_overview: 0 engine problems, 0 impossible pieces.",
+        "voice": "Todo existe.",
+        "plain": "0 y 0."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "pob_read To do: 2 líneas (Flask 1 y 2; soportes de Wind Dancer y estandartes).",
+        "voice": "Los mismos dos cabos.",
+        "plain": "2 líneas."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Garukhan's Resolve sostiene un 28% de tu ciclo sobre una lectura que nadie ha visto en el juego.",
+          "plain": "Sin Garukhan's Resolve en Blood Hunt el ciclo baja un 28,3% (pob_measure)."
+        },
+        "why": {
+          "voice": "PoB tira el crítico dos veces y lo topa en 50%; si el juego no hace eso igual, tu número cae.",
+          "plain": "pob_lookup: PoB calcula CritChanceCap 50% y BifurcateCrit; es el modelo de PoB, no una medida del juego."
+        },
+        "advice": {
+          "voice": "Pruébalo en el juego contra un muñeco, con y sin la gema, antes de fiarte del 25,4.",
+          "plain": "Comprobar en el juego (con y sin la gema) que el daño de Blood Hunt sube lo que dice PoB."
+        },
+        "check": "pob_measure {build: \"escalera-4\", target: rotation 1:1, variants: [remove_gem Blood Hunt Garukhan's Resolve]} → -28.3%"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Tu talón: 3.768 de golpe físico máximo con 3.174 de vida.",
+          "plain": "Golpe físico máximo 3.768; la vida bajó a 3.174 al cambiar el amuleto."
+        },
+        "why": {
+          "voice": "La evasión te salva de muchos golpes, no del gordo.",
+          "plain": "La evasión no entra en el golpe máximo; solo vida y reducción."
+        },
+        "advice": {
+          "voice": "Si quisieras más, vida antes que evasión; pero no pierdas la bolsa.",
+          "plain": "Más vida sin soltar el maná máximo, si se sigue."
+        },
+        "check": "pob_breakdown {build: \"escalera-4\", what: \"defence\"}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "la rotación 1:1",
+        "data": "pob_rotation 100M: 1:1 25.4 s; 2:1 39 s; 1:1 + Spear Stab 32.1 s.",
+        "voice": "Uno y uno, como desde el primer día.",
+        "plain": "El 1:1 es lo más rápido en los cuatro retos."
+      },
+      {
+        "what": "resistencias y evasión",
+        "data": "EHP 35,827 ≥ 35,000; resistencias 77/77/77/75.",
+        "voice": "Ni un punto ahí.",
+        "plain": "Ya cumplen."
+      }
+    ],
+    "missed": [],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"escalera-4\"}",
+        "result": "NOT finished, 5 cosas; EHP 35,827; vida 3,174; ciclo 5.52M nonstop.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-4\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}",
+        "result": "25 s (outstanding); 3,933,124 DPS; maná 34 s.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_lookup {name: \"Garukhan's Resolve\"}",
+        "result": "CritChanceCap 50% y BifurcateCrit, 2 de 2 en el cálculo de PoB.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_measure {build: \"escalera-4\", target: rotation 1:1, variants: [remove_gem Blood Hunt Garukhan's Resolve]}",
+        "result": "-28.3% al ciclo; EHP igual.",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-sinbanner4\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}",
+        "result": "33 s (very good).",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_read {build: \"probe-mago-sinbanner4\"}",
+        "result": "EHP 29,564.",
+        "matches_builder": true
+      }
+    ],
+    "tool_issues": [],
+    "uncounted": [
+      {
+        "what": "Blood Loss consumido y distancia de Rake",
+        "changes_verdict": false,
+        "why": "Solo bajarían el tiempo; ya es 25.4 s."
+      },
+      {
+        "what": "uptime de los estandartes",
+        "changes_verdict": false,
+        "why": "Sin bannerPlanted: 33 s (very good), sigue aprobando.",
+        "check": "pob_rotation {build: \"probe-mago-sinbanner4\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}"
+      },
+      {
+        "what": "leech tras el último golpe, recuperación al matar, frascos de maná",
+        "changes_verdict": false,
+        "why": "El maná dura 34 s y la pelea 25.4 s."
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "forced": false,
+      "reason": {
+        "voice": "Has subido la escalera entera, Ansúrez, y sin trampas. Lleva al juego tu Garukhan antes de presumir. El número no tiene vanidad.",
+        "plain": "Reto 4 superado: 25,4 s contra 100 M (33 s sin estandartes), EHP 35.827, válida. Queda por comprobar en el juego Garukhan's Resolve (28% del ciclo).",
+        "short": "25,4 s contra 100 M; prueba terminada. Comprobar Garukhan en el juego."
+      }
+    }
+  }
+}

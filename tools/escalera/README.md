@@ -5,14 +5,14 @@ La pieza de verificación del banco de pruebas "la escalera". Un constructor sub
 | Archivo | Qué es |
 |---|---|
 | `contract.md` | El contrato: estructura en disco, reglas, tabla de campos (quién rellena cada uno) y qué comprueba el validador, con sus tolerancias |
-| `submission.schema.json` | La forma exacta del JSON (JSON Schema draft-07, versiones 1 y 2). **Referencia única** para el constructor, el mago y la página |
+| `submission.schema.json` | La forma exacta del JSON (JSON Schema draft-07, versiones 1, 2 y 3). **Referencia única** para el constructor, el mago y la página |
 | `validate.mjs` | Validador y esqueleto. Usa `ajv` y el SDK de MCP de `../../../pob2-mcp/node_modules` (o `POB2_MCP_DIR`) |
 | `pob.mjs` | Lanzador de las tools de PoB por línea de comandos (el que usan constructor, mago y validador) |
 | `personaje.mjs` | Genera el personaje de rol de un agente, reproducible con semilla |
 | `constructor.md` | El trozo que se añade al encargo de cualquier constructor |
 | `mago.md` | El prompt completo del revisor |
 | `pruebas/temporada-<t>/` | Las pruebas de verdad, por temporada (`temporada.json` en cada una) |
-| `ejemplo/` | Un caso real en v2 (`t10opus`, reto 2) con diario y `run.json`, y las pruebas de rechazo (`ejemplo/pruebas/`, salidas en `salidas.txt`) |
+| `ejemplo/` | Un caso real en v2 (`t10opus`, reto 2) con diario y `run.json`, y las pruebas de rechazo (`ejemplo/pruebas/`, salidas en `salidas.txt`); en v3, `pendiente-sin-justificar` (se rechaza: 13 engarces vacíos sin justificar) y `pendiente-justificado` (pasa) |
 | `web/` | La página (de otro agente; su README documenta `eventos.jsonl` y `precios.json`) |
 
 ## Lanzar una prueba
@@ -48,6 +48,8 @@ node $T/validate.mjs $RUN/reto-2-ronda-1.json --mago
 node $T/validate.mjs $RUN/reto-2-ronda-1.json --schema-only
 ```
 
+En la v3 el esqueleto pone en `validity.pending` cada pendiente que da `pob_read` (sus líneas `TODO` bajo `Pending, one per line`) y lista la tool que llena cada uno; el validador rechaza los que no estén llenados ni justificados con medida.
+
 Salen con 0 (`OK`) o 1 (la lista de lo que falta, cada punto con qué hacer). Validar tarda unos 5 s (un motor de PoB). La temporada 1 (v1) se valida igual; la carpeta de builds puede ir de segundo argumento.
 
 ## Lo que lee la página
@@ -65,7 +67,7 @@ Salen con 0 (`OK`) o 1 (la lista de lo que falta, cada punto con qué hacer). Va
 
 ## De dónde salen los números
 
-`validate.mjs` lee `pob_rotation` de `pob2-mcp` desde el commit `3aa65d6` (la pelea con el maná). Lee las líneas `Challenge` (con el maná y "PoB with infinite mana"; un solo tiempo si el maná aguanta; "never" si no lo mata nunca), `CYCLE DPS` (y "then N sustained"), `MANA NOT SUSTAINABLE` / `Mana: sustainable` (si no sale ninguna de las dos, el ciclo no gasta maná), `What moves it`, `Ailments counted…`, `Consumes, not checked`, `Damage per point of mana` y `Not counted`. También lee el bloque Config de `pob_read`, que puede traer la clave de PoB entre corchetes (`enemy Bleeding [conditionEnemyBleeding]`): la opción se reconoce por su etiqueta o por su clave. Si cambia un formato, se toca `parseRotation` o `parseRead` en `validate.mjs`.
+`validate.mjs` lee `pob_rotation` de `pob2-mcp` desde el commit `3aa65d6` (la pelea con el maná). Lee las líneas `Challenge` (con el maná y "PoB with infinite mana"; un solo tiempo si el maná aguanta; "never" si no lo mata nunca), `CYCLE DPS` (y "then N sustained"), `MANA NOT SUSTAINABLE` / `Mana: sustainable` (si no sale ninguna de las dos, el ciclo no gasta maná), `What moves it`, `Ailments counted…`, `Consumes, not checked`, `Damage per point of mana` y `Not counted`. En la v3 lee además el bloque `Pending, one per line` de `pob_read`: una línea `TODO {"kind","where","count","fill"}` por pendiente (o `none`); sin ese bloque (un `pob2-mcp` anterior) la v3 no valida. También lee el bloque Config de `pob_read`, que puede traer la clave de PoB entre corchetes (`enemy Bleeding [conditionEnemyBleeding]`): la opción se reconoce por su etiqueta o por su clave. Si cambia un formato, se toca `parseRotation` o `parseRead` en `validate.mjs`.
 
 ## Temporada 1: medida con la herramienta anterior
 

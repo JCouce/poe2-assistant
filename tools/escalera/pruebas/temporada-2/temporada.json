@@ -2,6 +2,6 @@
   "number": 2,
   "name": "Con el maná contado",
   "started": "2026-12-06",
-  "ended": null,
+  "ended": "2026-12-06",
   "note": "La herramienta ya cuenta qué pasa cuando se acaba el maná. Tres builds: una fácil, una media y una difícil."
 }

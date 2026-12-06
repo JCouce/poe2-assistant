@@ -1,0 +1,790 @@
+{
+  "schema_version": 2,
+  "run_id": "stormweaver-spark",
+  "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92",
+  "challenge": {
+    "number": 4,
+    "boss_life": 100000000
+  },
+  "round": 3,
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Gotina",
+    "gender": "f",
+    "epithet": "la de la Niebla Larga",
+    "archetype": "cazadora de recompensas",
+    "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+    "personality": "Desconfiada, meticulosa y muy de fiar en lo grande y nada en lo pequeño",
+    "virtue": "franqueza",
+    "flaw": "orgullo",
+    "motto": "Primero el golpe, luego la canción.",
+    "speech": "pregunta \"¿me sigues?\" y no espera respuesta",
+    "portrait": {
+      "seed": 867259244,
+      "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+    },
+    "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+  },
+  "herald": "Gotina la de la Niebla Larga, tercera y última vez ante la bestia de 100 M: 1.744.642 de ciclo, el pozo ya se sostiene y cae en 57,3 s. Flojo todavía, ¿me sigues?, y lo digo sin adornos: con esta chispa no he llegado al 'bien'.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Orb of Storms"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "times": 6
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Snap",
+        "part": "Lightning",
+        "consumes": "Shock"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "times": 2
+      },
+      {
+        "skill": "Snap",
+        "part": "Lightning",
+        "consumes": "Shock"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Orbe junto a la bestia, seis chispas que lo agotan y la primera helada; chasquido, una pelada, tres heladas con las escarchas que vuelven; dos peladas, segundo chasquido y dos heladas más.",
+      "plain": "Orb of Storms, 6 Spark [Base], Spark [Cold-Infused], Snap, Spark [Base], 3 Spark [Cold-Infused], 2 Spark [Base], Snap, 2 Spark [Cold-Infused]. 6 Cold Infusion por ciclo de 7,6 s: orbe y 2 Snap dejan un remanente cada uno y Storm's Recollection hace reaparecer cada uno una vez a los 3 s."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Orb of Storms"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 6
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          },
+          {
+            "skill": "Snap",
+            "part": "Lightning",
+            "consumes": "Shock"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base"
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 1686316,
+        "seconds_real": 59.3,
+        "why_not": "Un solo Snap por ciclo (4 Cold-Infused): 1.686.316 DPS y 59,3 s."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Orb of Storms"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 6
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          },
+          {
+            "skill": "Snap",
+            "part": "Lightning",
+            "consumes": "Shock"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base"
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 1433782,
+        "seconds_real": 69.7,
+        "why_not": "Ciclo del reto 3 (2 Cold-Infused, sin reaparición de Storm's Recollection): 1.433.782 DPS y 69,7 s. Suelo si los remanentes no reaparecen."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Orb of Storms"
+          },
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 6
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 1211011,
+        "seconds_real": 82.6,
+        "why_not": "Solo orbe 6:1 sin Snap: 1.211.011 DPS y 82,6 s. Suelo si Snap no encuentra Shock."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Spark",
+            "part": "Base"
+          }
+        ],
+        "dps": 985447,
+        "seconds_real": 101.5,
+        "why_not": "Solo Spark [Base]: 985.447 DPS y 101,5 s. Suelo sin ninguna infusión."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Spark [Cold-Infused]",
+        "assumes": "Las 6 Spark [Cold-Infused] del ciclo consumen 6 Cold Infusion: 1 del Orb of Storms (expira a los 6 rayos, uno por Spark lanzada cerca) y 1 por cada uno de los 2 Snap, todas Lightning Infusion Remnant convertidas en Cold por Elemental Equilibrium; y cada una de esas 3 reaparece una vez 3 s después de recogerla (Storm's Recollection). El ciclo dura 7,6 s, así que cada reaparición cae dentro. Sin comprobar en el juego; suelos medidos: sin reaparición 69,7 s, sin Snap 82,6 s. Los remanentes esperan en el suelo hasta recogerlos (deducción: el orden del ciclo pide tres Cold-Infused seguidas; con las Cold-Infused repartidas sale 69,8 s, casi igual).",
+        "source": "search_tree_nodes {ascendancy: \"Stormweaver\"}: Storm's Recollection \"Remnants you create reappear once, 3 seconds after being collected\"; pob_lookup {name: \"Orb of Storms\"}: \"Orb expires after firing 6 bolts\", \"leaves behind a Lightning Infusion Remnant\"; pob_lookup {name: \"Snap\"}: \"leaves behind an Infusion Remnant\"; search_tree_nodes {query: \"Elemental Equilibrium\"}: \"Create Cold Infusion Remnants instead of Lightning\"."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap consume uno de los Shocks que Spark deja en el jefe (Shaper of Storms: todo el daño cuenta para el Shock; Strike Twice: caben dos). La config cuenta 1 Shock en todos los pasos, no 2: tras cada Snap queda el otro, y Spark (2,5 lanzamientos/s, 48% de crítico) vuelve a aplicar antes del siguiente Snap (cada 3,1 s o más). La probabilidad de Shock no la da ninguna tool: sin Shock en la config, -8% (≈62 s).",
+        "source": "pob_lookup {name: \"Snap\"}: \"Consume the elemental energy from a Frozen, Shocked or Ignited enemy\"; search_tree_nodes {ascendancy: \"Stormweaver\"}: Shaper of Storms \"All Damage from Hits Contributes to Shock Chance\", Strike Twice \"Targets can be affected by two of your Shocks at the same time\"."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap no consume Freeze: la build no congela (Spark Base es solo rayo y la parte Cold-Infused congela poco a un jefe). El paso solo cuenta con Shock.",
+        "source": "pob_lookup {name: \"Snap\"}: el gem consume Frozen, Shocked o Ignited; pob_read {build: \"escalera-4\"}: ninguna skill de la build aplica Freeze de forma fiable a un jefe."
+      },
+      {
+        "step": "Snap [Lightning]",
+        "assumes": "Snap no consume Ignite: la build no hace daño de fuego, así que no quema. El paso solo cuenta con Shock.",
+        "source": "pob_lookup {name: \"Snap\"}: el gem consume Frozen, Shocked o Ignited; pob_read {build: \"escalera-4\"}: las skills de daño son de rayo y frío, sin fuego."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 1744642,
+      "dps_sustained": 1744642,
+      "seconds_pob": 57.3,
+      "grade_pob": "weak",
+      "seconds_real": 57.3,
+      "grade_real": "weak"
+    },
+    "skills": [
+      {
+        "skill": "Orb of Storms",
+        "part": null,
+        "hit_dps": 205901,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "hit_dps": 985447,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused",
+        "hit_dps": 2570880,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Snap",
+        "part": "Lightning",
+        "hit_dps": 143069,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Snap",
+        "part": "Cold",
+        "hit_dps": 401240,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 26409,
+      "life": 1409,
+      "lowest_max_hit": {
+        "value": 11777,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "spent_per_s": 531.1,
+      "back_per_s": 588
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "line": "4 skills short of supports (of 5): damage Orb of Storms 0 · utility Archmage 1, Mana Remnants 0, Elemental Conflux 0",
+        "reason": "Orb of Storms solo deja la infusión (0,5% del daño); probado con 5 soportes sin repetir (Rapid Casting II, Dialla's Desire, Inexorable Critical I, Pinpoint Critical, Esh's Prowess): sube el coste y 100M pasa de 91 a 94 s. Archmage lleva Clarity II; Mana Remnants y Elemental Conflux no tienen soporte que mueva el ciclo."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "you have Crit Recently [conditionCritRecently]",
+      "comes_from": "from Spark [Cold-Infused] crits 47.9% of its hits",
+      "impact": "without it 2,257,190 DPS (-12%)"
+    },
+    {
+      "option": "enemy Shocked [conditionEnemyShocked]",
+      "comes_from": "ascendancy Shock Chance",
+      "impact": "without it 2,358,462 DPS (-8%)"
+    }
+  ],
+  "not_calculated": [],
+  "ideas": [
+    {
+      "idea": "Llenar los 16 engarces vacíos de armaduras y focus",
+      "source": "pob_slot {source: socket} en cada pieza",
+      "promised": "Runas de +22% de resistencia que liberan sufijos para daño, más cast speed, maná y ES",
+      "measured": "100M de 75 s (1 Shock) a 61 s; EHP 26.792 → 27.927",
+      "kept": true,
+      "affects": [
+        "Helmet",
+        "Body Armour",
+        "Gloves",
+        "Boots",
+        "Weapon 2"
+      ]
+    },
+    {
+      "idea": "Legacy of Greymake (+50 a todos los atributos) en el casco",
+      "source": "pob_slot Helmet socket",
+      "promised": "+2,2% daño, +1,4% EHP",
+      "measured": "pob_read: 'exceeding augment limit' con Legacy of Lifesprig de la varita; cambiada por Perfect Iron Rune",
+      "kept": false,
+      "affects": [
+        "Helmet"
+      ]
+    },
+    {
+      "idea": "Soltar Melding (10% reduced maximum Mana) con el margen de EHP",
+      "source": "pob_measure op tree remove",
+      "promised": "+6,0% daño (más maná para Archmage)",
+      "measured": "EHP 26.161 sola; con una Perfect Body Rune en el focus 26.409; 100M 61 → 57,3 s y el maná pasa a sostenible",
+      "kept": true,
+      "affects": [
+        "tree:Melding",
+        "Weapon 2"
+      ]
+    },
+    {
+      "idea": "Moment of Truth soltando nodos de ES",
+      "source": "revisión de la maga",
+      "promised": "+7,0%",
+      "measured": "Quitar es36994 e Insightfulness con prune libera 4 puntos pero deja EHP 25.587",
+      "kept": false,
+      "affects": [
+        "tree:Moment of Truth"
+      ]
+    },
+    {
+      "idea": "Otro camino de daño",
+      "source": "pob_paths {build: escalera-4}",
+      "promised": "Spark Cold-Infused x2,03 con su mínimo; Snap [Cold] x6",
+      "measured": "El mínimo de Spark lo da Eldritch Battery (EHP -84%); el de Snap necesita Atziri's Impatience y consumir Freeze, que la build no aplica, y deja de ser Spark la skill principal",
+      "kept": false,
+      "affects": [
+        "gem:Snap",
+        "tree:Eldritch Battery"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_next",
+      "what_happened": "En ningún reto avisó de que casco, pechera, guantes, botas y focus tenían todos sus engarces vacíos (16 en total); el To do de pob_read tampoco lo lista para piezas raras escritas a mano.",
+      "workaround": "pob_slot {slot, source: socket} en cada pieza."
+    },
+    {
+      "tool": "pob_read",
+      "what_happened": "El límite de augment (dos runas Legacy) solo sale como problema después de montarlas; pob_lookup kind check no lo mira porque es una regla de todo el personaje.",
+      "workaround": "Leer los problemas de pob_read tras cada add_item."
+    }
+  ],
+  "changes_since_previous": [
+    "Config: ShockStacks 2 → 1.",
+    "Runas en todos los engarces: casco (Perfect Iron, Soul Core of Zalatl, Perfect Desert), pechera (2 Perfect Desert, 2 Perfect Storm), guantes (Fenumus' Rune of Spinning, 2 Perfect Glacial), botas (Perfect Desert, 2 Perfect Iron), focus (2 Perfect Mind, Perfect Body).",
+    "Sufijos liberados: casco +45% fuego → 34% Critical Hit Chance; pechera +45% fuego → +33 Int; guantes +45% frío → 34% Critical Damage Bonus; botas +45% rayo → +33 Int.",
+    "Árbol: fuera Melding, dentro Spell Critical Damage 13419.",
+    "100M: 66,3 s (2 Shocks) / 75 s (1) → 57,3 s con 1 Shock; maná sostenible; EHP 26.409."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "No llego al 'bien': 57 s donde se piden 50. Y lo que tengo cuelga de que el orbe y el chasquido den sus escarchas y de que la bestia esté descargada.",
+      "plain": "57,3 s (weak; good pide ≤50, x1,15). Supuestos sin medir en el juego: rayos del orbe por hechizo, Shock para Snap (config 1 Shock, -8% sin él) y reaparición de remanentes; suelos 69,7 s y 82,6 s. EHP 26.409, a 159 del mínimo."
+    },
+    "next": {
+      "voice": "Si alguien sube después: que mire los engarces el primer día, y que pruebe en el juego cuántas veces pega cada chispa, que PoB cuenta una.",
+      "plain": "Probado y descartado de fondo: Eldritch Battery (EHP -84%), Inexorable Critical por Efficiency II (maná), Frost Bomb (Exposure contra Rakiata's Flow), Tempest Caller (40k), 3 Snap con CDR (101 s), Cooked y Moment of Truth (EHP bajo 26.250), Snap como camino principal (no es Spark). Lo que falta medir en el juego: impactos de Spark por lanzamiento (PoB cuenta 1), Shock y rayos del orbe."
+    }
+  },
+  "validated": {
+    "at": "2026-12-06T00:40:51.325Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "0d0fdaa12a9295a147ae7858662a2c8d90588a672f9e352f5907341506669cb9",
+    "calls": [
+      "pob_read {\"build\":\"escalera-4\"}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Orb of Storms\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":6},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Snap\",\"part\":\"Lightning\",\"consumes\":\"Shock\"},{\"skill\":\"Spark\",\"part\":\"Base\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":2},{\"skill\":\"Snap\",\"part\":\"Lightning\",\"consumes\":\"Shock\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Orb of Storms\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":6},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Snap\",\"part\":\"Lightning\",\"consumes\":\"Shock\"},{\"skill\":\"Spark\",\"part\":\"Base\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Orb of Storms\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":6},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Snap\",\"part\":\"Lightning\",\"consumes\":\"Shock\"},{\"skill\":\"Spark\",\"part\":\"Base\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Orb of Storms\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":6},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":100000000}",
+      "pob_rotation {\"build\":\"escalera-4\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Base\"}],\"boss_life\":100000000}"
+    ],
+    "warnings": [
+      "pob_rotation no comprueba lo que consumen: Spark [Cold-Infused] consumes Cold Infusion: 6 uses per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes elemental energy: 2 uses per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes Freeze: 2 uses per cycle, nothing in the cycle is checked to give it; Snap [Lightning] consumes Ignite: 2 uses per cycle, nothing in the cycle is checked to give it."
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 1744642,
+        "dps_sustained": 1744642,
+        "seconds_pob": 57.3,
+        "grade_pob": "weak",
+        "seconds_real": 57.3,
+        "grade_real": "weak",
+        "limited_by": null,
+        "dps_nonstop_ailments": null,
+        "seconds": 57.3,
+        "grade": "weak",
+        "line": "Challenge, 100M-life boss: 57 s → weak (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail). For good (≤50 s): 2,000,000 DPS, x1.15 of now."
+      },
+      "defence": {
+        "ehp": 26409,
+        "life": 1409,
+        "lowest_max_hit": {
+          "value": 11777,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": true,
+        "lasts_seconds": null,
+        "spent_per_s": 531.1,
+        "back_per_s": 588,
+        "damage_per_mana": 3285,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [
+        "Spark [Cold-Infused] consumes Cold Infusion: 6 uses per cycle, nothing in the cycle is checked to give it",
+        "Snap [Lightning] consumes elemental energy: 2 uses per cycle, nothing in the cycle is checked to give it",
+        "Snap [Lightning] consumes Freeze: 2 uses per cycle, nothing in the cycle is checked to give it",
+        "Snap [Lightning] consumes Ignite: 2 uses per cycle, nothing in the cycle is checked to give it"
+      ],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 4
+      },
+      "skills": [
+        {
+          "skill": "Orb of Storms",
+          "part": null,
+          "total": 205901,
+          "hit": 205901,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Base",
+          "total": 985447,
+          "hit": 985447,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Cold-Infused",
+          "total": 2570880,
+          "hit": 2570880,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Snap",
+          "part": "Lightning",
+          "total": 143069,
+          "hit": 143069,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Snap",
+          "part": "Cold",
+          "total": 401240,
+          "hit": 401240,
+          "dot": 0,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Orb of Storms"
+            },
+            {
+              "skill": "Spark",
+              "part": "Base",
+              "times": 6
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            },
+            {
+              "skill": "Snap",
+              "part": "Lightning",
+              "consumes": "Shock"
+            },
+            {
+              "skill": "Spark",
+              "part": "Base"
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            }
+          ],
+          "dps": 1686316,
+          "dps_sustained": 1686316,
+          "seconds_pob": 59.3,
+          "seconds_real": 59.3,
+          "grade_real": "weak"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Orb of Storms"
+            },
+            {
+              "skill": "Spark",
+              "part": "Base",
+              "times": 6
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            },
+            {
+              "skill": "Snap",
+              "part": "Lightning",
+              "consumes": "Shock"
+            },
+            {
+              "skill": "Spark",
+              "part": "Base"
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            }
+          ],
+          "dps": 1433782,
+          "dps_sustained": 1416402,
+          "seconds_pob": 69.7,
+          "seconds_real": 69.7,
+          "grade_real": "weak"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Orb of Storms"
+            },
+            {
+              "skill": "Spark",
+              "part": "Base",
+              "times": 6
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            }
+          ],
+          "dps": 1211011,
+          "dps_sustained": 1211011,
+          "seconds_pob": 82.6,
+          "seconds_real": 82.6,
+          "grade_real": "weak"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Spark",
+              "part": "Base"
+            }
+          ],
+          "dps": 985447,
+          "dps_sustained": 985447,
+          "seconds_pob": 101.5,
+          "seconds_real": 101.5,
+          "grade_real": "fail"
+        }
+      ],
+      "todo": [
+        "4 skills short of supports (of 5): damage Orb of Storms 0 · utility Archmage 1, Mana Remnants 0, Elemental Conflux 0"
+      ],
+      "config": [
+        "you have Crit Recently [conditionCritRecently]: from Spark [Cold-Infused] crits 47.9% of its hits → without it 2,257,190 DPS (-12%)",
+        "enemy Shocked [conditionEnemyShocked]: applied by ascendancy Shock Chance → without it 2,358,462 DPS (-8%)",
+        "OFF you have Killed Recently: passive Critical Chance gives nothing now → on (conditionKilledRecently: true or multiplierKilledRecently): Spark [Cold-Infused] +1.6%"
+      ],
+      "not_calculated": [
+        "Orb of Storms: \"Fires a bolt every 4 seconds, and when you cast a Spell near the Orb (not in PoB's calc)\"; \"Orb expires after firing 6 bolts (not in PoB's calc)\"; \"Limit 1 Orb of Storms (not in PoB's calc)\"",
+        "Spark: \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Gotina: lo dices sin adornos y sin adornos te contesto. 57 s, flojo; el 'bien' está a 7 s. Bajaste la descarga a una como te pedí y aun así ganaste nueve segundos. Y una cosa que me toca a mí, que soy de mal perder pero no de mentir: esos dieciséis engarces vacíos estaban ahí desde el primer peldaño y yo no los vi. El número no tiene vanidad, y la maga tampoco debería.",
+      "plain": "57,3 s con el maná (weak; good pide ≤50 s, x1,15). Atendiste las dos prioridades: 1 Shock en vez de 2 y daño sin bajar del mínimo de EHP (26.409). Los 16 engarces vacíos desde el reto 1 no aparecían en el To do y no los señalé en ninguna revisión: fallo mío."
+    },
+    "fight": {
+      "voice": "Siete segundos y medio por vuelta, seis heladas, dos chasquidos, 1.744.642 por segundo, y el pozo por fin se sostiene. La bestia de cien millones cae a los 57 s. Sin descarga ninguna, a los 63. Y tú aguantas 6,2 golpes en una pelea de casi un minuto.",
+      "plain": "pob_rotation 100M: 57 s con el maná (weak), 1.744.642 DPS, maná sostenible (531,1/s frente a 588/s). Sin Shock (copia probe-mago-r3noshock): 63 s, weak. EHP 26.409 = 6,2 golpes de 4.246."
+    },
+    "damage_basis": {
+      "dps": 1744642,
+      "seconds": 57.3,
+      "grade": "weak",
+      "basis": "tool_real",
+      "how": "Línea Challenge de pob_rotation {build: escalera-4, sequence: [Orb, Spark Base x6, Spark CI, Snap, Spark Base, Spark CI x3, Spark Base x2, Snap, Spark CI x2], boss_life: 100000000}: 57 s → weak. Con 1 Shock ya declarado; sin Shock 63 s, también weak."
+    },
+    "areas": {
+      "damage": {
+        "grade": "weak",
+        "data": "pob_rotation 100M: 57,3 s (1 Shock); 63 s sin Shock; good pide 2.000.000 DPS (x1,15).",
+        "voice": "Flojo, a siete segundos del bien.",
+        "plain": "Weak: 57,3 s; no llega a ≤50."
+      },
+      "toughness": {
+        "grade": "weak",
+        "data": "pob_read: EHP 26.409 (159 sobre 26.250); golpe máximo más bajo 11.777 físico.",
+        "voice": "Raspando el listón otra vez.",
+        "plain": "Weak: EHP 26.409."
+      },
+      "sustain": {
+        "grade": "good",
+        "data": "pob_rotation: maná sostenible, 531,1/s gastados frente a 588/s.",
+        "voice": "El pozo, por fin, no se seca.",
+        "plain": "Aguanta: maná sostenible."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_read: 0 problemas, 0 piezas imposibles; 115/115 y 8/8; 13 piezas a mano que pueden existir, runas incluidas.",
+        "voice": "Legal, con todos los engarces puestos.",
+        "plain": "Válida."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "pob_read To do: 1 línea (soportes de Orb of Storms y de las skills de espíritu).",
+        "voice": "Una línea justificada.",
+        "plain": "1 línea."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "La chispa se queda a siete segundos del bien contra la bestia de cien millones.",
+          "plain": "El reto 4 no se supera: 57,3 s con el maná, good pide ≤50 s (x1,15)."
+        },
+        "why": {
+          "voice": "El árbol y el equipo están exprimidos con la coraza en el listón; lo que queda vive en lo que PoB no cuenta.",
+          "plain": "EHP a 159 de 26.250 impide pagar daño con ES; lo no contado (varios impactos de Spark por lanzamiento, rayos del orbe) es a favor pero no se puede medir en PoB."
+        },
+        "advice": {
+          "voice": "Si alguien sube después: que pruebe en el juego cuántas veces pega cada chispa y cuántas escarchas salen de verdad, antes de tocar otra pieza.",
+          "plain": "Para quien siga: medir en el juego impactos de Spark por lanzamiento, rayos del orbe por hechizo, uptime de Shock y reaparición de remanentes; y revisar los engarces desde el primer reto."
+        },
+        "check": "pob_rotation {build: \"escalera-4\", sequence, boss_life: 100000000} ≤ 50 s"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "maná y rotación",
+        "data": "pob_rotation: maná sostenible; la rotación de 6 infusiones mide mejor que las alternativas (ronda 2)",
+        "voice": "Lo que ya funciona, quieto.",
+        "plain": "Maná sostenible y rotación buena: no tocar."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "empty_box",
+        "data": "16 engarces de runas vacíos desde el reto 1 (casco, pechera, guantes, botas, focus), llenados en esta ronda. pob_read no los listaba en el To do y la revisión no los vio.",
+        "check": "pob_read {build: \"escalera-4\", detail: \"full\"}",
+        "voice": "Dieciséis bolsillos vacíos durante cuatro peldaños, y ni ella ni yo los vimos hasta el final.",
+        "plain": "Los engarces vacíos no salían en el To do; hay que mirarlos en el detalle del equipo desde la primera entrega."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_read {build: \"escalera-4\"}",
+        "result": "0 problemas, 0 imposibles; 8/8; EHP 26.409; config conditionEnemyShocked (1 Shock)",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-4\", sequence: [Orb, Spark Base x6, Spark CI, Snap, Spark Base, Spark CI x3, Spark Base x2, Snap, Spark CI x2], boss_life: 100000000}",
+        "result": "57 s (weak); 1.744.642 DPS; maná sostenible",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-r3noshock\" (conditionEnemyShocked false), misma sequence, boss_life: 100000000}",
+        "result": "63 s (weak); 1.599.203 DPS",
+        "matches_builder": null
+      }
+    ],
+    "tool_issues": [
+      {
+        "tool": "pob_read",
+        "what_happened": "Los engarces de runas vacíos de las piezas no aparecen en el To do, así que la build pasó cuatro retos con 16 vacíos sin que el veredicto lo dijera.",
+        "workaround": "Leer pob_read detail full (equipo) en cada revisión."
+      }
+    ],
+    "uncounted": [
+      {
+        "what": "Shock para Snap y en la config (1 Shock)",
+        "changes_verdict": false,
+        "why": "Sin Shock 63 s (copia probe-mago-r3noshock): weak igual."
+      },
+      {
+        "what": "Cold Infusion (orbe, Snap, Storm's Recollection)",
+        "changes_verdict": false,
+        "why": "Sostenido por texto; suelos del constructor 69,7 s y 82,6 s, weak. La nota ya es weak."
+      },
+      {
+        "what": "varios impactos de Spark y rayos del orbe",
+        "changes_verdict": false,
+        "why": "A favor y sin medir en PoB; no permiten afirmar ≤50 s."
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "forced": true,
+      "reason": {
+        "voice": "Se acabaron las rondas, Gotina. Cierro la escalera con la verdad: el último peldaño no se sube. 57 s donde se pedían 50. Llegaste arriba sin rendirte y escuchando, y eso también lo apunto. Por mi lanza que ha sido una buena subida.",
+        "plain": "Avance forzado por ronda 3: el reto 4 NO se supera (57,3 s con el maná, weak; good pide ≤50 s). Arrastra: daño x1,15 corto, EHP a 159 del mínimo y supuestos de infusión y Shock sin comprobar en el juego. Prueba cerrada.",
+        "short": "Reto 4 no superado: 57,3 s con el maná (weak). Avance forzado; prueba cerrada."
+      }
+    }
+  }
+}

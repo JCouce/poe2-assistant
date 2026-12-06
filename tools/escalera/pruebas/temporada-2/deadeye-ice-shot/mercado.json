@@ -1,0 +1,388 @@
+{
+ "build": "builds/mercado.xml",
+ "reference": "builds/escalera-4.xml",
+ "date": "2026-12-06",
+ "league": "Forbidden Rites",
+ "slots": [
+  {
+   "slot": "Weapon 1",
+   "item": "Woe Thirst, Obliterator Bow",
+   "listing_id": "6ba1de16d3a447dc39d26b2e7bd37cf1153fe6386ac250a71313ae5ec3dfc335",
+   "price": {
+    "amount": 80,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62T3W6DMAyF3yXXCJEA_XuVCVVpMFsklqDgtKsQ7z6nrTQYqhq05SqJz2fZR_bAepToe3YYmO1QW8MOrAflnTy1wMbkFqfw28Dw2gFFlfUGWcLOsvUQuE9NECdpo1sEdxfrmqTw1bVaaUxDkiMXmcgzvtnmC7oYx-TBNE4q9A7qNVANVLOTGEdVgftrNyXfib3YbooFnKfl03YiKeqlwZWM8wZWAb9Ne4H9i2u8zPY8L4TYLek8ez4FkdjMt1gIjPqQZmWBP27HEosZfcFVYzWx8279cfKeXBVlfbfuOtviC8jOmvRkL2GNnXQa5wL6og0P5xvCGKY4BgQAAA",
+   "vs_reference": "daño -33,9%, EHP igual (pob_measure sobre escalera-4)",
+   "discarded": [
+    "Behemoth Twine (1 chaos): -60,0%; el mejor barato, pero rinde 0,6x Woe Thirst",
+    "Sol Volley (5 div) -61,0%, Rune Barrage (3 div) -62,2%, Spirit Song (4 div) -64,1%, Blight Strike (5 div) -65,5%, Loath Arch (10 div) -66,6%: los +3 no llegan",
+    "Loath Wing (100 div, con Saqawal + Farrul en sus engarces vacíos) -41,0%; Pandemonium Horn (200 div) -46,8%; Cataclysm Blast (150 div) -50,2%: más caros y peores",
+    "Blood Blast, Dragon Fletch, Blood Volley (1 div): -74 a -78%, sin crítico"
+   ]
+  },
+  {
+   "slot": "Weapon 2",
+   "item": "Rift Dart, Visceral Quiver",
+   "listing_id": "39f5bce884af665aa3f19f97730455ea093557685736c87ec19156fb868773bc",
+   "price": {
+    "amount": 5,
+    "currency": "chaos"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63UbWuDMBAH8O-S11JyidatX2VIyWIcAa3uvJQW8bsvWQfzYV3Trb5S734x9wczsJ4UuZ7tBtZ2ZNsD27HeaIfqtTZsTD7rvvwyMDp3xld16w7EEnZUtTPBNdYj8K2VrcngpdmWvtWcutpqS5uwyB4EF5LDNpc_6DH5MhUqTQ5NeQ8qjd8zKopTRXD_nUbmkHIuc_600iK7Ok6k8rNUdKdZZnCDPSQEAc8pQAoc1t_g31uzzR_QIrlINUsu0iyTu8EekhyIFLYikzxbaXk9hEg1CyHSrH-hX1kxFpMZL3nsJ8-TW-0XfWvxPDtjFDatw827s0eD4ZxBhZbmPf6VP4LC9QG7HMUWpwQAAA",
+   "vs_reference": "daño -23,7%",
+   "discarded": [
+    "Gloom Quill (5 ex) -26,5%; Bramble Bite (50 ex) -29,0%; Mind Nails (10 ex) -29,6%; Glyph Rod (1 chaos) -32,2%; Foe Bolt (1 chaos) -34,2%",
+    "Fate Spear (2 div) -2,0% frente a Rift Dart, Entropy Spire (1 div) -5,0%, Sorrow Spire (2 div) -4,7%, Sorrow Nails (2 div) -6,1%: todas por debajo de Rift Dart"
+   ]
+  },
+  {
+   "slot": "Helmet",
+   "item": "Foe Ward, Desert Cap (+ Perfect Desert Rune añadida en su engarce vacío)",
+   "listing_id": "a13ff740863e0ec41127f8995a45640d16813670c3bcaa15a41a894b1b8d1423",
+   "price": {
+    "amount": 2,
+    "currency": "exalted"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63V7WqDMBQG4HvJbymapKi9lVFKFo9rwC-OyVgR731xHUwNdset_lJznkTzcsjAequs69lpYG1nTduwE-tBO1SvFbAx-hr3wy8Ds7cO_KhuXWNZxN5V5WBytfEo8aWlqSzgvdgUvhQ-uspoYw_TJBfB81zINJYi0Fk8jtE3MvUfUIlKW4dQ7FIaVWl3Gmj0VTX7vg5dA7tAAT4DVNRvO0_wv_FIzuOYpzmXgebHrXiIaBUPUS3iIZpFPETzEw8RrOP5hT0lHiFSfuSSyzRcY7t7aGjdPTS17B6aWXYPzcy6hwaC7nnMnhNPLPwySZYlod5uBKKa7QANBDvwmJ3H8-wH75txmT3PbrWf9K3F2-LAUFi3Dg9XqGqw06GBCo1d1vhX_jyZrk9fi8SRdAYAAA",
+   "vs_reference": "daño -13,4%, EHP -23,2%",
+   "discarded": [
+    "Bramble Guardian (1 ex: vida, crítico, fuego y frío): +6,6% de daño frente a Foe Ward pero sin Deflection; sin Mind Over Matter dejaba el EHP en 26.095, bajo el suelo de 26.250",
+    "Entropy Brow (3 div) y Phoenix Peak (333 ex): +15% de daño con marca y crítico, pero sin resistencias: fuego 47% y frío 64%",
+    "Wrath Veil (1 ex) +21,7% EHP frente a +23,7% de Foe Ward con runa: algo peor"
+   ]
+  },
+  {
+   "slot": "Body Armour",
+   "item": "Hyrri's Ire, Armoured Vest (16% de frío extra)",
+   "listing_id": "afa5ab5858115345208dde790a1f7923104204f4e74a90404455b9de8349204f",
+   "price": {
+    "amount": 1,
+    "currency": "chaos"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA5WR0QqCUAyGXyV2041ERZL5BPUMIXI6Thjo0eZOJHLevZldGN3krjb-_9vg3wCdGPEdpAM0rVDjIIUOrWdzqxBC9NZVvg4gfYuq2sY7gQgepvI4cjUptFNrSZUgT2Yq1IrPtiJLshmX5Pt4GyfJIT4df-k4hOgDlWyseMZiEWXZlLKQYe9wEVCgRsPm3ztZyGahTAHms3nWsmGS_usL3tFdFwatCJypx-zPPTOtu9WFVXgB-FbOWLwBAAA",
+   "vs_reference": "daño -2,1%, EHP -34,0% (sin engarces: pierde Legacy of Briskwrap y las runas de la de referencia)",
+   "discarded": [
+    "Las demás Hyrri's Ire a 1 chaos traen 15%; ninguna de las vistas tenía engarces vacíos para la runa de Briskwrap"
+   ]
+  },
+  {
+   "slot": "Gloves",
+   "item": "Viper Caress, Blacksteel Gauntlets (+ Perfect Glacial Rune añadida en su engarce vacío)",
+   "listing_id": "983ce2c9113cdd9c87f8677ae4e8873a664cf44cd03357fa2df1b88924b6cb5a",
+   "price": {
+    "amount": 25,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WS3Q6CMAyF36XXhAAqJL6KIWaOoksGI6UzEsK726kX-BuNu9p2ztfuLB2hZ8W-h_UIrmPjWlhDj9qT2lmEKbroIm9G4KFDUbXzLUMER2U9Bq4xAqVirY1lpKvZVGLFU2eNNhyHIts0S7JFkubF4gU9RTemJqXZE1a_QBXKm0nxd1QZuH_TFEmxXBV5nj3By7dhvmKw1QfV_tLlMf1HqJzKWbbrP2xn59lWS8m9o-FuOBQ1zlO8t-6IfRgQUmT43iNXMjthnQFkNDoHYAIAAA",
+   "vs_reference": "daño -15,1%, EHP -3,9%",
+   "discarded": [
+    "Chimeric Knuckle (10 div, +1 proyectiles) -19,1% y EHP -11,4%",
+    "Victory Talons (25 div) -18,2%; Dusk Grasp (25 div) -20,8%"
+   ]
+  },
+  {
+   "slot": "Boots",
+   "item": "Eagle Spark, Drakeskin Boots",
+   "listing_id": "8b26e079142fb942b96b71e00bba24fee47f5eaab2d6322df2967e3fa95b2dc7",
+   "price": {
+    "amount": 2,
+    "currency": "exalted"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63U4WqDMBAH8HfJZylqKtq-ypCSxnMLaCLnZayI796zHUwr3eI2P6l3vxDvLxlET4p8L46DcB0ZZ8VR9KA9qnMDYoxudS6_DIIuHXBVO29JROJdNR4m1xpGCbfWpiHAe7OpuBU-usZoQ7tpkVOaZnEmZZ7lKy3jcYw-kWl_gWpUmjxCtUlpVDVtNGD1m7LbdofewiZQAWeAKnRv5QT_Go9MDwe5z-O9XOniaTyB6CGeQLWIJ9As4gk0X_EEgsd4fmD_E08s-QdIiiJZ6-z5pMPUbAJhYDWB71k5lrMPvA_jNHue3Wpe9NXhZXEiKWydx93ZOT6LeFao0NCyhV_xeTVdVy6TzjfUBAAA",
+   "vs_reference": "daño igual, EHP -25,0%",
+   "discarded": [
+    "Havoc Stride (5 ex, fuego y frío): habría dejado el rayo corto"
+   ]
+  },
+  {
+   "slot": "Amulet",
+   "item": "Entropy Gorget, Lunar Amulet",
+   "listing_id": "a66af788f485a73c9351bf9069177f0c176b469bbce9b56bc8dae19601eee81f",
+   "price": {
+    "amount": 150,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U226DMAyG3yXXqIIATddXmVCVBbNF4qTgTKsQ7z6nrcRJ6wIbVxD_X_zbWO5ZhxJtx849a1rUTc3OrANljXwrgQ3BLU7h157htQWKqsbWyAL2KUsLjqs0QRFJC10imLtY5ySFr7bUSuPBXXKJeMjjMDqKeEXHwxA8mMJIhdZAvgXKgTwbiX5U5ri_VhO_nCKehEIcV3SSjs7mEBdhwnnKU_EU0tWOTIvG7aM8DVKvC9yYCWr1IettNRlbwyZjI-CZYTk5O7Ff7P3LxKUnkcQ00-ka_vmH-kFj2_z0y_KfU9mQTYq7N-Iy-Z68KrrzvTHX2T6SSkHX0elBVrYEdGvJSKNxLqMj2lju-Qb6GdL01gQAAA",
+   "vs_reference": "daño -18,5%, EHP -3,4%; sin unción, se pierde el hueco de joya 11184 que abría Zarokh's Gift",
+   "discarded": [
+    "Sol Beads (10 div): -20,1% y solo 40 de espíritu: se cae Wind Dancer (150 hacen falta)",
+    "Pain Beads (20 div) -18,4%, Fate Heart (22 div) -18,6%, Eagle Collar (20 div) -20,1%: 35-36 de espíritu, no llegan a 150",
+    "Maelström Idol (199 div): -13,5%, 1,6% más de daño que Entropy Gorget por 49 div más y EHP -7,6%"
+   ],
+   "note": "15 veces el precio de Sol Beads por ~6% de daño, justificado por el espíritu: con menos de 50 se queda fuera Wind Dancer y baja el EHP"
+  },
+  {
+   "slot": "Ring 1",
+   "item": "Glyph Finger, Emerald Ring",
+   "listing_id": "1e0f340bb0481245a822eed43985e18bbea92d65b2361cf4ca5236dfa0328ee9",
+   "price": {
+    "amount": 1,
+    "currency": "exalted"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62TbYuDMAzHv0tfy6hO3W1fZcjo1bgruCppetwQv_ul2174wDG9rVBok_xC8g_phCNF3olDJ5qWTGPFQTjQHtVnDaKPbn52HztB1xbYqxtvSUTiW9UeAncxDMUcWpmaAO_BpuRQ-Glrow1tQpJTKvOdzJM0Sed01vfRA6pQafII5SqqBK4aFS3EigC-2tA22cd59iF32YxO5J8NLaS4mYpWMlMRnmBvESGWmeSbbudC54PSzOUf0ES5hdRIuYUMWP2l7Lrq0FtYBUzH8wQr-mKg_n1Sp8F_8NSc9NzgdbTGSmtwjq0bNPYcdhkVGhoHsYnXPJxfoa9aSQsEAAA",
+   "vs_reference": "daño -6,2%, EHP -15,8%",
+   "discarded": [
+    "Gale Twirl (2 ex) -7,5% con fuego: se cambió por Glyph Finger para cuadrar el frío",
+    "Armageddon Band (1 vaal) -4,6% pero deja el fuego en 59%"
+   ]
+  },
+  {
+   "slot": "Ring 2",
+   "item": "Golem Circle, Topaz Ring",
+   "listing_id": "9a3a34f1b8a44cef3f38b0528aad1ae33f786d220536f69dc837ae513563877e",
+   "price": {
+    "amount": 1,
+    "currency": "exalted"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U_2qDMBCA3yV_S4k11dFXGVKyeHYBG-VyGSviu-9sC_MH2-I2IaC5-8J5X7heeNIUvDj2ou3Itk4chQcTUL80IIbkFufwcy_o2gFHTRsciUS86SbAyF0sQymn1rYhwHuyrTgV3rvGGku78ZCTknkh873aqzV9GIbkAdWoDQWEahNVAVeNmiKxcgT_-kNpXqRZkWeqWNGZ_CzNXn4BLboQSXEHatrIgDOv2m2rDoODTcBSzw_Y_-iRB8lLZesr8PS1njhoqSeOmuuJY-Z64piJnjhgped7rBzKSffvpk6T78mr4UPPLV5nA0YbA97z7g6tO49TBjVamifxFg-g8fkAn_HDaqUEAAA",
+   "vs_reference": "daño -6,6%, EHP -0,2%",
+   "discarded": [
+    "Anillos sin resistencia al rayo (Beast Knuckle, Loath Turn): bajan el rayo a 27%"
+   ]
+  },
+  {
+   "slot": "Belt",
+   "item": "Mageblood (Legacy of Bismuth, Silver, Diamond, Jade)",
+   "listing_id": "7bdd910781ea8db182ad94f64c1611f655211650210db1f9435154b41d0b06b7",
+   "price": {
+    "amount": 125,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA1WNQQqAIBRE7zJrT9AdOkFEfOsXgmnpdxHi3bPa2KxmeAMvIwpJiugy_CHGO3SIPKdA2jKKennFQ4ZcB1dKboHCaqxweMBYxmZ-t6nZTQ0UjFw_V3LmTFVUo-Bofww9bayt9wvKDZ0m2nugAAAA",
+   "vs_reference": "daño +22,6%, EHP +19,6% frente al cinturón raro de referencia",
+   "discarded": [
+    "Mageblood Gold/Diamond/Ruby/Basalt (125 div): +21,4%, EHP -16,3% y resistencias bajo el tope",
+    "Mageblood Granite/Sulphur/Diamond/Ruby (130 div): +33,5%, EHP -12,5% y resistencias bajo el tope",
+    "Plague Buckle (2 div, rara de tres resistencias): el cinturón antes de Mageblood; ciclo 795.015 frente a 1.160.701"
+   ]
+  },
+  {
+   "slot": "Jewel 7960",
+   "item": "Megalomaniac (Marked for Sickness + Careful Consideration)",
+   "listing_id": "174eff9ed1d0aca0cc4859fbc7318fd0d40cf8c9bb5e2c454c74dd832b4fd75a",
+   "price": {
+    "amount": 11,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62RwQ6CMAyG36VnYkRBhXfwCQwhdRZtMgaOzkiQd3eoBzQhenCnLf_Xdt_WQSMoroG0g6oWrgyk0JByFveaoA8euY93HUhbk09V5YxAABfUjoa6kn1R6NGCtZB9wnzwKF1rzYplNjTJF0kcheFqHS1uq-VmOffdX1xhUYmzdPgGKouFfMfIqBOaybHZAP7RJlwncfyLzQc4ZfOBTdm8sKzPRpd9iuWj82hr0bK0b3_tDJ-9eO9XAAbL4U22dERdlWgYFfR3bhLqmyMCAAA",
+   "vs_reference": "daño -7,9% (sin Chakra of Thought), EHP igual",
+   "discarded": [
+    "Megalomaniac Marked for Sickness + Everlasting Infusions (1 chaos): mismo daño, EHP -23,2% sin Careful Consideration"
+   ]
+  },
+  {
+   "slot": "Jewel 61834",
+   "item": "Heart of the Well (13% frío extra, 16% eficiencia de maná)",
+   "listing_id": "8b895e1e4caa1d82cccdf05e4b30098eae67c4b5f0d5d6a8c9721f878f5db3ac",
+   "price": {
+    "amount": 8,
+    "currency": "chaos"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WRwYqDMBCGX0XmLEWL7rZ9gr5BD4vINI40kEY7TpYW8d07bvegRfeyOSX83_zMR3roBCV0cOihacU2Hg7QkQmMZ0cwxD-5xl89yKMlTU0TvEAM3-gCjXNXq0OporV1QvyCbaUo3VtnjZXNWFJu8yTf7bJ8_6m9v0TNaCQwVeuIYazlL4CDp_W0ItVhXGwoRuq_WlmapJn2bT9WtZaQmdYS8L74lCmGYrLXy6GcvCdXRrbymP1v8PamjoOeGDxeR_0jIUvU1JFcKDqRczA8AXvUXWQcAgAA",
+   "vs_reference": "daño -14,3%",
+   "discarded": [
+    "Heart of the Well con 10% frío + 15% rayo (5 div): -9,3%, sin eficiencia de maná"
+   ]
+  },
+  {
+   "slot": "Jewel 21984",
+   "item": "Prism of Belief +2 a Ice Shot",
+   "listing_id": "28006db99965857f749261151c76b6b8856a2e504bebf15fbf7f7a57948b3613",
+   "price": {
+    "amount": 88,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA1WOywqDQAxFf0WyHgoVK-qyX9B9EUlrhMDMaOdRFDv_3lg3Nps8TnJvVvABQ_TQrDBOgUcLDXh6RocPTZDUjwu-rxCWiYSi7UHBwDqQ2wH3MqZ50vzkcNoOuqKoLnVe1tWnPMv2G3WkzcOwGOQKDM6SU2pTe9DaPbpDfygdOg7L36PR8kt0k4QCi2Z77-bYm2wcsitppgHSF-qaKdjjAAAA",
+   "vs_reference": "daño -6,2%",
+   "discarded": [
+    "Prism of Belief +3 (670 div, el más barato de 9): +6,6% de daño por 7,6 veces el precio; no se compra"
+   ]
+  },
+  {
+   "slot": "Jewel 26196",
+   "item": "Spirit Prism, Diamond (en lugar de Flesh Crucible)",
+   "listing_id": "9099beceb85cdbe6c71d0414d10f05577175ab0b41ecdadef2584b0a913647b8",
+   "price": {
+    "amount": 30,
+    "currency": "chaos"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+   "vs_reference": "daño +5,2%, EHP -33,3% (sin Mind Over Matter)",
+   "discarded": [
+    "Flesh Crucible con Mind Over Matter (12 div, 18% less Movement Speed): con el equipo comprado el maná se acaba (dura 15 s, sostiene 308.921 DPS) y la pelea sale a 274 s; sin él el maná se sostiene y son 79 s"
+   ]
+  },
+  {
+   "slot": "Jewel 32763",
+   "item": "Eagle Glisten, Diamond",
+   "listing_id": "e3b167da66c511feae67f66d729b31146a58fa7a8ae6d5ccb2e5bf0ef140c9e5",
+   "price": {
+    "amount": 1,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+   "vs_reference": "daño -4,6%",
+   "discarded": [
+    "Fulgent Blood (2 chaos) -6,1%, Carrion Spark (56 chaos) -5,9%, Dusk Joy (70 ex) -5,8%"
+   ]
+  },
+  {
+   "slot": "Jewel 46882",
+   "item": "Bramble Hope, Diamond",
+   "listing_id": "1f99d6950fdd5f7cad111a9b8f462548412d2b267f5df96c04e5b90fb34979ed",
+   "price": {
+    "amount": 1,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+   "vs_reference": "daño -4,8%",
+   "discarded": [
+    "Damnation Bloom (1 div) -7,0% en el hueco de crítico"
+   ]
+  },
+  {
+   "slot": "Jewel 55190",
+   "item": "Glyph Delirium, Diamond",
+   "listing_id": "6b9558ff3960c8d124df985762f3f3cf258222bd7239de5ddb23fa1b71715b7f",
+   "price": {
+    "amount": 1,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+   "vs_reference": "daño -5,2%",
+   "discarded": [
+    "Luminous Solace (3 div) -5,2%: igual por el triple"
+   ]
+  },
+  {
+   "slot": "Jewel 60735",
+   "item": "Pandemonium Glisten, Diamond",
+   "listing_id": "8f876d16e7a798d63f7aa43a2084593ef02206a7a47a954181090a59adf71f43",
+   "price": {
+    "amount": 14,
+    "currency": "chaos"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSTQ6CMBBG7zJrYihiRNbewhBSaUkm4S9laiSkd3cQjQgLRbtq-81rpi_TQ0uSbAtxD3VDWFcQQ6sza-S50OC8e87xqQfqGs1pVtuKwIOLLKweuBIZElyaY0HajMWouFRfmwIzpM3wSCqiXRDtAz_aLunAOe8B5UZmZI1WqyiluWsj6UssGcB_PxSIQyhEKHyxpP1Xa1j-AM0sfEmxgZxWMnNzH7DEJRMxo8R0cp5sjTRI3dto8RVPFS_vaf-IsqwrBe4GDqMptIsCAAA",
+   "vs_reference": "daño -6,1%",
+   "discarded": [
+    "Phoenix Wound (1 div) -5,7%/-7,0% según hueco"
+   ]
+  },
+  {
+   "slot": "Jewel 61419",
+   "item": "Phoenix Shine, Diamond",
+   "listing_id": "fe179cdb0c44cc2906880da8ab5b9de9d18375e56bf29aa0fb3db5ff3870deba",
+   "price": {
+    "amount": 1,
+    "currency": "divine"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WSUQuDIBSF_8t9lmG1kfS8fzEinBoIrsKuYxH-993WBm17WDGf1HM-8RzuCD1KDD0UI7Qd2raBAnqjgpdnZyCyh07yaQQcOkOqakODwOAqXTATd7EEJWStrUPjZ7PVZDW3zlllcTc9UiXikIo85SL7ptMY2ROqvVQYvNGbKG3o117iSqycwH8DZXmy5zzLudgSaCVFYWrcyHyW8AMrY7nIOPdRLc6LrZfe4vA2JXRFA0KLvYo8WnlpGw3xDhtZLIRWAgAA",
+   "vs_reference": "daño -4,7%",
+   "discarded": []
+  },
+  {
+   "slot": "Flask 1",
+   "item": "Undiluted Ultimate Life Flask of the Bottomless",
+   "listing_id": "c68ffc8658166036143d7e17c4e5d5bf128a1eba1822a9ed5c5c515b977455b1",
+   "price": {
+    "amount": 1,
+    "currency": "aug"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLA6Wjq5VKKgtSgbKJeSlKOkppmTklqUUgidjaWBSuDkxhaE5JZm5iSaqCT2ZaqoJbTmJxtlItAKG85XpxAAAA",
+   "vs_reference": "no mueve los números de PoB",
+   "discarded": []
+  },
+  {
+   "slot": "Flask 2",
+   "item": "Ultimate Mana Flask of the Foliage",
+   "listing_id": "1de70dcabd7cb6747e2e5d75cb35a4d814e05bf0572d9f75a3ad6ca6806e0b17",
+   "price": {
+    "amount": 1,
+    "currency": "aug"
+   },
+   "search_url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6tWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLA6Wjq5VKKgtSgbKJeSlKOkppmTklqUUgidjaWBSuDkxhaE5JZm5iSaqCb2JeooJbTmJxtlItAHMAuBVxAAAA",
+   "vs_reference": "no mueve los números de PoB",
+   "discarded": []
+  }
+ ],
+ "inactive": [
+  {
+   "slot": "Jewel 11184",
+   "item": "Brood Blood, Diamond (anuncio 236a9fe9ed018806710d79c184518d1d0ea0ab1f12d626fb89daffb3294bff44, 1 divine)",
+   "note": "El hueco 11184 solo existe con la unción Zarokh's Gift del amuleto de referencia; el amuleto comprado no la trae y la joya no cuenta (pob_measure al quitarla: +0,0%). No hay tool para vaciar un hueco, así que sigue ahí; no entra en el gasto"
+  }
+ ],
+ "runes_added": [
+  {
+   "slot": "Gloves",
+   "rune": "Perfect Glacial Rune",
+   "why": "engarce vacío de una pieza no corrupta; +22% al frío para el tope"
+  },
+  {
+   "slot": "Helmet",
+   "rune": "Perfect Desert Rune",
+   "why": "engarce vacío de una pieza no corrupta; +22% al fuego para el tope"
+  },
+  {
+   "note": "Precio de las runas sin mirar en el trade; no entra en el total"
+  }
+ ],
+ "build_changes": [
+  "Fuera Flesh Crucible (Mind Over Matter): con el equipo comprado el maná no se sostiene y la pelea con el maná sale a 274 s; sin Mind Over Matter el maná se sostiene (gasta 266,2/s, vuelven 338,6/s)",
+  "Árbol: fuera Wrapped Quiver (7 puntos con su camino), dentro Escape Velocity, Enhanced Reflexes y dos nodos de Evasion (15625, 55275): sin Mind Over Matter el EHP caía a 20.092, bajo el suelo de 26.250; con el cambio, 30.485 (daño -8%)",
+  "Config: multiplierRage 0 (lo pedía la Heart of the Well por 'Gain 1 Rage on Melee Hit'; la build no pega cuerpo a cuerpo)",
+  "Gemas, soportes y rotación sin tocar"
+ ],
+ "total_spent": {
+  "divine": 483,
+  "chaos": 58,
+  "exalted": 6,
+  "aug": 2,
+  "approx_divine": 488,
+  "rate": "1 divine = 380 exalted = 11,9 chaos (poe.ninja, el que da la tool)",
+  "not_counted": "runas añadidas (sin mirar) y la Brood Blood del hueco inactivo"
+ },
+ "numbers": {
+  "mercado": {
+   "seconds_100m": 79,
+   "grade": "weak",
+   "cycle_dps": 1260434,
+   "mana": "sostenible (266,2/s de gasto, 338,6/s de vuelta)",
+   "ehp": 30485,
+   "worst_case": "sin Mind Over Matter los golpes no gastan maná: el peor caso es el mismo, 79 s",
+   "source": "pob_rotation {build: mercado, sequence: [Ice Shot Arrow], boss_life: 100000000}; pob_read"
+  },
+  "reference": {
+   "seconds_100m": 14.8,
+   "grade": "outstanding",
+   "cycle_dps": 6738714,
+   "mana": "dura 31 s (no sostenible)",
+   "ehp": 56815,
+   "worst_case": "29,2 s si un golpe vacía el maná al empezar (Mind Over Matter)"
+  }
+ },
+ "summary": "Con equipo comprado el ciclo es 0,19 veces el de referencia: lo que más pesa es el arco (-33,9%), la aljaba (-23,7%), el amuleto (-18,5%), los guantes (-15,1%), la Heart of the Well (-14,3%) y las seis Diamond raras (-4,6 a -6,1% cada una); se multiplican entre sí. Mageblood es lo único que gana (+22,6%).",
+ "tool_issues": [
+  {
+   "tool": "mcp__pob2__search_trade_items",
+   "what_happened": "Al principio la sesión tenía la versión vieja (sin pob_text ni mods por texto); tras reconectar, el esquema cargado seguía siendo el viejo (item_rarity) y el servidor lo rechazaba: hubo que usar los parámetros nuevos (rarity, pob_text, mods por texto) a ciegas.",
+   "workaround": "Llamar con rarity/pob_text/mods {text} aunque el esquema no los muestre."
+  },
+  {
+   "tool": "add_item / pob_measure",
+   "what_happened": "No hay forma de vaciar un hueco: la joya del hueco 11184 (inactivo sin la unción) no se puede quitar, y tampoco los frascos de diseño hasta tener un anuncio con que sustituirlos.",
+   "workaround": "Joya sobrante en el hueco inactivo, apuntada aparte y fuera del gasto; frascos sustituidos por anuncios baratos."
+  },
+  {
+   "tool": "pob_measure",
+   "what_happened": "Sigue sin dar el maná de una variante: comparar Mind Over Matter sí o no exigió copias y pob_rotation sobre cada una.",
+   "workaround": "Copias en la carpeta de trabajo."
+  },
+  {
+   "tool": "update_tree_delta",
+   "what_happened": "Quitar Wrapped Quiver con prune se llevó 4 nodos de atributo que estaban en Fuerza; al volver a ponerlo, el atributo de los caminos nuevos hay que darlo a mano.",
+   "workaround": "attribute en cada llamada y pob_read para ver que no falta ningún requisito."
+  }
+ ]
+}

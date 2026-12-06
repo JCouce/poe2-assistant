@@ -1,0 +1,628 @@
+{
+  "schema_version": 2,
+  "run_id": "stormweaver-spark",
+  "brief": "Sorceress Stormweaver con Spark como skill principal, nivel 92",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-05",
+  "character": {
+    "role": "constructor",
+    "name": "Gotina",
+    "gender": "f",
+    "epithet": "la de la Niebla Larga",
+    "archetype": "cazadora de recompensas",
+    "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+    "personality": "Desconfiada, meticulosa y muy de fiar en lo grande y nada en lo pequeño",
+    "virtue": "franqueza",
+    "flaw": "orgullo",
+    "motto": "Primero el golpe, luego la canción.",
+    "speech": "pregunta \"¿me sigues?\" y no espera respuesta",
+    "portrait": {
+      "seed": 867259244,
+      "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+    },
+    "motivation": "Sube porque una vez se rindió a mitad de camino y todavía le escuece; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+  },
+  "herald": "Gotina la de la Niebla Larga, cazadora de recompensas, planta su varita ante la bestia de 5 M: 498.961 de ciclo y el pozo de maná aguanta 27 s; cae en 10 s. Sobresaliente, ¿me sigues?, y sin pedir prestada escarcha a nadie.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Spark",
+        "part": "Base"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Chispa tras chispa, la de rayo pelada, sin esperar escarcha de nadie; el pozo da para veintisiete segundos y la bestia no llega a once.",
+      "plain": "Spark [Base] sin parar (2,9 lanzamientos/s). No usa la parte Cold-Infused porque nada del ciclo genera Cold Infusion."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Spark",
+            "part": "Base",
+            "times": 3
+          },
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 770531,
+        "seconds_real": 6.5,
+        "why_not": "3 Base + 1 Cold-Infused da 770.531 DPS y 6,5 s, pero el Cold-Infused consume una Cold Infusion por ciclo que nada del ciclo genera (pob_rotation: Consumes, not checked). Sin fuente medida de infusiones, no la juego."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Spark",
+            "part": "Cold-Infused"
+          }
+        ],
+        "dps": 1245780,
+        "seconds_real": 4,
+        "why_not": "Solo Cold-Infused da 1.245.780 DPS y 4 s, pero exige una Cold Infusion en cada lanzamiento (2,9/s): ninguna fuente de la build da eso; es un techo, no una rotación."
+      }
+    ],
+    "assumptions": []
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 498961,
+      "dps_sustained": 416325,
+      "seconds_pob": 10,
+      "grade_pob": "outstanding",
+      "seconds_real": 10,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "hit_dps": 498961,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused",
+        "hit_dps": 1245780,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 18374,
+      "life": 1394,
+      "lowest_max_hit": {
+        "value": 9264,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 54
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 27,
+      "spent_per_s": 534.3,
+      "back_per_s": 445.8
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "line": "3 skills short of supports (of 5): utility Archmage 1, Mana Remnants 0, Elemental Conflux 0",
+        "reason": "Archmage lleva Clarity II (regeneración); Mana Remnants y Elemental Conflux son buffs sin soporte que mueva el ciclo en PoB: no he encontrado uno que mejore el tiempo con el maná."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "you have Crit Recently [conditionCritRecently]",
+      "comes_from": "from Spark [Cold-Infused] crits 44.4% of its hits",
+      "impact": "without it 1,202,178 DPS (-3%)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Spark",
+      "what": "\"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "PoB cuenta un solo impacto de Spark por lanzamiento (golpe medio x lanzamientos/s). En el juego varias chispas de un mismo lanzamiento pueden volver a dar al jefe cada 0,66 s mientras duran (2 s): el daño real puede ser mayor. No lo sumo: es al alza y depende de cómo se mueven las chispas."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Mind Over Matter + Eldritch Battery + pool de maná grande",
+      "source": "poe.ninja, Stormweaver + Spark ordenado por DPS: SeteDivino, pizdecnet y светлаяполоса llevan MoM, EB y Pain Attunement con 9-10k de maná",
+      "promised": "Pool de maná enorme que escala Archmage y hace de EHP",
+      "measured": "pob_rotation contra 5M en mi build: EB+MoM 46 s con el maná; sin ninguno 25 s; solo MoM 44 s; solo EB 23 s pero EHP 3.830",
+      "kept": false,
+      "affects": [
+        "tree:Eldritch Battery",
+        "tree:Mind Over Matter"
+      ]
+    },
+    {
+      "idea": "Archmage con Clarity II",
+      "source": "poe.ninja: Archmage en los tres primeros por DPS; foro oficial (hilo 3740630) habla de builds de Archmage Spark mana-neutral",
+      "promised": "Daño extra de rayo por cada 100 de maná máximo",
+      "measured": "Sin Archmage 43 s (114.961 DPS); con Archmage 25 s con el maná, en la misma build sin keystones",
+      "kept": true,
+      "affects": [
+        "gem:Archmage",
+        "gem:Clarity II",
+        "spirit"
+      ]
+    },
+    {
+      "idea": "Mana Remnants para sostener el maná",
+      "source": "poe.ninja: 96% de los Stormweaver con Spark lo llevan",
+      "promised": "321 de maná por remanente, uno cada 2 s como mucho al critar a un objetivo con ailment",
+      "measured": "0 en pob_rotation: PoB no calcula los remanentes (la tool lo lista en 'Not counted'). Lo llevo por lo que da en el juego, sin contarlo",
+      "kept": true,
+      "affects": [
+        "gem:Mana Remnants",
+        "spirit"
+      ]
+    },
+    {
+      "idea": "Efficiency II en Spark",
+      "source": "poe.ninja: Efficiency II en los enlaces de Spark de los personajes top",
+      "promised": "40% less cost",
+      "measured": "Con Efficiency II el juego de soportes da 15 s; el mejor juego de daño puro de pob_supports (con Dialla's Desire, sin Efficiency) 21 s con el maná",
+      "kept": true,
+      "affects": [
+        "gem:Efficiency II"
+      ]
+    },
+    {
+      "idea": "Zenith II y Pierce III en Spark",
+      "source": "poe.ninja: Zenith II 53% y Pierce III 57% en los enlaces de Spark",
+      "promised": "30% more con el maná por encima del 90%; Pierce para limpiar",
+      "measured": "pob_breakdown: Zenith II cuenta 0 con la config por defecto (condición de maná lleno) y Pierce III -20% por cada pierce, 0 contra un jefe solo. Fuera en favor de Elemental Focus y Deliberation (15 s frente a 24 s)",
+      "kept": false,
+      "affects": [
+        "gem:Zenith II",
+        "gem:Pierce III"
+      ]
+    },
+    {
+      "idea": "Prism of Belief con +3 a Spark",
+      "source": "pob_slot en el hueco de joya",
+      "promised": "+28,5% (tirada media) / +45,8% (tope) de daño",
+      "measured": "Equipado a +3: Spark Base de 431.446 a 472.421 DPS junto con el anoint",
+      "kept": true,
+      "affects": [
+        "Jewel 21984"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_next",
+      "what_happened": "pob_next (y también pob_supports, pob_slot y pob_sources) miden y ordenan por la parte más fuerte de Spark (Cold-Infused) aunque la build tiene seleccionada Base, que es la que juego: la parte infusa necesita un recurso que nada genera, así que sus % no son los del ciclo real.",
+      "workaround": "Comprobé cada cambio que importaba con pob_rotation sobre la parte Base."
+    },
+    {
+      "tool": "pob_supports",
+      "what_happened": "Ordena solo por daño: su mejor juego (Dialla's Desire, Considered Casting...) sube el coste de maná un 103% y en la pelea con el maná va peor (21 s) que uno con Efficiency II (15 s).",
+      "workaround": "Monté cada juego candidato en una copia y los comparé con pob_rotation boss_life 5M."
+    },
+    {
+      "tool": "pob_measure",
+      "what_happened": "No da el maná de una variante (gasto, regeneración, duración del pool), que en un hechizo es lo que decide.",
+      "workaround": "Copias de la build con pob_create y pob_rotation sobre cada una."
+    },
+    {
+      "tool": "pob_sources",
+      "what_happened": "Con el parámetro 'what' devuelve 'unknown site \"undefined\"'; el parámetro es 'site'. El listado de anoints tarda 148 s.",
+      "workaround": "Llamarlo con site: anoint."
+    }
+  ],
+  "changes_since_previous": [
+    "Primera entrega."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Mi coraza es de papel fino: dieciocho mil de aguante, la mitad de lo que se espera, y el pozo de maná se vacía en 27 s si la pelea se alarga.",
+      "plain": "EHP 18.374 frente a 35.000 de referencia, y el maná no es sostenible (534/s de gasto contra 446/s): contra 20M o más el ciclo baja a 416.325 DPS sostenido."
+    },
+    "next": {
+      "voice": "Para la bestia de 20 M: buscar de dónde sale la escarcha infusa de verdad, cerrar el agujero del maná y coser más aguante.",
+      "plain": "Reto 2: medir una fuente real de Cold Infusion (Siphon Elements, Refracted Infusion, Elemental Equilibrium) para usar la parte Cold-Infused con proporción justificada; subir regeneración o eficiencia hasta maná sostenible; subir EHP (ES, maná antes que vida)."
+    }
+  },
+  "validated": {
+    "at": "2026-12-05T23:55:18.382Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "30f991bec979d678ab67fa6a5fe7639264923ae69580d7c19da2e6d10be25549",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Base\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":3},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"}],\"boss_life\":5000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 498961,
+        "dps_sustained": 416325,
+        "seconds_pob": 10,
+        "grade_pob": "outstanding",
+        "seconds_real": 10,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": null,
+        "seconds": 10,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 10 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 18374,
+        "life": 1394,
+        "lowest_max_hit": {
+          "value": 9264,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 54
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 27,
+        "spent_per_s": 534.3,
+        "back_per_s": 445.8,
+        "damage_per_mana": 934,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 3
+      },
+      "skills": [
+        {
+          "skill": "Spark",
+          "part": "Base",
+          "total": 498961,
+          "hit": 498961,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Cold-Infused",
+          "total": 1245780,
+          "hit": 1245780,
+          "dot": 0,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Spark",
+              "part": "Base",
+              "times": 3
+            },
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            }
+          ],
+          "dps": 770531,
+          "dps_sustained": 757727,
+          "seconds_pob": 6.5,
+          "seconds_real": 6.5,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Spark",
+              "part": "Cold-Infused"
+            }
+          ],
+          "dps": 1245780,
+          "dps_sustained": 1245780,
+          "seconds_pob": 4,
+          "seconds_real": 4,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "3 skills short of supports (of 5): utility Archmage 1, Mana Remnants 0, Elemental Conflux 0"
+      ],
+      "config": [
+        "you have Crit Recently [conditionCritRecently]: from Spark [Cold-Infused] crits 44.4% of its hits → without it 1,202,178 DPS (-3%)",
+        "OFF you have Killed Recently: passive Critical Chance gives nothing now → on (conditionKilledRecently: true or multiplierKilledRecently): Spark [Cold-Infused] +1.4%"
+      ],
+      "not_calculated": [
+        "Spark: \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Gotina la de la Niebla Larga: tus diez segundos son de ley, los he contado yo y salen diez. Y bien hecho no fiarte de escarcha que nadie te da: tu ciclo no gasta nada que no tengas. Pero presumes de varita y callas la coraza. Dieciocho mil de aguante, cuatro golpes y pico de un jefe. Por mi lanza que con eso no subes un peldaño más. El número no tiene vanidad.",
+      "plain": "El 10 s con el maná es correcto (pob_rotation lo repite) y el ciclo de Spark [Base] no consume nada sin fuente. Pero el EHP es 18.374, por debajo de 26.250 (el mínimo para 'weak'), y eso solo ya obliga a otra ronda."
+    },
+    "fight": {
+      "voice": "Gotina planta la varita y suelta chispas a 2,9 por segundo: 498.961 por segundo contra la bestia de cinco millones. El pozo de maná daría para 27 s; la bestia cae a los 10, con dos tercios de pozo sin tocar. Bonita pelea, si la bestia no pega. Pega 4.246 de media, y tu capa aguanta 4,3 de esos golpes: cuatro y medio y al hoyo.",
+      "plain": "pob_rotation 5M: 10 s con el maná (outstanding), 498.961 DPS; el maná duraría 27 s, así que no se acaba en la pelea (después quedarían 416.325 sostenidos). pob_breakdown defence: EHP 18.374 = 4,3 golpes medios de 4.246; golpe máximo más bajo 9.264 físico."
+    },
+    "damage_basis": {
+      "dps": 498961,
+      "seconds": 10,
+      "grade": "outstanding",
+      "basis": "tool_real",
+      "how": "Línea Challenge de pob_rotation {build: escalera-1, sequence: [Spark Base], boss_life: 5000000}: 10 s → outstanding (validated.measured.cycle.seconds_real = 10). Consumes, not checked vacío: el ciclo no gasta infusiones. Lo que no cuenta (Mana Remnants, frasco de maná, varios impactos de Spark) no cambia el veredicto (ver uncounted)."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation 5M: 10 s con el maná, 10 s con maná infinito; 498.961 DPS; 416.325 sostenido tras 27 s (no llega a hacer falta).",
+        "voice": "Diez segundos. Ahí no te toco ni una coma.",
+        "plain": "Sobresaliente: 10 s con el maná contra 5M."
+      },
+      "toughness": {
+        "grade": "fail",
+        "data": "pob_read: EHP 18.374 (x0,52 de 35.000; el 'weak' empieza en 26.250); golpe máximo más bajo 9.264 físico; pob_breakdown defence: 4,3 golpes de 4.246.",
+        "voice": "Coraza de papel de fumar. Te falta casi la mitad.",
+        "plain": "Suspenso: EHP 18.374; faltan 7.876 (+43%) para llegar a 26.250."
+      },
+      "sustain": {
+        "grade": "weak",
+        "data": "pob_rotation: MANA NOT SUSTAINABLE, gasta 534,3/s y vuelven 445,8/s (todo regeneración); 2.357 de maná duran 27 s frente a una pelea de 10 s.",
+        "voice": "El pozo gotea, pero la bestia muere antes de que se vacíe. Aviso, no castigo.",
+        "plain": "No es sostenible, pero dura más que la pelea (27 s frente a 10 s): solo aviso. Contra 20M sí pesa: 43 s con el maná frente a 40 s con maná infinito."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_read: 0 problemas del motor, 0 piezas imposibles; 115 de 115 puntos y 8 de 8 de ascendencia; 10 piezas escritas a mano que pueden existir.",
+        "voice": "Todo lo que llevas existe. Algo es algo.",
+        "plain": "Válida: 0 problemas y 0 piezas imposibles."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "pob_read To do: 1 línea (3 skills de espíritu sin soportes: Archmage 1, Mana Remnants 0, Elemental Conflux 0).",
+        "voice": "Una sola línea pendiente, y es de adorno.",
+        "plain": "Muy bien: 1 línea en el To do, la de soportes de las skills de espíritu."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Tu aguante no llega ni a flojo: 18.374 donde el mínimo es 26.250.",
+          "plain": "EHP 18.374; para avanzar hace falta al menos 26.250 (+43%)."
+        },
+        "why": {
+          "voice": "Tu pozo es casi todo escudo (8.579 entre vida, escudo y maná) y no tienes ni armadura ni evasión ni bloqueo: cada golpe entra entero. Y encima tiras sufijos a la basura: frío y rayo pasan del tope por 113 puntos, fuego por 68, y el caos se queda en 54.",
+          "plain": "pob_breakdown defence: pool 8.579 (vida 1.394, ES 6.836, maná 349), armadura 0, evasión 7, bloqueo 0. Las resistencias elementales sobran: fuego 68 por encima del tope, frío 113, rayo 113; caos al 54%. Esos sufijos no dan nada."
+        },
+        "advice": {
+          "voice": "Primero lo gratis: en la pechera cambia el +45% de frío por +27% de caos y te llevas un 8% sin pagar nada. Luego busca el resto en el equipo y el árbol sin tocar los nodos de maná (eso es la prioridad 2). Mide cada pieza con su pelea de 20M al lado.",
+          "plain": "1) Body Armour: +45% Cold Resistance → +27% Chaos Resistance: EHP 19.868 (+8,1%), sin daño ni maná perdido (pob_measure equip). 2) El resto (+32%) con sufijos/prefijos de ES en los otros huecos donde sobra resistencia (pob_slot {slot, sort_by: \"ehp\"} en cada hueco), y con nodos de ES pagados con daño: Illuminated Crown, Inner Faith y tres Energy Shield pequeños pagados con For the Jugular y Potent Incantation dan EHP 23.845 con la pechera, pero la pelea de 20M pasa de 43 a 55 s (copia probe-mago-es). Silks of Veneration en lugar de la pechera da +10,1% EHP y +2,3% daño (pob_slot Body Armour), sin comprobar si se pierde espíritu (la actual da +61). Meta: EHP ≥26.250 manteniendo la pelea de 20M en ≤50 s."
+        },
+        "check": "pob_read {build: \"escalera-1\"} → EHP ≥ 26.250; y pob_rotation {build: \"escalera-1\", sequence: [Spark Base], boss_life: 20000000} ≤ 50 s"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Cuidado con pagar escudo con los nodos de maná: tu herramienta te dice que no valen nada y miente.",
+          "plain": "pob_tree dice que Conservative Casting, Mind Eraser, Efficient Casting, Open Mind y Mana Blessing 'no valen nada' y propone cambiarlos por ES o Mind Over Matter; en la pelea con el maná valen mucho."
+        },
+        "why": {
+          "voice": "Cambiar Conservative Casting por escudo te da +16% de aguante y te deja el pozo en 11 s: contra 20M pasas de 43 a 56 s. Y Mind Over Matter parte la regeneración por la mitad: el pozo dura 7,6 s, y en cuanto lo vacías lanzando, la capa de maná ya no te protege de nada.",
+          "plain": "pob_measure: Conservative Casting → ES (8 puntos): EHP +15,8% pero el maná dura 11 s (gasto 631/s, vuelven 413/s); con la pechera de caos, copia probe-mago-ehp: EHP 23.065 y la pelea de 20M 56 s (weak) frente a 43 s. Solo Mind Over Matter: EHP +23,5% pero regeneración 223/s y el maná dura 7,6 s; ese EHP vive en un maná que Spark gasta, así que con el pozo vacío no existe. Con Force of Will el maná ya se lleva el 20% de cada golpe."
+        },
+        "advice": {
+          "voice": "Ni toques los nodos de regeneración y eficiencia ni metas Mind Over Matter. Si tienes que pagar con algo, que sea con daño, que de eso te sobra a 5M.",
+          "plain": "No pagar el EHP con nodos de regeneración o eficiencia de maná ni con Mind Over Matter. Para 20M, la palanca de 'What moves it' es +20% Mana Cost Efficiency → 40 s (pob_rotation 20M); +100 de maná máximo → 41 s."
+        },
+        "check": "pob_rotation {build: \"escalera-1\", sequence: [Spark Base], boss_life: 20000000} → ≤ 50 s con el maná tras cada cambio de EHP"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "la rotación: Spark [Base] solo",
+        "data": "pob_rotation: Consumes, not checked vacío; las alternativas con Cold-Infused (6,5 s y 4 s) consumen Cold Infusion sin fuente en el ciclo. A 5M, 10 s ya es outstanding.",
+        "voice": "Haces bien en no jugar la escarcha prestada. No la toques hasta que tengas fuente medida.",
+        "plain": "Bien descartadas las partes infusas: no hay fuente. No cambiar la rotación en este reto."
+      },
+      {
+        "what": "Archmage y Elemental Conflux",
+        "data": "pob_measure: sin Elemental Conflux -18,7% al ciclo; sin Archmage -39,3% (y el maná dura 122 s)",
+        "voice": "Tus dos buffs de espíritu pagan su sitio. Ni los mires.",
+        "plain": "Archmage (-39,3% sin él) y Elemental Conflux (-18,7%) sostienen el daño; no se tocan para hacer sitio."
+      },
+      {
+        "what": "resistencias elementales",
+        "data": "pob_read: 75/75/75 con 68, 113 y 113 puntos por encima del tope",
+        "voice": "Ni un punto más de fuego, frío o rayo: te sobran a carretadas.",
+        "plain": "Las resistencias elementales sobran; no gastar nada ahí (al revés: de ahí sale espacio para el EHP)."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "empty_box",
+        "data": "Caos 54% y sobra de resistencias elementales (fuego +68, frío +113, rayo +113 por encima del tope). Pechera con +27% Chaos Resistance en lugar de +45% Cold Resistance: EHP 18.374 → 19.868 (+8,1%), daño y maná iguales.",
+        "check": "pob_measure {build: \"escalera-1\", target: rotation [Spark Base], variants: [equip Body Armour con +27% Chaos Resistance en vez de +45% Cold Resistance]}",
+        "voice": "Tiras sufijos al pozo, Gotina: el caos a medias y el frío a reventar.",
+        "plain": "Los sufijos de resistencia elemental de más pueden ser caos: +8,1% de EHP gratis con un solo cambio en la pechera."
+      },
+      {
+        "kind": "other",
+        "data": "pob_slot Body Armour sort_by ehp: Silks of Veneration en lugar de la pechera actual: EHP +10,1%, daño +2,3%. La actual da +61 de espíritu; no comprobado si el espíritu alcanza sin ella.",
+        "check": "pob_slot {build: \"escalera-1\", slot: \"Body Armour\", sort_by: \"ehp\"}",
+        "voice": "Hay un único de túnica que te da escudo contra los elementos. Mira primero si te deja el espíritu entero.",
+        "plain": "Silks of Veneration da +10,1% de EHP frente a la pechera actual; comprobar el espíritu (pob_read problemas) antes de darlo por bueno."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"escalera-1\"}",
+        "result": "NOT finished, 3 cosas por llenar (soportes de espíritu); EHP 18.374, débil físico 9.264; mayor mejora de pob_next +105,7% daño con EHP -79,6% (Eldritch Battery)",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_read {build: \"escalera-1\"}",
+        "result": "0 problemas, 0 piezas imposibles; EHP 18.374; vida 1.394, ES 7.521, maná 2.357; res 75/75/75/54",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Spark Base], boss_life: 5000000}",
+        "result": "10 s con el maná (outstanding); 498.961 DPS; maná 534,3/s contra 445,8/s, dura 27 s; 416.325 sostenido; Consumes, not checked: nada",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Spark Base], boss_life: 20000000}",
+        "result": "43 s con el maná (good), 40 s con maná infinito; What moves it: +20% Mana Cost Efficiency → 40 s, +100 maná → 41 s",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_breakdown {build: \"escalera-1\", what: \"defence\"}",
+        "result": "EHP 18.374 = 4,33 golpes de 4.246; pool 8.579; armadura 0, evasión 7; +1000 evasión → +11,3%; +100 ES → +5,0%",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_tree {build: \"escalera-1\", stat: \"ehp\"}",
+        "result": "Mind Over Matter +23,4% EHP (2 puntos); marca Conservative Casting, Mind Eraser, Efficient Casting, Open Mind y Mana Blessing como 'worth nothing'",
+        "matches_builder": null,
+        "note": "Esos nodos sostienen el maná: ver tool_issues."
+      },
+      {
+        "call": "pob_measure {build: \"escalera-1\", target: rotation [Spark Base], variants: [CC→MoM+ES; CC→ES; 18 puntos con MoM; 18 sin MoM; solo MoM]}",
+        "result": "EHP 25.451 / 21.270 / 28.560 / 24.436 / 22.699; el maná dura 5,4 / 11 / 3,0 / 3,7 / 7,6 s",
+        "matches_builder": true,
+        "note": "Cuadra con su 'stuck': MoM da EHP pero hunde el maná."
+      },
+      {
+        "call": "pob_measure {build: \"escalera-1\", target: rotation [Spark Base], variants: [sin Elemental Conflux; sin Archmage; sin Mana Remnants; sin conditionCritRecently]}",
+        "result": "-18,7%; -39,3%; +0,0% (PoB no lo calcula); -3,5%",
+        "matches_builder": true,
+        "note": "conditionCritRecently se justifica con la parte Cold-Infused, pero Spark [Base] también crita (36,4%, pob_breakdown skill Spark part Base) a 2,9 lanzamientos/s: la condición se sostiene."
+      },
+      {
+        "call": "pob_measure {build: \"escalera-1\", variants: [Body Armour +27% Chaos en vez de +45% Cold; esa pechera + CC→ES]}",
+        "result": "EHP 19.868 (+8,1%), maná igual; 23.065 (+25,5%), maná 11 s",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-ehp\", sequence: [Spark Base], boss_life: 5000000 y 20000000}",
+        "result": "EHP 23.065; 5M 10 s; 20M 56 s (weak), maná 11 s",
+        "matches_builder": null,
+        "note": "Copia: pechera de caos + Conservative Casting cambiado por ES."
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-es\", sequence: [Spark Base], boss_life: 5000000 y 20000000}",
+        "result": "EHP 23.845; 414.929 DPS; 5M 12 s; 20M 55 s (weak)",
+        "matches_builder": null,
+        "note": "Copia: pechera de caos + For the Jugular y Potent Incantation cambiados por Illuminated Crown, Inner Faith y 3 ES (3 puntos sin gastar)."
+      },
+      {
+        "call": "pob_slot {build: \"escalera-1\", slot: \"Body Armour\", sort_by: \"ehp\"}",
+        "result": "Silks of Veneration +10,1% EHP, +2,3% daño frente a la actual; Cloak of Defiance +10,0%",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_lookup {kind: \"gem\", name: \"Mana Remnants\"}",
+        "result": "Remanente al critar a un objetivo con ailment elemental, uno cada 2 s; 281 (+40 calidad) de maná; PoB no lo calcula",
+        "matches_builder": true
+      }
+    ],
+    "tool_issues": [
+      {
+        "tool": "pob_tree",
+        "what_happened": "Con stat ehp lista Conservative Casting, Mind Eraser, Efficient Casting, Open Mind y Mana Blessing como 'worth nothing to damage, EHP or max hit' y propone soltarlos por ES o Mind Over Matter. No mira el maná: en un hechizo esos nodos deciden la pelea con el maná.",
+        "workaround": "Cada permuta propuesta se comprueba con pob_rotation con boss_life sobre una copia: soltar Conservative Casting lleva la pelea de 20M de 43 a 56 s (probe-mago-ehp)."
+      }
+    ],
+    "uncounted": [
+      {
+        "what": "Mana Remnants",
+        "changes_verdict": false,
+        "why": "El maná dura 27 s y la pelea 10 s (pob_rotation 5M): aunque no diera nada, no se acaba. Además depende de critar a un objetivo con ailment elemental (pob_lookup), sin comprobar que el jefe esté shockeado.",
+        "check": "pob_lookup {kind: \"gem\", name: \"Mana Remnants\"}"
+      },
+      {
+        "what": "frasco de maná (Flask 2, Ultimate Mana Flask)",
+        "changes_verdict": false,
+        "why": "pob_rotation: 7 usos = 2.604 de maná, 29 s más; no hace falta con 27 s de pozo y 10 s de pelea."
+      },
+      {
+        "what": "varios impactos de Spark por lanzamiento (una vez cada 0,66 s por objetivo)",
+        "changes_verdict": false,
+        "why": "Solo sube el daño; con 10 s ya es outstanding. No se puede medir en PoB."
+      },
+      {
+        "what": "Cold Infusion de la parte Cold-Infused",
+        "changes_verdict": false,
+        "why": "La secuencia entregada es solo Spark [Base]: Consumes, not checked vacío. Las alternativas que la consumen están bien descartadas por falta de fuente."
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "forced": false,
+      "reason": {
+        "voice": "Diez segundos es de matrícula, Gotina, pero con dieciocho mil de coraza la escalera te escupe en el segundo peldaño. Sube el aguante a 26.250 sin vaciarte el pozo, y vuelves. El número no tiene vanidad.",
+        "plain": "Daño outstanding (10 s), válida, pero EHP 18.374 < 26.250: toughness fail bloquea. Otra ronda para subir el EHP sin pagar con los nodos de maná.",
+        "short": "10 s con el maná, pero EHP 18.374 (<26.250): subir aguante sin tocar el maná."
+      }
+    }
+  }
+}

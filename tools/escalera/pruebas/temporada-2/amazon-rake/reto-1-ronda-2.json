@@ -1,0 +1,622 @@
+{
+  "schema_version": 2,
+  "run_id": "amazon-rake",
+  "brief": "Huntress Amazon con Rake y Blood Hunt, lanza y buckler, nivel 92",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 2,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Ansúrez",
+    "gender": "m",
+    "epithet": "el Medio Tuerto",
+    "archetype": "cazador de recompensas",
+    "origin": "Es de Torrelobos, un pueblo con más murallas que vecinos.",
+    "personality": "Curioso como una urraca, meticuloso y fanfarrón",
+    "virtue": "honradez",
+    "flaw": "despiste",
+    "motto": "Ningún jefe es eterno si el acero es honrado.",
+    "speech": "termina con \"y que conste en acta\"",
+    "portrait": {
+      "seed": 252127106,
+      "palette": "vino y pergamino: #5a1e2b #a8763e #efe3c8"
+    },
+    "motivation": "Sube para que su nombre deje de ir detrás del de su hermano mayor; quiere demostrar que no se rinde cuando las cuentas salen mal."
+  },
+  "herald": "Ansúrez el Medio Tuerto vuelve ante la bestia de 5 M con dos estandartes plantados: ciclo de 2.050.897, cae en 2,4 s, y el pellejo ya en 32.730. Sobresaliente, y que conste en acta.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Rake"
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "consumes": "Bleed"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Planto los dos estandartes al llenar la Glory y luego zarpazo de Rake y Blood Hunt que revienta la sangre y envenena; uno y uno, y que conste en acta.",
+      "plain": "Plantar Defiance Banner y War Banner; ciclo 1:1: Rake aplica Bleed y Blood Hunt [Explosion] lo consume y deja Poison; se repite."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Rake",
+            "times": 2
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          }
+        ],
+        "dps": 1512395,
+        "seconds_real": 3.3,
+        "why_not": "2:1 da 1.512.395 DPS y 3,3 s: el segundo Rake ocupa 0,82 s y aporta menos que otra explosión de Blood Hunt (87% del daño del ciclo)."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          }
+        ],
+        "dps": 597554,
+        "seconds_real": 8.4,
+        "why_not": "Solo Rake da 597.554 DPS y 8,4 s: sin Blood Hunt se pierden la explosión y su Poison."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Rake"
+          },
+          {
+            "skill": "Blood Hunt",
+            "part": "Explosion",
+            "consumes": "Bleed"
+          },
+          {
+            "skill": "Spear Stab"
+          }
+        ],
+        "dps": 1670448,
+        "seconds_real": 3,
+        "why_not": "1:1 + 1 Spear Stab da 1.670.448 DPS y 3,0 s: con 863 de maná el 1:1 aguanta 101 s y la estocada gratis solo resta daño. Contra 100 M (1:1 + 2 Spear Stab, 71 s) lo volveré a medir."
+      }
+    ],
+    "assumptions": []
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 2050897,
+      "dps_sustained": 1818818,
+      "seconds_pob": 2.4,
+      "grade_pob": "outstanding",
+      "seconds_real": 2.4,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Rake",
+        "part": null,
+        "hit_dps": 242990,
+        "dot_dps": 354564
+      },
+      {
+        "skill": "Blood Hunt",
+        "part": "Explosion",
+        "hit_dps": 1419335,
+        "dot_dps": 2322908
+      },
+      {
+        "skill": "Spear Throw",
+        "part": "Explosion",
+        "hit_dps": 175567,
+        "dot_dps": 186550
+      }
+    ],
+    "defence": {
+      "ehp": 32730,
+      "life": 3343,
+      "lowest_max_hit": {
+        "value": 3966,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 77,
+        "cold": 77,
+        "lightning": 77,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 101,
+      "spent_per_s": 171.2,
+      "back_per_s": 162.6
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "unfilled": [
+      {
+        "line": "2 empty slots: Flask 1, Flask 2",
+        "reason": "Los dejo vacíos: PoB no los cuenta en el ciclo ni en el EHP con esta config, y la pelea con el maná de la tool no cuenta frascos de maná."
+      },
+      {
+        "line": "3 skills short of supports (of 5): damage Wind Dancer 0 · utility Defiance Banner 0, War Banner 0",
+        "reason": "Wind Dancer está por su buff de evasión y los estandartes por su aura; su daño no entra en el ciclo. Soportes que suban el efecto o la duración de los estandartes quedan para el reto 2."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Is Banner Planted [bannerPlanted]",
+      "comes_from": "skill War Banner; skill Defiance Banner. PoB no comprueba la Glory: hace falta llegar a 200 de Glory golpeando y el estandarte dura 9,8 s, así que el uptime real es menor que el 100% que pone PoB.",
+      "impact": "without it 2,937,310 DPS (-22%), EHP 27,121 (-17%)"
+    },
+    {
+      "option": "Wind Dancer Stacks 3 [windDancerStacks]",
+      "comes_from": "skill Wind Dancer",
+      "impact": "without it EHP 27,121 (-17%)"
+    },
+    {
+      "option": "enemy Bleeding [conditionEnemyBleeding]",
+      "comes_from": "skill Rake",
+      "impact": "without it 1,859,983 DPS (-50%)"
+    },
+    {
+      "option": "enemy has Open Weakness [conditionEnemyHasOpenWeakness]",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 2,487,545 DPS (-34%)"
+    },
+    {
+      "option": "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]",
+      "comes_from": "ascendancy Predatory Instinct",
+      "impact": "without it 3,178,368 DPS (-15%)"
+    },
+    {
+      "option": "conditionBeenHitRecently",
+      "comes_from": "Supuesto de pelea contra jefe (consejo de la maga): pongo 'golpeado hace poco' para no contar evasión condicional a no ser golpeado (Careful Consideration da 0 así). Lo enciendo en contra mía.",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [],
+  "ideas": [
+    {
+      "idea": "Careful Consideration",
+      "source": "pob_tree stat ehp (primer puesto, +50,3%), señalado por la maga",
+      "promised": "+50,3% de EHP por 3 puntos",
+      "measured": "Con conditionBeenHitRecently=true da +0,0% (medida de la maga con pob_measure); no lo cojo",
+      "kept": false,
+      "affects": [
+        "tree:Careful Consideration"
+      ]
+    }
+  ],
+  "tool_issues": [],
+  "changes_since_previous": [
+    "Árbol: Fast Acting Toxins (3 puntos) fuera; Escape Velocity, Evasion [62464] y Blur dentro.",
+    "Espíritu: Defiance Banner y War Banner (60 de 70), calidad 20; config bannerPlanted y conditionBeenHitRecently.",
+    "Anillos: +450 Accuracy cambiado por +179 de maná máximo en cada uno (maná 487 -> 863; dura 101 s en vez de 6,1 s).",
+    "Resultado: EHP 21.301 -> 32.730; contra 5 M 2,9 s -> 2,4 s; resistencias sin tocar."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Los estandartes: PoB los da siempre plantados y yo dependo de llenar la Glory; sin ellos el ciclo pierde un 22% y el pellejo un 17%, y que conste en acta.",
+      "plain": "bannerPlanted pesa -22% de DPS y -17% de EHP y PoB no comprueba la Glory ni la duración de 9,8 s. EHP 32.730, aún por debajo de 35.000."
+    },
+    "next": {
+      "voice": "Para la bestia de 20 M: medir si el ciclo aguanta con el maná y buscar los 2.270 de EHP que faltan sin tocar resistencias ni Cooked.",
+      "plain": "Reto 2: comprobar el 1:1 contra 20 M (9,8 s medido) y subir EHP a 35.000 (vida o evasión), sin tocar resistencias ni Cooked."
+    }
+  },
+  "validated": {
+    "at": "2026-12-06T00:04:30.032Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "3521c0ed67dec4525bf51b5f3a54c2267e024ddbb517e28a767996726cd6bf79",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Rake\"},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Rake\",\"times\":2},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Rake\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Rake\"},{\"skill\":\"Blood Hunt\",\"part\":\"Explosion\",\"consumes\":\"Bleed\"},{\"skill\":\"Spear Stab\"}],\"boss_life\":5000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 2050897,
+        "dps_sustained": 1818818,
+        "seconds_pob": 2.4,
+        "grade_pob": "outstanding",
+        "seconds_real": 2.4,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": 3084148,
+        "seconds": 2.4,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 2.4 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 32730,
+        "life": 3343,
+        "lowest_max_hit": {
+          "value": 3966,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 77,
+          "cold": 77,
+          "lightning": 77,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 101,
+        "spent_per_s": 171.2,
+        "back_per_s": 162.6,
+        "damage_per_mana": 11982,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 5
+      },
+      "skills": [
+        {
+          "skill": "Rake",
+          "part": null,
+          "total": 597554,
+          "hit": 242990,
+          "dot": 354564,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Blood Hunt",
+          "part": "Explosion",
+          "total": 3742243,
+          "hit": 1419335,
+          "dot": 2322908,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spear Throw",
+          "part": "Explosion",
+          "total": 362116,
+          "hit": 175567,
+          "dot": 186550,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Spear Stab",
+          "part": null,
+          "total": 321079,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 264999,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Rake",
+              "times": 2
+            },
+            {
+              "skill": "Blood Hunt",
+              "part": "Explosion",
+              "consumes": "Bleed"
+            }
+          ],
+          "dps": 1512395,
+          "dps_sustained": 1393910,
+          "seconds_pob": 3.3,
+          "seconds_real": 3.3,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Rake"
+            }
+          ],
+          "dps": 597554,
+          "dps_sustained": 597554,
+          "seconds_pob": 8.4,
+          "seconds_real": 8.4,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Rake"
+            },
+            {
+              "skill": "Blood Hunt",
+              "part": "Explosion",
+              "consumes": "Bleed"
+            },
+            {
+              "skill": "Spear Stab"
+            }
+          ],
+          "dps": 1670448,
+          "dps_sustained": 1670448,
+          "seconds_pob": 3,
+          "seconds_real": 3,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "2 empty slots: Flask 1, Flask 2",
+        "3 skills short of supports (of 5): damage Wind Dancer 0 · utility Defiance Banner 0, War Banner 0"
+      ],
+      "config": [
+        "Is Banner Planted [bannerPlanted]: comes with skill War Banner; skill Defiance Banner → without it 2,937,310 DPS (-22%), EHP 27,121 (-17%)",
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 27,121 (-17%)",
+        "enemy Bleeding [conditionEnemyBleeding]: applied by skill Rake → without it 1,859,983 DPS (-50%)",
+        "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct → without it 2,487,545 DPS (-34%)",
+        "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct → without it 3,178,368 DPS (-15%)",
+        "OFF you are surrounded: passive Focused Thrust gives nothing now → on (conditionSurrounded: true): Blood Hunt [Explosion] +15.8%",
+        "OFF you have dealt a Non-Crit Recently: passive Moment of Truth gives nothing now → on (conditionNonCritRecently: true): Blood Hunt [Explosion] +4.4%",
+        "Also set: conditionBeenHitRecently=true"
+      ],
+      "not_calculated": [
+        "Rake: \"Deals up to 100% more Damage, based on the distance travelled (shown, not calculated)\"",
+        "Blood Hunt: \"Enemies lose Life equal to 25% of Consumed Blood Loss (not in PoB's calc)\"; \"10% more area of effect per 381 Blood Loss Consumed, up to 500% (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Ansúrez, dices 2,4 s y 32.730 de pellejo: lo he contado y es verdad, por mi lanza. Y has ido más allá de lo que te pedí: los anillos con maná te alargan la bolsa de 6,1 a 101 s. Bien jugado. Tu queja de los estandartes es justa, pero aun quitándolos sigues dentro: 3,1 s y 27.121.",
+      "plain": "Cuadra: 2,4 s con el maná y EHP 32.730. Atendió la prioridad 1 y la 2 (maná 487 → 863, dura 101 s). Sin estandartes plantados (copia sin bannerPlanted): 3,1 s y EHP 27.121, también aprobado."
+    },
+    "fight": {
+      "voice": "La veta dice: Rake, Blood Hunt, a 2.050.897 por segundo, y la bestia de 5 M cae a los 2,4 s; tu maná daría para 101 s. Tu piel aguanta 7,71 golpes medios, y de cada diez, casi seis no te tocan.",
+      "plain": "pob_rotation 5M: 2,4 s con el maná, 2.050.897 DPS; el maná dura 101 s (después 1.818.818 sostenidos). pob_breakdown defence: 7,71 golpes medios de 4.246 (3,24 impactan, 58% no te tocan); golpe físico máximo 3.966."
+    },
+    "damage_basis": {
+      "dps": 2050897,
+      "seconds": 2.4,
+      "grade": "outstanding",
+      "basis": "tool_real",
+      "how": "Línea Challenge de pob_rotation (5M): 2.4 s with the mana → outstanding. Sin bannerPlanted (probe-mago-sinbanner) 3.1 s: el veredicto no depende del estandarte."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 5000000}: 2.4 s con el maná; 2,050,897 DPS. Sin estandartes: 3.1 s.",
+        "voice": "2,4 s. Nada que añadir.",
+        "plain": "2,4 s contra 5 M: sobresaliente, con o sin estandartes."
+      },
+      "toughness": {
+        "grade": "weak",
+        "data": "pob_breakdown {what: defence}: EHP 32,730 (≥26,250, <35,000); sin bannerPlanted 27,121 (pob_read probe-mago-sinbanner); físico máximo 3,966.",
+        "voice": "Ya no es papel, es cuero fino: 32.730. Te faltan 2.270 para lo que pide el dueño.",
+        "plain": "EHP 32.730: flojo pero aprobado; 2.270 por debajo de 35.000. Sin estandartes, 27.121, sigue en flojo."
+      },
+      "sustain": {
+        "grade": "weak",
+        "data": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 5000000}: spends 171.2/s, gets back 162.6/s; 863 de maná duran 101 s frente a una pelea de 2.4 s.",
+        "voice": "La bolsa no se llena sola, pero dura 101 s: hoy y en el reto 2, de sobra.",
+        "plain": "El maná no aguanta pero dura 101 s, más que la pelea: solo aviso."
+      },
+      "validity": {
+        "grade": "good",
+        "data": "pob_overview / pob_read: 0 engine problems, 0 impossible pieces.",
+        "voice": "Todo lo que llevas existe.",
+        "plain": "Build montable: 0 y 0."
+      },
+      "completeness": {
+        "grade": "very_good",
+        "data": "pob_read To do: 2 líneas (Flask 1 y 2 vacíos; Wind Dancer, Defiance Banner y War Banner sin soportes).",
+        "voice": "Dos cabos sueltos, ninguno de peso.",
+        "plain": "2 líneas en To do."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "Los estandartes: PoB los planta siempre; tú tienes que ganarte la Glory.",
+          "plain": "bannerPlanted vale -22% de DPS y -17% de EHP y PoB no comprueba la Glory ni la duración de 9,8 s."
+        },
+        "why": {
+          "voice": "Contra 100 M, sin estandartes, el ciclo pasa de 49 a 62 s y cae de nota. Ahí deja de ser un detalle.",
+          "plain": "pob_rotation 100M: 49 s (good) con bannerPlanted, 62 s (weak) sin él (copia probe-mago-sinbanner). Contra 5 M y 20 M no cambia la nota."
+        },
+        "advice": {
+          "voice": "Antes del reto 4, mide siempre las dos peleas, con y sin estandarte, y busca para el estandarte soportes de duración o de Glory: tienes los huecos vacíos.",
+          "plain": "En cada reto, dar también el tiempo sin bannerPlanted (copia de la build) y probar soportes para los estandartes (están a 0 de 5) que suban duración o efecto."
+        },
+        "check": "pob_rotation {build: \"probe-mago-sinbanner\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000} → 62 s hoy"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Tu pellejo: 2.270 por debajo de 35.000.",
+          "plain": "EHP 32.730 < 35.000; el punto débil sigue siendo el físico (3.966)."
+        },
+        "why": {
+          "voice": "Vives de esquivar: cada 1.000 de evasión te da un 14%; la vida apenas tiene increased.",
+          "plain": "pob_breakdown defence: +1000 evasión → +14,41% de EHP; la vida es 3.343 con solo 13% increased."
+        },
+        "advice": {
+          "voice": "Un poco de evasión plana o un nodo más de evasión sin condiciones y llegas. Ni resistencias ni Cooked.",
+          "plain": "Subir evasión (≈+600 de evasión en hoja bastaría por la cuenta del +14,41%/1000) o vida; comprobar con pob_breakdown defence."
+        },
+        "check": "pob_breakdown {build: \"escalera-1\", what: \"defence\"} → EHP ≥ 35,000"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "resistencias",
+        "data": "pob_breakdown defence: 77/77/77 y caos 75, todas con sobra; el punto débil es el físico 3,966.",
+        "voice": "Rebosan. Ni un punto ahí.",
+        "plain": "Resistencias al tope; no gastar nada en ellas."
+      },
+      {
+        "what": "Spear Stab en el ciclo",
+        "data": "pob_rotation 100M: 1:1 49 s; 1:1 + 2 Spear Stab 71 s. Con 863 de maná la estocada solo resta.",
+        "voice": "Te dije que metieras la estocada; con tu nueva bolsa ya no hace falta. Retiro el consejo, que el número no tiene vanidad.",
+        "plain": "Con el maná nuevo, el 1:1 solo mata antes que con Spear Stab en los tres tamaños medidos."
+      },
+      {
+        "what": "soportes de Gale Force",
+        "data": "pob_overview: +269.1% al daño propio de Gale Force, que solo salta al recibir un golpe y no está en el ciclo.",
+        "voice": "Gale Force te tienta con un 269%; es daño que no entra en tu ciclo.",
+        "plain": "No soportar Gale Force por su daño: no entra en la rotación."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "config_unsourced",
+        "data": "conditionBeenHitRecently=true: puesto en contra suya y medido en mi ronda 1 (Careful Consideration 0); 'impact: not measured by pob_read'.",
+        "check": "pob_measure {build: \"escalera-1\", variants: [config conditionBeenHitRecently false]}",
+        "voice": "Tu 'golpeado hace poco' está bien puesto; solo te falta decir cuánto pesa.",
+        "plain": "El supuesto es prudente y justificado; falta medir su peso para el informe."
+      },
+      {
+        "kind": "empty_box",
+        "data": "pob_overview bloque 3: magnitud increased del Bleed de Rake 50% (x1.50), techo x4.55; el ciclo crece más por el golpe de Blood Hunt (x1.76 con su mínimo).",
+        "check": "pob_reach {build: \"escalera-1\", skill: \"Blood Hunt\", part: \"Explosion\", ailment: \"hit\"}",
+        "voice": "Para escalar a 100 M, la veta más rica es el golpe de Blood Hunt.",
+        "plain": "Para el reto 4, mirar primero el golpe de Blood Hunt (x1.76 con su mínimo) antes que el Bleed de Rake."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_overview {build: \"escalera-1\"}",
+        "result": "NOT finished, 5 cosas (2 huecos, 3 skills sin soportes); EHP 32,730; ciclo 1:1 primero (3.08M nonstop).",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 5000000}",
+        "result": "2.4 s con el maná (outstanding); 2,050,897 DPS; maná 101 s, 171.2/s contra 162.6/s.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 20000000}",
+        "result": "9.8 s (outstanding).",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}",
+        "result": "49 s (good); 1,818,818 sostenido tras 101 s.",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_rotation {build: \"escalera-1\", sequence: [Rake, Blood Hunt Explosion consumes Bleed, Spear Stab x2], boss_life: 100000000}",
+        "result": "71 s (weak).",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_breakdown {build: \"escalera-1\", what: \"defence\"}",
+        "result": "EHP 32,730; 7.71 golpes de 4,246; físico máximo 3,966; +1000 evasión → +14.41%.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-sinbanner\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 5000000}",
+        "result": "3.1 s (outstanding); 1,604,260 DPS.",
+        "matches_builder": null,
+        "note": "Copia sin bannerPlanted."
+      },
+      {
+        "call": "pob_read {build: \"probe-mago-sinbanner\"}",
+        "result": "EHP 27,121; 0 problemas.",
+        "matches_builder": true,
+        "note": "Cuadra con el -17% que declara."
+      },
+      {
+        "call": "pob_rotation {build: \"probe-mago-sinbanner\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}",
+        "result": "62 s (weak).",
+        "matches_builder": null
+      }
+    ],
+    "tool_issues": [],
+    "uncounted": [
+      {
+        "what": "Blood Hunt: pérdida de vida del 25% del Blood Loss consumido; Rake por distancia",
+        "changes_verdict": false,
+        "why": "Solo bajarían el tiempo; ya es 2.4 s (pob_rotation 5M)."
+      },
+      {
+        "what": "leech tras el último golpe, recuperación al matar, frascos de maná",
+        "changes_verdict": false,
+        "why": "El maná dura 101 s y la pelea 2.4 s; Flask 1 y 2 vacíos."
+      },
+      {
+        "what": "uptime de los estandartes (Glory, 9,8 s)",
+        "changes_verdict": false,
+        "why": "Sin bannerPlanted: 3.1 s y EHP 27,121 (probe-mago-sinbanner), siguen aprobando.",
+        "check": "pob_rotation {build: \"probe-mago-sinbanner\", sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 5000000}"
+      }
+    ],
+    "decision": {
+      "value": "advance",
+      "forced": false,
+      "reason": {
+        "voice": "Sube, Ansúrez. Mataste en 2,4 s, te vestiste y llenaste la bolsa. Lleva contigo la cuenta sin estandartes, que en el reto 4 te la pedirán.",
+        "plain": "Daño outstanding (2,4 s), EHP 32.730 (weak), build válida; aguanta también sin estandartes. Aviso: contra 100 M sin bannerPlanted 62 s.",
+        "short": "2,4 s y EHP 32.730; aprueba incluso sin estandartes. Al reto 2."
+      }
+    }
+  }
+}

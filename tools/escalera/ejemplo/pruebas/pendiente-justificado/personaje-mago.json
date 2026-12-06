@@ -1,0 +1,18 @@
+{
+  "role": "mago",
+  "name": "Sancha",
+  "gender": "f",
+  "epithet": "la Mal Pagada",
+  "archetype": "astróloga de alquiler",
+  "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+  "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+  "virtue": "franqueza",
+  "flaw": "mal perder",
+  "motto": "El número no tiene vanidad.",
+  "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+  "portrait": {
+    "seed": 1187655382,
+    "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+  },
+  "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+}

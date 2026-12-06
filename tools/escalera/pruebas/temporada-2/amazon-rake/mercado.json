@@ -1,0 +1,314 @@
+{
+  "date": "2026-12-06",
+  "league": "Forbidden Rites",
+  "build": "builds/mercado.xml",
+  "reference": "builds/escalera-4.xml",
+  "changes_to_tree_gems_supports": "Ninguno. Árbol, gemas, soportes y config iguales que escalera-4.",
+  "runes_added": [
+    {
+      "slot": "Boots",
+      "rune": "Perfect Storm Rune",
+      "why": "engarce vacío de Horror Span (no corrupta); +22% rayo para llegar al tope",
+      "price": "no visto: el trade de objetos da 0 anuncios de runas"
+    }
+  ],
+  "slots": [
+    {
+      "slot": "Weapon 1",
+      "piece": "Storm Edge, Spiked Spear",
+      "listing_id": "effcc9196497cd286e89c38202be9b613ad025794600aa5c7b7e5c2b2f88fc85",
+      "price": {
+        "amount": 3,
+        "currency": "divine",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6XQTQrCMBAF4KvIrIv0T2x7jS6lSEynGKxpSCeilNzdVLtQi5jiMsx8Gd4boCdGpodigE6R6CQU0CM3mh1aBBs85m68G4BuCt2Ud0YSBHBhrcHRnYVDkVttREuon8uidqt4Va3ggtbjJ_s8yrZpHs9oYm0wgUYzTkZj7S1Q8iOT_hdqdOk0I48T1Yj-DR1twjxK0jjO5joOvyb3ZS5KQ0vRW2e-SBuJy8Rn1b9cZavXOt1jKr9U4oT1qlTINNg79xH0H7MCAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -67.2,
+        "ehp_pct": 0.0,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Vengeance Edge (1 chaos): la mejor medida (+6% sobre Storm Edge) pero es Akoyan Spear y pide 90 de Int; no hay de dónde sacarla sin romper resistencias",
+        "Carrion Edge (200 div, +4 melee, 564 de precisión): +57% de daño sobre las de 1 chaos pero sin leech de maná, el maná dura 5 s; 200 div no compensan",
+        "Behemoth Edge, Skull Edge (10 div), Eagle Edge (6 div), Hypnotic Edge (10 chaos): entre -59% y -72% frente a la referencia y sin leech de maná",
+        "Damnation Edge (1 chaos): -21% frente a Vengeance",
+        "Rift Edge (2 chaos): -13% y sin leech"
+      ]
+    },
+    {
+      "slot": "Weapon 2",
+      "piece": "Beast Fend, Ancient Buckler",
+      "listing_id": "ae49b109db16e944623b68ab0c086d735a7e20e158a30d1d37a22553b793b09e",
+      "price": {
+        "amount": 2,
+        "currency": "exalted",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WTYWuDMBCG_8t9luKim7R_ZUhJ47mFxcSeSVmR_Ped6xg6WYlbPiXcPcfLPWSEwUsfBjiM4HqvnYUDDKgCyZNBiNlnncvPI_hrj1xVLlgPGVykCThxnWbogVtbbTzSrVk33IrvvdFK-9005FiI_b4oq7ws1rTIY8y-KN39hWpJKh8Im22YItn6rRBa9SrtxoAULG4jGmQTJJPj1RP5b0tFJR5FKcpqRd-RlAb9dJRGLRWlMUtDacxMUBqw8nMfq2M92_7N1HH2nl0VD31xdF18S0mdC7Q7BfVmkCByEMBz0H2H1v8yCC_fEZ5yzsDnA8UFbY3zAwAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": 0.0,
+        "ehp_pct": -22.0,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Morbid Mark (1 transmute): menos evasión y vida",
+        "Viper Bastion (1 ex, deflection): sin fuego, EHP -14,6%",
+        "Pandemonium Guard (2 ex, +2% max rayo): sin frío"
+      ]
+    },
+    {
+      "slot": "Helmet",
+      "piece": "Grim Veil, Freebooter Cap",
+      "listing_id": "b45d5e30015ba36585c7a4b5c7e691259a565d0147bbe5f4ece31d5b6f573999",
+      "price": {
+        "amount": 2,
+        "currency": "exalted",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63U226DMAwG4HfxNaqAwFb6KhOqsmDWSBBYcKpViHdfWKeNg9qZbVyB7C-y8sv00JEk18Ghh6Yl3Rg4QIfKWflcIQzBR92Xn3qgS4u-qhpnCAI4y8rh6GrtUeRbS10R2muzLnwrvrWVVpp24yFHEWeZSB7DRKx1Eg5D8Kl0_RtVWqnIWSy2MWVlSVsRGnWSZuOA1hncJgr0SVjJHi8f5V9TirNYJPuHOM3WWtwKiYkWGTHVLCKmmSXENN8BMcEynx_Yv8Qj4n2aRFkYrfGdFeKY1QJx0GJ9OGSxPBwyXR1O_3px7ql8yCfXfo3oOPmevCp_5ktjL7PfpbR14-zuhFWNBIMfA_DV6bZGQzfOwfPXBGnqR_DPO84xIHeKBQAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -6.6,
+        "ehp_pct": -21.5,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Tempest Star (2 ex): 145 vida y crit 18%; Grim Veil da +29 vida y +5 caos: EHP sobre 26.250 (con Tempest se quedaba en 25.776)",
+        "Miracle Salvation (5 ex): EHP 25.444",
+        "Phoenix Visor, Beast Crest, Dire Shelter (1 ex): menos vida o sin Int"
+      ]
+    },
+    {
+      "slot": "Body Armour",
+      "piece": "Blight Veil, Slipstrike Vest",
+      "listing_id": "d1107601c7f3ce7f19262e14c298bfbe4ac3dd0a059572f256f4cc107c2c1dc3",
+      "price": {
+        "amount": 2,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WTUW6DMAxA7-JvVMHoiuhVJlRlwayRIGHGqVqh3H1mnVToVi1s-UpkP9vKS0YYWLEfYD-C69k4C3sYUHtSry1CSD7jEn4ZgS89SlQ7bxkSOKnW48R1RqBMUhvTMtI12dSSiue-NdrwZipyyJ_KMt8W6Tb_Tj-nISRflOn-QjWkNHvCeh2mSTW8FkKrj8quHJC8xXVEjWKCVPR41UT-11K2K7K82EmfH5o8khQJ3TmKpBaKIpmFoUjmJigSuPfzC1aFanb7V1OH2Xm21VL0zdFl8S0Vdc7TRh9xYAgyBuC7N32Hlh-UwdNtgDKVFyLrAwF6107yAwAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": 0.0,
+        "ehp_pct": -10.9,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Brood Mantle (1 chaos, deflection 24%, 220 vida): sin frío, el frío queda 28 por debajo",
+        "Sol Suit (6 chaos, caos 17): EHP -2,7% (rayo baja a 70)",
+        "Entropy Ward/Keep, Golem Carapace, Sorrow Guardian, Agony Salvation: menos EHP medido o sin las resistencias que faltan"
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "piece": "Honour Hold, Polished Bracers",
+      "listing_id": "c7104bdbb1048039405a41c72c9b7ab5da3256015e4e8c894bb9b7b6bdce3e2d",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U226DMAxA_8XPqGoDXUl_ZUJVGkwXCRIWHLQK8e8N6yRuqppu4ynIPo7tI6WDhgS5Bo4dmJqU0XCEBqWz4lwi9NF33IffO6BrjT4qjdMEEbSidDhwlfLQzqcWqiS092SV-1T8qkslFW2GIie-Sw8JZyuU9X30AxRWSHIW82ACtfwQOvyGHP10VlDAFdkA_XXomHEeJ4dtEq_odDu2papfQIttBVJ--oJeZGZbDmSs0_gSsFTzBPsXPYyzOEnf2J6v6Yd6AqGFnkBqpieQmekJZEY9gcBSzxMs67PJ9u-mTpP_yVH6ohdjr7NHSNjKOLu5lKbFBnrfB-CnU3WFmh7UwXbsYO9b8N8N35VmAuAEAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -23.6,
+        "ehp_pct": 0.1,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Ghoul Paw (20 div, AS + crit dmg): +6% de daño sobre Eagle Hand; descartado por precio",
+        "Eagle Hand (5 ex): pide 41 de Int",
+        "Spirit Palm (1 chaos): pide 55 de Int",
+        "Spirit Talons (1 chaos): rayo 35 pero 0 vida; Honour Hold da +127 de vida (EHP)",
+        "Victory Hold (3 chaos): -0,6% de EHP"
+      ]
+    },
+    {
+      "slot": "Boots",
+      "piece": "Horror Span, Drakeskin Boots (+ Perfect Storm Rune añadida)",
+      "listing_id": "9e3c28da9a4cd8eb391d174305b25e45edfb4ae9d30e20348945d216d401b5e6",
+      "price": {
+        "amount": 1,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63U7WqDMBSA4XvJbylqaqW9lSEljcctoImLSVmR3PuO61j9QHrc5i8leWLwlfSsc8L5jp16ZlqnjGYn1oH0VlxqYCH6Gsfhl565Wws4Ko3XjkXsKmoPg2sUogSnVqp2YO-TVYlT4aOtlVRuNyxyTtMszjjPs3yheRxC9I1U8wtUWSGdt1BuUtKKym00oOWb0Nt2Z72GTaAEbGAFdW_FAP-ah6fHI9_n8Z4vdbzah6pmgahsUoiKJomo6NGIKuaRnrl_qZQc8oTnB3zPQqerkYho1oioJomIZlKIaB6BiGDe5wkrQjH6-vdS59Hz6Fbioq_G3ianprCN8XZ3MQbPy4DbYPDuVduAdivLwPVnA9nwg-D1CaQ4X-2QBQAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": 0.0,
+        "ehp_pct": -24.4,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Skull Sole + runa (2 chaos, caos 19): EHP -0,4%",
+        "Empyrean Urge (1 chaos): sin engarce, el rayo no llega",
+        "Sorrow Goad (1 div): rayo -21, EHP -8,4%",
+        "Eagle Spark (2 ex): EHP +0,3% pero rayo 62%"
+      ]
+    },
+    {
+      "slot": "Amulet",
+      "piece": "Morbid Gorget, Lunar Amulet",
+      "listing_id": "a25dcafb749015c7997722836dfffc718113e3b7708f7b2a9f7e30c29d9ce5c3",
+      "price": {
+        "amount": 2,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA62U3W7DIAyF38XXUbVA0rR9lSmqGHE2JEIiMNOqiHcvaXeRH02l27gC7M_mHEuM4EiQd3AaoR9I9QZO4FB6K940Qshu8Rh-HYEuA8ao7L0hyOBTaI8T16kI5TG1VZrQ3pNVE1Pxa9BKKtpNRc7H_FAVR7ZBeQjZN9BaIclbbJIJNPJDmPQODUZ1VlBCi3qC_iqa5S97vi9Lfti2KH8UnkhFIS09ySwMS2TWpj3A_sU4zitWsoIV1ZaePU11v4BWbidSC7cTmYXbiYz1Bp8C1uN5gNWhnrl_n9R5dp5tZSz63tvL4nsQUqJz8XYnOq-RIEzrCiF2E55KBAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -37.7,
+        "ehp_pct": -7.4,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Damnation Charm (165 div, crit + crit dmg + anoint Serrated Edges): +16% de daño sobre los de 1-2 chaos; precio x1000 por 16%, descartado",
+        "Gale Gorget (110 div): +9% de daño; descartado por precio",
+        "Dragon Medallion (1 div): resistencias fuego/frío pero menos evasión; sustituido por Morbid Gorget (más EHP)",
+        "Tempest Gorget (2 div, anoint Building Toxins): baja 157 de maná y descuadra rayo: 1.175 s con el maná (peor)",
+        "Maelström Idol, Dusk Collar (1 chaos): -36% frente a la referencia, sin resistencias"
+      ]
+    },
+    {
+      "slot": "Ring 1",
+      "piece": "Victory Finger, Gold Ring",
+      "listing_id": "6013480e02baf469788c3c37ff0b9fc33972b3a64e7f377327e5fab1f1b65b0b",
+      "price": {
+        "amount": 5,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63V0WqDMBSA4XfJtRSbxKp9lSEli8cuYKPEpKyI7764DmoU1-NWr9TkE_HnYE86K6zryLEnTWtVo8mRdCCdEe81kCH6XvfLbz2xtxb8qmyctiQiV1E7GN1FebT3WytVWzD3zar0W-GzrZVUdjc-5MRonjOexpwtdBYPQ_SD1OUPqDJCWmeg3KSkEZXdaEDLD6G3vZ1xGjaBEnwDI7DvVozwv3loThnPDjTJlzpZy4NEszxIFeRBmiAP0jzyIME8zxP2kjyMpTShnPJ0oelqHiSaTw9OhdODM-H04MxkenBgMT2_s5fk4XEW83124Hyp6VoeJJrlQaogD9IEeZDmkQcJ5nmesGIoJl__Xuo0uZ6cSv_Qc2Nuwd9MSAld5-_ujNJnMozHF7ic4G_3BgAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -9.2,
+        "ehp_pct": -26.3,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Damnation Band (1 chaos, +174 maná): el maná pasa a sostenerse (309 s) pero falta Str para Defiance Banner y el EHP baja a 25.501",
+        "Corpse Band (2 ex): sin caos ni Str",
+        "Brood Hold (2 chaos): fuego 74%"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "piece": "Skull Circle, Topaz Ring",
+      "listing_id": "d2ebdb9ea30f7e4fec78a9e8ddc7138e4e1141724520e2acea3300cad769a291",
+      "price": {
+        "amount": 5,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA63V0W6DIBSA4Xfh2jQUaSt9lcU0DI8diUWD0KwxvvtwXVLRuB63eqXCh8Q_xo60TjrfkmNH6sbp2pAjaUF5K98rIH3yPR6G3zribg2EUVV740hCrrLyMLiLDmgbppa6cmDvk3URpsJnU2ml3WZY5JQyIVJ-oDydaUH7PvlB-vIHVFqpnLdQrFLKytKtNGDUhzTrdme9gVWggNDASuze8gH-Nw8TLOXZnu3EXO-W8iDRJA9SRXmQJsqDNI88SDDN84S9JA9njFJ2EIzPNFvMg0STPEgV5UGaKA_SPPIgwTTPE_aaPDSjfJvt-fwZy18PEk3z4FScB2fiPDgzyoMDszy_s7zPR2__Xuo0uh6dqrDouba36G8mlYK2DXc3Vpsz6YfjC_FteKP3BgAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -9.8,
+        "ehp_pct": 1.2,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Rune Twirl (1 chaos, +132 maná) junto a Damnation Band y Victory Hold: 307 s pero EHP 23.893 y Str 79/86",
+        "Oblivion Grasp (1 ex): sin caos",
+        "Sol Twirl, Ghoul Knot, Brood Loop: descuadran frío o rayo"
+      ]
+    },
+    {
+      "slot": "Belt",
+      "piece": "Rage Trap, Heavy Belt",
+      "listing_id": "1e0a995180cddad980a12456888baa1d9101750f872daa7aa39a49b388dd84dd",
+      "price": {
+        "amount": 15,
+        "currency": "exalted",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA6WTXarCMBCF9zLPRdRWtG5FisTpVAMxLcnkcqVk76YqWP8wwTwlmfPNhHNID5YFOwvrHtqOZathDZbQGbFTBD671EN50wOfOgpVbJ1myOBPKEcDd5QBmgVpIxWTuYplHaT03ymJkidDk22xWBX5alEuX-Gp99mNkcd0pjEC2RmqUyA0ouE0xDhNKfqagpVGRE6pBu5Xk_N5WebFclrkb2Z8tDmWejI6FnuwOhYijQehEx94TyiWeM7oG1f5ahTCNbDt6DzaYui6b83p4XMJRLI23E52pBj8sM7fb51nhgMAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": 0.0,
+        "ehp_pct": -10.9,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Rift Harness (35 ex, 174 vida): pierde fuego 29 y frío 25",
+        "Phoenix Clasp (1 div, 15%): pierde frío 25"
+      ]
+    },
+    {
+      "slot": "Jewel 46882",
+      "piece": "Megalomaniac (Afterimage + Invigorating Hate)",
+      "listing_id": "30001dfd92e3f1f559c3843e62a2c8122caefc2e2f0fcfa9c6d27a5516ea2c3e",
+      "price": {
+        "amount": 3,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA4WQTQ6CQAyF79I1MRmCELmDJzDE1KFok2HAoWMkOHd3EBe4MHTV5n39eZ1gEBQ_QDlB1wt3FkoYSHuHF0MQko8e5dMEMvYUVd15K5DAA42nua_l2KQi2rARcgvMdUTp2RvWLLt5yDk97DOl8iJLX1mh8jj8izUOtXhH9QanHTaySZHVN7T_dlahWh26mDqv6lXq0LGMP5_xlu_RdIiRgMV2_seRrmi6Fi2jhvAG-an7NFEBAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": -27.1,
+        "ehp_pct": 20.1,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Megalomaniac Lasting Trauma + Tribal Fury (5 div): +1,1% de daño sobre la rara, 0 EHP",
+        "Dusk Ornament / Dragon Cut (5 chaos, raras de ailments con crit): -20% frente a la referencia, 0 EHP",
+        "Chimeric Glisten (15 ex): EHP +3,6%; Megalomaniac con Afterimage da +16,8% de EHP por -8,4% de daño, y sin ella el EHP no llega a 26.250"
+      ]
+    },
+    {
+      "slot": "Jewel 61419",
+      "piece": "Prism of Belief (+3 Blood Hunt)",
+      "listing_id": "f9d38143cff882ccefd127fa16e0312542d3a1d26a73c0eea0811023316eff91",
+      "price": {
+        "amount": 3,
+        "currency": "chaos",
+        "url": "https://www.pathofexile.com/trade2/search/poe2/Forbidden%20Rites/H4sIAAAAAAAAA1WOwQ6CMAyGX4X0TExUVODoE3g3hEwoSZOxza0zEty7W-SCPbX92v__ZwisOAaoZ7COyRqoIWAXvXpohJT_uOD7DDw5FKpMDzkMpBn9CqiXNb6dpo54tzy0RVGeqsO5Kj_7SynnL6UjLiYjicMxpSY1G5FVvN3Mm9YrTzz9JYyGnqKXpHIwalxy3TyFMbNDdkVNOED6AsF_qA7cAAAA"
+      },
+      "loses_vs_reference": {
+        "cycle_dps_pct": 0.0,
+        "ehp_pct": 0.0,
+        "how": "pob_measure en escalera-4 con esta pieza sola en su hueco, ciclo 1:1 Rake -> Blood Hunt; el EHP de cada pieza sola sale afectado por las resistencias que cambia"
+      },
+      "discarded": [
+        "Ninguna: Prism of Belief +3 Blood Hunt es la misma pieza de la referencia, a 3 chaos"
+      ]
+    }
+  ],
+  "total_spent": {
+    "divine": 3,
+    "exalted": 19,
+    "chaos": 22,
+    "approx_in_exalted": 1861,
+    "approx_in_divine": 4.9,
+    "rates": "poe.ninja 2026-12-06T00:35Z: 1 div = 380 ex = 11.9 chaos",
+    "not_included": "Perfect Storm Rune (sin precio en el trade)"
+  },
+  "numbers": {
+    "reference": {
+      "seconds_100M": 25.4,
+      "grade": "outstanding",
+      "cycle_dps": 3933124,
+      "mana_lasts_s": 34,
+      "ehp": 35827
+    },
+    "market": {
+      "seconds_100M": 515,
+      "grade": "fail",
+      "seconds_infinite_mana": 305,
+      "cycle_dps": 327550,
+      "dps_sustained": 188926,
+      "mana_lasts_s": 19,
+      "ehp": 26335,
+      "life": 2633,
+      "resistances": "75/75/75/63",
+      "source": "pob_rotation {build: mercado, sequence: [Rake, Blood Hunt Explosion consumes Bleed], boss_life: 100000000}; pob_read mercado"
+    }
+  },
+  "why_so_far": "El daño se pierde sobre todo en la lanza (-67% sola: no hay a la venta una con +4 melee, crit, precisión alta, leech de maná y engarces libres; la de 200 div no lleva leech), el amuleto (-38%: sin crit, crit dmg, +1 corrupto ni anoint) y los guantes (-24%). Además el maná no se sostiene (dura 19 s): los anillos con maná que lo arreglan (309 s) bajan el EHP por debajo de 26.250 y dejan corta la Str de Defiance Banner, así que se prioriza el EHP como se pidió.",
+  "tool_issues": [
+    {
+      "tool": "mcp__pob2__search_trade_items",
+      "what_happened": "La primera vez la sesión tenía la versión vieja del MCP: ignoraba pob_text y los mods por texto, y daba enlaces a /trade/ en vez de /trade2/.",
+      "workaround": "Javier reconectó el MCP; con la versión actual, todo bien."
+    },
+    {
+      "tool": "mcp__pob2__search_trade_items",
+      "what_happened": "min_evasion no filtra con la evasión final del objeto: salen piezas por debajo del mínimo pedido (642 con min 750).",
+      "workaround": "Leer la evasión de cada anuncio."
+    },
+    {
+      "tool": "mcp__pob2__search_trade_items",
+      "what_happened": "Las runas no salen en el trade de objetos (Perfect Storm Rune: 0 anuncios): no hay forma de darles precio con esta tool.",
+      "workaround": "Se apunta sin precio."
+    },
+    {
+      "tool": "pob_measure",
+      "what_happened": "El EHP de una pieza medida sola mezcla su aporte con las resistencias que rompe o arregla; para cuadrar resistencias, vida, Str e Int a la vez hay que montar cada combinación en una copia.",
+      "workaround": "Copias en el scratchpad con add_item + pob_read."
+    }
+  ]
+}
