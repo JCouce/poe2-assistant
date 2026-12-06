@@ -47,6 +47,48 @@ Norma para todas las tools: no enseñar datos que no deciden (por ejemplo, la fr
 | 27 | Validador de piezas que rechaza las imposibles; config: claves inventadas, supuestos sin fuente, condiciones apagadas | 6 de 13 piezas imposibles; Attrition a 0 por una clave inventada | **Hecho** |
 | 28 | Desglose de defensa; joyas, frascos y charms en `pob_slot`; únicos que cambian reglas medidos en su hueco; engarces "cuentan como" y runas del Ctrl+C | Cajones enteros sin ojos | **Hecho** |
 
+## Tanda 5. Hecho el 5 y 6 de diciembre de 2026
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 29 | Informe entero de una build en una llamada, y `Next` que manda a él con varias skills de daño | Lo que no se piensa en preguntar no se veía | **Hecho**: `pob_overview` |
+| 30 | Cada tool que cambia la build acaba con `Now:` y `Next:`; guardar, cargar e importar dan la primera pantalla de `pob_read` | Se cambiaba sin ver el efecto ni el paso siguiente | **Hecho** |
+| 31 | `pob_paths` con rotaciones por par (1:1, N:1, una sola) con su mínimo y margen; `pob_next` enseña las demás rotaciones | El 1:1 no es siempre la mejor forma de jugarla | **Hecho**: `pob_paths`, `pob_next` |
+| 32 | `pob_rotation` con `boss_life`: la pelea con el maná, nota por segundos, leech y su tope, límite de instancias, ailments con las aplicaciones del ciclo | El DPS con maná infinito no mata al jefe | **Hecho**: `pob_rotation` |
+| 33 | La pelea cuenta el frasco de maná lleno al empezar y da también la pelea sin él | Sin frasco las builds parecían cojas; con él a ciegas, sanas | **Hecho**: `pob_rotation` |
+| 34 | `hits_per_use` declarado por paso y aviso `NOT IN POB'S NUMBERS` de lo que PoB no cuenta (re-golpes, triggers, "up to N% more") | Spark y Orb of Storms medían un suelo sin decirlo | **Hecho**: `pob_rotation`, `pob_read`, `pob_paths`, `pob_overview` |
+| 35 | Skills disparadas por otra del ciclo, acumulaciones de un DoT construidas en el ciclo (`stacks`, `repeats`), coste en vida que PoB no calcula y saldo de vida | Twisted Pact contaba 10 acumulaciones que el ciclo no construía | **Hecho**: `pob_rotation` |
+| 36 | Objetivo de ciclo con la misma aritmética que `pob_rotation` en `pob_measure`, `pob_tree`, `pob_next`, `pob_slot`, `pob_supports`; `boss_life` y `WORSE IN THE REAL FIGHT` | Cada tool daba un número distinto del ciclo | **Hecho** |
+| 37 | `NOT APPLIED` en vez de +0%, `prune`, `set_gem`, claves de config a la vista | Se descartaban ideas que no habían entrado | **Hecho**: `pob_measure`, `update_tree_delta`, `set_gem` |
+| 38 | Engarces vacíos como pendientes y bloque `Pending` con líneas `TODO` | Builds terminadas con engarces vacíos | **Hecho**: `pob_read` |
+| 39 | Todos los únicos de PoB del hueco con su mejor combinación de variantes, juego completo de runas sobre la pieza real, mods con condición apagada medidos con ella, forma corta de un único con variantes | Mageblood no se medía con sus Legacies | **Hecho**: `pob_slot`, `pob_lookup kind unique`, `add_item` |
+| 40 | Fuentes de condiciones (nodos, objetos, auras) y quitar la única fuente mide con la condición apagada (`also turns off`) | Un cambio ganaba gracias a una condición que él mismo quitaba | **Hecho**: `pob_read`, `pob_measure`, `pob_tree`, `pob_next`, `pob_slot` |
+| 41 | Tope de nivel de gema (`LEVEL CAP`) con lo que sostiene cada fuente | Se compraban niveles que medían 0 | **Hecho**: `pob_read`, `pob_measure`, `pob_slot`, `pob_tree`, `pob_next`, `pob_reach` |
+| 42 | Piezas con ID sellado con la huella de sus líneas; `PIECE READ DIFFERENTLY`; `Rune not recognised`; `OVER A LIMIT` | Piezas reescritas a mano perdían calidad y runas sin aviso | **Hecho**: `pob_measure`, `add_item`, `pob_lookup kind check` |
+| 43 | Personaje real sin avisos falsos (punto de la misión final, huecos de skill, set de armas sin usar); `pob_import` elige el set con piezas | El Legionario de Javier salía con problemas que no tenía | **Hecho**: `pob_read`, `pob_import` |
+| 44 | `pob_supports`: cada versión I/II/III como opción propia; dos de una familia avisado | Se elegía el tier sin medir los otros | **Hecho**: `pob_supports` |
+| 45 | `pob_create` solo con config no rehace el árbol; rehecho compara con la anterior; `update_tree_delta` avisa arriba de puntos de ascendencia de más | Decidir la config rompía el árbol | **Hecho**: `pob_create`, `update_tree_delta` |
+| 46 | Banco de pruebas por retos: contrato, validador, mago revisor, temporadas 1 a 3 | Medir si el agente mejora, con reglas fijas | **Hecho**: `tools/escalera/` |
+| 47 | Contrato v4: pendientes justificados, vida, acumulaciones y pelea sin frasco declaradas | El validador aceptaba números con supuestos sin decir | **Hecho**: `tools/escalera/contract.md`, `validate.mjs` |
+| 48 | Teoría de los objetos amarillos (bajo, medio, alto) y nivel de una pieza como captura del hueco | Base para montar piezas por nivel de gasto | **Hecho**: `objetos-amarillos.md`, `objetos-amarillos-2-captura.md` |
+| 49 | Auditoría de los mods de guantes de poe2db contra `pob_slot` | Saber qué mods se le escapan a la tool | **Hecho**: `auditoria-mods-guantes.md` |
+| 50 | Guía de la skill `pob2` al día con todo lo anterior | De poco sirve una tool que el agente no conoce | **Hecho**: `~/.claude/skills/pob2/SKILL.md` |
+
+## Pendiente
+
+| # | Tarea | Por qué | Estado |
+|---|---|---|---|
+| 51 | Niveles de equipo bajo, medio y alto | Dar una build a cada presupuesto | Sale de `pob_piece` (en curso) |
+| 52 | Tool de compra con presupuesto | Pasar de la teoría a lo que se puede pagar | Fase posterior a la teoría |
+| 53 | Importar personajes de poe.ninja sin navegador | Que el contraste lo haga el agente solo | Pendiente |
+| 54 | Mind Over Matter: maná que se llevan los golpes | La pelea con el maná no lo cuenta | Pendiente |
+| 55 | Shock de Spark como fuente para Snap en `pob_rotation` | Snap consume un Shock que el ciclo no sabe de dónde sale | Pendiente |
+| 56 | Velocidad de `pob_sources anoint` y `pob_supports` | Tardan demasiado en un personaje entero | Pendiente |
+| 57 | Foto de números de referencia para actualizar PoB | Saber qué cambia al subir el motor | Pendiente |
+| 58 | El 25% del Blood Loss consumido en `pob_rotation` | Blood Hunt mide un suelo | Pendiente |
+| 59 | Podar `harness/centro.md` de lo que ya hace la tool | El proceso viaja en la tool | Pendiente |
+| — | Alloys, mods de Vaal Cultivation en únicos y Fists of Stone | — | **Fuera**, por decisión de Javier: la tool usa solo lo que PoB trae y sabe colocar |
+
 ## Sin decidir
 
 | # | Tarea | Duda |
