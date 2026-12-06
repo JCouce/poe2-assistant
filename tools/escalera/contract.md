@@ -12,7 +12,7 @@ Cada prueba vive en `tools/escalera/pruebas/temporada-<t>/<run>/` (`run_id` = `<
   precios.json                (opcional; formato en web/README.md)
 ```
 
-La forma exacta de una entrega está en `submission.schema.json`: es la referencia única. La temporada 1 usa `schema_version: 1` y la 2 `schema_version: 2`; las dos siguen valiendo tal cual. Lo nuevo va con `schema_version: 3`: la 2 con `validity.pending` en lugar de `validity.unfilled`.
+La forma exacta de una entrega está en `submission.schema.json`: es la referencia única. La temporada 1 usa `schema_version: 1` y la 2 `schema_version: 2`; las dos siguen valiendo tal cual. La 3 es la 2 con `validity.pending` en lugar de `validity.unfilled`. Lo nuevo va con `schema_version: 4`: la 3 más la vida neta del ciclo, las acumulaciones y la pelea sin frasco en `numbers.cycle`, y su declaración en `rotation.assumptions` con `about`.
 
 ## Reglas
 
@@ -46,7 +46,8 @@ Lo escribe quien lanza la prueba. El `brief` de cada entrega tiene que ser este,
 | `rotation.how_to_play` | constructor | sí | Una frase, `voice` + `plain` |
 | `rotation.alternatives[]` | esqueleto mide (`--alt`), constructor escribe `why_not` | sí, al menos 1 | Otras rotaciones probadas, su DPS y por qué se descartaron |
 | `rotation.assumptions[]` (`step`, `assumes`, `source`) | esqueleto pone el `step` de cada "Consumes, not checked" de `pob_rotation`; constructor el resto | sí (puede ir vacío) | Supuestos del ciclo que no son config: "este paso consume lo que genera tal otro, en tal proporción, según tal fuente". Uno obligatorio por cada paso que la tool marca así |
-| `numbers.cycle` (`dps`, `dps_sustained`, `seconds_pob`, `grade_pob`, `seconds_real`, `grade_real`) | esqueleto | sí | `grade_real` es la nota oficial; `seconds_real: null` = no lo mata nunca |
+| `numbers.cycle` (`dps`, `dps_sustained`, `seconds_pob`, `grade_pob`, `seconds_real`, `grade_real`) | esqueleto | sí | `grade_real` es la nota oficial; `seconds_real: null` = no lo mata nunca. v4, cuando `pob_rotation` los da: `seconds_no_flask`/`grade_no_flask` (sin el frasco de maná), `life_net_max`/`life_net_min`/`life_lasts_seconds` (vida neta por segundo, mejor y peor caso, y cuánto dura en el peor) y `stacks[]` (`dot`, `pob`, `counted`, `built`, `dps_built`, `seconds_built`) |
+| `rotation.assumptions[].about` (`life` o `stacks`) | esqueleto pone el hueco, constructor lo rellena | v4, si toca | Si el ciclo pierde vida en el peor caso, un supuesto `about: "life"` con la cifra (el neto o lo que dura) y qué lo sostiene; si el número cuenta más acumulaciones de las que construye el ciclo, uno `about: "stacks"` con cuántas cuenta y por qué (dato del juego dicho por el dueño, eco declarado…). Se rechaza por no declararlo, no por el hecho |
 | `numbers.skills[]`, `numbers.defence`, `numbers.mana` (`sustainable`, `lasts_seconds`, `spent_per_s`, `back_per_s`) | esqueleto | sí | Lo que dicen `pob_read` y `pob_rotation` |
 | `validity` (`verdict`, `engine_problems`, `impossible_pieces`) | esqueleto | sí | De `pob_read` |
 | `validity.pending[]` (`kind`, `where`, `reason`, `measured`) | esqueleto pone `kind` y `where` (los de cada línea `TODO` de `pob_read`), constructor `reason` y `measured` | sí (vacío si no queda nada) | Uno por pendiente que se deja. `measured` es la medida que lo sostiene: la llamada y su número (`pob_slot {"slot":"Helmet","source":["socket"]}: mejor juego de runas +0,0% daño, +0,1% EHP`) o `no se puede: <por qué>`. Lo que se llena desaparece de `pob_read` y se quita de aquí. La config no va aquí: va en `config_assumptions` |
@@ -78,6 +79,7 @@ Lo escribe quien lanza la prueba. El `brief` de cada entrega tiene que ser este,
 | Nota, veredicto, problemas, piezas imposibles, si el maná aguanta, tipo del golpe máximo | exactos |
 
   Además: en la v3, cada pendiente de `pob_read` (sus líneas `TODO {kind, where, count, fill}` bajo `Pending, one per line`) tiene su entrada en `validity.pending` con el mismo `kind` y `where`, `reason` y una `measured` con medida (una tool y un número, o "no se puede: …"); si falta alguno, el rechazo nombra cada pendiente y la tool que lo llena; si sobra uno que ya no está pendiente, también. Un `pob2-mcp` sin ese bloque no vale para la v3. En la v2, cada línea del `To do` tiene su entrada con el mismo texto y no sobra ninguna. Cada opción de la config que mueve el número está en `config_assumptions`. Cada skill con "PoB does not calculate" está en `not_calculated` de esta entrega o de una anterior. Cada paso de "Consumes, not checked" tiene su `rotation.assumptions`.
+- **v4**: los campos nuevos de `numbers.cycle` cuadran con `pob_rotation` (vida neta ±3% o ±0,5/s; acumulaciones exactas; DPS con las construidas ±2%), y lo que pierde vida o cuenta acumulaciones que no construye está declarado con `about` y su cifra.
 - **Mago** (`--mago`): forma, que la entrega esté validada y la build no haya cambiado, y que la nota de daño sea la de `damage_basis`. `damage_basis.basis` cuadra con lo medido: `tool_real` con la pelea con el maná de la tool (`fail` si no lo mata nunca); `corrected` exige un `tool_issues` con `correction`. En ronda 3 no hay `revise`. `forced` solo vale en ronda 3 o si ya hay una entrega del reto siguiente.
 
 El motor es determinista: la tolerancia solo cubre redondeos.

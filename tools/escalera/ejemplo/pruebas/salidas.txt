@@ -56,3 +56,21 @@ OK: reto-3-ronda-1.json cumple el contrato y sus números cuadran con PoB.
   Escrito el bloque 'validated'. Ahora para y espera al mago.
 exit 0
 
+
+# v4 (vida y acumulaciones): necesitan un pob2-mcp cuyo pob_rotation dé las líneas LIFE DRAINS y STACKS (POB2_MCP_DIR si el principal es anterior).
+
+$ node validate.mjs pruebas/vida-sin-declarar/reto-4-ronda-1.json
+NO VALE (2):
+- /rotation/assumptions: pob_rotation dice LIFE DRAINS: el ciclo pierde vida (neto −1.7 a −166.1/s; en el peor caso la vida dura 20 s sin recibir golpes). No puede pasar como sostenible sin decirlo: añade un supuesto con about: "life" (−166.1/s o 20 s) y qué lo sostiene (frasco de vida, leech, regeneración que no se cuenta…), con su fuente.
+- /rotation/assumptions: el número cuenta 10 acumulaciones de Twisted Pact DoT (las de PoB) y el ciclo construye 5.4 de media (855,945 DPS, 190 s). Declara con cuántas cuentas y por qué: un supuesto con about: "stacks" (10) y su fuente (dato del juego dicho por el dueño, un eco declarado con repeats…).
+Corrige y vuelve a pasar el validador. Sin OK no se pasa de fase.
+exit 1
+
+$ node validate.mjs pruebas/vida-declarada/reto-4-ronda-1.json
+OK: reto-4-ronda-1.json cumple el contrato y sus números cuadran con PoB.
+  pelea con el maná 63.6 s (weak); con maná infinito 63.6 s (weak) · ciclo 1,572,648 DPS, sostenido 693,831 · EHP 56,675 · maná dura 67 s
+  aviso: pob_rotation: el ciclo pierde vida en el peor caso (neto −166.1/s, 20 s).
+  aviso: pob_rotation: el número cuenta 10 acumulaciones de Twisted Pact DoT; el ciclo construye 5.4 (855,945 DPS).
+  aviso: pob_rotation no comprueba lo que consumen: Seismic Cry consumes Endurance Charges (PoB counts them as the config says): 1 use per cycle, nothing in the cycle is checked to give it; Infernal Cry consumes Endurance Charges (PoB counts them as the config says): 1 use per cycle, nothing in the cycle is checked to give it; Fortifying Cry consumes Endurance Charges (PoB counts them as the config says): 1 use per cycle, nothing in the cycle is checked to give it.
+  Escrito el bloque 'validated'. Ahora para y espera al mago.
+exit 0

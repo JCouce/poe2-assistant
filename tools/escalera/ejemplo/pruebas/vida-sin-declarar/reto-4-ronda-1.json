@@ -1,0 +1,430 @@
+{
+  "schema_version": 4,
+  "run_id": "vida-sin-declarar",
+  "brief": "Mercenary Gemling Legionnaire de gritos: Fortifying Cry con Paquate's Pact (Twisted Pact), maza a dos manos y Svalinn, nivel 91. Parte del personaje real de Javier (builds/escalera-0.xml). Fijo: gritos y Paquate's Pact.",
+  "challenge": {
+    "number": 4,
+    "boss_life": 100000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-4-defensiva",
+    "file": "builds/escalera-4-defensiva.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Gundisalvo",
+    "gender": "m",
+    "epithet": "el Sin Prisa",
+    "archetype": "guardabosques sin perro",
+    "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+    "personality": "Generoso con lo ajeno y desconfiado",
+    "virtue": "honradez",
+    "flaw": "credulidad",
+    "motto": "Ni un paso sin saber por qué.",
+    "speech": "suspira por los viejos tiempos",
+    "portrait": {
+      "seed": 1128809920,
+      "palette": "arena y turquesa: #c2a878 #2a9d8f #f6efe0"
+    },
+    "motivation": "Sube porque un adivino le dijo que no llegaría al segundo peldaño; quiere demostrar que tiene oficio y no solo arrojo."
+  },
+  "herald": "Gundisalvo el Sin Prisa cierra la escalera con el árbol del amo: 1.572.648 de ciclo, 64 s ante la bestia de 100 M con frasco. Flojo y honrado; el atajo de 55 s queda escrito para que elija el amo.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Seismic Cry"
+      },
+      {
+        "skill": "Infernal Cry"
+      },
+      {
+        "skill": "Fortifying Cry"
+      },
+      {
+        "skill": "Twisted Pact"
+      }
+    ],
+    "how_to_play": {
+      "voice": "La ronda del amo de siempre: sísmico, infernal y el de sangre, diez pasos entre grito y grito; el infernal se paga con vida y el frasco de maná cuando el pozo baje.",
+      "plain": "Seismic Cry, Infernal Cry y Fortifying Cry por ese orden cada vez que Fortifying sale del cooldown (4,1 s), moviéndote 10 m entre gritos (Echoing Cry). Infernal cuesta vida (Lifetap), Seismic cuesta un 40% menos (Efficiency II); frasco de maná cuando baje el pozo."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Seismic Cry"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 1572028,
+        "seconds_real": 63.6,
+        "why_not": "63,6 s, lo mismo que la de Javier, y quita Infernal Cry, que lleva Raging Cry: media fuente de Rage."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 1571717,
+        "seconds_real": 63.6,
+        "why_not": "63,6 s, igual, pero sin Seismic ni Infernal no hay batería de Rage en la pelea: el Rage 10 de Rageforged II (+35%) solo vendría de los golpes recibidos."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 1571717,
+        "seconds_real": 63.6,
+        "why_not": "Control: Twisted Pact usado sin parar según PoB (1.571.717). En el juego lo dispara Fortifying Cry; el ciclo de Javier da lo mismo porque el DoT dura 4,5 s y Fortifying vuelve cada 4,1 s."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Seismic Cry",
+        "assumes": "No gasta Endurance Charges: su cooldown (3,6 s) es más corto que el ciclo (4,125 s, el de Fortifying), así que nunca hace falta saltárselo ni con carga; Enraged Warcry II sale por Efficiency II (40% menos coste), así que tampoco gasta Rage en saltarlo. Rage, cuenta: Rageforged II apoya a Twisted Pact (es quien hace el daño; sin Rage el ciclo baja un 25,9%) y gasta 10 por cada disparo propio, con un 30% de no gastar. Si los ecos de Echoing Cry disparan Twisted Pact, son 3 disparos por Fortifying: unos 21 de Rage por ciclo de 4,1 s; si no, 7. Entra: Raging Cry en Seismic e Infernal (4 de Rage por cada 5 de Power contado, Echoing Cry lo parte por dos, Idol of Grold +50%; con ecos, hasta 3 veces por grito) y 3 de Rage por golpe recibido con cada uno de los dos Rubíes. El Power de un jefe pinnacle no lo da ninguna tool: que entre al menos lo que se gasta es supuesto, y por eso se quedan los dos gritos de batería.",
+        "source": "pob_rotation (paso 1, cooldown 3,597 s; ciclo 4,125 s); pob_lookup Raging Cry, Echoing Cry, Enraged Warcry II y Rageforged II; pob_measure Rage 0: -25,9%."
+      },
+      {
+        "step": "Infernal Cry",
+        "assumes": "No gasta Endurance Charges: cooldown 3,6 s, ciclo 4,125 s. Es la otra batería de Rage (Raging Cry), con las mismas cuentas que Seismic Cry; no hace daño a Twisted Pact (0 por uso).",
+        "source": "pob_rotation (paso 2, cooldown 3,597 s, 0 por uso); pob_lookup Raging Cry."
+      },
+      {
+        "step": "Fortifying Cry",
+        "assumes": "No gasta Endurance Charges: el ciclo espera su cooldown (4,125 s). Cada uso dispara Twisted Pact (5 Corrupted Blood, 4,5 s) y con los dos ecos de Echoing Cry se mantienen las 10 acumulaciones que PoB da por puestas: DATO DEL JUEGO, dicho por Javier (las mantiene siempre contra un jefe con esta rotación y sus ecos). Esta entrega no toca el cooldown, la duración ni Echoing Cry de Fortifying Cry; sube su nivel (maza y casco), que no cambia cómo se mantienen.",
+        "source": "Javier (dueño del personaje); pob_rotation paso 3; pob_lookup Paquate's Pact y Echoing Cry."
+      },
+      {
+        "step": "Twisted Pact",
+        "assumes": "Va como paso porque Fortifying Cry no lleva su daño en pob_rotation; sus 0,901 s caen dentro de la espera del cooldown de Fortifying: el ciclo dura 4,125 s con o sin él.",
+        "source": "pob_rotation: Fortifying Cry da 0 por uso; ciclo fijado por su cooldown."
+      },
+      {
+        "step": "Frasco de maná",
+        "assumes": "El maná lo sostiene el frasco (Javier). pob_rotation lo cuenta lleno al empezar: con el pozo de 968 y 9 usos (4.155) dura 67 s a 129,0/s de gasto y 52,3/s de vuelta, más que los 63,6 s de la pelea. Sin frasco, 128 s (el pozo dura 13 s).",
+        "source": "pob_rotation escalera-4 1:1:1 boss_life 100000000: 'Challenge, 100M-life boss: 64 s'; 'Without the mana flask: 128 s'."
+      },
+      {
+        "step": "Lifetap (Infernal Cry)",
+        "assumes": "Infernal Cry se paga con vida: 63,8/s frente a 144,2/s de regeneración. Con el coste de Paquate's Pact que PoB no cuenta (10-30% de 3.390 por Fortifying, 82-247/s) el neto queda entre +80 y -167/s: por eso Seismic lleva Efficiency II y no un segundo Lifetap (mismo tiempo, 63,6 s).",
+        "source": "pob_rotation: 'Life: sustainable (spends 63.8/s, gets back 144.2/s)'; pob_measure Lifetap frente a Efficiency II en Seismic: 63,6 s los dos."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 1572648,
+      "dps_sustained": 693831,
+      "seconds_pob": 63.6,
+      "grade_pob": "weak",
+      "seconds_real": 63.6,
+      "grade_real": "weak",
+      "seconds_no_flask": 128,
+      "grade_no_flask": "fail",
+      "life_net_max": -1.7,
+      "life_net_min": -166.1,
+      "life_lasts_seconds": 20,
+      "stacks": [
+        {
+          "dot": "Twisted Pact DoT",
+          "pob": 10,
+          "counted": 10,
+          "declared": false,
+          "built": 5.4,
+          "dps_built": 855945,
+          "seconds_built": 190
+        }
+      ]
+    },
+    "skills": [
+      {
+        "skill": "Seismic Cry",
+        "part": null,
+        "hit_dps": 1068,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Infernal Cry",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Fortifying Cry",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Twisted Pact",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 1571717
+      },
+      {
+        "skill": "Shield Wave",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 91110
+      },
+      {
+        "skill": "Hammer of the Gods",
+        "part": null,
+        "hit_dps": 46534,
+        "dot_dps": 365
+      }
+    ],
+    "defence": {
+      "ehp": 56675,
+      "life": 3390,
+      "lowest_max_hit": {
+        "value": 5807,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 80,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 67,
+      "spent_per_s": 129,
+      "back_per_s": 52.3
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "socket",
+        "where": "Weapon 1 Swap",
+        "reason": "La maza nueva se monta con 3 engarces, los mismos que la Woe Crusher (Jiquani's Soul Core of Rallying, Greater Inspiration Rune, Jiquani's Soul Core of Rippling). El cuarto es el tope de la base en PoB; ponerlo es otra pieza (deducción: hace falta corromperla).",
+        "measured": "pob_slot {slot Weapon 1, source socket}: lo mejor para un engarce más, Perfect Adept Rune, daño +0,8%; Rune of Vitality, EHP +3,6%."
+      },
+      {
+        "kind": "socket",
+        "where": "Weapon 2 Swap",
+        "reason": "El Svalinn lleva 1 engarce y está lleno (Idol of Greust). Los 2 de más son el tope de la base en los datos de PoB, no engarces de esta pieza.",
+        "measured": "pob_slot {slot Weapon 2, source socket}: juego completo sobre la pieza real (1 engarce): lo mejor para EHP es la Idol of Greust que ya lleva (+7,6% EHP frente a vacío); lo mejor para daño, Perfect Adept Rune: daño +0,6%, EHP -7,1%."
+      },
+      {
+        "kind": "socket",
+        "where": "Helmet",
+        "reason": "El casco lleva 1 engarce, lleno con Vorana's Carnage, que es lo que deja al casco su mod de daño de gritos (ahora a 75%). Los 2 de más son el tope de la base en PoB.",
+        "measured": "pob_slot {slot Helmet, source socket} (escalera-2): Idol of Egrin en lugar de Vorana's Carnage +5,5% (cuenta el jefe maldito, y Vulnerability no va en el ciclo); Kurgal's Gaze, pelea de 20 M sin frasco 36,5 a 29,6 s. Sin Vorana's se pierde el pool de Berserking del que sale el 75%."
+      },
+      {
+        "kind": "socket",
+        "where": "Gloves",
+        "reason": "Los guantes son los de Javier sin corromper y llevan 1 engarce, lleno con Greater Glacial Rune, que sostiene la resistencia al frío en 75. Los 2 de más son el tope de la base en PoB.",
+        "measured": "pob_slot {slot Gloves, source socket}: Legacy of Deathblow en su lugar, daño +5,3%, EHP -5,5% (cae el frío); para EHP, Legacy of Facebreaker +2,1%."
+      },
+      {
+        "kind": "socket",
+        "where": "Boots",
+        "reason": "Las botas llevan 1 engarce, lleno con Idol of Grold (+50% de Power contado por los gritos: alimenta el Rage de Raging Cry; PoB lo lee en parte).",
+        "measured": "pob_slot {slot Boots, source socket}: juego completo sobre la pieza real: lo mejor para daño, Perfect Adept Rune +0,6%; para EHP, Perfect Body Rune +3,5%. Ninguna da Rage."
+      },
+      {
+        "kind": "support",
+        "where": "Magma Barrier",
+        "reason": "Skill de defensa que no está en el ciclo; un soporte más solo movería los recuentos de color de Gem Studded y Gem Enthusiast.",
+        "measured": "no se puede: pob_supports {skill Magma Barrier} da error, 'the target cannot be measured on this build (hit of Magma Barrier)'; no tiene golpe propio que medir."
+      },
+      {
+        "kind": "support",
+        "where": "Shield Charge",
+        "reason": "No está en el ciclo contra el jefe. El mejor quinto soporte es Rageforged II, que gastaría el Rage que necesita Fortifying Cry.",
+        "measured": "pob_supports {skill Shield Charge}: con Rageforged II, 2.386 a 3.347 (+40,3%) a Shield Charge; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Herald of Blood",
+        "reason": "No está en el ciclo; el quinto soporte (Rakiata's Flow) solo sube su propio golpe.",
+        "measured": "pob_supports {skill Herald of Blood}: 51 a 160 de su golpe; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Hammer of the Gods",
+        "reason": "Skill de relleno: no se usa, está por las motas de Virtuous Barrier y los recuentos de color. Los soportes que propone la tool (Rageforged II, Rakiata's Flow) gastarían Rage o el único Lineage.",
+        "measured": "pob_supports {skill Hammer of the Gods}: 20.772 a 69.797 de Hammer; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Leap Slam",
+        "reason": "Skill de relleno, igual que Hammer of the Gods.",
+        "measured": "pob_supports {skill Leap Slam}: 6.060 a 14.737 de Leap Slam; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Vulnerability",
+        "reason": "Skill de relleno; no se lanza contra el jefe.",
+        "measured": "pob_supports {skill Vulnerability}: 0 a 0; ningún soporte mueve nada."
+      },
+      {
+        "kind": "gem",
+        "where": "Vulnerability",
+        "reason": "Bajada de 19 a 10 a propósito: a 19 pide 135 de Int y hay 110. Es skill de relleno (motas de Int y recuento azul), que cuenta igual a cualquier nivel; no se lanza contra el jefe.",
+        "measured": "pob_read: 'You do not meet the Intelligence requirement of Vulnerability (Intelligence 77, 135 required)'; a 10: problema fuera, Twisted Pact y EHP sin cambio."
+      },
+      {
+        "kind": "gem",
+        "where": "Leap Slam",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Leap Slam level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Herald of Blood",
+        "reason": "Bajada de 19 a 18 a propósito: con el amuleto nuevo (sin los +85 de Astramentis) a nivel 19 pide 73 de Dex y hay 71. No da nada a Twisted Pact.",
+        "measured": "pob_read escalera-2 con Herald 19: 'You do not meet the Dexterity requirement of Herald of Blood (Dexterity 71, 73 required)'; set_gem a 18: problema fuera, Twisted Pact sin cambio (772.953)."
+      },
+      {
+        "kind": "gem",
+        "where": "Shield Charge",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Shield Charge level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Hammer of the Gods",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Hammer of the Gods level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Infernal Cry",
+        "reason": "No da nada a Twisted Pact ni al EHP; Infernal Cry es batería de Rage y un nivel más no cambia el Rage de Raging Cry.",
+        "measured": "pob_measure escalera-1 {gem Infernal Cry level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Magma Barrier",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Magma Barrier level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Seismic Cry",
+        "reason": "No da nada a Twisted Pact ni al EHP; Seismic Cry es batería de Rage y un nivel más no cambia el Rage de Raging Cry.",
+        "measured": "pob_measure escalera-1 {gem Seismic Cry level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Rage 10 [multiplierRage]",
+      "comes_from": "generated by item Dusk Dome, Masked Greathelm (Helmet); item Oblivion Ember, Ruby (Jewel 55190); item Sol Scar, Ruby (Jewel 26725); item Empyrean Cut, Ruby",
+      "impact": "without it 1,164,235 DPS (-26%)"
+    },
+    {
+      "option": "enemy Debilitated [conditionEnemyDebilitated]",
+      "comes_from": "passive Guttural Roar (Warcries Debilitate Enemies), uptime not in PoB",
+      "impact": "without it EHP 48,355 (-15%)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Fortifying Cry",
+      "what": "\"Can Trigger Shield Wave once per 5 enemy Power in range, counting up to 50 Power (not in PoB's calc)\"; \"Grants 92 Guard for every 5 enemy Power in range, counting up to 20 Power (not in PoB's calc)\"",
+      "handling": "test_in_game",
+      "note": "CORRIGE la ronda 1: en escalera-4 Fortifying Cry está justo en 40 y cada fuente cuenta (sin Prism of Belief -15,1%; gema a 20 -15,1%). El 0% del Prism salió con los guantes corruptos puestos. Lo que PoB no ve es solo lo que se añada por encima de 40: probar en el juego si un nivel más sube el daño."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Defensa sobrante por daño en el árbol (racimo de Constricting y Bringer of Order por Voll's Protection, Tempered Defences, Beef, Polymathy y Defensive Stance)",
+      "source": "pob_tree, ronda 2",
+      "promised": "+15,8%",
+      "measured": "OPCIÓN PARA JAVIER, no build principal: 100 M en 54,7 s (frente a 63,6), EHP 37.429 con Debilitated y 32.499 sin él (por debajo de 35.000), bloqueo 51%; las dos notas son flojo",
+      "kept": false,
+      "affects": [
+        "tree:Constricting",
+        "tree:Bringer of Order"
+      ]
+    },
+    {
+      "idea": "Más niveles a Fortifying Cry (Prism of Belief, guantes corruptos, segundo +1 en el amuleto)",
+      "source": "pob_lookup Prism of Belief y Stellar Amulet",
+      "promised": "+16,5% por nivel",
+      "measured": "CORREGIDO: escalera-4 está justo en el tope de 40; Prism of Belief vale +15,1% y se queda; cualquier nivel por encima mide 0% en PoB",
+      "kept": true,
+      "affects": [
+        "Jewel 54127"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_read",
+      "what_happened": "Cuenta 116 puntos de pasiva disponibles a nivel 93; el juego da 117 (una misión del final del juego que PoB no tiene, dato de Javier). Marca como problema un árbol que es legal.",
+      "workaround": "Se deja el árbol de 117 y el pendiente se justifica con el dato del juego."
+    },
+    {
+      "tool": "pob_next",
+      "what_happened": "Propone soltar Guttural Roar por Blood Magic (+71%) sin ver que Guttural Roar es la fuente de Debilitated (config): el EHP que da para ese cambio cuenta un Debilitated que ya no tendría.",
+      "workaround": "Blood Magic medido soltando Beef en su lugar."
+    },
+    {
+      "tool": "pob_lookup",
+      "what_happened": "En la entrega del reto 3 el casco llevaba 'Rune: Vorana&amp;apos;s Carnage' (copié el texto del XML sin desescapar) y el Unique ID del casco real; el check da por bueno lo que lleva Unique ID sin mirarlo, y PoB no reconoció la runa ni su línea Bonded.",
+      "workaround": "Casco reescrito a mano sin Unique ID y con el nombre bien; el check dice can exist. Lo mismo hecho con guantes, anillos y botas modificados."
+    },
+    {
+      "tool": "pob_measure",
+      "what_happened": "Ningún aviso cuando una skill está en el tope de nivel de los datos de PoB (40): un +1 de más mide 0% sin explicación, y con una pieza cambiada después (los guantes) el mismo 0% deja de valer.",
+      "workaround": "Medir las fuentes de nivel quitándolas de una en una en la build final."
+    },
+    {
+      "tool": "pob_read",
+      "what_happened": "Debilitated (Guttural Roar, 'Warcries Debilitate Enemies') entra en el cálculo, pero ni PoB ni la tool dan su duración: el EHP que lo cuenta no tiene uptime medido.",
+      "workaround": "Se dan las dos cifras de EHP, con y sin Debilitated."
+    }
+  ],
+  "changes_since_previous": [
+    "Build principal de vuelta al árbol de Javier (escalera-4-defensiva, la de la ronda 1), como pidió la maga: 100 M en 63,6 s con frasco (flojo), 128 s sin él; EHP 56.675 con Debilitated y 48.355 sin él; bloqueo 56%.",
+    "El árbol de daño de la ronda 2 queda como opción para Javier: 54,7 s, EHP 37.429 con Debilitated y 32.499 sin él (por debajo de su referencia de 35.000), bloqueo 51%. No cambia la nota.",
+    "Se mantiene la corrección de la ronda 2: Prism of Belief vale +15,1% (Fortifying Cry justo en 40).",
+    "Frente a escalera-0, lo que cambia en la build final: amuleto raro (+3 melee, +1 a todas corrupto) por Astramentis; maza nueva (+5 melee, +3 ataques) por Woe Crusher con sus mismas runas; casco con 75% de daño de gritos; anillos corruptos con 30% de daño (+172 de maná en Eagle Eye); botas con +115 de maná; Megalomaniac por Rapture Spark; Fortifying Cry 21/20; Lifetap en Infernal Cry y Efficiency II en Seismic Cry; Herald of Blood 18 y Vulnerability 10. Twisted Pact 199.353 (269.127 con Rage) a 1.572.648; EHP 44.337 a 56.675."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "La bestia de 100 M no cae en menos de un minuto con el escudo entero. Lo que falta no está en el mapa de PoB: o rompe la defensa del amo o el juego lo da y los libros no lo ven.",
+      "plain": "100 M en 63,6 s (flojo) con el árbol de Javier. Para bien hace falta x1,27; el techo medido sin tocar Mageblood, Svalinn ni bajar de 35.000 sin Debilitated no pasa de +1,7% por cambio. El árbol de daño llega a 54,7 s pero deja el EHP en 32.499 sin Debilitated."
+    },
+    "next": {
+      "voice": "Dos pruebas en el juego para el amo: si el grito pasa de nivel cuarenta y si la sangre admite más capas con Anaemia. Ahí está lo que queda.",
+      "plain": "Probar en el juego: Fortifying Cry por encima de 40 (sube o no el daño) y un mod de Anaemia (+2-3 Corrupted Blood) para el tope de acumulaciones; y cuánto dura el Debilitate de Guttural Roar. Elegir árbol: el suyo (63,6 s) o el de daño (54,7 s)."
+    }
+  }
+}

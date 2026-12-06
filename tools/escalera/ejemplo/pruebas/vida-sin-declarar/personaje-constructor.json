@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Gundisalvo",
+  "gender": "m",
+  "epithet": "el Sin Prisa",
+  "archetype": "guardabosques sin perro",
+  "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+  "personality": "Generoso con lo ajeno y desconfiado",
+  "virtue": "honradez",
+  "flaw": "credulidad",
+  "motto": "Ni un paso sin saber por qué.",
+  "speech": "suspira por los viejos tiempos",
+  "portrait": {
+    "seed": 1128809920,
+    "palette": "arena y turquesa: #c2a878 #2a9d8f #f6efe0"
+  },
+  "motivation": "Sube porque un adivino le dijo que no llegaría al segundo peldaño; quiere demostrar que tiene oficio y no solo arrojo."
+}

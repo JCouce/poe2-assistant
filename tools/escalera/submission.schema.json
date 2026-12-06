@@ -2,12 +2,12 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "escalera/submission.schema.json",
   "title": "La escalera: entrega de un reto",
-  "description": "Un archivo por reto y ronda: pruebas/temporada-<t>/<run>/reto-<n>-ronda-<k>.json. Tres versiones: schema_version 1 (temporada 1), 2 (temporada 2) y 3 (la actual: la 2 con 'validity.pending' en lugar de 'validity.unfilled'). En la v2 el esqueleto lo escribe validate.mjs --skeleton; el constructor rellena los huecos de juicio. 'validated' lo escribe el validador y 'mago' el revisor. Sin pesos ni probabilidades de aparición de mods, ni popularidad; el mago, además, sin precios.",
+  "description": "Un archivo por reto y ronda: pruebas/temporada-<t>/<run>/reto-<n>-ronda-<k>.json. Cuatro versiones: schema_version 1 (temporada 1), 2 (temporada 2), 3 (la 2 con 'validity.pending' en lugar de 'validity.unfilled') y 4 (la actual: la 3 con la vida neta, las acumulaciones y la pelea sin frasco en numbers.cycle, y su declaración en rotation.assumptions con 'about'). En la v2 el esqueleto lo escribe validate.mjs --skeleton; el constructor rellena los huecos de juicio. 'validated' lo escribe el validador y 'mago' el revisor. Sin pesos ni probabilidades de aparición de mods, ni popularidad; el mago, además, sin precios.",
   "type": "object",
   "additionalProperties": false,
   "required": ["schema_version"],
   "properties": {
-    "schema_version": { "enum": [1, 2, 3] },
+    "schema_version": { "enum": [1, 2, 3, 4] },
     "run_id": { "$ref": "#/definitions/text", "description": "Nombre de la carpeta de la prueba." },
     "brief": { "$ref": "#/definitions/text", "description": "El encargo literal (v2: el de run.json)." },
     "challenge": {
@@ -62,6 +62,7 @@
             "required": ["assumes", "source"],
             "additionalProperties": false,
             "properties": {
+              "about": { "enum": ["life", "stacks"], "description": "v4. 'life': la vida que el ciclo gasta y no recupera (LIFE DRAINS de pob_rotation), con su cifra y por qué se aguanta. 'stacks': con cuántas acumulaciones cuenta el número cuando el ciclo construye menos (línea STACKS), y por qué." },
               "step": { "type": "string", "description": "El paso de la secuencia al que toca, p. ej. 'Spark [Cold-Infused]'." },
               "assumes": { "$ref": "#/definitions/text" },
               "source": { "$ref": "#/definitions/text", "description": "De dónde sale: texto de pob_lookup, una medida, el juego." }
@@ -89,6 +90,29 @@
             "grade_pob": { "$ref": "#/definitions/grade", "description": "v2: nota con maná infinito." },
             "seconds_real": { "type": ["number", "null"], "description": "v2: segundos de la pelea con el maná, de la línea Challenge de pob_rotation. null: no lo mata nunca (el maná se acaba y no vuelve)." },
             "grade_real": { "$ref": "#/definitions/grade", "description": "v2: LA NOTA OFICIAL del reto, la de la pelea con el maná." },
+            "seconds_no_flask": { "type": ["number", "null"], "description": "v4: la pelea sin el frasco de maná (pob_rotation, 'Without the mana flask'). null: no lo mata nunca." },
+            "grade_no_flask": { "$ref": "#/definitions/grade", "description": "v4: nota de la pelea sin el frasco de maná." },
+            "life_net_max": { "type": "number", "description": "v4: vida neta por segundo en el mejor caso (pob_rotation, LIFE / LIFE DRAINS: '→ net A to B/s'). Negativa: el ciclo pierde vida." },
+            "life_net_min": { "type": "number", "description": "v4: vida neta por segundo en el peor caso. Negativa: hay que declararlo en rotation.assumptions (about: 'life') con su cifra." },
+            "life_lasts_seconds": { "type": ["number", "null"], "description": "v4: cuánto dura la vida en el peor caso sin recibir golpes; null si no se acaba." },
+            "stacks": {
+              "type": "array",
+              "description": "v4: una por DoT que se acumula (línea STACKS de pob_rotation).",
+              "items": {
+                "type": "object",
+                "required": ["dot", "pob", "counted", "built"],
+                "additionalProperties": false,
+                "properties": {
+                  "dot": { "$ref": "#/definitions/text" },
+                  "pob": { "type": "number", "description": "Las que supone PoB." },
+                  "counted": { "type": "number", "description": "Las que cuenta CYCLE DPS: las de PoB o las declaradas en el paso (stacks)." },
+                  "declared": { "type": "boolean" },
+                  "built": { "type": "number", "description": "Las que construye el ciclo de media." },
+                  "dps_built": { "type": ["number", "null"] },
+                  "seconds_built": { "type": ["number", "null"], "description": "Segundos contra el jefe con las que construye el ciclo; null: nunca." }
+                }
+              }
+            },
             "source": { "$ref": "#/definitions/source" }
           }
         },
@@ -300,6 +324,27 @@
           }
         }
       }
+    },
+    {
+      "if": { "properties": { "schema_version": { "const": 4 } } },
+      "then": {
+        "required": ["run_id", "brief", "challenge", "round", "build", "date", "character", "herald", "rotation", "numbers", "validity", "config_assumptions", "not_calculated", "ideas", "tool_issues", "changes_since_previous", "self_assessment"],
+        "properties": {
+          "build": { "properties": { "file": { "pattern": "^builds/[^/]+\\.xml$" } } },
+          "character": { "required": ["motivation"] },
+          "rotation": { "required": ["sequence", "how_to_play", "alternatives", "assumptions"], "properties": { "alternatives": { "minItems": 1 } } },
+          "numbers": { "properties": { "cycle": { "required": ["dps", "dps_sustained", "seconds_pob", "grade_pob", "seconds_real", "grade_real"] }, "mana": { "required": ["sustainable", "lasts_seconds", "spent_per_s", "back_per_s"] } } },
+          "validity": { "required": ["pending"], "not": { "required": ["unfilled"] } },
+          "ideas": { "items": { "required": ["affects"] } },
+          "mago": {
+            "required": ["tool_issues", "damage_basis", "uncounted"],
+            "properties": {
+              "character": { "required": ["motivation"] },
+              "decision": { "properties": { "reason": { "required": ["voice", "plain", "short"] } } }
+            }
+          }
+        }
+      }
     }
   ],
   "definitions": {
@@ -324,7 +369,11 @@
         "times": { "type": "integer", "minimum": 1 },
         "add_parts": { "type": "array", "items": { "type": "string" } },
         "consumes": { "type": "string" },
-        "wait": { "type": "number", "exclusiveMinimum": 0 }
+        "wait": { "type": "number", "exclusiveMinimum": 0 },
+        "hits_per_use": { "type": "number", "exclusiveMinimum": 0 },
+        "triggered_by": { "type": "string", "minLength": 1, "description": "La skill de otro paso que dispara este (pob_rotation)." },
+        "repeats": { "type": "integer", "minimum": 0, "description": "Paso disparado: disparos de más por uso del disparador (sus ecos), declarados." },
+        "stacks": { "type": "number", "exclusiveMinimum": 0, "description": "Acumulaciones de un DoT que se acumula que el juego mantiene, declaradas." }
       },
       "oneOf": [{ "required": ["skill"] }, { "required": ["wait"] }]
     },

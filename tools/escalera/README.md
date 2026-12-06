@@ -12,7 +12,7 @@ La pieza de verificación del banco de pruebas "la escalera". Un constructor sub
 | `constructor.md` | El trozo que se añade al encargo de cualquier constructor |
 | `mago.md` | El prompt completo del revisor |
 | `pruebas/temporada-<t>/` | Las pruebas de verdad, por temporada (`temporada.json` en cada una) |
-| `ejemplo/` | Un caso real en v2 (`t10opus`, reto 2) con diario y `run.json`, y las pruebas de rechazo (`ejemplo/pruebas/`, salidas en `salidas.txt`); en v3, `pendiente-sin-justificar` (se rechaza: 13 engarces vacíos sin justificar) y `pendiente-justificado` (pasa) |
+| `ejemplo/` | Un caso real en v2 (`t10opus`, reto 2) con diario y `run.json`, y las pruebas de rechazo (`ejemplo/pruebas/`, salidas en `salidas.txt`); en v3, `pendiente-sin-justificar` (se rechaza: 13 engarces vacíos sin justificar) y `pendiente-justificado` (pasa); en v4, `vida-sin-declarar` (se rechaza: el ciclo pierde vida y cuenta 10 acumulaciones de Twisted Pact que no construye, sin declararlo) y `vida-declarada` (pasa) |
 | `web/` | La página (de otro agente; su README documenta `eventos.jsonl` y `precios.json`) |
 
 ## Lanzar una prueba
@@ -67,7 +67,7 @@ Salen con 0 (`OK`) o 1 (la lista de lo que falta, cada punto con qué hacer). Va
 
 ## De dónde salen los números
 
-`validate.mjs` lee `pob_rotation` de `pob2-mcp` desde el commit `3aa65d6` (la pelea con el maná). Lee las líneas `Challenge` (con el maná y "PoB with infinite mana"; un solo tiempo si el maná aguanta; "never" si no lo mata nunca), `CYCLE DPS` (y "then N sustained"), `MANA NOT SUSTAINABLE` / `Mana: sustainable` (si no sale ninguna de las dos, el ciclo no gasta maná), `What moves it`, `Ailments counted…`, `Consumes, not checked`, `Damage per point of mana` y `Not counted`. En la v3 lee además el bloque `Pending, one per line` de `pob_read`: una línea `TODO {"kind","where","count","fill"}` por pendiente (o `none`); sin ese bloque (un `pob2-mcp` anterior) la v3 no valida. También lee el bloque Config de `pob_read`, que puede traer la clave de PoB entre corchetes (`enemy Bleeding [conditionEnemyBleeding]`): la opción se reconoce por su etiqueta o por su clave. Si cambia un formato, se toca `parseRotation` o `parseRead` en `validate.mjs`.
+`validate.mjs` lee `pob_rotation` de `pob2-mcp` desde el commit `3aa65d6` (la pelea con el maná). Lee las líneas `Challenge` (con el maná y "PoB with infinite mana"; un solo tiempo si el maná aguanta; "never" si no lo mata nunca), `CYCLE DPS` (y "then N sustained"), `MANA NOT SUSTAINABLE` / `Mana: sustainable` (si no sale ninguna de las dos, el ciclo no gasta maná), `What moves it`, `Ailments counted…`, `Consumes, not checked`, `Damage per point of mana` y `Not counted`; desde la v4, `Without the mana flask`, `LIFE DRAINS` / `LIFE` (el neto "→ net A to B/s" y lo que dura en el peor caso) y `STACKS` (las de PoB, las que cuenta, las que construye el ciclo y su DPS y segundos). En la v3 lee además el bloque `Pending, one per line` de `pob_read`: una línea `TODO {"kind","where","count","fill"}` por pendiente (o `none`); sin ese bloque (un `pob2-mcp` anterior) la v3 no valida. También lee el bloque Config de `pob_read`, que puede traer la clave de PoB entre corchetes (`enemy Bleeding [conditionEnemyBleeding]`): la opción se reconoce por su etiqueta o por su clave. Si cambia un formato, se toca `parseRotation` o `parseRead` en `validate.mjs`.
 
 ## Temporada 1: medida con la herramienta anterior
 

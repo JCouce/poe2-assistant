@@ -12,6 +12,8 @@
 //
 // v2 y v3: las builds se leen de <run>/builds y los personajes de <run>/personaje-*.json si no se pasan.
 // v3: los pendientes de la build (líneas TODO de pob_read) van en validity.pending, cada uno llenado o justificado con medida.
+// v4: la 3 más la vida neta del ciclo, las acumulaciones y la pelea sin frasco (numbers.cycle); si el ciclo pierde vida
+//     o construye menos acumulaciones de las que cuenta, la entrega lo declara (rotation.assumptions con about).
 // v1 (temporada 1): el segundo argumento suelto sigue valiendo como carpeta de builds.
 import fs from "node:fs";
 import path from "node:path";
@@ -146,6 +148,11 @@ export function parseRead(txt) {
  *   What moves it (measured): a; b; c.     Consumes, not checked: a; b.
  *   Ailments counted for this cycle's applications, …: with PoB's figures the cycle would be 373,897 …
  *   Damage per point of mana: 1,820 (…).   Not counted (PoB does not calculate them): …
+ *   Without the mana flask: 128 s → fail (mana lasts 13 s, …).      (o "never kills it → fail")
+ *   LIFE DRAINS: spends 145.9/s to 310.3/s (…), gets back 144.2/s (…) → net −1.7 to −166.1/s: 3,390 life last 20 s to 1,949 s without taking a hit. …
+ *   LIFE: spends …, gets back … → net +5.0/s (pays for itself without taking hits). …
+ *   STACKS, Twisted Pact DoT: PoB assumes 10 (…; cap 10), and CYCLE DPS counts them. This cycle sustains 5.4 on average (…) → 855,945 DPS, 190 s → fail. …
+ *   STACKS, …: stacks sustained: 8 (DECLARED by the caller, not calculated) is what CYCLE DPS counts; PoB assumes 10 (…). This cycle sustains …
  */
 const gradeName = (s) => s.trim().replace(/ /g, "_");
 export function parseRotation(txt) {
@@ -153,6 +160,7 @@ export function parseRotation(txt) {
     dps: NaN, sustainedDps: null, gradeLine: null, pobSeconds: null, pobGrade: null, realSeconds: null, realSame: false, realNever: false, realGrade: null,
     limitedBy: null, sustainable: null, lifeSustainable: !/^LIFE NOT SUSTAINABLE/m.test(txt), lasts: null, spentPerS: null, backPerS: null,
     levers: [], consumes: [], dpsNonstopAilments: null, damagePerMana: null, manaNotCounted: null, alone: [], notCalc: [],
+    noFlask: null, life: null, stacks: [],
   };
   const cyc = txt.match(/^CYCLE DPS: ([\d,]+)(.*)$/m);
   if (cyc) {
@@ -194,6 +202,75 @@ export function parseRotation(txt) {
   for (const m of txt.matchAll(/^- only (.+?)(?: \[(.+?)\])?: ([\d,]+) \((?:hits ([\d,]+))?(?:, )?(?:over time ([\d,]+))?\)/gm))
     out.alone.push({ skill: m[1], part: m[2] ?? null, total: num(m[3]), hit: num(m[4] ?? 0), dot: num(m[5] ?? 0) });
   for (const m of txt.matchAll(/^- (.+?): PoB does not calculate (.+?)(?:\. Not in these numbers\.)?$/gm)) out.notCalc.push({ skill: m[1], text: m[2] });
+  const nf = txt.match(/^Without the mana flask: (?:never kills it → fail|([\d,.]+) s → ([a-z ]+?)) \(/m);
+  if (nf) out.noFlask = nf[1] ? { seconds: num(nf[1]), grade: gradeName(nf[2]) } : { seconds: null, grade: "fail" };
+  const lf = txt.match(/^LIFE(?: DRAINS)?: spends .*?→ net ([+−-][\d,.]+)(?: to ([+−-][\d,.]+))?\/s(.*)$/m);
+  if (lf) {
+    const a = signed(lf[1]), b = lf[2] ? signed(lf[2]) : a;
+    const lasts = lf[3].match(/life last ([\d,.]+) s/);
+    const min = Math.min(a, b);
+    out.life = { netMin: min, netMax: Math.max(a, b), lastsSeconds: min < 0 && lasts ? num(lasts[1]) : null, line: lf[0] };
+  }
+  for (const m of txt.matchAll(/^STACKS, (.+?): (.*)$/gm)) {
+    const body = m[2];
+    const pob = body.match(/PoB assumes ([\d.]+) \([^)]*?cap ([\d.]+)\)/);
+    const dec = body.match(/stacks sustained: ([\d.]+) \(DECLARED/);
+    const built = body.match(/This cycle sustains ([\d.]+) on average \([^)]*\) → ([\d,]+) DPS, (?:never|([\d,.]+) s)/);
+    if (!pob || !built) continue;
+    out.stacks.push({
+      dot: m[1], pob: Number(pob[1]), cap: Number(pob[2]), declared: !!dec, counted: dec ? Number(dec[1]) : Number(pob[1]),
+      built: Number(built[1]), dpsBuilt: num(built[2]), secondsBuilt: built[3] ? num(built[3]) : null, line: m[0],
+    });
+  }
+  return out;
+}
+
+/** "+56.5", "−93.4" (el menos de pob_rotation es U+2212). */
+const signed = (s) => Number(String(s).replace("−", "-").replace(/,/g, ""));
+
+/** Los números de un texto, leídos en las dos costumbres (1.949,5 y 1,949.5): un mismo token puede dar dos. */
+export function numbersIn(text) {
+  const out = [];
+  for (const t of String(text ?? "").matchAll(/\d[\d.,]*/g)) {
+    const raw = t[0].replace(/[.,]$/, "");
+    const es = Number(raw.replace(/\./g, "").replace(",", "."));
+    const en = Number(raw.replace(/,/g, ""));
+    for (const v of [es, en]) if (Number.isFinite(v) && !out.includes(v)) out.push(v);
+  }
+  return out;
+}
+const says = (text, value, pct = 3, abs = 0.5) => numbersIn(text).some((v) => near(v, Math.abs(value), pct, abs));
+
+/**
+ * v4: lo que el ciclo cuenta y no se sostiene solo, declarado en rotation.assumptions con su cifra. No se rechaza
+ * por el hecho, sino por no decirlo: la vida que el ciclo pierde en el peor caso (about: "life", con el neto o lo
+ * que dura) y las acumulaciones que el número cuenta y el ciclo no construye (about: "stacks", con cuántas y por qué).
+ * `life` y `stacks` con la forma de numbers.cycle (life_net_min…, stacks[]).
+ */
+export function declarationErrors(doc, c) {
+  const e = [];
+  const as = (doc.rotation?.assumptions ?? []);
+  const text = (a) => `${a.step ?? ""} ${a.assumes ?? ""}`;
+  if (typeof c?.life_net_min === "number" && c.life_net_min < 0) {
+    const life = as.filter((a) => a.about === "life");
+    const ok = life.some((a) => says(text(a), c.life_net_min) || (c.life_lasts_seconds != null && says(text(a), c.life_lasts_seconds, TOLERANCE.seconds_pct, TOLERANCE.seconds_abs)));
+    if (!ok) e.push(`/rotation/assumptions: pob_rotation dice LIFE DRAINS: el ciclo pierde vida (neto ${fmtSigned(c.life_net_max)} a ${fmtSigned(c.life_net_min)}/s${c.life_lasts_seconds != null ? `; en el peor caso la vida dura ${c.life_lasts_seconds} s sin recibir golpes` : ""}). No puede pasar como sostenible sin decirlo: ${life.length ? "el supuesto con about: \"life\" no trae esa cifra" : "añade un supuesto con about: \"life\""} (${fmtSigned(c.life_net_min)}/s${c.life_lasts_seconds != null ? ` o ${c.life_lasts_seconds} s` : ""}) y qué lo sostiene (frasco de vida, leech, regeneración que no se cuenta…), con su fuente.`);
+  }
+  for (const st of Array.isArray(c?.stacks) ? c.stacks : []) {
+    if (!(st.built < st.counted - 0.05)) continue;
+    const decl = as.filter((a) => a.about === "stacks");
+    if (!decl.some((a) => says(text(a), st.counted, 0, 0.01))) e.push(`/rotation/assumptions: el número cuenta ${st.counted} acumulaciones de ${st.dot}${st.declared ? " (declaradas en el paso)" : " (las de PoB)"} y el ciclo construye ${st.built} de media (${(st.dps_built ?? 0).toLocaleString("en")} DPS${st.seconds_built !== undefined ? `, ${st.seconds_built == null ? "no lo mata nunca" : `${st.seconds_built} s`}` : ""}). Declara con cuántas cuentas y por qué: ${decl.length ? "el supuesto con about: \"stacks\" no trae esa cifra" : "un supuesto con about: \"stacks\""} (${st.counted}) y su fuente (dato del juego dicho por el dueño, un eco declarado con repeats…).`);
+  }
+  return e;
+}
+const fmtSigned = (v) => (v == null ? "?" : `${v >= 0 ? "+" : "−"}${Math.abs(v)}`);
+
+/** v4: los campos nuevos de numbers.cycle, tal cual los da pob_rotation (los escribe el esqueleto). */
+export function cycleExtras(rt) {
+  const out = {};
+  if (rt.noFlask) { out.seconds_no_flask = rt.noFlask.seconds; out.grade_no_flask = rt.noFlask.grade; }
+  if (rt.life) { out.life_net_max = rt.life.netMax; out.life_net_min = rt.life.netMin; out.life_lasts_seconds = rt.life.lastsSeconds; }
+  if (rt.stacks.length) out.stacks = rt.stacks.map((x) => ({ dot: x.dot, pob: x.pob, counted: x.counted, declared: x.declared, built: x.built, dps_built: x.dpsBuilt, seconds_built: x.secondsBuilt }));
   return out;
 }
 
@@ -257,6 +334,7 @@ function coherenceErrors(doc, file) {
   const e = [];
   const v2 = doc.schema_version >= 2;
   const v3 = doc.schema_version >= 3;
+  const v4 = doc.schema_version >= 4;
   const n = doc.challenge?.number;
   const runDir = path.dirname(path.resolve(file));
   if (n && doc.challenge.boss_life !== BOSS_LIFE[n]) e.push(`/challenge/boss_life: el reto ${n} es contra ${BOSS_LIFE[n].toLocaleString("en")} de vida, no ${doc.challenge.boss_life}.`);
@@ -282,6 +360,11 @@ function coherenceErrors(doc, file) {
     if (c.seconds_real != null && c.grade_real !== gradeFor(c.seconds_real)) e.push(`/numbers/cycle/grade_real: con ${c.seconds_real} s es '${gradeFor(c.seconds_real)}'.`);
     if (c.seconds_real == null && c.grade_real !== "fail") e.push(`/numbers/cycle/grade_real: seconds_real null quiere decir que no lo mata nunca: 'fail'.`);
     if (c.dps_sustained > c.dps + 1) e.push(`/numbers/cycle/dps_sustained: no puede ser mayor que el DPS del ciclo.`);
+  }
+  if (c && v4) {
+    if ("seconds_no_flask" in c && c.grade_no_flask !== gradeFor(c.seconds_no_flask)) e.push(`/numbers/cycle/grade_no_flask: con ${c.seconds_no_flask ?? "nunca"}${c.seconds_no_flask == null ? "" : " s"} es '${gradeFor(c.seconds_no_flask)}'.`);
+    if (typeof c.life_net_min === "number" && typeof c.life_net_max === "number" && c.life_net_min > c.life_net_max) e.push(`/numbers/cycle/life_net_min: es el peor caso; no puede ser mayor que life_net_max.`);
+    e.push(...declarationErrors(doc, c));
   }
   const m = doc.numbers?.mana;
   if (m && m.sustainable === false && typeof m.lasts_seconds !== "number") e.push(`/numbers/mana/lasts_seconds: si el maná no aguanta, cuánto dura (pob_rotation).`);
@@ -364,6 +447,7 @@ function measuredErrors(doc, rd, rt, alts, prev) {
       if (r.seconds == null ? c.seconds_real != null : !near(c.seconds_real, r.seconds, T.seconds_pct, T.seconds_abs)) e.push(`/numbers/cycle/seconds_real: pob_rotation da ${r.seconds ?? "nunca (null)"}${r.seconds == null ? "" : " s"} con el maná. Regenera con --skeleton.`);
       if (c.grade_real !== r.grade) e.push(`/numbers/cycle/grade_real: pob_rotation da '${r.grade}'.`);
       if (!near(c.dps_sustained, rt.sustainedDps, T.dps_pct, 1)) e.push(`/numbers/cycle/dps_sustained: pob_rotation da ${rt.sustainedDps}.`);
+      if (doc.schema_version >= 4) e.push(...extrasErrors(c, rt));
       const declared = (doc.rotation.assumptions ?? []).map((x) => norm(`${x.step ?? ""} ${x.assumes}`));
       const loose = rt.consumes.filter((k) => !declared.some((d) => d.includes(norm(k.step))));
       if (loose.length) e.push(`/rotation/assumptions: pob_rotation dice "Consumes, not checked" de ${loose.map((k) => `'${k.step}'`).join(", ")}. Un supuesto por cada uno (step con ese nombre): qué lo genera, en qué proporción y según qué fuente.`);
@@ -421,6 +505,36 @@ function measuredErrors(doc, rd, rt, alts, prev) {
   return e;
 }
 
+/** v4: la vida neta, las acumulaciones y la pelea sin frasco declaradas cuadran con pob_rotation (y no falta ninguna que dé). */
+function extrasErrors(c, rt) {
+  const e = [];
+  const T = TOLERANCE;
+  const regen = " Regenera con --skeleton.";
+  const want = cycleExtras(rt);
+  if ("seconds_no_flask" in want) {
+    if (!("seconds_no_flask" in c)) e.push(`/numbers/cycle/seconds_no_flask: falta; pob_rotation da la pelea sin el frasco de maná (${want.seconds_no_flask ?? "nunca"}).${regen}`);
+    else if (want.seconds_no_flask == null ? c.seconds_no_flask != null : !near(c.seconds_no_flask, want.seconds_no_flask, T.seconds_pct, T.seconds_abs)) e.push(`/numbers/cycle/seconds_no_flask: pob_rotation da ${want.seconds_no_flask ?? "nunca (null)"}.${regen}`);
+    else if (c.grade_no_flask !== want.grade_no_flask) e.push(`/numbers/cycle/grade_no_flask: pob_rotation da '${want.grade_no_flask}'.`);
+  } else if (c.seconds_no_flask !== undefined) e.push(`/numbers/cycle/seconds_no_flask: pob_rotation no da pelea sin frasco (no cuenta ningún frasco de maná); quítalo.${regen}`);
+  if (rt.life) {
+    if (typeof c.life_net_min !== "number" || typeof c.life_net_max !== "number") e.push(`/numbers/cycle/life_net_min: falta; pob_rotation da la vida del ciclo: neto ${fmtSigned(rt.life.netMax)} a ${fmtSigned(rt.life.netMin)}/s.${regen}`);
+    else {
+      if (!near(c.life_net_min, rt.life.netMin, T.mana_rate_pct, 0.5)) e.push(`/numbers/cycle/life_net_min: pob_rotation da ${fmtSigned(rt.life.netMin)}/s (el peor caso).${regen}`);
+      if (!near(c.life_net_max, rt.life.netMax, T.mana_rate_pct, 0.5)) e.push(`/numbers/cycle/life_net_max: pob_rotation da ${fmtSigned(rt.life.netMax)}/s.${regen}`);
+      if (rt.life.lastsSeconds == null ? c.life_lasts_seconds != null : !near(c.life_lasts_seconds, rt.life.lastsSeconds, T.mana_lasts_pct, T.mana_lasts_abs)) e.push(`/numbers/cycle/life_lasts_seconds: pob_rotation da ${rt.life.lastsSeconds ?? "null (no se acaba)"}.${regen}`);
+    }
+  } else if (c.life_net_min !== undefined) e.push(`/numbers/cycle/life_net_min: pob_rotation no da línea de vida (ninguna skill cuesta vida que PoB no cuente); quítalo.${regen}`);
+  const got = Array.isArray(c.stacks) ? c.stacks : [];
+  for (const w of want.stacks ?? []) {
+    const d = got.find((x) => norm(x.dot) === norm(w.dot));
+    if (!d) { e.push(`/numbers/cycle/stacks: falta ${w.dot} (PoB supone ${w.pob}, el número cuenta ${w.counted}, el ciclo construye ${w.built}).${regen}`); continue; }
+    if (d.pob !== w.pob || d.counted !== w.counted || !near(d.built, w.built, 0, 0.05)) e.push(`/numbers/cycle/stacks: ${w.dot} según pob_rotation: PoB ${w.pob}, cuenta ${w.counted}, construye ${w.built}.${regen}`);
+    else if (!near(d.dps_built, w.dps_built, T.dps_pct, 1)) e.push(`/numbers/cycle/stacks: ${w.dot} con las que construye el ciclo da ${w.dps_built} DPS.${regen}`);
+  }
+  for (const d of got) if (!(want.stacks ?? []).some((w) => norm(w.dot) === norm(d.dot))) e.push(`/numbers/cycle/stacks: pob_rotation no da línea STACKS de ${d.dot}; quítalo.${regen}`);
+  return e;
+}
+
 /**
  * v3: cada pendiente real de la build (líneas TODO de pob_read) está en validity.pending con su justificación;
  * ninguno sobra. Lo llenado ya no sale en pob_read. La config no entra: va en config_assumptions.
@@ -457,6 +571,8 @@ function measuredBlock(doc, rd, rt, alts, calls, buildPath) {
   const warnings = [];
   if (!rt.gradeLine) warnings.push(`pob_rotation no dio la línea Challenge: ¿se pasó boss_life?`);
   if (!rt.lifeSustainable) warnings.push(`pob_rotation: la vida que pagan las skills tampoco aguanta (LIFE NOT SUSTAINABLE).`);
+  if (rt.life && rt.life.netMin < 0) warnings.push(`pob_rotation: el ciclo pierde vida en el peor caso (neto ${fmtSigned(rt.life.netMin)}/s${rt.life.lastsSeconds != null ? `, ${rt.life.lastsSeconds} s` : ""}).`);
+  for (const st of rt.stacks) if (st.built < st.counted - 0.05) warnings.push(`pob_rotation: el número cuenta ${st.counted} acumulaciones de ${st.dot}; el ciclo construye ${st.built} (${st.dpsBuilt.toLocaleString("en")} DPS).`);
   if (rt.consumes.length) warnings.push(`pob_rotation no comprueba lo que consumen: ${rt.consumes.map((k) => k.text).join("; ")}.`);
   if (rd.problems > 0 || rd.impossible > 0) warnings.push(`la build tiene ${rd.problems} problemas del motor y ${rd.impossible} piezas imposibles.`);
   return {
@@ -472,6 +588,7 @@ function measuredBlock(doc, rd, rt, alts, calls, buildPath) {
         seconds_pob: round1(life / rt.dps), grade_pob: gradeFor(life / rt.dps),
         seconds_real: r.seconds, grade_real: r.grade, limited_by: rt.sustainable === false ? rt.limitedBy ?? "mana" : null,
         dps_nonstop_ailments: rt.dpsNonstopAilments,
+        ...cycleExtras(rt),
         // v1: los mismos nombres de antes (con maná infinito), para la página.
         seconds: round1(life / rt.dps), grade: gradeFor(life / rt.dps),
         line: rt.gradeLine,
@@ -535,7 +652,7 @@ async function skeleton(opts) {
   const v = (o) => ({ voice: o?.voice ?? "", plain: o?.plain ?? "" });
   const sustainable = rt.sustainable;
   const doc = {
-    schema_version: 3,
+    schema_version: 4,
     run_id: path.basename(runDir),
     brief: run.brief ?? old?.brief ?? "",
     challenge: { number: n, boss_life: life },
@@ -555,6 +672,9 @@ async function skeleton(opts) {
         ...(old?.rotation?.assumptions ?? []),
         ...rt.consumes.filter((k) => !(old?.rotation?.assumptions ?? []).some((x) => norm(`${x.step ?? ""} ${x.assumes}`).includes(norm(k.step))))
           .map((k) => ({ step: k.step, assumes: "", source: "" })),
+        // v4: lo que el número cuenta y el ciclo no sostiene solo, a declarar con su cifra
+        ...(rt.life && rt.life.netMin < 0 && !(old?.rotation?.assumptions ?? []).some((x) => x.about === "life") ? [{ about: "life", step: "Vida", assumes: "", source: "" }] : []),
+        ...rt.stacks.filter((x) => x.built < x.counted - 0.05 && !(old?.rotation?.assumptions ?? []).some((a) => a.about === "stacks")).map((x) => ({ about: "stacks", step: x.dot, assumes: "", source: "" })),
       ],
     },
     numbers: {
@@ -562,6 +682,7 @@ async function skeleton(opts) {
         dps: rt.dps, dps_sustained: rt.sustainedDps,
         seconds_pob: round1(life / rt.dps), grade_pob: gradeFor(life / rt.dps),
         seconds_real: realOf(rt, life).seconds, grade_real: realOf(rt, life).grade,
+        ...cycleExtras(rt),
       },
       skills: [...rt.alone, ...rd.skills.filter((s) => s.hit != null && !findSkill(rt.alone, s.skill, s.part))]
         .map((s) => ({ skill: s.skill, part: s.part, hit_dps: s.hit, dot_dps: s.dot })),
@@ -604,6 +725,8 @@ async function skeleton(opts) {
   console.log(`  pelea con el maná: ${rr.seconds == null ? "no lo mata nunca" : `${rr.seconds} s`} (${rr.grade}) · con maná infinito ${round1(life / rt.dps)} s (${gradeFor(life / rt.dps)}) · ciclo ${rt.dps.toLocaleString("en")} DPS, sostenido ${rt.sustainedDps.toLocaleString("en")}`);
   if (rt.levers.length) console.log(`  qué lo mueve (la tool): ${rt.levers.join("; ")}`);
   if (rt.consumes.length) console.log(`  consume sin comprobar (va a rotation.assumptions): ${rt.consumes.map((k) => k.text).join("; ")}`);
+  if (rt.life && rt.life.netMin < 0) console.log(`  el ciclo pierde vida (neto ${fmtSigned(rt.life.netMax)} a ${fmtSigned(rt.life.netMin)}/s${rt.life.lastsSeconds != null ? `, ${rt.life.lastsSeconds} s en el peor caso` : ""}): decláralo en rotation.assumptions (about: "life") con esa cifra`);
+  for (const st of rt.stacks.filter((x) => x.built < x.counted - 0.05)) console.log(`  ${st.dot}: el número cuenta ${st.counted} acumulaciones y el ciclo construye ${st.built}: decláralo (about: "stacks") con cuántas cuentas y por qué`);
   console.log(`  maná ${sustainable ? "aguanta" : `dura ${rt.lasts} s`} · EHP ${rd.ehp.toLocaleString("en")} · ${rd.todo.length} líneas en el To do · ${altSeqs.length} alternativas medidas`);
   if (rd.pending == null) console.log(`  AVISO: pob_read no da el bloque 'Pending' (pob2-mcp anterior): validity.pending queda vacío y el validador lo rechazará.`);
   else if (rd.pending.length) console.log(`  pendientes (llénalos o justifícalos con medida en validity.pending):\n${rd.pending.map((p) => `    · ${pendingName(p)} → ${p.fill}`).join("\n")}`);
