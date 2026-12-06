@@ -29,19 +29,31 @@ async function connect(buildsDir) {
   return client;
 }
 
-/** Ejecuta [[tool, args], ...] en un motor y devuelve [{name, args, error, text, ms}]. */
-export async function runTools(buildsDir, calls) {
+/**
+ * Ejecuta [[tool, args], ...] en un motor y devuelve [{name, args, error, text, ms}].
+ * onResult(r, i): se llama con cada resultado en cuanto termina su llamada.
+ * slowMs: si se da, una llamada que pasa de ese tiempo avisa por stderr ("running…") cada slowMs.
+ */
+export async function runTools(buildsDir, calls, { onResult, slowMs } = {}) {
   const c = await connect(buildsDir);
   const out = [];
   try {
-    for (const [name, args] of calls) {
+    for (const [i, [name, args]] of calls.entries()) {
       const t0 = Date.now();
+      const timer = slowMs
+        ? setInterval(() => process.stderr.write(`running… #${i + 1} ${name} ${Math.round((Date.now() - t0) / 1000)}s\n`), slowMs)
+        : undefined;
+      let r;
       try {
-        const r = await c.callTool({ name, arguments: args ?? {} }, undefined, { timeout: 1800000 });
-        out.push({ name, args, error: !!r.isError, text: (r.content ?? []).map((x) => x.text).join("\n"), ms: Date.now() - t0 });
+        const res = await c.callTool({ name, arguments: args ?? {} }, undefined, { timeout: 1800000 });
+        r = { name, args, error: !!res.isError, text: (res.content ?? []).map((x) => x.text).join("\n"), ms: Date.now() - t0 };
       } catch (e) {
-        out.push({ name, args, error: true, text: `THROW ${e.message}`, ms: Date.now() - t0 });
+        r = { name, args, error: true, text: `THROW ${e.message}`, ms: Date.now() - t0 };
+      } finally {
+        if (timer) clearInterval(timer);
       }
+      out.push(r);
+      onResult?.(r, i);
     }
   } finally {
     await c.close();
@@ -64,9 +76,11 @@ async function main() {
   // Las rutas se resuelven contra el directorio desde el que se llama, antes de nada.
   const calls = JSON.parse(b.trim().startsWith("[") ? b : fs.readFileSync(path.resolve(b), "utf8"));
   const max = Number(maxArg ?? 400000);
-  const res = await runTools(path.resolve(a), calls);
-  res.forEach((r, i) => {
-    console.log(`\n===== #${i + 1} ${r.name} ${JSON.stringify(r.args ?? {}).slice(0, 200)} [${r.ms}ms]${r.error ? " ERROR" : ""}\n` + r.text.slice(0, max));
+  await runTools(path.resolve(a), calls, {
+    slowMs: 15000,
+    onResult: (r, i) => {
+      console.log(`\n===== #${i + 1} ${r.name} ${JSON.stringify(r.args ?? {}).slice(0, 200)} [${r.ms}ms]${r.error ? " ERROR" : ""}\n` + r.text.slice(0, max));
+    },
   });
 }
 
