@@ -1,0 +1,1110 @@
+{
+  "schema_version": 3,
+  "run_id": "legionario-gritos",
+  "brief": "Mercenary Gemling Legionnaire de gritos: Fortifying Cry con Paquate's Pact (Twisted Pact), maza a dos manos y Svalinn, nivel 91. Parte del personaje real de Javier (builds/escalera-0.xml). Fijo: gritos y Paquate's Pact.",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-06",
+  "character": {
+    "role": "constructor",
+    "name": "Gundisalvo",
+    "gender": "m",
+    "epithet": "el Sin Prisa",
+    "archetype": "guardabosques sin perro",
+    "origin": "Salió de un monasterio de Peñarrubia por la ventana.",
+    "personality": "Generoso con lo ajeno y desconfiado",
+    "virtue": "honradez",
+    "flaw": "credulidad",
+    "motto": "Ni un paso sin saber por qué.",
+    "speech": "suspira por los viejos tiempos",
+    "portrait": {
+      "seed": 1128809920,
+      "palette": "arena y turquesa: #c2a878 #2a9d8f #f6efe0"
+    },
+    "motivation": "Sube porque un adivino le dijo que no llegaría al segundo peldaño; quiere demostrar que tiene oficio y no solo arrojo."
+  },
+  "herald": "Gundisalvo el Sin Prisa, que salió del monasterio por la ventana, se planta ante la bestia de 5 M con la maza y el Svalinn del amo: 313.589 de ciclo, 16 s. Sobresaliente, y sin cambiarle una sola pieza.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Seismic Cry"
+      },
+      {
+        "skill": "Fortifying Cry"
+      },
+      {
+        "skill": "Twisted Pact"
+      },
+      {
+        "skill": "Fortifying Cry"
+      },
+      {
+        "skill": "Twisted Pact"
+      },
+      {
+        "skill": "Fortifying Cry"
+      },
+      {
+        "skill": "Twisted Pact"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Un grito sísmico para la furia, y luego el grito de sangre cada vez que vuelve, andando diez pasos entre uno y otro; al tercero, otra vez el sísmico. El infernal, en la vaina.",
+      "plain": "Seismic Cry para el Rage; luego Fortifying Cry cada vez que sale del cooldown (4,1 s), moviéndote 10 m entre gritos (Echoing Cry); Seismic otra vez cada tres Fortifying. Infernal Cry no se usa contra el jefe."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Seismic Cry"
+          },
+          {
+            "skill": "Infernal Cry"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 314112,
+        "seconds_real": 52,
+        "why_not": "52 s con el maná: los tres gritos gastan 184 de maná por segundo y el pozo (729) dura 5 s; después, 73.165 sostenido. Infernal Cry no da nada a Twisted Pact (0 por uso) y cuesta 250 de maná por uso."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Seismic Cry"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          },
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 313720,
+        "seconds_real": 19,
+        "why_not": "19 s: un Seismic cada dos Fortifying gasta 93 de maná por segundo (dura 14 s) sin dar más daño que la elegida (16 s); la elegida gasta 83/s y dura 17 s."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Fortifying Cry"
+          },
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 313327,
+        "seconds_real": 16,
+        "why_not": "16 s, igual que la elegida, pero sin Seismic Cry en el ciclo el Rage 10 que pide Rageforged II (+35%) solo sale de los golpes recibidos (dos Rubíes, 3 de Rage por golpe): no hay batería dentro de la pelea."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Twisted Pact"
+          }
+        ],
+        "dps": 313327,
+        "seconds_real": 16,
+        "why_not": "Control: es Twisted Pact usado sin parar según PoB (313.327). En el juego no se pulsa; lo dispara Fortifying Cry. El ciclo elegido da lo mismo porque el DoT dura 4,5 s y Fortifying vuelve cada 4,1 s."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Seismic Cry",
+        "assumes": "No gasta Endurance Charges: Seismic Cry tiene 3,6 s de cooldown y se pulsa una vez cada 12,4 s, así que nunca hace falta saltarse el cooldown (ni con carga ni con los 15 de Rage de Enraged Warcry II). Da el Rage del ciclo con Raging Cry: 4 de Rage por cada 5 de Power contado (Echoing Cry lo divide entre dos, Idol of Grold +50%); el Power de un jefe pinnacle no lo dice ninguna tool. Sin comprobar.",
+        "source": "pob_rotation (paso 1: cooldown 3,597 s; ciclo 12,4 s); pob_lookup Raging Cry, Echoing Cry y Enraged Warcry II; pob_slot Boots (Idol of Grold)."
+      },
+      {
+        "step": "Fortifying Cry",
+        "assumes": "No gasta Endurance Charges: el ciclo espera el cooldown (4,125 s; 1,8-2,5 s de espera por uso, contados). Cada uso dispara Twisted Pact (5 Corrupted Blood) y Echoing Cry lo repite dos veces (1,3 s de retraso): 15 aplicaciones por uso con tope 10, así que las 10 acumulaciones que PoB da por puestas se mantienen desde el primer uso (deducción). Rageforged II gasta 10 de Rage por uso (30% de las veces no): unos 21 de Rage por ciclo de tres usos, que pone Seismic Cry más los golpes recibidos.",
+        "source": "pob_rotation (pasos 2, 4 y 6); pob_lookup Paquate's Pact (5 debuffs, 5 s), Echoing Cry (Echo 2 times, 1.3 s) y Rageforged II (10 Rage, 30% sin gastar)."
+      },
+      {
+        "step": "Twisted Pact",
+        "assumes": "Twisted Pact va como paso porque Fortifying Cry no lleva su daño en pob_rotation. El paso le cuenta 0,901 s que en el juego no gasta (es disparado), pero ese tiempo cae dentro de la espera del cooldown de Fortifying: el ciclo dura 12,4 s con o sin él.",
+        "source": "pob_rotation: Fortifying Cry solo da 0 por uso; con Twisted Pact detrás, ciclo 4,125 s por Fortifying igual que sin él (cooldown)."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 313589,
+      "dps_sustained": 153242,
+      "seconds_pob": 15.9,
+      "grade_pob": "outstanding",
+      "seconds_real": 15.9,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Seismic Cry",
+        "part": null,
+        "hit_dps": 901,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Fortifying Cry",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Twisted Pact",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 313327
+      },
+      {
+        "skill": "Shield Wave",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 31222
+      },
+      {
+        "skill": "Detonate Dead",
+        "part": null,
+        "hit_dps": 23243,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 51979,
+      "life": 3091,
+      "lowest_max_hit": {
+        "value": 5401,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 80,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 17,
+      "spent_per_s": 83,
+      "back_per_s": 39.4
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 3,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "problem",
+        "where": "passive points: 117 used, 116 available at this level (over by 1)",
+        "reason": "Es el árbol del personaje real: Javier confirmó vida, armadura, bloqueo y EHP con estos 117 puntos, así que el juego se los deja. PoB cuenta 116 a nivel 93; el punto que falta será uno que PoB no cuenta (deducción, sin comprobar).",
+        "measured": "pob_tree {build escalera-1, target rotation 1 Seismic : 3 Fortifying, boss_life 5000000}: lo más barato de soltar es Beef (2 puntos): ciclo -0,4%, EHP -2,0%; Deafening Cries (1 punto) -5,6%."
+      },
+      {
+        "kind": "problem",
+        "where": "support Paquate's Pact (group 7) does not apply to Fortifying Cry, Shield Wave, Twisted Pact: the engine leaves it out of the calculation",
+        "reason": "Aviso falso de la tool: Paquate's Pact sí entra en el cálculo. Concede Twisted Pact, que es todo el daño de la build. No se quita.",
+        "measured": "pob_measure {build escalera-0, remove_gem Paquate's Pact}: Twisted Pact desaparece (ERROR: no skill named Twisted Pact); con el soporte, 199.353 DPS sin Rage."
+      },
+      {
+        "kind": "problem",
+        "where": "You have too many gem groups allocated. Max allowed is 9. You have 10 non-item/non-granted gem groups allocated.",
+        "reason": "Javier lleva los 10 grupos en el juego y cada uno sostiene algo: no sobra ninguno. Implanted Gems (Gemling) no tiene texto en los datos de PoB; si es lo que da el hueco 10, el aviso es falso (deducción, sin comprobar).",
+        "measured": "pob_measure escalera-1: quitar el grupo de Vulnerability entero: daño +0,0%, maná 729 a 693, regeneración -4,7/s; quitar Hammer of the Gods o Leap Slam enteros: EHP -2,7%, vida 3.091 a 3.011."
+      },
+      {
+        "kind": "socket",
+        "where": "Weapon 2 Swap",
+        "reason": "El Svalinn lleva 1 engarce y está lleno (Idol of Greust). Los 2 de más son el tope de la base en los datos de PoB, no engarces de esta pieza.",
+        "measured": "pob_slot {slot Weapon 2, source socket}: juego completo sobre la pieza real (1 engarce): lo mejor para EHP es la Idol of Greust que ya lleva (+7,6% EHP frente a vacío); lo mejor para daño, Perfect Adept Rune: daño +0,6%, EHP -7,1%."
+      },
+      {
+        "kind": "socket",
+        "where": "Helmet",
+        "reason": "El casco lleva 1 engarce, lleno con Vorana's Carnage, que es lo que deja al casco su mod de daño de gritos (PoB no calcula ese 'Can roll Berserking modifiers'). La Idol of Egrin solo da algo si el jefe está maldito y Vulnerability no está en el ciclo.",
+        "measured": "pob_slot {slot Helmet, source socket}: juego completo sobre la pieza real: Idol of Egrin en lugar de Vorana's Carnage, daño +5,5%, EHP +0,0% (cuenta la maldición como puesta); para EHP, Perfect Body Rune +3,5%."
+      },
+      {
+        "kind": "socket",
+        "where": "Gloves",
+        "reason": "Los guantes llevan 1 engarce, lleno con Greater Glacial Rune, que sostiene la resistencia al frío en 75.",
+        "measured": "pob_slot {slot Gloves, source socket}: juego completo sobre la pieza real: Legacy of Deathblow en su lugar, daño +5,3%, EHP -5,5% (cae el frío); para EHP, Legacy of Facebreaker +2,1%."
+      },
+      {
+        "kind": "socket",
+        "where": "Boots",
+        "reason": "Las botas llevan 1 engarce, lleno con Idol of Grold (+50% de Power contado por los gritos: alimenta el Rage de Raging Cry; PoB lo lee en parte).",
+        "measured": "pob_slot {slot Boots, source socket}: juego completo sobre la pieza real: lo mejor para daño, Perfect Adept Rune +0,6%; para EHP, Perfect Body Rune +3,5%. Ninguna da Rage."
+      },
+      {
+        "kind": "support",
+        "where": "Magma Barrier",
+        "reason": "Skill de defensa que no está en el ciclo; un soporte más solo movería los recuentos de color de Gem Studded y Gem Enthusiast.",
+        "measured": "no se puede: pob_supports {skill Magma Barrier} da error, 'the target cannot be measured on this build (hit of Magma Barrier)'; no tiene golpe propio que medir."
+      },
+      {
+        "kind": "support",
+        "where": "Shield Charge",
+        "reason": "No está en el ciclo contra el jefe. El mejor quinto soporte es Rageforged II, que gastaría el Rage que necesita Fortifying Cry.",
+        "measured": "pob_supports {skill Shield Charge}: con Rageforged II, 2.386 a 3.347 (+40,3%) a Shield Charge; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Herald of Blood",
+        "reason": "No está en el ciclo; el quinto soporte (Rakiata's Flow) solo sube su propio golpe.",
+        "measured": "pob_supports {skill Herald of Blood}: 51 a 160 de su golpe; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Hammer of the Gods",
+        "reason": "Skill de relleno: no se usa, está por las motas de Virtuous Barrier y los recuentos de color. Los soportes que propone la tool (Rageforged II, Rakiata's Flow) gastarían Rage o el único Lineage.",
+        "measured": "pob_supports {skill Hammer of the Gods}: 20.772 a 69.797 de Hammer; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Leap Slam",
+        "reason": "Skill de relleno, igual que Hammer of the Gods.",
+        "measured": "pob_supports {skill Leap Slam}: 6.060 a 14.737 de Leap Slam; Twisted Pact +0,0%."
+      },
+      {
+        "kind": "support",
+        "where": "Vulnerability",
+        "reason": "Skill de relleno; no se lanza contra el jefe.",
+        "measured": "pob_supports {skill Vulnerability}: 0 a 0; ningún soporte mueve nada."
+      },
+      {
+        "kind": "gem",
+        "where": "Leap Slam",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Leap Slam level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Shield Charge",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Shield Charge level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Vulnerability",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Vulnerability level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Hammer of the Gods",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Hammer of the Gods level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Infernal Cry",
+        "reason": "No da nada a Twisted Pact ni al EHP; Infernal Cry es batería de Rage y un nivel más no cambia el Rage de Raging Cry.",
+        "measured": "pob_measure escalera-1 {gem Infernal Cry level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Magma Barrier",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Magma Barrier level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Seismic Cry",
+        "reason": "No da nada a Twisted Pact ni al EHP; Seismic Cry es batería de Rage y un nivel más no cambia el Rage de Raging Cry.",
+        "measured": "pob_measure escalera-1 {gem Seismic Cry level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      },
+      {
+        "kind": "gem",
+        "where": "Herald of Blood",
+        "reason": "No da nada a Twisted Pact ni al EHP; subirla es gastar una gema sin cambio medido.",
+        "measured": "pob_measure escalera-1 {gem Herald of Blood level 20 quality 20}: Twisted Pact +0,0%, EHP +0,0%."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Rage 10 [multiplierRage]",
+      "comes_from": "generated by item Dusk Dome, Masked Greathelm (Helmet); item Oblivion Ember, Ruby (Jewel 55190); item Sol Scar, Ruby (Jewel 26725); item Empyrean Cut, Ruby; además Raging Cry en Seismic Cry (4 de Rage por 5 de Power contado), que es la batería del ciclo. Se pone 10: lo que gasta Rageforged II por uso.",
+      "impact": "without it 232,094 DPS (-26%)"
+    },
+    {
+      "option": "enemy Debilitated [conditionEnemyDebilitated]",
+      "comes_from": "Guttural Roar (nodo 29762, cogido): 'Warcries Debilitate Enemies' [PoB calc]; cada grito del ciclo lo pone (la tool no lo detecta como fuente).",
+      "impact": "without it EHP 44,337 (-15%)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Fortifying Cry",
+      "what": "\"Can Trigger Shield Wave once per 5 enemy Power in range, counting up to 50 Power (not in PoB's calc)\"; \"Grants 92 Guard for every 5 enemy Power in range, counting up to 20 Power (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "Shield Wave solo sale con ataques de escudo después del grito y el ciclo no tiene ninguno; el Guard es defensa que no entra en el EHP. Lo que falte es suelo, no techo."
+    },
+    {
+      "skill": "Echoing Cry",
+      "what": "\"Supported Skills deal 40% less Damage\", \"Echo 2 times, with a 1.3 second delay\", \"usable after you have moved 10 metres\" (not in PoB's calc)",
+      "handling": "test_in_game",
+      "note": "Si el 40% less llega a Twisted Pact, el número baja a 0,6x (188.000 de ciclo, 27 s contra 5 M; deducción). Prueba en el juego: Fortifying sin Echoing Cry contra un jefe y comparar el tiempo."
+    },
+    {
+      "skill": "Paquate's Pact",
+      "what": "\"Supported Skills Cost 10% of maximum Life for each time they have been used or Triggered Recently, up to a maximum of 30%\" (not in PoB's calc)",
+      "handling": "test_in_game",
+      "note": "Hasta 927 de vida por grito con 3.091 de vida; PoB no lo resta. No cambia el daño; sí lo que se aguanta justo después de gritar."
+    },
+    {
+      "skill": "Rageforged II",
+      "what": "\"30% chance to gain the benefits of this Support without spending additional Rage\" (not in PoB's calc); PoB pone el +35% siempre que la config tenga Rage 10",
+      "handling": "estimated",
+      "note": "Tres Fortifying por ciclo gastan unos 21 de Rage; lo pone Seismic Cry con Raging Cry y los golpes recibidos. Sin el Rage, el ciclo baja a 232.094 (-26%)."
+    },
+    {
+      "skill": "Detonate Dead",
+      "what": "Cast on Block dispara Detonate Dead y PoB no calcula el disparo",
+      "handling": "ignored",
+      "note": "Su daño no está en ningún número: el ciclo es un suelo. Se mide en el juego con los disparos por segundo contra un jefe."
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Fortifying Cry de 19 a 20",
+      "source": "ficha del personaje (state/personajes, 2026-12-03, 'Siguiente')",
+      "promised": "+16,4% a Twisted Pact",
+      "measured": "pob_measure: +16,4% (269.127 a 313.327 con Rage 10)",
+      "kept": true,
+      "affects": [
+        "gem:Fortifying Cry"
+      ]
+    },
+    {
+      "idea": "Idol of Egrin en el casco",
+      "source": "ficha del personaje (cajón del enemigo, +5,5%)",
+      "promised": "+5,5% de daño",
+      "measured": "pob_slot Helmet: +5,5% en lugar de Vorana's Carnage, pero cuenta el jefe como maldito y Vulnerability no está en el ciclo",
+      "kept": false,
+      "affects": [
+        "Helmet"
+      ]
+    },
+    {
+      "idea": "Constricting (6 puntos)",
+      "source": "ficha del personaje (próximos puntos de pasiva)",
+      "promised": "+8,5% de daño",
+      "measured": "pob_tree contra el ciclo: +8,5% a 6 puntos; no hay puntos libres (ya va 1 por encima)",
+      "kept": false,
+      "affects": [
+        "tree:Constricting"
+      ]
+    },
+    {
+      "idea": "Gem Studded con soportes azules empatados con los rojos: 30% menos coste",
+      "source": "texto del nodo Gem Studded ('For each colour of Socketed Support Gem that is most numerous')",
+      "promised": "-30% de coste de maná a los gritos, que es lo que corta la pelea",
+      "measured": "no se puede todavía: PoB, con empate, da solo el rojo (CalcSetup, if/elseif); con azul por encima se pierde el rojo. Para el reto 2",
+      "kept": false,
+      "affects": [
+        "tree:Gem Studded"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_read",
+      "what_happened": "Dice que Paquate's Pact 'does not apply' a Fortifying Cry y que el motor lo deja fuera, pero el soporte es quien concede Twisted Pact: quitarlo borra la skill entera.",
+      "workaround": "Medido con pob_measure remove_gem; el pendiente se justifica con esa medida."
+    },
+    {
+      "tool": "pob_read",
+      "what_happened": "Cuenta 2 engarces vacíos en casco, guantes, botas y Svalinn usando el tope de la base (3), mientras pob_slot trata la pieza real con 1 engarce, lleno.",
+      "workaround": "Se justifican con el juego completo de runas de pob_slot sobre la pieza real."
+    },
+    {
+      "tool": "pob_tree",
+      "what_happened": "'Source not determined: enemy Debilitated' aunque Guttural Roar dice 'Warcries Debilitate Enemies' [PoB calc]; por eso pob_tree da Guttural Roar como 'worth nothing' (la config ya lo pone) y propone soltarlo.",
+      "workaround": "Guttural Roar no se toca; la fuente se escribe a mano en config_assumptions."
+    },
+    {
+      "tool": "pob_rotation",
+      "what_happened": "Fortifying Cry sale con 0 por uso: el daño de Twisted Pact, que dispara, no va en su paso; hay que poner Twisted Pact como paso y la tool le cobra 0,901 s de tiempo de uso a una skill disparada. 'What moves it' propone además 12 Detonate Dead 'que no cuestan maná' cuando la misma salida dice que Detonate Dead no se puede meter honestamente en la secuencia.",
+      "workaround": "Twisted Pact detrás de cada Fortifying: su tiempo cae dentro de la espera del cooldown y el ciclo no cambia (12,4 s). La sugerencia de Detonate Dead no se usa."
+    },
+    {
+      "tool": "pob_rotation",
+      "what_happened": "Gem Studded: con empate de colores PoB da solo el rojo (if/elseif en CalcSetup), y el texto del juego dice 'for each colour ... most numerous'. No se puede medir el empate rojo-azul (30% menos coste).",
+      "workaround": "Queda como idea sin medir para el reto 2."
+    }
+  ],
+  "changes_since_previous": [
+    "Primera entrega. Foto de partida, escalera-0 (personaje real de Javier, sin tocar): Twisted Pact 199.353 DPS sin Rage y 269.127 con Rage 10; con su rotación 1:1:1 (Seismic, Infernal, Fortifying) contra 5 M, 89 s con el maná sin Rage y 62 s con Rage 10 (19 s con maná infinito); el maná dura 5,1 s. EHP 44.337, vida 3.091, armadura 13.966, bloqueo 56%.",
+    "Fortifying Cry 19/0 a 20/20 (sale su gema de 19, entra una de 20; la calidad no hace nada): Twisted Pact +16,4%, 269.127 a 313.327 con Rage 10.",
+    "Config decidida: Rage 10 (Raging Cry en Seismic, Rubíes) y enemigo Debilitated (Guttural Roar): EHP 44.337 a 51.979 (+17,2%), golpe máximo 4.861 a 5.401.",
+    "Rotación: Infernal Cry fuera de la pelea contra el jefe y Seismic Cry una vez cada tres Fortifying Cry: 62 s a 16 s contra 5 M, maná de 5 s a 17 s.",
+    "Equipo, runas, árbol y grupos de gemas: los suyos, sin tocar (cada pendiente justificado con su medida)."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Lo que más me escuece: que la sangre corrompida se tenga por diez capas siempre, que el eco no la merme y que la furia llegue a cada grito. Tres cosas que no ha visto nadie con sus ojos.",
+      "plain": "El número da por buenos tres supuestos sin comprobar: 10 acumulaciones de Twisted Pact siempre, que el 40% less de Echoing Cry no le llega (si llega, 0,6x) y Rage 10 en cada Fortifying. Y el maná dura 17 s: contra 20 M el sostenido (153.242) manda."
+    },
+    "next": {
+      "voice": "Para la bestia de 20 M hay que cavar un pozo de maná más hondo: menos coste por grito o más maná, antes que más daño.",
+      "plain": "Reto 2: el maná. Medir coste y regeneración (Gem Studded con más azules, eficiencia de coste, regeneración en árbol y joyas, frasco) contra la pelea de 20 M antes de tocar daño; luego Constricting y el cajón del enemigo."
+    }
+  },
+  "validated": {
+    "at": "2026-12-06T01:40:23.954Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "1990f11e198cc42e8eddffe4303788219dd5bac6f2ff605130551ec4559b0748",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}"
+    ],
+    "warnings": [
+      "pob_rotation no comprueba lo que consumen: Seismic Cry consumes Endurance Charges (PoB counts them as the config says): 1 use per cycle, nothing in the cycle is checked to give it; Fortifying Cry consumes Endurance Charges (PoB counts them as the config says): 3 uses per cycle, nothing in the cycle is checked to give it.",
+      "la build tiene 3 problemas del motor y 0 piezas imposibles."
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 313589,
+        "dps_sustained": 153242,
+        "seconds_pob": 15.9,
+        "grade_pob": "outstanding",
+        "seconds_real": 15.9,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": null,
+        "seconds": 15.9,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 16 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 51979,
+        "life": 3091,
+        "lowest_max_hit": {
+          "value": 5401,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 80,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 17,
+        "spent_per_s": 83,
+        "back_per_s": 39.4,
+        "damage_per_mana": 3779,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [
+        "Seismic Cry consumes Endurance Charges (PoB counts them as the config says): 1 use per cycle, nothing in the cycle is checked to give it",
+        "Fortifying Cry consumes Endurance Charges (PoB counts them as the config says): 3 uses per cycle, nothing in the cycle is checked to give it"
+      ],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 3,
+        "impossible_pieces": 0,
+        "to_fill": 22
+      },
+      "skills": [
+        {
+          "skill": "Seismic Cry",
+          "part": null,
+          "total": 901,
+          "hit": 901,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Fortifying Cry",
+          "part": null,
+          "total": 0,
+          "hit": 0,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Twisted Pact",
+          "part": null,
+          "total": 313327,
+          "hit": 0,
+          "dot": 313327,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Shield Wave",
+          "part": null,
+          "total": 31222,
+          "hit": 0,
+          "dot": 31222,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Detonate Dead",
+          "part": null,
+          "total": 23243,
+          "hit": 23243,
+          "dot": 0,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Hammer of the Gods",
+          "part": null,
+          "total": 20907,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Magma Spray",
+          "part": null,
+          "total": 13142,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Shield Charge",
+          "part": "Collision",
+          "total": 9589,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Mace Strike",
+          "part": null,
+          "total": 7478,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Leap Slam",
+          "part": null,
+          "total": 7351,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Seismic Cry"
+            },
+            {
+              "skill": "Infernal Cry"
+            },
+            {
+              "skill": "Fortifying Cry"
+            },
+            {
+              "skill": "Twisted Pact"
+            }
+          ],
+          "dps": 314112,
+          "dps_sustained": 73165,
+          "seconds_pob": 15.9,
+          "seconds_real": 52,
+          "grade_real": "weak"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Seismic Cry"
+            },
+            {
+              "skill": "Fortifying Cry"
+            },
+            {
+              "skill": "Twisted Pact"
+            },
+            {
+              "skill": "Fortifying Cry"
+            },
+            {
+              "skill": "Twisted Pact"
+            }
+          ],
+          "dps": 313720,
+          "dps_sustained": 138614,
+          "seconds_pob": 15.9,
+          "seconds_real": 19,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Fortifying Cry"
+            },
+            {
+              "skill": "Twisted Pact"
+            }
+          ],
+          "dps": 313327,
+          "dps_sustained": 213918,
+          "seconds_pob": 16,
+          "seconds_real": 16,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Twisted Pact"
+            }
+          ],
+          "dps": 313327,
+          "dps_sustained": 313327,
+          "seconds_pob": 16,
+          "seconds_real": 16,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "passive points: 117 used, 116 available at this level (over by 1)",
+        "support Paquate's Pact (group 7) does not apply to Fortifying Cry, Shield Wave, Twisted Pact: the engine leaves it out of the calculation",
+        "You have too many gem groups allocated. Max allowed is 9. You have 10 non-item/non-granted gem groups allocated.",
+        "8 empty sockets: Weapon 2 Swap 2, Helmet 2, Gloves 2, Boots 2 (runes: pob_slot {\"slot\":…,\"source\":[\"socket\"]})",
+        "6 skills short of supports (of 5): damage Magma Barrier 4, Shield Charge 4, Herald of Blood 4, Hammer of the Gods 2, Leap Slam 3 · utility Vulnerability 2",
+        "8 active gems under level or quality (a level 93 character): Leap Slam level 13 of 20 q0, Shield Charge level 19 of 20 q0 +6 more"
+      ],
+      "pending": [
+        {
+          "kind": "problem",
+          "where": "passive points: 117 used, 116 available at this level (over by 1)",
+          "count": 1,
+          "fill": "pob_tree {\"build\":\"escalera-1\"} — 1 passive point over: its allocated list says which nodes give least; take them out with update_tree_delta {\"remove_nodes\":[ids]}"
+        },
+        {
+          "kind": "problem",
+          "where": "support Paquate's Pact (group 7) does not apply to Fortifying Cry, Shield Wave, Twisted Pact: the engine leaves it out of the calculation",
+          "count": 1,
+          "fill": "remove_gem {\"group_index\":7,\"gem_index\":5} — Paquate's Pact does not apply to Fortifying Cry"
+        },
+        {
+          "kind": "problem",
+          "where": "You have too many gem groups allocated. Max allowed is 9. You have 10 non-item/non-granted gem groups allocated.",
+          "count": 1,
+          "fill": "fix \"You have too many gem groups allocated. Max allowed is 9. You have 10 non-item/non-granted gem groups allocat…\""
+        },
+        {
+          "kind": "socket",
+          "where": "Weapon 2 Swap",
+          "count": 2,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Weapon 2 Swap\",\"source\":[\"socket\"]}"
+        },
+        {
+          "kind": "socket",
+          "where": "Helmet",
+          "count": 2,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Helmet\",\"source\":[\"socket\"]}"
+        },
+        {
+          "kind": "socket",
+          "where": "Gloves",
+          "count": 2,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Gloves\",\"source\":[\"socket\"]}"
+        },
+        {
+          "kind": "socket",
+          "where": "Boots",
+          "count": 2,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Boots\",\"source\":[\"socket\"]}"
+        },
+        {
+          "kind": "support",
+          "where": "Magma Barrier",
+          "count": 1,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Magma Barrier\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Shield Charge",
+          "count": 1,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Shield Charge\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Herald of Blood",
+          "count": 1,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Herald of Blood\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Hammer of the Gods",
+          "count": 3,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Hammer of the Gods\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Leap Slam",
+          "count": 2,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Leap Slam\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Vulnerability",
+          "count": 3,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Vulnerability\"}"
+        },
+        {
+          "kind": "gem",
+          "where": "Leap Slam",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Leap Slam\",\"group\":12,\"level\":20,\"quality\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Shield Charge",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Shield Charge\",\"group\":8,\"level\":20,\"quality\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Vulnerability",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Vulnerability\",\"group\":9,\"level\":20,\"quality\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Hammer of the Gods",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Hammer of the Gods\",\"group\":11,\"level\":20,\"quality\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Infernal Cry",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Infernal Cry\",\"group\":4,\"level\":20,\"quality\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Magma Barrier",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Magma Barrier\",\"group\":5,\"level\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Seismic Cry",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Seismic Cry\",\"group\":6,\"level\":20}"
+        },
+        {
+          "kind": "gem",
+          "where": "Herald of Blood",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Herald of Blood\",\"group\":10,\"level\":20}"
+        }
+      ],
+      "config": [
+        "Rage 10 [multiplierRage]: generated by item Oblivion Ember, Ruby (Jewel 55190); item Sol Scar, Ruby (Jewel 26725); item Empyrean Cut, Ruby (Jewel 26196); skill Raging Cry → without it 232,094 DPS (-26%)",
+        "enemy Debilitated [conditionEnemyDebilitated]: source not determined → without it EHP 44,337 (-15%)",
+        "OFF enemy Shocked: support Lightning Exposure on Leap Slam gives nothing now → on (conditionEnemyShocked: true or 2 other options): Twisted Pact +18.2%",
+        "Also set: 8 quest rewards"
+      ],
+      "not_calculated": [
+        "Fortifying Cry: \"Can Trigger Shield Wave once per 5 enemy Power in range, counting up to 50 Power (not in PoB's calc)\"; \"Grants 92 Guard for every 5 enemy Power in range, counting up to 20 Power (not in PoB's calc)\""
+      ]
+    }
+  },
+  "mago": {
+    "at": "2026-12-06T01:47:30.223709Z",
+    "character": {
+      "role": "mago",
+      "name": "Sancha",
+      "gender": "f",
+      "epithet": "la Mal Pagada",
+      "archetype": "astróloga de alquiler",
+      "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+      "personality": "Coqueta con las armas, fanfarrona y seca de palabra",
+      "virtue": "franqueza",
+      "flaw": "mal perder",
+      "motto": "El número no tiene vanidad.",
+      "speech": "promete cosas \"por mi lanza\" aunque no lleve lanza",
+      "portrait": {
+        "seed": 1187655382,
+        "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+      },
+      "motivation": "Está al pie de la escalera porque la jubilación le resultó insoportable; quiere demostrar que se puede ser severo sin ser cruel."
+    },
+    "reply_to_herald": {
+      "voice": "Gundisalvo, tus 16 segundos son de ley, por mi lanza: los he medido y salen 15,9. Pero el 'sin cambiarle una pieza' tiene trampa: lo que de verdad ganas al amo no es tu rotación, es el grito a 20. Con su frasco, su vieja ronda de tres gritos también mata en 16.",
+      "plain": "El 15,9 s se reproduce. Pero con el frasco de maná que lleva Javier (no lo cuenta pob_rotation), su rotación 1:1:1 con Fortifying Cry a 20 da también 16 s: la mejora frente a su personaje es la gema a 20 (19 s a 16 s con Rage 10), no quitar Infernal Cry."
+    },
+    "fight": {
+      "voice": "Contra la bestia de 5 M: 15,9 segundos con el maná, 313.589 por segundo; el pozo dura 16,7 s y luego quedarían 153.242. Con el frasco lleno al empezar, el pozo aguanta 112 s. Encaja 12,2 golpes medios de 4.246 antes de caer.",
+      "plain": "pob_rotation: 15,9 s con el maná (313.589 de ciclo), maná 16,7 s y después 153.242 sostenido. Con el frasco (9 usos, 4.155 de maná) más los 729 del pozo y un neto de -43,6/s: 112 s de ciclo completo, así que la pelea es 15,9 s con frasco y sin él. pob_breakdown defence: 12,24 golpes medios de 4.246 (EHP 51.979)."
+    },
+    "damage_basis": {
+      "dps": 313589,
+      "seconds": 15.9,
+      "grade": "outstanding",
+      "basis": "tool_real",
+      "how": "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}: 'Challenge, 5M-life boss: 16 s', 313.589 de ciclo. Con el frasco de maná (línea 'Mana flask' de la misma salida) no cambia: el maná ya dura más que la pelea."
+    },
+    "areas": {
+      "damage": {
+        "grade": "outstanding",
+        "data": "15,9 s con el maná (pob_rotation, 313.589 DPS). Supuestos: 10 acumulaciones y Rage 10. Con 6 acumulaciones 36,9 s; con 5, 47,7 s; con 5 y sin Rage, 70,5 s (pob_measure).",
+        "voice": "Sobresaliente con lo que PoB da por puesto; aprobado justo si la sangre se queda en cinco capas; flojo si además falta la furia.",
+        "plain": "Outstanding con 10 acumulaciones de Twisted Pact y Rage 10. Si solo se sostienen 5 (un disparo por grito, sin los ecos): 47,7 s, good. Con 5 y sin Rage: 70,5 s, weak."
+      },
+      "toughness": {
+        "grade": "outstanding",
+        "data": "EHP 51.979 (pob_breakdown defence), 44.337 sin Debilitated (pob_measure); referencia 35.000.",
+        "voice": "El escudo aguanta de sobra, con debilitamiento o sin él.",
+        "plain": "51.979 con Debilitated; 44.337 sin él, que sigue siendo very_good. El supuesto no cambia la nota de paso."
+      },
+      "sustain": {
+        "grade": "good",
+        "data": "Sin frasco: 83,0/s de gasto, 39,4/s de vuelta, dura 16,7 s (pob_rotation). Con el frasco lleno al empezar (4.155 de maná, dato de la misma salida): 4.884 / 43,6 = 112 s (cuenta mía).",
+        "voice": "El pozo solo da 17 segundos, pero el frasco que lleva el amo lo estira a 112. Javier dice que en el juego no se le seca, y la cuenta le da la razón.",
+        "plain": "pob_rotation no cuenta el frasco de maná. Con él, el ciclo completo dura 112 s, siete veces la pelea. Javier confirma que en el juego no se queda sin maná."
+      },
+      "validity": {
+        "grade": "fail",
+        "data": "pob_read: 3 problemas del motor y 0 piezas imposibles, uno de ellos 117 puntos de 116 (1 de más). Los tres están justificados en pending (personaje real, aviso de Paquate's Pact falso).",
+        "voice": "Por la escala, un punto de más es suspenso. Sospecho que el error es de PoB y no del amo, pero hay que probarlo, no suponerlo.",
+        "plain": "La escala da fail por el punto de más. Lo más probable es que PoB cuente mal (Javier tiene esos 117 en el juego), pero nadie lo ha comprobado. El aviso de Paquate's Pact es falso: quitarlo borra Twisted Pact."
+      },
+      "completeness": {
+        "grade": "weak",
+        "data": "6 líneas en el To do de pob_read (problemas, engarces, soportes y gemas), todas justificadas en pending.",
+        "voice": "Seis cabos sueltos, todos atados con su medida.",
+        "plain": "6 líneas. Las de engarces, soportes y gemas se han vuelto a medir y aguantan."
+      }
+    },
+    "priorities": [
+      {
+        "rank": 1,
+        "problem": {
+          "voice": "La foto del Legionario y tu rotación se apoyan en un maná que en el juego no se acaba.",
+          "plain": "Los 89/62 s de escalera-0 y el 'de 62 a 16 s por quitar Infernal Cry' salen de un pob_rotation que no cuenta el frasco. Eso es lo que se le iba a decir a Javier de su personaje."
+        },
+        "why": {
+          "voice": "Con el frasco, el amo mata en 25 s sin furia y en 19 con ella; y tu ronda vieja con el grito a 20 da los mismos 16 que la nueva.",
+          "plain": "Frasco de la build: 9 usos, 4.155 de maná. escalera-0, 1:1:1: (729+4.155)/(181,3-39,4) = 34 s de ciclo completo, más que la pelea con maná infinito: 25 s sin Rage y 19 s con Rage 10 (pob_rotation y pob_measure). escalera-1, 1:1:1 (alternativa medida, 314.112): (4.884)/(184-39,4) = 34 s, así que 16 s. Quitar Infernal Cry no gana nada y se lleva media fuente de Rage (lleva Raging Cry)."
+        },
+        "advice": {
+          "voice": "Reescribe la estampa del amo con las dos cifras, con frasco y sin él, y o le devuelves el grito infernal o demuestras de dónde sale la furia sin él.",
+          "plain": "En changes_since_previous y en el diario: escalera-0 con frasco 25 s (Rage 0) / 19 s (Rage 10); sin frasco 89 / 62 s. La ganancia real es Fortifying Cry a 20 (19 a 16 s). Vuelve a la rotación de Javier (Seismic, Infernal, Fortifying) como principal, o justifica en rotation.assumptions que el Rage se sostiene sin Infernal Cry."
+        },
+        "check": "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}"
+      },
+      {
+        "rank": 2,
+        "problem": {
+          "voice": "Las diez capas de sangre y la furia diez van dadas por puestas, y de ellas cuelga casi todo tu tiempo.",
+          "plain": "El 15,9 s supone 10 acumulaciones de Twisted Pact (config de PoB por defecto) y Rage 10 en cada uso, y ninguno de los dos se ha comprobado."
+        },
+        "why": {
+          "voice": "Un grito siembra cinco capas que duran 4,5 s y el grito vuelve a los 4,1. Sin que el eco vuelva a disparar el pacto, se quedan en cinco. Y la furia la gastan el grito y también el pacto.",
+          "plain": "Twisted Pact pone 5 Corrupted Blood por disparo (pob_lookup), dura 4,488 s y Fortifying Cry vuelve cada 4,125 s. Si los ecos de Echoing Cry no lo disparan, se mantienen unas 5: 47,7 s. Con 5 y sin Rage, 70,5 s (pob_measure). Rageforged II apoya a Twisted Pact (sin Rage el ciclo cae un 25,9%, todo es Twisted Pact), así que gasta 10 de Rage en cada disparo. Los 21 por ciclo que cuentas se quedan cortos."
+        },
+        "advice": {
+          "voice": "Pon el número de capas como supuesto con su precio, y pide al amo la prueba: ¿sube a diez el contador de sangre contra un jefe con un solo grito y sus ecos?",
+          "plain": "Añade conditionCorruptingCryStages a config_assumptions con su impacto (5: 47,7 s; 6: 36,9 s) y una prueba en el juego: contar las acumulaciones de Corrupted Blood en el jefe tras un Fortifying Cry con sus dos ecos. Recuenta en rotation.assumptions el Rage que se gasta (Fortifying y Twisted Pact) frente al que entra."
+        },
+        "check": "pob_measure {\"build\":\"escalera-1\",\"target\":{\"kind\":\"rotation\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}]},\"boss_life\":5000000,\"variants\":[stacks 5, stacks 6, stacks 1, rage 0, stacks 5 + rage 0, conditionEnemyDebilitated false]}"
+      },
+      {
+        "rank": 3,
+        "problem": {
+          "voice": "Un punto de más en el árbol es suspenso de validez, aunque el amo lo lleve puesto.",
+          "plain": "pob_read: 117 de 116 puntos. La escala da validity fail, y eso bloquea el avance."
+        },
+        "why": {
+          "voice": "PoB cuenta 116 a nivel 93; el juego le deja 117. Uno de los dos se equivoca, y no está dicho cuál.",
+          "plain": "La justificación es una deducción sin comprobar: 'será uno que PoB no cuenta'. Falta el dato del juego."
+        },
+        "advice": {
+          "voice": "O lo demuestras con el dato del amo, o sueltas lo más barato.",
+          "plain": "Pide a Javier el recuento de puntos del juego (o qué misión da el punto extra) y apúntalo en tool_issues como fallo de PoB. Si no hay dato, quita Beef (2 puntos: -0,4% de ciclo y -2,0% de EHP, según tu pob_tree) en una build aparte y entrega con 0 puntos de más."
+        },
+        "check": "pob_tree {\"build\":\"escalera-1\"}"
+      }
+    ],
+    "do_not_touch": [
+      {
+        "what": "Defensa",
+        "data": "EHP 51.979 (44.337 sin Debilitated), resistencias 80/75/75/75 (pob_breakdown defence)",
+        "voice": "El escudo está sobrado. Ni un punto ni una runa más a la defensa en este reto.",
+        "plain": "Supera los 35.000 con y sin Debilitated. No gastes nada en defensa ahora."
+      },
+      {
+        "what": "Engarces del Svalinn (Weapon 2 Swap)",
+        "data": "pob_slot Weapon 2 Swap socket: Idol of Greust +7,6% EHP frente a vacío; la mejor de daño, Perfect Adept Rune, +0,6% de daño y -7,1% de EHP",
+        "voice": "El ídolo del escudo se queda donde está.",
+        "plain": "Weapon 2 Swap es el Svalinn, el set de armas activo (useSecondWeaponSet). El pendiente se ha vuelto a medir y aguanta."
+      }
+    ],
+    "missed": [
+      {
+        "kind": "other",
+        "data": "Frasco de maná de la build: 9 usos, 4.155 de maná ('Mana flask … Not counted' de pob_rotation). Cambia la foto de escalera-0 de 89/62 s a 25/19 s.",
+        "check": "pob_rotation {\"build\":\"escalera-0\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+        "voice": "El frasco estaba en la bolsa del amo y nadie lo destapó.",
+        "plain": "La línea Mana flask venía en la salida y no se usó para la foto de partida ni para elegir la rotación."
+      },
+      {
+        "kind": "config_unsourced",
+        "data": "conditionCorruptingCryStages = 10 (PoB por defecto), sin fuente en config_assumptions. 5 acumulaciones: 157.014 de ciclo, 47,7 s.",
+        "check": "pob_measure {\"build\":\"escalera-1\",\"target\":{\"kind\":\"rotation\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}]},\"boss_life\":5000000,\"variants\":[stacks 5, stacks 6, stacks 1, rage 0, stacks 5 + rage 0, conditionEnemyDebilitated false]}",
+        "voice": "Las diez capas son un supuesto, no un hecho.",
+        "plain": "El número de acumulaciones no está declarado como supuesto de config, y es el que más pesa."
+      },
+      {
+        "kind": "damage_path",
+        "data": "pob_overview: el golpe de Hammer of the Gods pasa de 21k a 137k con su mínimo y se suma a Twisted Pact (huecos de soporte distintos). Va con Glory, que PoB no calcula. Config OFF enemy Shocked: Twisted Pact +18,2% (Lightning Exposure en Leap Slam); Leap Slam además da los 10 m que pide Echoing Cry. Sin medir en el ciclo.",
+        "check": "pob_overview {\"build\":\"escalera-1\"}",
+        "voice": "Hay martillo y salto en la bolsa que nadie ha probado en la pelea.",
+        "plain": "Dos ideas para más adelante, sin medir en el ciclo: Hammer of the Gods como segundo camino y Leap Slam para el shock y el movimiento."
+      }
+    ],
+    "checked": [
+      {
+        "call": "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+        "result": "15,9 s con el maná, 313.589 de ciclo, 153.242 sostenido, maná 16,7 s (83,0/s y 39,4/s). Frasco: 9 usos, 4.155 de maná, no contado. Ciclo de 12,4 s, con las esperas al cooldown de Fortifying Cry (4,125 s) contadas.",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_rotation {\"build\":\"escalera-0\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}",
+        "result": "Rage 0: 89 s con el maná, 25 s con maná infinito, 200.139 de ciclo, maná 5,1 s (181,3/s)",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_measure {\"build\":\"escalera-0\",\"target\":{\"kind\":\"rotation\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}]},\"boss_life\":5000000,\"variants\":[multiplierRage 10, multiplierRage 10 + Fortifying Cry 20]}",
+        "result": "Rage 10: 269.912 de ciclo, 61,8 s. Rage 10 + Fortifying Cry 20: 314.112, 51,7 s (sin frasco)",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_measure {\"build\":\"escalera-1\",\"target\":{\"kind\":\"rotation\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}]},\"boss_life\":5000000,\"variants\":[stacks 5, stacks 6, stacks 1, rage 0, stacks 5 + rage 0, conditionEnemyDebilitated false]}",
+        "result": "5 acumulaciones 47,7 s · 6: 36,9 s · 1: 305 s · Rage 0: 26,5 s · 5 y Rage 0: 70,5 s · sin Debilitated: EHP 44.337 y daño igual",
+        "matches_builder": null,
+        "note": "El constructor no midió las acumulaciones; el Rage 0 cuadra con su -26%"
+      },
+      {
+        "call": "pob_breakdown {\"build\":\"escalera-1\",\"what\":\"defence\"}",
+        "result": "EHP 51.979, 12,24 golpes de 4.246, golpe máximo físico 5.401; enemigo x0,81 (incluye Debilitated: 10% menos de daño en CalcSetup de PoB)",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_overview {\"build\":\"escalera-1\"}",
+        "result": "Twisted Pact 313.327 (16 s); EHP 51.979; 3 problemas, 22 por llenar; Hammer of the Gods de 21k a 137k con su mínimo, se suma; enemy Shocked OFF +18,2%",
+        "matches_builder": null
+      },
+      {
+        "call": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Weapon 2 Swap\",\"source\":[\"socket\"]}",
+        "result": "Svalinn, 1 engarce: Idol of Greust +7,6% EHP frente a vacío; Perfect Adept Rune +0,6% de daño y -7,1% de EHP",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_lookup {\"name\":\"Paquate's Pact\"}",
+        "result": "Twisted Pact: 5 Corrupted Blood por disparo, 5 s; un disparo por enemigo; coste del 10% de vida por uso reciente, hasta el 30%, sin calcular; 10 etapas modeladas a mano por PoB",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_lookup {\"name\":\"Echoing Cry\"}",
+        "result": "Echo 2 times, 1.3 s; 40% less Damage; 50% less Power; usable tras moverse 10 m. Nada de esto entra en el cálculo. Solo apoya skills Warcry",
+        "matches_builder": true
+      },
+      {
+        "call": "pob_lookup {\"name\":\"Rageforged II\"}",
+        "result": "Gasta 10 de Rage por uso o disparo propio para 35% more; 30% de no gastar, sin calcular",
+        "matches_builder": true
+      },
+      {
+        "call": "search_tree_nodes {\"query\":\"Guttural Roar\"}",
+        "result": "Nodo 29762: 'Warcries Debilitate Enemies' [PoB: calc]. Ni PoB ni la tool dan la duración del Debilitate",
+        "matches_builder": true
+      }
+    ],
+    "tool_issues": [
+      {
+        "tool": "pob_rotation",
+        "what_happened": "La pelea con el maná no cuenta el frasco de maná, aunque la misma salida lo enseña (9 usos, 4.155 de maná). En escalera-0 eso convierte 25 s en 89 s; en escalera-1 no cambia nada.",
+        "workaround": "Cuenta a mano con los números de la línea 'Mana flask': escalera-0, (729+4.155)/141,9 = 34 s de ciclo completo, más que la pelea con maná infinito (25 s sin Rage, 19 s con Rage 10). El arreglo de la tool está en curso."
+      },
+      {
+        "tool": "pob_rotation",
+        "what_happened": "Twisted Pact se cuenta con 10 acumulaciones en cada paso (config de PoB) y el ciclo no las construye. No hay forma de saber si los ecos de Echoing Cry vuelven a dispararlo.",
+        "workaround": "Medido con conditionCorruptingCryStages 5 y 6 en pob_measure. Se queda como supuesto con su prueba en el juego."
+      }
+    ],
+    "uncounted": [
+      {
+        "what": "Frasco de maná (Flask 2, 9 usos, 4.155 de maná)",
+        "changes_verdict": false,
+        "why": "En escalera-1 el maná sin frasco ya dura 16,7 s, más que la pelea (15,9 s); con frasco, 112 s. Sí cambia la foto de escalera-0: de 89/62 s a 25/19 s.",
+        "check": "pob_rotation {\"build\":\"escalera-0\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Infernal Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}"
+      },
+      {
+        "what": "Endurance Charges que consumen Seismic Cry y Fortifying Cry (Consumes, not checked)",
+        "changes_verdict": false,
+        "why": "useEnduranceCharges está OFF y el ciclo espera el cooldown (1,8-2,5 s por Fortifying, contados). Ningún uso necesita la carga.",
+        "check": "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}],\"boss_life\":5000000}"
+      },
+      {
+        "what": "Coste en vida de Paquate's Pact (10% por uso reciente, hasta 30%)",
+        "changes_verdict": false,
+        "why": "Hasta 927 de vida por grito con 3.091 de vida. No toca el daño. Sí deja menos vida justo después de gritar, y eso el EHP no lo ve.",
+        "check": "pob_lookup {\"name\":\"Paquate's Pact\"}"
+      },
+      {
+        "what": "Echoing Cry: 40% less Damage, ecos y 10 m de movimiento",
+        "changes_verdict": true,
+        "why": "Echoing Cry solo apoya Warcry y Twisted Pact no lo es, así que el 40% less no debería llegarle (deducción). Pero sus ecos son la única vía hacia 10 acumulaciones: sin ellos, 5 acumulaciones, 47,7 s; con 5 y sin Rage, 70,5 s, weak.",
+        "check": "pob_measure {\"build\":\"escalera-1\",\"target\":{\"kind\":\"rotation\",\"sequence\":[{\"skill\":\"Seismic Cry\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"},{\"skill\":\"Fortifying Cry\"},{\"skill\":\"Twisted Pact\"}]},\"boss_life\":5000000,\"variants\":[stacks 5, stacks 6, stacks 1, rage 0, stacks 5 + rage 0, conditionEnemyDebilitated false]}"
+      }
+    ],
+    "decision": {
+      "value": "revise",
+      "forced": false,
+      "reason": {
+        "voice": "Tu tiempo es bueno, Gundisalvo, pero la estampa del amo está mal contada y tus capas de sangre no las ha visto nadie. Otra vuelta.",
+        "plain": "El 15,9 s se sostiene en PoB. Pero la foto de partida de Javier ignora su frasco (25/19 s, no 89/62), la rotación quita Infernal Cry sin ganancia real, las 10 acumulaciones y el Rage no tienen prueba, y validity da fail por 117/116.",
+        "short": "Foto de Javier sin frasco (25/19 s, no 89/62); 10 stacks sin prueba; 117/116 puntos"
+      }
+    }
+  }
+}

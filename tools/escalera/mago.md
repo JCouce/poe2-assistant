@@ -27,7 +27,7 @@ Nombres que confunden:
 - `find_path_to_node` y `get_nearby_nodes` piden `target_node_id` (el id, no el nombre); el id sale de `search_tree_nodes`.
 - `add_gem` y `remove_gem` (tools sueltas) piden `group_index` y `gem_name`. En las ops de `pob_measure` es `{type: "add_gem", group: "<skill>", gem: "<nombre>"}`.
 - `set_config` pide `config_name` y `value`. En `pob_measure`: `{type: "config", values: {<clave>: <valor>}}`.
-- `pob_measure` no da el maná ni la pelea con el maná, y con `target: rotation` usa la base de antes (los ailments sin recalcular para el ciclo): sus porcentajes valen como relativos; los segundos, siempre de `pob_rotation` (sobre una copia si hay que probar un cambio).
+- `pob_measure`, `pob_tree` y `pob_next` con `target: rotation` dan el mismo número que `pob_rotation`; con `boss_life` enseñan la pelea con el maná antes → después y marcan `WORSE IN THE REAL FIGHT` cuando un cambio sube el DPS y mata más lento.
 
 Claves de config que salen a menudo (distinguen mayúsculas): `bannerPlanted`, `conditionEnemyBleeding`, `conditionEnemyShocked`, `conditionEnemyIgnited`, `conditionEnemyHasOpenWeakness`, `conditionSurrounded`, `conditionAtCloseRange`, `conditionDodgeRolledRecently`, `multiplierRage`, `useFrenzyCharges`, `usePowerCharges`, `momentumDamage`, `multiplierNearbyEnemies`. `get_config` lista todas.
 

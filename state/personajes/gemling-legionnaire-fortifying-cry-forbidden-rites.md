@@ -113,3 +113,12 @@ Cada línea medida sola sobre `javier3`; los porcentajes no se suman. Precios de
 - Su árbol (`javier6`) queda a 3-5 puntos de todo el racimo de tótems: Ancestral Bond 4, Ancestral Unity 3, Thirst for Endurance 3, Endurance 3, Watchtowers 4, Fortified Location 5. Resonance, a 22: solo por joya.
 - Lo que no tiene: espíritu (100; con Bond da para un tótem), una maza con daño físico (la Woe Crusher está hecha para gritos) y, si va por cargas, la Redflare y la Flesh Crucible.
 - El 62% de los Gemling con este tótem lleva Mageblood.
+
+## Escalera del 2026-12-06 (temporada 3, `tools/escalera/pruebas/temporada-3/legionario-gritos/`)
+Partiendo de su PoB (https://pobb.in/dfBfnnjOJ38d, nivel 93, EHP 44.337) y sin tocar gritos, Paquate's Pact, árbol, Svalinn, Perfidy, Mageblood ni rotación. Números de PoB, pelea con el frasco de maná contado; amuleto y maza son piezas de diseño (techo), no vistas en el trade.
+- Jefes: 5 M en 15,9 s · 20 M en 25,9 s · 40 M en 29,9 s · 100 M en 63,6 s (no baja de 50). Twisted Pact 1.572.648; EHP 56.675 (48.355 sin Debilitated).
+- Qué lo movió, todo por niveles de Fortifying Cry hasta el tope de 40 de PoB: amuleto raro con +3 melee y +1 a todas las skills en lugar de Astramentis (+79%); maza con +5 melee y +3 a skills de ataque (Perfect Essence of Battle) en lugar de Woe Crusher (+63%); gema corrupta a 21 (+16,5%). Además Megalomaniac, anillos corruptos y casco con 75% de daño de gritos (6-9% cada uno); Lifetap en Infernal Cry y Efficiency II en Seismic Cry para el maná.
+- El Prism of Belief (+1 a Fortifying Cry) sigue haciendo falta: quitarlo cuesta 15,1%.
+- Opción de daño (`escalera-4.xml`): cinco nodos defensivos por el racimo de Constricting y Bringer of Order: 54,7 s, EHP 37.429 (32.499 sin Debilitated), bloqueo 51%. Decisión de Javier.
+- Sin comprobar, solo en el juego: si Fortifying Cry por encima de nivel 40 sube el daño; si un mod de Anaemia sube el tope de 10 acumulaciones; cuánto dura el Debilitate de Guttural Roar; el coste en vida de Paquate's Pact (PoB no lo cuenta; con Lifetap encima la vida va más justa de lo que dice la tool).
+
