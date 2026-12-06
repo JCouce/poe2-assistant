@@ -35,6 +35,7 @@ Lectura: lo que queda barato está en la base (niveles por corrupción de amulet
 | 199.353 DPS sin Rage · 269.127 con Rage ≥ 10 | 3.054 | 36.709 | 4.678 | 11.966 | 56% | 100 | 80/75/75/75 | 163 |
 
 - Con los ecos contando como gritos recientes (Deafening Cries, 9 gritos) serían 296.000; sin comprobar.
+- **En el juego mantiene siempre las 10 acumulaciones de Twisted Pact contra un jefe** (Javier, 2026-12-06): el número de PoB con el tope de acumulaciones vale tal cual. Tiene 117 puntos de pasiva a nivel 93 (un punto de una misión del final del juego que PoB no trae). El frasco de maná le sostiene el maná: los gritos gastan 181/s y solo regenera 39/s.
 - Vida en el juego: 2.817 con 14 motas de Virtuous Barrier (Javier, 2026-12-03), frente a 2.896 de PoB, que cuenta siempre el máximo de motas. La bajada de vida al quitar skills es de Virtuous Barrier (brain, Defensa).
 
 ## Equipo
