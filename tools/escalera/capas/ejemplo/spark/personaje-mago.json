@@ -1,0 +1,18 @@
+{
+  "role": "mago",
+  "name": "Tructino",
+  "gender": "m",
+  "epithet": "el Mal Pagado",
+  "archetype": "cartógrafo de lo invisible",
+  "origin": "Creció en las minas de Hondoscuro, contando vetas a oscuras.",
+  "personality": "Seco de palabra, sentencioso y impaciente",
+  "virtue": "memoria",
+  "flaw": "terquedad",
+  "motto": "Quien no mira el cero, tropieza en él.",
+  "speech": "pregunta \"¿me sigues?\" y no espera respuesta",
+  "portrait": {
+    "seed": 898094204,
+    "palette": "ceniza y brasa: #3b3633 #d1495b #edae49"
+  },
+  "motivation": "Acepta el cargo porque cree que el talento sin cuentas es un peligro público; quiere demostrar que la verdad dicha a tiempo salva más que cualquier hechizo."
+}

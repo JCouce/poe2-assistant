@@ -1,0 +1,153 @@
+{
+  "version": 1,
+  "skill": "Spark",
+  "idea": "Spark lanzado sin parar, con su parte Cold-Infused (16 proyectiles en círculo) cada vez que Frost Bomb deja una Cold Infusion.",
+  "necesidades": [
+    {
+      "id": "infusion-fria",
+      "que": "Una Cold Infusion para cada Spark de la parte Cold-Infused; sin ella sale la parte Base.",
+      "cantidad": "1 Cold Infusion por lanzamiento Cold-Infused",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Spark",
+        "linea": "Consumes a Cold Infusion if possible to fire many sparks in a circle."
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Frost Bomb",
+              "linea": "When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion."
+            }
+          ],
+          "elegido": true,
+          "por_que": "La da directa; 1 cada 6 s (Cooldown: 6 sec)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Orb of Storms",
+              "linea": "The Orb leaves behind a Lightning Infusion Remnant when it expires."
+            },
+            {
+              "tipo": "nodo",
+              "nombre": "Elemental Equilibrium",
+              "linea": "Create Cold Infusion Remnants instead of Lightning"
+            }
+          ],
+          "como": "Orb of Storms deja una Lightning Infusion Remnant y Elemental Equilibrium la convierte en Cold.",
+          "elegido": false,
+          "por_que": "Cuesta un keystone y una segunda skill de apoyo; Frost Bomb lo hace sola."
+        }
+      ]
+    },
+    {
+      "id": "mana",
+      "que": "Pagar el maná de Spark lanzándolo sin parar.",
+      "cantidad": "56 de maná por lanzamiento, 0,7 s cada uno (unos 80/s)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Spark",
+        "linea": "Cost: 56 Mana"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Conservative Casting",
+              "linea": "20% increased Mana Regeneration Rate"
+            }
+          ],
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "base",
+              "nombre": "Azure Amulet",
+              "linea": "(20-30)% increased Mana Regeneration Rate"
+            }
+          ],
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Ring",
+              "linea": "#% increased Mana Regeneration Rate"
+            }
+          ],
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "esencia",
+              "nombre": "Ring",
+              "linea": "(50-59)% increased Mana Regeneration Rate"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Más que el mod normal, pero ocupa el mismo sufijo; se deja para escalar."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Efficient Casting",
+              "linea": "15% increased Mana Regeneration Rate"
+            }
+          ],
+          "elegido": true,
+          "por_que": "El paso 2 vio que el maná no aguantaba (60.9/s gastados, 42.3/s de vuelta); regenera y además abarata."
+        }
+      ]
+    }
+  ],
+  "piezas": [
+    {
+      "tipo": "gema",
+      "nombre": "Frost Bomb",
+      "para": [
+        "infusion-fria"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Conservative Casting",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "base",
+      "nombre": "Azure Amulet",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "mod",
+      "nombre": "Ring",
+      "linea": "#% increased Mana Regeneration Rate",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Efficient Casting",
+      "para": [
+        "mana"
+      ]
+    }
+  ],
+  "abierto": [
+    "Frost Bomb da 1 Cold Infusion cada 6 s: casi todos los Spark salen de la parte Base. Si eso basta lo dice el paso 2.",
+    "Intelligence 157 para las dos gemas: se paga con nodos de atributo, no es una pieza del planteamiento."
+  ]
+}

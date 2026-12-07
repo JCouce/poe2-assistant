@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Ermengol",
+  "gender": "m",
+  "epithet": "el Ceniciento",
+  "archetype": "matadragones aprendiz",
+  "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+  "personality": "Fanfarrón y desconfiado",
+  "virtue": "paciencia",
+  "flaw": "prisa",
+  "motto": "La lanza no miente; el que la empuña, a veces.",
+  "speech": "pone nombre propio a sus armas y les habla",
+  "portrait": {
+    "seed": 268874252,
+    "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+  },
+  "motivation": "Sube porque un adivino le dijo que no llegaría al segundo peldaño; quiere demostrar que una buena idea vale más que un arma cara."
+}

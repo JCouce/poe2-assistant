@@ -263,6 +263,21 @@
       "items": { "$ref": "#/definitions/tool_issue" }
     },
     "changes_since_previous": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/text" } },
+    "relevos": {
+      "type": "array",
+      "description": "Capas (paso 3): cada pieza con papel del planteamiento que sale de la build, con lo que cubre ahora esa necesidad. Opcional; capas/validar.mjs 3 lo exige por cada pieza que falte.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["necesidad", "sale", "entra", "por_que"],
+        "properties": {
+          "necesidad": { "$ref": "#/definitions/text", "description": "El id de la necesidad en planteamiento.json." },
+          "sale": { "type": "object", "required": ["tipo", "nombre"], "additionalProperties": false, "properties": { "tipo": { "$ref": "#/definitions/text" }, "nombre": { "$ref": "#/definitions/text" }, "linea": { "type": "string" } } },
+          "entra": { "type": "object", "required": ["tipo", "nombre", "linea"], "additionalProperties": false, "properties": { "tipo": { "$ref": "#/definitions/text" }, "nombre": { "$ref": "#/definitions/text" }, "linea": { "$ref": "#/definitions/text" } }, "description": "Como una cita del planteamiento: la línea literal de los datos de PoB." },
+          "por_que": { "$ref": "#/definitions/text" }
+        }
+      }
+    },
     "self_assessment": {
       "type": "object",
       "required": ["weakest", "next"],

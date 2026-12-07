@@ -2,6 +2,7 @@
 // Lanzador de las tools de PoB (MCP pob2) por línea de comandos.
 //   node pob.mjs <carpeta de builds> <calls.json | '[["tool",{args}],...]'> [máx. caracteres por respuesta]
 //   node pob.mjs --list
+//   --capa 1|2|3 (o POB_CAPA): solo las tools de esa capa (capas/herramientas.json); las demás se rechazan sin llamar.
 // Arranca un motor propio; las llamadas de un mismo archivo van seguidas en ese motor.
 // El repo pob2-mcp: POB2_MCP_DIR, o ../../../pob2-mcp desde este archivo. luajit: POB_CMD o el de Homebrew.
 import fs from "node:fs";
@@ -61,20 +62,53 @@ export async function runTools(buildsDir, calls, { onResult, slowMs } = {}) {
   return out;
 }
 
+/** Tools que puede usar una capa (capas/herramientas.json); null = todas. */
+export function capaTools(capa) {
+  const reparto = JSON.parse(fs.readFileSync(path.join(HERE, "capas/herramientas.json"), "utf8"));
+  const c = reparto[String(capa)];
+  if (!c) throw new Error(`capa '${capa}' no existe; vale ${Object.keys(reparto).join(", ")} (capas/herramientas.json)`);
+  return { nombre: c.nombre, tools: c.tools.includes("*") ? null : c.tools };
+}
+
+/** Las llamadas que una capa no puede hacer, con un mensaje por cada una. */
+export function capaErrors(capa, calls) {
+  const { nombre, tools } = capaTools(capa);
+  if (!tools) return [];
+  return [...new Set(calls.map(([name]) => name))]
+    .filter((name) => !tools.includes(name))
+    .map((name) => `la capa ${capa} (${nombre}) no puede usar ${name}. Sus tools: ${tools.join(", ")}.`);
+}
+
 async function main() {
-  const [a, b, maxArg] = process.argv.slice(2);
+  // --capa N (o POB_CAPA=N): solo las tools de esa capa. Sin ella, todas, como siempre.
+  const argv = process.argv.slice(2);
+  const ci = argv.indexOf("--capa");
+  const capa = ci >= 0 ? argv.splice(ci, 2)[1] : process.env.POB_CAPA || null;
+  const [a, b, maxArg] = argv;
   if (a === "--list") {
+    if (capa) {
+      const { tools } = capaTools(capa);
+      if (tools) { for (const t of tools) console.log(t); return; }
+    }
     const c = await connect(".");
     for (const t of (await c.listTools()).tools) console.log(t.name);
     await c.close();
     return;
   }
   if (!a || !b) {
-    console.error("uso: node pob.mjs <carpeta de builds> <calls.json | '[[\"tool\",{...}]]'> [máx. caracteres]\n     node pob.mjs --list");
+    console.error("uso: node pob.mjs [--capa 1|2|3] <carpeta de builds> <calls.json | '[[\"tool\",{...}]]'> [máx. caracteres]\n     node pob.mjs [--capa N] --list");
     process.exit(2);
   }
   // Las rutas se resuelven contra el directorio desde el que se llama, antes de nada.
   const calls = JSON.parse(b.trim().startsWith("[") ? b : fs.readFileSync(path.resolve(b), "utf8"));
+  if (capa) {
+    let errs;
+    try { errs = capaErrors(capa, calls); } catch (e) { errs = [e.message]; }
+    if (errs.length) {
+      console.error(`RECHAZADO (no se ha llamado a nada):\n${errs.map((e) => `- ${e}`).join("\n")}`);
+      process.exit(3);
+    }
+  }
   const max = Number(maxArg ?? 400000);
   await runTools(path.resolve(a), calls, {
     slowMs: 15000,

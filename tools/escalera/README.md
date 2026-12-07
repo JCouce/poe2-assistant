@@ -13,6 +13,7 @@ La pieza de verificación del banco de pruebas "la escalera". Un constructor sub
 | `mago.md` | El prompt completo del revisor |
 | `pruebas/temporada-<t>/` | Las pruebas de verdad, por temporada (`temporada.json` en cada una) |
 | `ejemplo/` | Un caso real en v2 (`t10opus`, reto 2) con diario y `run.json`, y las pruebas de rechazo (`ejemplo/pruebas/`, salidas en `salidas.txt`); en v3, `pendiente-sin-justificar` (se rechaza: 13 engarces vacíos sin justificar) y `pendiente-justificado` (pasa); en v4, `vida-sin-declarar` (se rechaza: el ciclo pierde vida y cuenta 10 acumulaciones de Twisted Pact que no construye, sin declararlo) y `vida-declarada` (pasa) |
+| `capas/` | El proceso en tres pasos (plantear, comprobar, escalar), cada uno un agente con sus tools: encargos `plantear.md`, `comprobar.md`, `escalar.md`; contratos `planteamiento.schema.json` y `comprobacion.schema.json` (el del paso 3 es esta entrega con `relevos`); reparto de tools en `herramientas.json` (`pob.mjs --capa N`); validador `validar.mjs 1\|2\|3` y sus tests (`node --test tools/escalera/capas/`); caso real en `ejemplo/spark/` |
 | `web/` | La página (de otro agente; su README documenta `eventos.jsonl` y `precios.json`) |
 
 ## Lanzar una prueba

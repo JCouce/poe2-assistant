@@ -1,0 +1,556 @@
+{
+  "schema_version": 4,
+  "run_id": "spark",
+  "brief": "Sorceress con Spark y Frost Bomb (prueba de capas)",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-07",
+  "character": {
+    "role": "constructor",
+    "name": "Ermengol",
+    "gender": "m",
+    "epithet": "el Ceniciento",
+    "archetype": "matadragones aprendiz",
+    "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+    "personality": "Fanfarrón y desconfiado",
+    "virtue": "paciencia",
+    "flaw": "prisa",
+    "motto": "La lanza no miente; el que la empuña, a veces.",
+    "speech": "pone nombre propio a sus armas y les habla",
+    "portrait": {
+      "seed": 268874252,
+      "palette": "ciénaga: #2f3e2e #7a8450 #c2b97f"
+    },
+    "motivation": "Sube porque un adivino le dijo que no llegaría al segundo peldaño; quiere demostrar que una buena idea vale más que un arma cara."
+  },
+  "herald": "La hechicera de prueba se planta ante la bestia de 5 M con chispas y una bomba de escarcha; flojo, mas el contrato se cumple.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Frost Bomb"
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused"
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "times": 7
+      }
+    ],
+    "how_to_play": {
+      "voice": "Bomba, chispa helada y siete chispas.",
+      "plain": "Frost Bomb, un Spark Cold-Infused y siete Spark Base, en bucle."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Spark",
+            "part": "Base"
+          }
+        ],
+        "dps": 386,
+        "seconds_real": 17004,
+        "why_not": "Spark Base solo mata más lento con el maná (17.004 s frente a 14.258 s)."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Spark [Cold-Infused]",
+        "assumes": "Frost Bomb deja 1 Cold Infusion cada ciclo (6.9 s, cooldown 6.006 s) y la consume el Spark Cold-Infused.",
+        "source": "pob_lookup {\"name\":\"Frost Bomb\"}"
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 421,
+      "dps_sustained": 350,
+      "seconds_pob": 11876.5,
+      "grade_pob": "fail",
+      "seconds_real": 14258,
+      "grade_real": "fail"
+    },
+    "skills": [
+      {
+        "skill": "Frost Bomb",
+        "part": null,
+        "hit_dps": 34,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Cold-Infused",
+        "hit_dps": 658,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Spark",
+        "part": "Base",
+        "hit_dps": 386,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 4933,
+      "life": 1985,
+      "lowest_max_hit": {
+        "value": 2931,
+        "type": "chaos"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 50,
+        "lightning": 75,
+        "chaos": 13
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 48,
+      "spent_per_s": 76.6,
+      "back_per_s": 63.8
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 2,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "problem",
+        "where": "You do not meet the Dexterity requirement of your total Dexterity support gems (Dexterity 7, 10 required)",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "problem",
+        "where": "You do not meet the Intelligence requirement of Frost Bomb (Intelligence 97, 157 required)",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Weapon 1",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Weapon 2",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Charm 1",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Charm 2",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Flask 1",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "slot",
+        "where": "Flask 2",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Helmet",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Body Armour",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Gloves",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Boots",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Ring 2",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "filler",
+        "where": "Belt",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "spirit",
+        "where": "Spirit",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "gem",
+        "where": "Spark",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "points",
+        "where": "passive",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "points",
+        "where": "ascendancy",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "anoint",
+        "where": "Amulet",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      },
+      {
+        "kind": "resist",
+        "where": "Cold",
+        "reason": "Prueba de contrato de capas con equipo mínimo: no se llena.",
+        "measured": "no se puede: la prueba solo comprueba el contrato del paso 3, no escala la build entera"
+      }
+    ]
+  },
+  "config_assumptions": [],
+  "not_calculated": [
+    {
+      "skill": "Frost Bomb",
+      "what": "\"Limit 1 Frost Bomb (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "Prueba de contrato."
+    },
+    {
+      "skill": "Spark",
+      "what": "\"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "Prueba de contrato."
+    }
+  ],
+  "ideas": [],
+  "tool_issues": [],
+  "changes_since_previous": [
+    "Primera entrega."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "El pozo se vacía.",
+      "plain": "El maná no aguanta con los soportes (76.6/s gastados, 63.8/s de vuelta)."
+    },
+    "next": {
+      "voice": "Buscar más maná.",
+      "plain": "Recuperar el maná con otro proveedor antes de seguir escalando."
+    }
+  },
+  "relevos": [
+    {
+      "necesidad": "mana",
+      "sale": {
+        "tipo": "base",
+        "nombre": "Azure Amulet"
+      },
+      "entra": {
+        "tipo": "mod",
+        "nombre": "Amulet",
+        "linea": "#% increased Mana Regeneration Rate"
+      },
+      "por_que": "Un Lapis Amulet con 60% de regeneración da más que el implícito del Azure (25%) y además Intelligence."
+    }
+  ],
+  "validated": {
+    "at": "2026-12-07T00:22:32.931Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "db312bd157195da06517cd5be96aa8b9b145eb58ab2af77c88e35157fc6d4132",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Frost Bomb\"},{\"skill\":\"Spark\",\"part\":\"Cold-Infused\"},{\"skill\":\"Spark\",\"part\":\"Base\",\"times\":7}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Spark\",\"part\":\"Base\"}],\"boss_life\":5000000}"
+    ],
+    "warnings": [
+      "pob_rotation no comprueba lo que consumen: Spark [Cold-Infused] consumes Cold Infusion: 1 use per cycle, nothing in the cycle is checked to give it.",
+      "la build tiene 2 problemas del motor y 0 piezas imposibles."
+    ],
+    "measured": {
+      "cycle": {
+        "dps": 421,
+        "dps_sustained": 350,
+        "seconds_pob": 11876.5,
+        "grade_pob": "fail",
+        "seconds_real": 14258,
+        "grade_real": "fail",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": null,
+        "seconds": 11876.5,
+        "grade": "fail",
+        "line": "Challenge, 5M-life boss: 14,258 s with the mana → fail (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail). PoB with infinite mana: 11,883 s → fail."
+      },
+      "defence": {
+        "ehp": 4933,
+        "life": 1985,
+        "lowest_max_hit": {
+          "value": 2931,
+          "type": "chaos"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 50,
+          "lightning": 75,
+          "chaos": 13
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 48,
+        "spent_per_s": 76.6,
+        "back_per_s": 63.8,
+        "damage_per_mana": 5,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; mana taken by hits (Mind Over Matter) and the life flask; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [
+        "+100 maximum mana → 12,176 s to kill (mana lasts 378 s, then 410 sustained)",
+        "20% increased Mana Cost Efficiency → 12,623 s to kill (mana lasts 152 s, then 396 sustained)",
+        "adding uses of a skill that costs no mana: the build has no damaging skill without a cost"
+      ],
+      "consumes_unchecked": [
+        "Spark [Cold-Infused] consumes Cold Infusion: 1 use per cycle, nothing in the cycle is checked to give it"
+      ],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 2,
+        "impossible_pieces": 0,
+        "to_fill": 18
+      },
+      "skills": [
+        {
+          "skill": "Frost Bomb",
+          "part": null,
+          "total": 34,
+          "hit": 34,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Cold-Infused",
+          "total": 658,
+          "hit": 658,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Spark",
+          "part": "Base",
+          "total": 386,
+          "hit": 386,
+          "dot": 0,
+          "from": "pob_rotation"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Spark",
+              "part": "Base"
+            }
+          ],
+          "dps": 386,
+          "dps_sustained": 294,
+          "seconds_pob": 12953.4,
+          "seconds_real": 17004,
+          "grade_real": "fail"
+        }
+      ],
+      "todo": [
+        "You do not meet the Dexterity requirement of your total Dexterity support gems (Dexterity 7, 10 required)",
+        "You do not meet the Intelligence requirement of Frost Bomb (Intelligence 97, 157 required)",
+        "6 empty slots: Weapon 1, Weapon 2, Charm 1, Charm 2, Flask 1, Flask 2 (the belt opens 2 charm slots)",
+        "6 filler pieces still on (plain life and resistances, no damage): Helmet, Body Armour, Gloves, Boots, Ring 2, Belt",
+        "Spirit free: 100 of 100 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "1 active gem under level or quality (a level 90 character): Spark q0",
+        "Passive points unspent: 92 (21 of 113 used at this level)",
+        "No ascendancy chosen",
+        "Amulet Mind Pendant, Lapis Amulet not anointed: {enchant}Allocates <notable> in its text",
+        "Resistances under the cap: cold 50% (cap 75%)"
+      ],
+      "pending": [
+        {
+          "kind": "problem",
+          "where": "You do not meet the Dexterity requirement of your total Dexterity support gems (Dexterity 7, 10 required)",
+          "count": 1,
+          "fill": "get 3 more Dexterity (7; your Dexterity support gems needs 10): an attribute node set to Dexterity (update_tree_delta {\"add_nodes\":[id],\"attribute\":\"Dexterity\"}) or Dexterity on a piece"
+        },
+        {
+          "kind": "problem",
+          "where": "You do not meet the Intelligence requirement of Frost Bomb (Intelligence 97, 157 required)",
+          "count": 1,
+          "fill": "get 60 more Intelligence (97; Frost Bomb needs 157): an attribute node set to Intelligence (update_tree_delta {\"add_nodes\":[id],\"attribute\":\"Intelligence\"}) or Intelligence on a piece"
+        },
+        {
+          "kind": "slot",
+          "where": "Weapon 1",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Weapon 1\"}"
+        },
+        {
+          "kind": "slot",
+          "where": "Weapon 2",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Weapon 2\"}"
+        },
+        {
+          "kind": "slot",
+          "where": "Charm 1",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Charm 1\"}"
+        },
+        {
+          "kind": "slot",
+          "where": "Charm 2",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Charm 2\"}"
+        },
+        {
+          "kind": "slot",
+          "where": "Flask 1",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Flask 1\"}"
+        },
+        {
+          "kind": "slot",
+          "where": "Flask 2",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Flask 2\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Helmet",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Helmet\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Body Armour",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Body Armour\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Gloves",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Gloves\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Boots",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Boots\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Ring 2",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Ring 2\"}"
+        },
+        {
+          "kind": "filler",
+          "where": "Belt",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Belt\"}"
+        },
+        {
+          "kind": "spirit",
+          "where": "Spirit",
+          "count": 100,
+          "fill": "pob_next {\"build\":\"escalera-1\"}"
+        },
+        {
+          "kind": "gem",
+          "where": "Spark",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Spark\",\"group\":1,\"quality\":20}"
+        },
+        {
+          "kind": "points",
+          "where": "passive",
+          "count": 92,
+          "fill": "pob_tree {\"build\":\"escalera-1\"}"
+        },
+        {
+          "kind": "points",
+          "where": "ascendancy",
+          "count": 8,
+          "fill": "search_tree_nodes"
+        },
+        {
+          "kind": "anoint",
+          "where": "Amulet",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Amulet\"}"
+        },
+        {
+          "kind": "resist",
+          "where": "Cold",
+          "count": 25,
+          "fill": "pob_next {\"build\":\"escalera-1\"}"
+        }
+      ],
+      "config": [
+        "Nothing else changed from PoB's default."
+      ],
+      "not_calculated": [
+        "Frost Bomb: \"Limit 1 Frost Bomb (not in PoB's calc)\"",
+        "Spark: \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds (not in PoB's calc)\""
+      ]
+    }
+  }
+}

@@ -711,6 +711,7 @@ async function skeleton(opts) {
     tool_issues: old?.tool_issues ?? [],
     changes_since_previous: old?.changes_since_previous ?? [n === 1 && k === 1 ? "Primera entrega." : ""],
     self_assessment: { weakest: v(old?.self_assessment?.weakest), next: v(old?.self_assessment?.next) },
+    ...(old?.relevos ? { relevos: old.relevos } : {}),
   };
   // validated y mago se conservan si la build no ha cambiado (mismo sha256), los números son los mismos y la versión también.
   const sha = crypto.createHash("sha256").update(fs.readFileSync(buildPath)).digest("hex");

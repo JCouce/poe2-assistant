@@ -1,0 +1,65 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capas/comprobacion.schema.json",
+  "title": "Paso 2 (comprobar): comprobacion.json",
+  "description": "El planteamiento montado en PoB con equipo mínimo: si cada necesidad queda cubierta, si la skill se usa sin parar y con qué daño y aguante. Lo 'visto' es una llamada de tool y un trozo literal de su salida; el validador la repite.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "build", "necesidades", "sin_parar", "secuencia", "numeros", "veredicto", "motivo"],
+  "properties": {
+    "version": { "const": 1 },
+    "build": { "type": "string", "pattern": "^[^/\\\\]+$", "description": "Nombre de la build guardada en <carpeta>/builds/<build>.xml, sin ruta ni extensión." },
+    "necesidades": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Una por necesidad del planteamiento, con el mismo id.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "cubierta", "visto"],
+        "properties": {
+          "id": { "type": "string" },
+          "cubierta": { "type": "boolean" },
+          "visto": { "$ref": "#/definitions/visto" },
+          "nota": { "type": "string", "description": "Lo que la salida no dice sola (opcional): una cuenta, lo que PoB no comprueba." }
+        }
+      }
+    },
+    "sin_parar": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor", "visto"],
+      "properties": { "valor": { "type": "boolean", "description": "La skill se usa sin parar contra un jefe." }, "visto": { "$ref": "#/definitions/visto" } }
+    },
+    "secuencia": { "type": "array", "minItems": 1, "items": { "type": "object" }, "description": "La sequence de pob_rotation con la que se dan los números." },
+    "numeros": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["dps", "segundos_real", "ehp", "vida"],
+      "description": "Con equipo mínimo. dps y segundos_real de pob_rotation {build, sequence: secuencia, boss_life: 5000000}; ehp y vida de pob_read.",
+      "properties": {
+        "dps": { "type": "number" },
+        "segundos_real": { "type": ["number", "null"], "description": "La pelea con el maná contra 5 M; null = no lo mata nunca." },
+        "ehp": { "type": "number" },
+        "vida": { "type": "number" }
+      }
+    },
+    "veredicto": { "enum": ["pasa", "vuelve"], "description": "vuelve = al paso 1." },
+    "motivo": { "type": "string", "minLength": 1, "pattern": "\\S" }
+  },
+  "definitions": {
+    "visto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["llamada", "dice"],
+      "properties": {
+        "llamada": {
+          "type": "array", "minItems": 2, "maxItems": 2,
+          "items": [{ "type": "string" }, { "type": "object" }],
+          "description": "[\"tool\", {args}] de la capa 2, sobre esta build."
+        },
+        "dice": { "type": "string", "minLength": 8, "description": "Un trozo literal de la salida de esa llamada (espacios y mayúsculas aparte)." }
+      }
+    }
+  }
+}

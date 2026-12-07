@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "build": "spark-2",
+  "necesidades": [
+    {
+      "id": "infusion-fria",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_rotation", { "build": "spark-2", "boss_life": 5000000, "sequence": [{"skill":"Frost Bomb"},{"skill":"Spark","part":"Cold-Infused"},{"skill":"Spark","part":"Base","times":7}] }], "dice": "1. Frost Bomb: 202 per use; 0.800s per use (1 / 1.250 uses/s), cooldown 6.006s" },
+      "nota": "El ciclo dura 6.900 s y Frost Bomb se recarga en 6.006 s: una Cold Infusion por ciclo para el único Spark Cold-Infused. pob_rotation no lo comprueba ('Consumes, not checked')."
+    },
+    {
+      "id": "mana",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_rotation", { "build": "spark-2", "boss_life": 5000000, "sequence": [{"skill":"Frost Bomb"},{"skill":"Spark","part":"Cold-Infused"},{"skill":"Spark","part":"Base","times":7}] }], "dice": "Mana: sustainable (spends 48.0/s, gets back 52.9/s" }
+    }
+  ],
+  "sin_parar": {
+    "valor": true,
+    "visto": { "llamada": ["pob_rotation", { "build": "spark-2", "boss_life": 5000000, "sequence": [{"skill":"Frost Bomb"},{"skill":"Spark","part":"Cold-Infused"},{"skill":"Spark","part":"Base","times":7}] }], "dice": "Mana: sustainable" }
+  },
+  "secuencia": [{"skill":"Frost Bomb"},{"skill":"Spark","part":"Cold-Infused"},{"skill":"Spark","part":"Base","times":7}],
+  "numeros": { "dps": 142, "segundos_real": 35211, "ehp": 4933, "vida": 1985 },
+  "veredicto": "pasa",
+  "motivo": "Con Efficient Casting y el anillo al 65% el maná aguanta (48.0/s gastados, 52.9/s de vuelta) y Frost Bomb da la infusión de cada ciclo. El daño es el de equipo mínimo sin arma ni soportes: 142 DPS; eso es escalar."
+}

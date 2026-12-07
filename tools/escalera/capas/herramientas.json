@@ -1,0 +1,20 @@
+{
+  "1": {
+    "nombre": "plantear",
+    "tools": ["pob_search", "pob_lookup", "search_tree_nodes", "list_gems", "search_stats"]
+  },
+  "2": {
+    "nombre": "comprobar",
+    "tools": [
+      "pob_search", "pob_lookup", "search_tree_nodes", "list_gems", "search_stats",
+      "pob_create", "add_item", "remove_item", "add_gem", "set_gem", "remove_gem", "setup_skill_with_gems",
+      "update_tree_delta", "find_path_to_node", "get_config", "set_config",
+      "lua_load_build", "lua_save_build", "lua_get_stats", "lua_get_skill_dps", "list_builds",
+      "pob_read", "pob_rotation", "pob_breakdown", "pob_measure"
+    ]
+  },
+  "3": {
+    "nombre": "escalar",
+    "tools": ["*"]
+  }
+}

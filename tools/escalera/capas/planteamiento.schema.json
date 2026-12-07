@@ -1,0 +1,82 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "capas/planteamiento.schema.json",
+  "title": "Paso 1 (plantear): planteamiento.json",
+  "description": "Qué necesita la build para funcionar, quién se lo da y para qué está cada pieza. Toda línea citada es texto literal de los datos de PoB (pob_lookup, pob_search, search_tree_nodes); los números pueden ser otros (cuentan como #).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "skill", "idea", "necesidades", "piezas", "abierto"],
+  "properties": {
+    "version": { "const": 1 },
+    "skill": { "$ref": "#/definitions/texto", "description": "La gema de la skill principal, nombre exacto." },
+    "idea": { "$ref": "#/definitions/texto", "maxLength": 300, "description": "La idea en una frase." },
+    "necesidades": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "que", "cantidad", "lo_dice", "proveedores"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Corto, para referirse a ella: 'mana', 'infusion-fria'." },
+          "que": { "$ref": "#/definitions/texto", "description": "Qué hace falta para que la skill se use sin parar o el mecanismo ocurra." },
+          "cantidad": { "type": "string", "pattern": "\\d", "description": "Con su número: '1 Cold Infusion por lanzamiento', '56 de maná por uso'." },
+          "lo_dice": { "$ref": "#/definitions/cita", "description": "La línea del juego que crea la necesidad." },
+          "proveedores": {
+            "type": "array",
+            "minItems": 1,
+            "description": "Todos los encontrados, elegidos o no.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["citas", "elegido"],
+              "properties": {
+                "citas": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/cita" }, "description": "Una si lo da directo; varias si es una cadena (una cosa da X y otra convierte X en lo que hace falta)." },
+                "como": { "$ref": "#/definitions/texto", "description": "Obligatorio con más de una cita: cómo se encadenan." },
+                "elegido": { "type": "boolean" },
+                "por_que": { "type": "string", "description": "Por qué se elige o no (opcional)." }
+              },
+              "if": { "properties": { "citas": { "minItems": 2 } } },
+              "then": { "required": ["como"] }
+            }
+          }
+        }
+      }
+    },
+    "piezas": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Cada pieza que entra en la build por el planteamiento, con a qué necesidades sirve. Son las citas de los proveedores elegidos.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tipo", "nombre", "para"],
+        "properties": {
+          "tipo": { "$ref": "#/definitions/tipo" },
+          "nombre": { "$ref": "#/definitions/texto" },
+          "linea": { "$ref": "#/definitions/linea", "description": "Obligatoria en mod, corrupcion, desecrated y esencia: el mod que tiene que llevar la pieza." },
+          "para": { "type": "array", "minItems": 1, "items": { "type": "string" }, "description": "Ids de las necesidades a las que sirve." }
+        }
+      }
+    },
+    "abierto": { "type": "array", "items": { "$ref": "#/definitions/texto" }, "description": "Lo que queda sin decidir o sin poder ver (puede ir vacío)." }
+  },
+  "definitions": {
+    "texto": { "type": "string", "minLength": 1, "pattern": "\\S" },
+    "linea": { "type": "string", "minLength": 8, "pattern": "\\S+\\s+\\S+" },
+    "tipo": {
+      "enum": ["gema", "soporte", "nodo", "ascendencia", "unico", "base", "runa", "mod", "corrupcion", "desecrated", "esencia", "anoint"],
+      "description": "gema/soporte/unico/base/runa: nombre exacto (pob_lookup). nodo/ascendencia: nombre del pasivo (search_tree_nodes). anoint: el notable que asigna, en el amuleto. mod/corrupcion/desecrated/esencia: nombre = el hueco ('Body Armour', 'Amulet'…) y linea = el mod."
+    },
+    "cita": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "nombre", "linea"],
+      "properties": {
+        "tipo": { "$ref": "#/definitions/tipo" },
+        "nombre": { "$ref": "#/definitions/texto" },
+        "linea": { "$ref": "#/definitions/linea", "description": "Texto literal de los datos de PoB de esa cosa." }
+      }
+    }
+  }
+}
