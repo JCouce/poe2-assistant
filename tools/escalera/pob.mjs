@@ -110,9 +110,14 @@ async function main() {
     }
   }
   const max = Number(maxArg ?? 400000);
+  // Registro de hechos: cada llamada con lo que devolvió, en la carpeta del caso (la de encima de builds/).
+  // Lo escribe el lanzador; al agente no se le pide que cuente nada.
+  const registro = path.join(path.dirname(path.resolve(a)), `registro${capa ? `-${capa}` : ""}.jsonl`);
+  const apunta = (o) => { try { fs.appendFileSync(registro, JSON.stringify({ t: new Date().toISOString(), capa: capa ?? null, ...o }) + "\n"); } catch {} };
   await runTools(path.resolve(a), calls, {
     slowMs: 15000,
     onResult: (r, i) => {
+      apunta({ tool: r.name, args: r.args ?? {}, ms: r.ms, error: !!r.error, dice: r.text.slice(0, 4000) });
       console.log(`\n===== #${i + 1} ${r.name} ${JSON.stringify(r.args ?? {}).slice(0, 200)} [${r.ms}ms]${r.error ? " ERROR" : ""}\n` + r.text.slice(0, max));
     },
   });
