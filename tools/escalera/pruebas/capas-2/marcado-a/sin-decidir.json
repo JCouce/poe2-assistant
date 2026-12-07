@@ -1,0 +1,59 @@
+{
+  "huella": "146621035922886df2aeb783218943bfe94fb3eee740397f91dbddd57727ee2c",
+  "necesidades": {
+    "marca": [],
+    "critico": [
+      {
+        "tipo": "unique",
+        "nombre": "Megalomaniac",
+        "linea": "Allocates Marked Agility",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 60
+          }
+        ]
+      },
+      {
+        "tipo": "unique",
+        "nombre": "Sylvan's Effigy",
+        "linea": "Companions deal (50-100)% increased damage to your Marked targets",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 60
+          }
+        ]
+      },
+      {
+        "tipo": "rune",
+        "nombre": "Carved Majesty",
+        "linea": "Companions gain Onslaught for 4 seconds on Hitting your Marked targets",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 60
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "DamageAgainstMarkedEnemies",
+        "linea": "(10-29)% increased Damage with Hits against Marked Enemy",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 60
+          }
+        ]
+      }
+    ],
+    "frenzy": [],
+    "max-frenzy": [],
+    "mana": []
+  }
+}

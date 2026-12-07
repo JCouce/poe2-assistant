@@ -1,0 +1,267 @@
+{
+  "huella": "6c3b6c508dade5f68e17d08ff4db0f3f0c229e807004e9398da7d8e5634371b4",
+  "necesidades": {
+    "marca": [
+      {
+        "tipo": "notable",
+        "nombre": "The Noble Wolf",
+        "linea": "25% increased Magnitude of Ailments you inflict against Marked Enemies",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 40
+          }
+        ]
+      },
+      {
+        "tipo": "unique",
+        "nombre": "Megalomaniac",
+        "linea": "Allocates Marked Agility",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 40
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "CriticalHitChanceAgainstMarkedEnemies",
+        "linea": "(39-51)% increased Critical Hit Chance against Marked Enemies",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 40
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "DamageAgainstMarkedEnemies",
+        "linea": "(10-29)% increased Damage with Hits against Marked Enemy",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 40
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Avidity",
+        "linea": "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Bullseye",
+        "linea": "Apply 10 Critical Weakness to Enemies when Consuming a Mark on them",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Endless Munitions",
+        "linea": "Skills fire an additional Projectile",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Gathering Winds",
+        "linea": "Gain Tailwind on Skill use / Lose all Tailwind when Hit",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Mirage Deadeye",
+        "linea": "Grants Skill: Mirage Deadeye",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Projectile Proximity Specialisation",
+        "linea": "",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Thrilling Chase",
+        "linea": "Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      }
+    ],
+    "electrocutar": [
+      {
+        "tipo": "skill",
+        "nombre": "Arctic Howl",
+        "linea": "Shapeshift into a Werewolf and let out an icy howl that damages enemies and Freezes Primed enemies.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Bonebreaker",
+        "linea": "A Strike that causes a Heavy Stun on enemies that are Primed for Stun.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Boneshatter",
+        "linea": "The Strike will cause a Heavy Stun on enemies that are Primed for Stun.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Hollow Focus",
+        "linea": "Your Hits immediately destroy the bells, creating a shockwave that damages nearby enemies and causes a Heavy Stun on enemies that are Primed for Stun.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Seismic Cry",
+        "linea": "Perform a damaging Warcry, Knocking Back nearby enemies and Heavy Stunning enemies that are Primed for Stun.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Shattering Concoction",
+        "linea": "Freeze enemies that are Primed for Freeze",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Skeletal Brute",
+        "linea": "Activate to summon hard-hitting, Reviving Skeletal Brutes that can Stun Primed enemies and Warcry on Command.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Staggering Palm",
+        "linea": "Dash to an enemy and Strike them, instantly Heavily Stunning enemies which are Primed for Stun and performing additional dashing Strikes to other Primed targets in range if your first target was Stunned.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Wave of Frost",
+        "linea": "Flip backwards and send forth a Freezing wave in front of you, immediately Freezing enemies which are Primed for Freeze.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "skill",
+        "nombre": "Wing Blast",
+        "linea": "Enemies Primed for Heavy Stun will be stunned, release a shockwave, and have a chance to grant you a Power Charge.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "unique",
+        "nombre": "Megalomaniac",
+        "linea": "Allocates Primed to Explode",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "primed",
+            "limit": 30
+          }
+        ]
+      }
+    ],
+    "mana": []
+  }
+}

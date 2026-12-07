@@ -1,0 +1,793 @@
+{
+  "version": 1,
+  "skill": "Spiral Volley",
+  "idea": "Deadeye de arco: Called Shots pone Sniper's Mark en el jefe sola y la repone al consumirse; cada crítico la activa y da Frenzy Charges (dobladas por Avidity y Eternal Mark) que Spiral Volley consume para su 100% more y 30% more por carga.",
+  "necesidades": [
+    {
+      "id": "marca",
+      "que": "Que el jefe esté marcado con Sniper's Mark una y otra vez durante toda la pelea, sin gastar botón ni tiempo de lanzamiento en reponerla.",
+      "cantidad": "1 Sniper's Mark en el jefe; se consume en cada crítico, dura 8 s y la gema tiene Cooldown 6 s",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Sniper's Mark",
+        "linea": "The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "mark",
+            "kinds": [
+              "gem"
+            ],
+            "limit": 40
+          }
+        ],
+        [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Deadeye"
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Called Shots",
+              "linea": "Grants Skill: Called Shots"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Called Shots",
+              "linea": "Applies a socketed Mark to 1 Enemy every five seconds"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Called Shots",
+              "linea": "Consuming socketed Marks will cause them to be reapplied to an unmarked Enemy."
+            }
+          ],
+          "como": "El notable de Deadeye da la skill Called Shots; Sniper's Mark va engarzada en ella, que la pone sola cada 5 s y la repone cuando un crítico la consume.",
+          "elegido": true,
+          "por_que": "La marca ocurre sin pulsar nada: el mecanismo no depende del ritmo del jugador."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "Maximum Mark duration is 8 seconds"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Lanzarla a mano: 0,5 s de Cast Time y 79 de maná cada vez, con Cooldown 6 s; Called Shots lo hace sola."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Bloodhound's Mark",
+            "Freezing Mark",
+            "Voltaic Mark",
+            "Predator's Mark",
+            "Pounce"
+          ],
+          "por_que": "Se activan con Heavy Stun, Freeze, Electrocute o la muerte del objetivo, no con un crítico, y ninguna da Frenzy Charge."
+        },
+        {
+          "nombres": [
+            "Cross Slash",
+            "Lunar Blessing",
+            "Profane Ritual",
+            "Rhoa Mount",
+            "Summon Wolf",
+            "Hand of Chayula"
+          ],
+          "por_que": "No ponen una Mark en el jefe por sí solas: son skills de Werewolf, de cadáver, montura o de cuerpo a cuerpo."
+        },
+        {
+          "nombres": [
+            "Charged Mark",
+            "Mark for Death",
+            "Mark for Death II",
+            "Neural Overload"
+          ],
+          "por_que": "Añaden un efecto a una Mark ya puesta (Shocked Ground, Armour Break, Electrocute); no la ponen ni la reponen."
+        },
+        {
+          "nombres": [
+            "Mirage Deadeye",
+            "Gathering Winds",
+            "Endless Munitions",
+            "Far Shot",
+            "Point Blank",
+            "Projectile Damage",
+            "Projectile Speed",
+            "Skill Speed",
+            "Projectile Proximity Specialisation",
+            "Frenzy Charge Duration",
+            "Mark Effect",
+            "Thrilling Chase",
+            "Bullseye"
+          ],
+          "por_que": "Nodos de Deadeye que suben daño, velocidad o lo que rinde la marca o las cargas; no ponen la marca. Son del paso 3 (Bullseye y Thrilling Chase, en abierto)."
+        }
+      ]
+    },
+    {
+      "id": "critico",
+      "que": "Críticos contra el jefe marcado: solo un Critical Hit activa Sniper's Mark, y cada activación es la que da la Frenzy Charge y la vuelve a poner en marcha.",
+      "cantidad": "1 Critical Hit por cada Sniper's Mark puesta (2 con Eternal Mark)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Sniper's Mark",
+        "linea": "Next Critical Hit against Marked Enemy has 77% increased Critical Damage Bonus"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "critical hit chance",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 20
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "marked",
+            "limit": 60
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "The Noble Wolf",
+              "linea": "20% increased Critical Hit Chance against Marked Enemies"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Crítico solo contra lo marcado: justo cuando hace falta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Critical Exploit",
+              "linea": "25% increased Critical Hit Chance"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Sin condición ni contrapartida."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Bow",
+              "linea": "+#% to Critical Hit Chance"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Crítico base en el arco (hasta 4.41-5%), lo que multiplican los increased."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Calculated Hunter",
+              "linea": "50% increased Critical Hit Chance"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Trae 5% reduced Skill Speed; alternativa si falta crítico."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Death from Afar",
+              "linea": "Projectiles have 25% increased Critical Hit Chance against Enemies further than 6m"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Pide estar a más de 6 m del jefe; alternativa según cómo se juegue."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Deadly Force",
+              "linea": "15% increased Critical Hit Chance"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Menos que Critical Exploit; alternativa si cae en el camino."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Careful Assassin"
+          ],
+          "por_que": "Su 20% reduced Critical Damage Bonus va contra lo que Sniper's Mark sube al activarse."
+        },
+        {
+          "nombres": [
+            "CriticalHitChanceAgainstMarkedEnemies"
+          ],
+          "por_que": "El desecrated solo sale en Talisman y el de prefijo no sale en ninguna base normal; la build lleva arco."
+        },
+        {
+          "nombres": [
+            "Blade Flurry",
+            "Deadly Flourish",
+            "Controlling Magic",
+            "Critical Overload",
+            "Corrupted Vision",
+            "Clever Construction",
+            "Coated Knife",
+            "Apocalypse",
+            "Deadly Swarm",
+            "Bonded Precision",
+            "Barbed Allegiance",
+            "Derogatory Gaze",
+            "Aspiring Genius"
+          ],
+          "por_que": "Crítico de otra cosa (dual wield, melee, spells, traps, dagas, heralds, minions, aliados, thorns, Tribute) o no da crítico de ataque."
+        },
+        {
+          "nombres": [
+            "Direct Approach",
+            "Dispatch Foes"
+          ],
+          "por_que": "Su condición (sin Elemental Ailments, sin crítico reciente) se rompe en cuanto la build pega críticos."
+        }
+      ]
+    },
+    {
+      "id": "frenzy",
+      "que": "Frenzy Charges para que Spiral Volley las consuma: sin ninguna, pierde el 100% more y no encadena.",
+      "cantidad": "al menos 1 Frenzy Charge por Spiral Volley potenciada; 30% more y 1 Chain más por cada una",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Spiral Volley",
+        "linea": "100% more Damage if a Frenzy Charge was Consumed"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "gain frenzy charge",
+            "limit": 40
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+            }
+          ],
+          "elegido": true,
+          "por_que": "La da directa cada vez que la marca se activa: es el mecanismo de la build."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Eternal Mark",
+              "linea": "Supports Mark Skills, causing them to not be Consumed the first time they are Activated."
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+            }
+          ],
+          "como": "Con Eternal Mark en Sniper's Mark, la marca no se consume en su primera activación: se activa dos veces y da 2 Frenzy Charges por cada vez que Called Shots la pone.",
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Avidity",
+              "linea": "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+            }
+          ],
+          "como": "Cada Frenzy Charge que da la marca tiene un 50% de traer otra.",
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Opiloti's Soul Core of Assault",
+              "linea": "50% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "The next Critical Hit the target receives Activates the Mark, Consuming it to deal extra damage and grant you a Frenzy Charge."
+            }
+          ],
+          "como": "Engarzada en el arco (weapon), otro 50% de carga extra por cada una que da la marca; se apila con Avidity.",
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Frenetic",
+              "linea": "10% chance when you gain a Frenzy Charge to gain an additional Frenzy Charge"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo 10%; entra por su +1 al máximo si hace falta (ver max-frenzy)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Prize of the Hunt",
+              "linea": "2% chance that if you would gain Frenzy Charges, you instead gain up to your maximum number of Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "2%: no cambia el ritmo; entra por su +1 al máximo si hace falta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Valako's Roar",
+              "linea": "Grants a Frenzy Charge on use"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Charm: depende de sus cargas, no de la marca; alternativa si la marca no da bastantes."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Combat Frenzy"
+          ],
+          "por_que": "Pide Freeze, Electrocute o Pin, y como mucho 1 cada 6.1 s."
+        },
+        {
+          "nombres": [
+            "Cull The Weak",
+            "Disengage",
+            "Frenzied Riposte"
+          ],
+          "por_que": "Melee: matar con un Strike o consumir Parried; no van con arco."
+        },
+        {
+          "nombres": [
+            "Mist Raven"
+          ],
+          "por_que": "Solo al hacer Cull; contra un jefe, una vez al final."
+        },
+        {
+          "nombres": [
+            "Ferocity"
+          ],
+          "por_que": "Consume cargas y prohíbe generarlas; compite con Spiral Volley por ellas."
+        },
+        {
+          "nombres": [
+            "Perpetual Charge"
+          ],
+          "por_que": "No da cargas: hace que el consumo no las quite. Es de escalar."
+        },
+        {
+          "nombres": [
+            "Resonance"
+          ],
+          "por_que": "Cambia Endurance por Frenzy, pero quita las Frenzy de la marca (las vuelve Power Charges)."
+        },
+        {
+          "nombres": [
+            "Idol of Kraityn"
+          ],
+          "por_que": "Manda las Frenzy a los aliados en vez de a ti."
+        },
+        {
+          "nombres": [
+            "PowerFrenzyOrEnduranceChargeOnKill"
+          ],
+          "por_que": "Al matar: contra un jefe no ocurre."
+        }
+      ]
+    },
+    {
+      "id": "max-frenzy",
+      "que": "Máximo de Frenzy Charges suficiente para guardar las que da cada ciclo de marca hasta que Spiral Volley las consuma; lo que pase del máximo se pierde.",
+      "cantidad": "unas 4-5 por ciclo de Called Shots (2 activaciones con Eternal Mark × 1,5 Avidity × 1,5 Opiloti)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Spiral Volley",
+        "linea": "30% more Damage per Frenzy Charge Consumed"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "maximum frenzy charges",
+            "kinds": [
+              "notable",
+              "keystone",
+              "unique",
+              "mod",
+              "ascendancy"
+            ],
+            "limit": 25
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Fervour",
+              "linea": "+2 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+2 en un solo notable."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Frenetic",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "+1; si Fervour no basta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Savagery",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "+1; si Fervour no basta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Prize of the Hunt",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "+1; si Fervour no basta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "corrupcion",
+              "nombre": "Gloves",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Corrupción de guantes: es de escalar."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Darkray Vectors",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Ocupa las botas; alternativa."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Grip of Kulemak",
+              "linea": "+1 to Maximum Frenzy Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Ocupa un anillo; alternativa."
+        }
+      ]
+    },
+    {
+      "id": "mana",
+      "que": "Pagar el maná de Spiral Volley usándola sin parar.",
+      "cantidad": "64 de maná por uso",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Spiral Volley",
+        "linea": "Cost: 64 Mana"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "leech mana",
+            "kinds": [
+              "support",
+              "notable"
+            ],
+            "limit": 15
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Mana Leech",
+              "linea": "Leech 8% of Physical Attack Damage from Supported Skills as Mana"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Spiral Volley pega físico sin convertir; funciona siempre y PoB lo calcula."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Mark of Siphoning",
+              "linea": "Enemies Marked by Supported Skills cause you to Leech Mana equal to 8% of Physical Attack Damage they take from your Hits"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo mientras el jefe está marcado, y Sniper's Mark se consume en el primer crítico; PoB no lo calcula."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Manifold Method",
+              "linea": "50% increased amount of Mana Leeched"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Sube el leech; solo si el paso 2 ve que no llega."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Suffusion",
+              "linea": "30% increased amount of Mana Leeched"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Igual que Manifold Method, menos."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Siphon",
+              "linea": "25% increased amount of Mana Leeched"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Igual, menos."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Immortal Thirst",
+              "linea": "25% increased amount of Mana Leeched"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Igual, menos."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Font of Mana"
+          ],
+          "por_que": "Solo para skills de tótem."
+        },
+        {
+          "nombres": [
+            "Oisin's Oath"
+          ],
+          "por_que": "Pasa el leech a daño elemental; Spiral Volley pega físico. Misma familia que Mana Leech (uno por skill)."
+        },
+        {
+          "nombres": [
+            "Mark of Siphoning II"
+          ],
+          "por_que": "Mismo problema que Mark of Siphoning: solo mientras dura la marca."
+        }
+      ]
+    }
+  ],
+  "busquedas_sin_necesidad": [
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "mark",
+          "kinds": [
+            "ascendancy",
+            "notable",
+            "unique",
+            "rune",
+            "base",
+            "mod",
+            "small",
+            "exclusive"
+          ],
+          "limit": 60
+        }
+      ],
+      "por_que": "Exploratoria del tema: lo que encontró (Mark Effect, Use Speed, Duration, +niveles, Marked for Sickness, Condemned Talisman) sube lo que rinde la marca: es del paso 3."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "consume frenzy charge",
+          "kinds": [
+            "skill"
+          ],
+          "limit": 30
+        }
+      ],
+      "por_que": "Para elegir la skill principal de arco que consume Frenzy Charges: Spiral Volley (Barrage y Rain of Arrows, las otras de arco)."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "frenzy charge duration",
+          "limit": 20
+        }
+      ],
+      "por_que": "Las cargas las consume la siguiente Spiral Volley; si duran hasta ella lo dice el paso 2 (Deadeye trae 2 nodos de 25% en el camino)."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "critical hit chance bow",
+          "limit": 25
+        }
+      ],
+      "por_que": "No salió nada; el crítico del arco se vio con pob_lookup kind mods slot Bow."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "critical weakness",
+          "limit": 20
+        }
+      ],
+      "por_que": "Para entender Bullseye (10 Critical Weakness al consumir la marca): los datos no dicen qué hace Critical Weakness; va a abierto."
+    }
+  ],
+  "piezas": [
+    {
+      "tipo": "ascendencia",
+      "nombre": "Called Shots",
+      "para": [
+        "marca"
+      ]
+    },
+    {
+      "tipo": "gema",
+      "nombre": "Called Shots",
+      "para": [
+        "marca"
+      ]
+    },
+    {
+      "tipo": "gema",
+      "nombre": "Sniper's Mark",
+      "para": [
+        "frenzy"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "The Noble Wolf",
+      "para": [
+        "critico"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Critical Exploit",
+      "para": [
+        "critico"
+      ]
+    },
+    {
+      "tipo": "mod",
+      "nombre": "Bow",
+      "linea": "+#% to Critical Hit Chance",
+      "para": [
+        "critico"
+      ]
+    },
+    {
+      "tipo": "soporte",
+      "nombre": "Eternal Mark",
+      "para": [
+        "frenzy"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "Avidity",
+      "para": [
+        "frenzy"
+      ]
+    },
+    {
+      "tipo": "runa",
+      "nombre": "Opiloti's Soul Core of Assault",
+      "para": [
+        "frenzy"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Fervour",
+      "para": [
+        "max-frenzy"
+      ]
+    },
+    {
+      "tipo": "soporte",
+      "nombre": "Mana Leech",
+      "para": [
+        "mana"
+      ]
+    }
+  ],
+  "abierto": [
+    "Ritmo de la marca: Called Shots dice 'every five seconds' y que la reposición al consumirse 'can happen at most once every few seconds' sin número; tampoco se ve si el Cooldown 6 sec de Sniper's Mark manda dentro de Called Shots. PoB no calcula ninguna de sus líneas (pob_lookup Called Shots): el paso 2 tiene que declarar cuántas activaciones por segundo hay.",
+    "Eternal Mark, Avidity y Opiloti's Soul Core of Assault salen [PoB: no]: las Frenzy Charges por ciclo (unas 4-5 supuestas) no las da PoB; se declaran en la config (cargas al consumir) y se prueban en el juego.",
+    "Spirit de Called Shots: la gema es Persistent con HasReservation, pero pob_lookup Called Shots no enseña cuánto reserva.",
+    "Máximo base de Frenzy Charges: ninguna búsqueda lo enseña (pob_search 'maximum frenzy charges' solo da los +1/+2). Con él se ve si Fervour basta.",
+    "Entre activaciones Spiral Volley sale sin cargas (sin el 100% more): si conviene soltarla solo con cargas y meter otra skill de arco para buscar el crítico mientras, lo decide el paso 2 con pob_rotation.",
+    "Bullseye ('Apply 10 Critical Weakness to Enemies when Consuming a Mark on them') y Thrilling Chase ('Benefits from consuming Frenzy Charges for your Skills have 50% chance to be doubled') encajan con el mecanismo pero son de escalar; los puntos de ascendencia (8) los reparte el paso 2 con Called Shots y Avidity fijos. Qué hace Critical Weakness no sale en los datos (pob_search 'critical weakness').",
+    "Si Eternal Mark y otros soportes se pueden poner a Sniper's Mark engarzada en Called Shots no lo dice pob_lookup; lo comprueba el paso 2 al montarla.",
+    "Dex 157 para Sniper's Mark y Spiral Volley a nivel 20: se paga con atributos del árbol y equipo, no es pieza del planteamiento.",
+    "Defensa sin plantear: es de la capa de cajones."
+  ]
+}

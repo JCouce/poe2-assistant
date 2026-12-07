@@ -1,0 +1,298 @@
+{
+  "version": 1,
+  "skill": "Lightning Arrow",
+  "idea": "Deadeye con arco: Lightning Arrow electrocuta al jefe marcado con Voltaic Mark; cada Electrocute activa la marca (buff de 30% del daño ganado como Lightning, 10 s) y Called Shots la vuelve a poner sola.",
+  "necesidades": [
+    {
+      "id": "marca",
+      "que": "El jefe tiene que llevar Voltaic Mark para que su Electrocute active el buff; al activarse la marca se consume, así que hay que volver a ponerla cada vez.",
+      "cantidad": "1 Voltaic Mark en el jefe (Limit 1 Marked target), reaplicada tras cada consumo; dura 8 s, cooldown 0.5 s, 79 de maná por uso",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Voltaic Mark",
+        "linea": "When the Marked target is Electrocuted, the Mark Activates, granting a Buff which gives extra Lightning damage and Consuming the Mark."
+      },
+      "buscado": [
+        ["pob_search", {"text": "marked", "limit": 40}],
+        ["search_tree_nodes", {"ascendancy": "Deadeye"}]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Voltaic Mark",
+              "linea": "Marked enemy becomes Electrocuted when / Hit while Primed for Electrocution"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Es la marca que convierte el Electrocute en el buff de 30% gained as Lightning; se lanza a mano con 0.5 s de cooldown."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Called Shots",
+              "linea": "Grants Skill: Called Shots"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Called Shots",
+              "linea": "Applies a socketed Mark to 1 Enemy every five seconds"
+            }
+          ],
+          "como": "El notable de Deadeye da la skill Called Shots; con Voltaic Mark engarzada, la pone sola en un enemigo sin marca cada 5 s y la reaplica al consumirse, sin gastar acciones.",
+          "elegido": true,
+          "por_que": "Mantiene la marca en el jefe sin pulsar nada; Voltaic Mark a mano queda de respaldo."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Freezing Mark",
+              "linea": "Buff grants 30% of damage Gained as Cold damage"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Mismo bucle en frío (se activa al Freeze); el arco de Lightning Arrow hace rayo, no frío."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Sniper's Mark",
+              "linea": "Next Critical Hit against Marked Enemy has 77% increased Critical Damage Bonus"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Se activa con un crítico y da Frenzy Charge, pero 6 s de cooldown; alternativa o segunda marca (el límite es por tipo) si el paso 3 lo pide."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": ["Bloodhound's Mark", "Mark for Death", "Mark for Death II"],
+          "por_que": "Viven de Blood Loss o de daño Physical; Lightning Arrow convierte el 80-100% a Lightning."
+        },
+        {
+          "nombres": ["Pounce", "Predator's Mark", "Summon Wolf", "Cross Slash", "Sylvan's Effigy", "Carved Majesty"],
+          "por_que": "Werewolf, cuerpo a cuerpo o Companions: no es un arquero."
+        },
+        {
+          "nombres": ["Mark of Siphoning", "Mark of Siphoning II"],
+          "por_que": "Leech de Physical Attack Damage, que Lightning Arrow casi no tiene."
+        }
+      ]
+    },
+    {
+      "id": "electrocutar",
+      "que": "Que los golpes de Lightning sumen Electrocution buildup sobre el jefe marcado; sin eso nunca está Primed, no se electrocuta y la marca no se activa.",
+      "cantidad": "1 Electrocute en el jefe por cada marca; al menos 1 cada 10 s para no perder el buff",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Voltaic Mark",
+        "linea": "Hits against Marked enemy cause 35% increased Electrocute buildup"
+      },
+      "buscado": [
+        ["pob_search", {"text": "can electrocute", "limit": 40}],
+        ["pob_search", {"text": "primed", "limit": 30}],
+        ["pob_search", {"text": "electrocute", "kinds": ["skill"], "limit": 40}],
+        ["pob_search", {"text": "electrocution", "limit": 30}]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Lightning Arrow",
+              "linea": "Converts 100% of Physical damage to Lightning damage"
+            },
+            {
+              "tipo": "soporte",
+              "nombre": "Electrocute",
+              "linea": "Lightning Damage from Supported Skills Contributes to Electrocution Buildup"
+            }
+          ],
+          "como": "Lightning Arrow pega casi todo en Lightning y el soporte Electrocute hace que ese Lightning sume buildup.",
+          "elegido": true,
+          "por_que": "Lo da un soporte en la propia skill, sin hueco de equipo ni segunda skill."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Kitoko's Current",
+              "linea": "Lightning damage from Hits Contributes to Electrocution Buildup"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Libera el soporte, pero ocupa los guantes y trae (10-15)% reduced Attack and Cast Speed."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Eonyr's Thunder",
+              "linea": "Lightning Damage from Supported Skills Contributes to Electrocution Buildup"
+            }
+          ],
+          "elegido": false,
+          "por_que": "La versión Lineage del mismo soporte (familia Electrocute, uno por skill); para escalar."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Electrocuting Arrow",
+              "linea": "Hitting an enemy will attach an Electrocuting Rod to them, causing all incoming Lightning damage to build up Electrocution."
+            }
+          ],
+          "elegido": false,
+          "por_que": "Funciona, pero es una segunda skill que hay que ir poniendo y la Rod se va con cada Electrocute."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": ["Neural Overload"],
+          "por_que": "Electrocuta a los ya Primed, lo mismo que hace Voltaic Mark; no suma buildup y ocupa la familia Electrocute."
+        },
+        {
+          "nombres": ["Enervating Nova", "Brain Rattler", "Legacy of Brain Rattler", "Voltaic Grenade", "Conductive Runes", "Valako's Charge", "Voltaic Barrier"],
+          "por_que": "Bastón, maza, granada de ballesta o skills propias de otra pieza: no las usa un arco."
+        },
+        {
+          "nombres": ["Shockchain Arrow", "Combat Frenzy", "Moment of Vulnerability"],
+          "por_que": "Cobran un Electrocute o un Primed que ya existe; no lo crean."
+        },
+        {
+          "nombres": ["Morgana, the Storm Seer", "Electrocution"],
+          "por_que": "Defensa contra Electrocute o daño contra electrocutados; no lo crean."
+        }
+      ]
+    },
+    {
+      "id": "mana",
+      "que": "Pagar Lightning Arrow disparando sin parar y la Voltaic Mark cuando se lance a mano.",
+      "cantidad": "40 de maná por disparo de Lightning Arrow (más el multiplicador de los soportes) y 79 por Voltaic Mark",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Lightning Arrow",
+        "linea": "Cost: 40 Mana"
+      },
+      "buscado": [
+        ["pob_search", {"text": "leech mana", "kinds": ["notable"], "limit": 20}],
+        ["pob_search", {"text": "mana cost efficiency of attacks", "limit": 20}],
+        ["pob_search", {"text": "attack damage as mana", "limit": 20}],
+        ["pob_search", {"text": "mana on hit", "limit": 20}]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Ring",
+              "linea": "Leech (4-8.9)% of Physical Attack Damage as Mana"
+            },
+            {
+              "tipo": "soporte",
+              "nombre": "Oisin's Oath",
+              "linea": "Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage"
+            }
+          ],
+          "como": "El leech de maná de anillos (y guantes) se calcula sobre Physical; Oisin's Oath en Lightning Arrow hace que recupere sobre el daño Elemental, que es casi todo su daño.",
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Gloves",
+              "linea": "Leech (4-8.9)% of Physical Attack Damage as Mana"
+            },
+            {
+              "tipo": "soporte",
+              "nombre": "Oisin's Oath",
+              "linea": "Mana Leech from Supported Skills recovers based on Elemental Damage Types instead of Physical Damage"
+            }
+          ],
+          "como": "Lo mismo desde el sufijo de guantes; los guantes quedan libres porque el buildup lo da el soporte Electrocute.",
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Mana Leech",
+              "linea": "Leech 8% of Physical Attack Damage from Supported Skills as Mana"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Misma familia que Oisin's Oath (uno por skill) y sobre Physical, que Lightning Arrow convierte."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Manifold Method",
+              "linea": "50% increased amount of Mana Leeched"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Sube el leech que ya hay; si el paso 2 ve que no llega."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Lavianga's Brew",
+              "linea": "30% increased Mana Cost Efficiency of Attacks during any Mana Flask Effect"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Abarata, pero solo con el frasco de maná activo."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": ["Immortal Thirst", "Siphon", "Suffusion"],
+          "por_que": "Menos leech por punto que Manifold Method; para escalar."
+        },
+        {
+          "nombres": ["Mana Flare", "Bleeding Concoction"],
+          "por_que": "Mana Flare es de Spells; Bleeding Concoction gasta el frasco de maná."
+        }
+      ]
+    }
+  ],
+  "busquedas_sin_necesidad": [
+    {
+      "llamada": ["pob_search", {"text": "mark", "kinds": ["notable", "keystone"], "limit": 40}],
+      "por_que": "Exploratoria: lo que el árbol da por marcar (Marked for Sickness, Marked for Death, The Noble Wolf, Marked Agility). Es daño o coste de la marca: para escalar."
+    },
+    {
+      "llamada": ["pob_search", {"text": "electrocute buildup", "limit": 30}],
+      "por_que": "Lo que acelera el buildup (Coursing Energy, Electrotherapy, Thunderstruck, pequeños de Electrocute Buildup): no habilita nada, sirve si el paso 2 ve que tarda en electrocutar al jefe."
+    },
+    {
+      "llamada": ["pob_search", {"text": "mark", "kinds": ["ascendancy"], "limit": 20}],
+      "por_que": "Lo que Deadeye gana al consumir la marca (Bullseye: 10 Critical Weakness) y Mark Effect: pago del bucle, no lo sostiene."
+    }
+  ],
+  "piezas": [
+    {"tipo": "gema", "nombre": "Voltaic Mark", "para": ["marca"]},
+    {"tipo": "ascendencia", "nombre": "Called Shots", "para": ["marca"]},
+    {"tipo": "gema", "nombre": "Called Shots", "para": ["marca"]},
+    {"tipo": "gema", "nombre": "Lightning Arrow", "para": ["electrocutar"]},
+    {"tipo": "soporte", "nombre": "Electrocute", "para": ["electrocutar"]},
+    {"tipo": "soporte", "nombre": "Oisin's Oath", "para": ["mana"]},
+    {"tipo": "mod", "nombre": "Ring", "linea": "Leech (4-8.9)% of Physical Attack Damage as Mana", "para": ["mana"]},
+    {"tipo": "mod", "nombre": "Gloves", "linea": "Leech (4-8.9)% of Physical Attack Damage as Mana", "para": ["mana"]}
+  ],
+  "abierto": [
+    "PoB no calcula ni la activación de Voltaic Mark (\"Marked enemy becomes Electrocuted when / Hit while Primed for Electrocution\" sale [PoB: no] en pob_lookup Voltaic Mark) ni el reaplicado de Called Shots (\"Applies a socketed Mark to 1 Enemy every five seconds\", [PoB: no]): el buff de 30% gained as Lightning entra en PoB por config, y su uptime contra un jefe de 5 M es un supuesto que hay que razonar o probar en el juego.",
+    "Cuánto tarda Lightning Arrow en llevar al jefe a Primed for Electrocution (y si un pinnacle lo aguanta) no lo dice ninguna búsqueda; lo mide el paso 2. Si tarda, Bullseye y los notables de pob_search \"electrocute buildup\" son lo siguiente.",
+    "\"Marking another target while you have the Buff will remove the Buff\" (Voltaic Mark) y Called Shots marca \"a nearby unmarked Enemy\": en mapas o con adds del jefe puede quitarse el buff solo. Sin comprobar en el juego.",
+    "Spirit de Called Shots: pob_lookup Called Shots dice HasReservation pero no da la cifra; lo leerá el paso 2 al montarla.",
+    "Si Called Shots paga el maná de la marca al aplicarla no sale en los datos; si lo paga, Marked Agility (\"60% increased Mana Cost Efficiency of Marks\", de pob_search \"marked\") entra en maná.",
+    "Dexterity 157 para Lightning Arrow y Voltaic Mark a nivel 20: atributos, no pieza del planteamiento."
+  ]
+}
