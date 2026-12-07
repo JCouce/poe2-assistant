@@ -138,8 +138,14 @@ function itemCard(item, { compact = false } = {}) {
 
 function renderGear(ficha) {
   const bySlot = new Map(ficha.items.map((it) => [it.slot, it]));
-  const used = new Set(DOLL.flat());
-  const cols = DOLL.map((col, i) => h('div', { class: `doll__col doll__col--${i}` },
+  // Un personaje importado puede llevar el arma en el set II ("Weapon 1 Swap"): si el set I está vacío,
+  // el muñeco enseña el set con el que pelea y no un hueco vacío.
+  const doll = bySlot.has('Weapon 1') || !bySlot.has('Weapon 1 Swap')
+    ? DOLL
+    : DOLL.map((col) => col.map((slot) => (slot === 'Weapon 1' || slot === 'Weapon 2' ? `${slot} Swap` : slot)));
+  const used = new Set(doll.flat());
+  if (doll !== DOLL) { used.add('Weapon 1'); used.add('Weapon 2'); }
+  const cols = doll.map((col, i) => h('div', { class: `doll__col doll__col--${i}` },
     col.map((slot) => (bySlot.get(slot) ? itemCard(bySlot.get(slot)) : h('div', { class: 'card card--empty', 'aria-label': `${slotEs(slot)}: vacío` }, h('p', { class: 'card__slot' }, slotEs(slot)), h('p', { class: 'card__name' }, 'Vacío'))))));
   const rest = ficha.items.filter((it) => !used.has(it.slot));
   const groups = [['jewel', 'Joyas'], ['flask', 'Frascos'], ['charm', 'Charms'], ['equip', 'Otros']]
