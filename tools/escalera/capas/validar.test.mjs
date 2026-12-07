@@ -2,7 +2,7 @@
 //   node --test tools/escalera/capas/        (con POB2_MCP_DIR si el pob2-mcp no está en ../../../pob2-mcp: usa su ajv)
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkPlanteamiento, checkComprobacion, checkRelevos, normLine, parseBuildXml } from "./validar.mjs";
+import { checkPlanteamiento, planteamiento, checkComprobacion, checkRelevos, normLine, parseBuildXml, candidatos, sinDecidirDoc, sinDecidirError } from "./validar.mjs";
 import { capaErrors } from "../pob.mjs";
 
 // ---------- salidas de las tools (recortadas de las de verdad) ----------
@@ -16,9 +16,49 @@ const LOOKUP = {
   Spark: "Spark: skill gem (Spell) · tags: Projectile, Lightning\nLaunch a spray of sparking Projectiles. Consumes a Cold Infusion if possible to fire many sparks in a circle.\nNumbers at gem level 20 (character level 90):\n- Cost: 56 Mana\n- Cast Time: 0.7 sec",
   "Frost Bomb": "Frost Bomb: skill gem (Spell) · tags: AoE, Cold\nCreate a pulsing Orb of frost. When the Orb's duration ends, it Detonates, dealing Cold damage to surrounding enemies and leaving behind a Cold Infusion.\n- Cooldown: 6 sec",
   "Brutality II": "Brutality II: support gem · tags: Physical · family Brutality · tier 2",
+  Lifetap: "Lifetap: support gem · tags: Life\nSupported Skills have Mana Costs Converted to Life Costs",
+  "Atalui's Bloodletting": "Atalui's Bloodletting: support gem · tags: Life\nSupported Skills have Mana Costs Converted to Life Costs",
+  "Armour Break II": "Armour Break II: support gem · tags: Physical · tier 2\n15% chance to gain an Endurance Charge when Supported Skills Fully Break Armour",
   "Azure Amulet": "Azure Amulet: item base, Amulet\nImplicit: (20-30)% increased Mana Regeneration Rate\nRequires: nothing",
 };
-const MODS_RING = "Ring: what it can have, by source\nNormal prefixes [P] and suffixes [S]:\n- [S] #% increased Mana Regeneration Rate: (10-19) → (60-69) · 6 tiers · best from ilvl 79 [PoB: calc]\nCorrupted (a Vaal Orb's corruption can add one of these as an enchantment):\n- (20-30)% increased Mana Regeneration Rate [PoB: calc]";
+const MODS_RING = "Ring: what it can have, by source\nNormal prefixes [P] and suffixes [S]:\n- [S] #% increased Mana Regeneration Rate: (10-19) → (60-69) · 6 tiers · best from ilvl 79 [PoB: calc]\nCorrupted (a Vaal Orb's corruption can add one of these as an enchantment):\n- (20-30)% increased Mana Regeneration Rate [PoB: calc]\nDesecrated:\n- [S] (10-14)% of Skill Mana Costs Converted to Life Costs [PoB: calc]";
+
+// pob_search de verdad, recortada: lista, conversión, "Where it comes from" y lo que no cuenta.
+const SEARCH_LIFE = `=== pob_search "converted to life costs" ===
+Showing the first 30 of 31, in this order: skills, supports, keystones. Left out: small 1.
+
+-- supports (2)
+support | Atalui's Bloodletting | "Supported Skills have Mana Costs Converted to Life Costs" [PoB: calc] | support gem
+support | Lifetap | "Supported Skills have Mana Costs Converted to Life Costs" [PoB: calc] | support gem
+-- keystones (1)
+keystone | Blood Magic | "Skill Mana Costs Converted to Life Costs" [PoB: calc] | node 51749
+    rest of its text: "You have no Mana" [PoB: calc]
+-- uniques (1)
+unique | Heart of the Well | "(2-3)% of Skill Mana Costs Converted to Life Costs" [PoB: calc] | unique, slot jewel, base Diamond
+-- item mods (2)
+mod | LifeCost | "(10-20)% of Skill Mana Costs Converted to Life Costs" [PoB: calc] | suffix, desecrated · on base tags: weapon
+mod | LifeCost | "Notable Passive Skills in Radius also grant (2-3)% of Skill Mana Costs Converted to Life Costs" [PoB: calc] | suffix, jewel
+-- special item mods (1)
+special | SpellLifeCostPercent | "(25-50)% of Spell Mana Cost Converted to Life Cost" [PoB: calc] | mutated unique mod (Vaal): PoB does not say on which unique or piece
+-- small passives (1)
+small | Life Costs | "6% of Skill Mana Costs Converted to Life Costs" [PoB: calc] | 3 nodes with this name and text, e.g. node 16090
+
+== Through a conversion (one step): what else gives it ==
+unique Heart of the Well (unique, slot jewel, base Diamond): "(2-3)% of Skill Mana Costs Converted to Life Costs" [PoB: calc]. With it, what gives skill mana costs also works.
+  - notable | Barbaric Strength | "10% increased Mana Cost of Skills" [PoB: calc] | node 50562
+  - ascendancy | Additional Power Charge Chance | "10% chance" [PoB: no] | Martial Artist small node · node 36643
+  All of them: pob_search {"text":"skill mana costs"}
+
+== Where it comes from, by slot ==
+Two-handed weapon (up to 4 sockets):
+  - unique The Burden of Shadows: "Skill Mana Costs Converted to Life Costs"
+`;
+const SEARCH_CHARGE = `-- skills (1)
+skill | Ancestral Warrior Totem | "Consume 3 Endurance Charges to Raise a Totem that conjures spirit warriors." [PoB: prose] | skill gem
+-- supports (1)
+support | Armour Break | "15% chance to gain an Endurance Charge when Supported Skills Fully Break Armour" [PoB: no] | support gem · tiers II/III (the name carries the tier)`;
+const ASC = "=== Passive Tree Node Search ===\n\n**Answered Call** [NOTABLE]\n  Node ID: 39411\n  Ascendancy: Warbringer\n  Stats:\n    - +1 to maximum number of Summoned Totems [PoB: calc]\n    - Trigger Ancestral Spirits when you Summon a Totem [PoB: no]\n  Grants the skill \"Ancestral Spirits\".\n\n**Armour** [ASCENDANCY]\n  Node ID: 18585\n\n**Warbringer** [ASCENDANCY START]\n  Node ID: 33812\n";
+const SEARCHES = { "converted to life costs": SEARCH_LIFE, "endurance charge": SEARCH_CHARGE };
 
 const SEQ = [{ skill: "Frost Bomb" }, { skill: "Spark", part: "Cold-Infused" }, { skill: "Spark", part: "Base", times: 7 }];
 const READ = "Created b (read back): Sorceress — NOT finished: 1 problem\nEHP 4,933: 30,067 short of 35,000 · lowest max hit 2,931 chaos · life 1,985\nDefence: life 1,985 · ES 1,130 · mana 588\nResistances: fire 75% · cold 50% · lightning 75% · chaos 13%";
@@ -29,6 +69,8 @@ function fakeRunner({ read = READ, rot = ROT } = {}) {
   const calls = [];
   const run = async (cs) => cs.map(([tool, a]) => {
     calls.push([tool, a]);
+    if (tool === "pob_search") return SEARCHES[a.text] ? { error: false, text: SEARCHES[a.text] } : { error: true, text: "Error: bad search" };
+    if (tool === "search_tree_nodes" && a.ascendancy) return { error: false, text: ASC };
     if (tool === "search_tree_nodes") return NODES[a.query] ? { error: false, text: `=== Passive Tree Node Search ===\nFound 1 matching node:\n\n${NODES[a.query]}` } : { error: false, text: "Found 0 matching nodes" };
     if (tool === "pob_lookup" && a.kind === "mods") return a.slot === "Ring" ? { error: false, text: MODS_RING } : { error: true, text: "Error: Unknown slot" };
     if (tool === "pob_lookup") return LOOKUP[a.name] && a.kind !== "unique" ? { error: false, text: LOOKUP[a.name] } : { error: true, text: `Error: Failed to look up: "${a.name}" is not a gem…` };
@@ -50,6 +92,7 @@ const plan = () => ({
     {
       id: "infusion-fria", que: "Una Cold Infusion por Spark Cold-Infused.", cantidad: "1 Cold Infusion por lanzamiento",
       lo_dice: { tipo: "gema", nombre: "Spark", linea: "Consumes a Cold Infusion if possible to fire many sparks in a circle." },
+      buscado: [],
       proveedores: [
         { citas: [{ tipo: "gema", nombre: "Frost Bomb", linea: "leaving behind a Cold Infusion" }], elegido: true },
         { citas: [{ tipo: "nodo", nombre: "Elemental Equilibrium", linea: "Create Cold Infusion Remnants instead of Lightning" }, { tipo: "gema", nombre: "Spark", linea: "Cost: 56 Mana" }], como: "cadena de prueba", elegido: false },
@@ -58,6 +101,7 @@ const plan = () => ({
     {
       id: "mana", que: "Pagar el maná de Spark sin parar.", cantidad: "56 de maná por uso",
       lo_dice: { tipo: "gema", nombre: "Spark", linea: "Cost: 56 Mana" },
+      buscado: [],
       proveedores: [
         { citas: [{ tipo: "nodo", nombre: "Conservative Casting", linea: "20% increased Mana Regeneration Rate" }], elegido: true },
         { citas: [{ tipo: "base", nombre: "Azure Amulet", linea: "(20-30)% increased Mana Regeneration Rate" }], elegido: true },
@@ -178,6 +222,109 @@ test("paso 1: la línea de un nodo se busca en ese nodo, no en toda la salida", 
   const d = plan();
   d.necesidades[1].proveedores[0].citas[0].linea = "Create Cold Infusion Remnants instead of Lightning";
   has(await checkPlanteamiento(d, fakeRunner()), /no está en nodo 'Conservative Casting'/);
+});
+
+// ---------- paso 1: lo visto y no decidido ----------
+
+const LIFE = ["pob_search", { text: "converted to life costs", limit: 30 }];
+/** El plan con la búsqueda de "converted to life costs" en 'mana' y Lifetap como alternativa, como el caso del tótem. */
+const planLife = () => {
+  const d = plan();
+  d.necesidades[1].buscado = [LIFE];
+  d.necesidades[1].proveedores.push({ citas: [{ tipo: "soporte", nombre: "Lifetap", linea: "Supported Skills have Mana Costs Converted to Life Costs" }], elegido: false });
+  return d;
+};
+const nombres = (l) => l.map((x) => x.nombre);
+
+test("candidatos de pob_search (lista y conversión; fuera pequeños, radio, special sin pieza, consumir y 'Where it comes from')", () => {
+  const c = candidatos(...LIFE, SEARCH_LIFE);
+  assert.deepEqual(c.map((x) => x.name), ["Atalui's Bloodletting", "Lifetap", "Blood Magic", "Heart of the Well", "LifeCost", "Barbaric Strength"]);
+  assert.equal(c.at(-1).via.name, "Heart of the Well");
+  assert.deepEqual(candidatos("pob_search", { text: "endurance charge" }, SEARCH_CHARGE).map((x) => x.name), ["Armour Break"], "la fila que consume no cuenta");
+  assert.equal(candidatos("pob_search", { text: "consume endurance charge" }, SEARCH_CHARGE).length, 2, "si se buscaba consumir, sí");
+});
+
+test("candidatos de search_tree_nodes: notables y keystones con sus stats, no los pequeños ni el inicio", () => {
+  assert.deepEqual(candidatos("search_tree_nodes", { ascendancy: "Warbringer" }, ASC), [{ kind: "notable", name: "Answered Call", line: "+1 to maximum number of Summoned Totems / Trigger Ancestral Spirits when you Summon a Totem" }]);
+});
+
+test("falta 'buscado' en una necesidad", async () => {
+  const d = plan();
+  delete d.necesidades[1].buscado;
+  has(await checkPlanteamiento(d, fakeRunner()), /\/necesidades\/1: falta 'buscado'/);
+});
+
+test("sin decidir: lo que enseñó la búsqueda y nadie citó viaja en la lista de su necesidad, con su línea y su búsqueda; no es un error", async () => {
+  const { errors, sinDecidir } = await planteamiento(planLife(), fakeRunner());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(Object.keys(sinDecidir), ["infusion-fria", "mana"]);
+  assert.deepEqual(sinDecidir["infusion-fria"], []);
+  assert.deepEqual(nombres(sinDecidir.mana), ["Atalui's Bloodletting", "Blood Magic", "Heart of the Well", "LifeCost", "Barbaric Strength"]);
+  assert.deepEqual(sinDecidir.mana[0], { tipo: "support", nombre: "Atalui's Bloodletting", linea: "Supported Skills have Mana Costs Converted to Life Costs", busqueda: LIFE });
+  assert.equal(sinDecidir.mana.at(-1).via, `unique Heart of the Well: "(2-3)% of Skill Mana Costs Converted to Life Costs"`);
+});
+
+test("sin decidir: lo descartado (en grupo, un mod por su id) no viaja, ni lo que trae una conversión descartada", async () => {
+  const d = planLife();
+  d.necesidades[1].descartados = [
+    { nombres: ["Atalui's Bloodletting", "Blood Magic"], por_que: "Ocupan un soporte o un keystone que la build no tiene libre." },
+    { nombres: ["LifeCost", "Heart of the Well"], por_que: "Convierten poco." },
+  ];
+  const { errors, sinDecidir } = await planteamiento(d, fakeRunner());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(sinDecidir.mana, []);
+});
+
+test("sin decidir: lo citado o descartado en otra necesidad no se repite; un mod citado por su línea y un soporte con tier cuentan como citados", async () => {
+  const d = planLife();
+  d.necesidades[0].buscado = [["pob_search", { text: "endurance charge" }]];
+  d.necesidades[0].proveedores.push(
+    { citas: [{ tipo: "soporte", nombre: "Armour Break II", linea: "15% chance to gain an Endurance Charge" }], elegido: false },
+    { citas: [{ tipo: "desecrated", nombre: "Ring", linea: "#% of Skill Mana Costs Converted to Life Costs" }], elegido: false },
+    { citas: [{ tipo: "soporte", nombre: "Atalui's Bloodletting", linea: "Supported Skills have Mana Costs Converted to Life Costs" }], elegido: false },
+  );
+  d.necesidades[0].descartados = [{ nombres: ["Blood Magic"], por_que: "No hay hueco para un keystone." }];
+  const { errors, sinDecidir } = await planteamiento(d, fakeRunner());
+  assert.deepEqual(errors, []);
+  assert.deepEqual(sinDecidir["infusion-fria"], []);
+  assert.deepEqual(nombres(sinDecidir.mana), ["Heart of the Well", "Barbaric Strength"]);
+});
+
+test("un descarte sin motivo no vale; una búsqueda declarada que falla, tampoco", async () => {
+  const d = plan();
+  d.necesidades[0].descartados = [{ nombres: ["Grit"], por_que: " " }];
+  has(await checkPlanteamiento(d, fakeRunner()), /descartados\/0\/por_que: vacío/);
+  const d2 = plan();
+  d2.necesidades[0].buscado = [["pob_search", { text: "nada" }]];
+  has(await checkPlanteamiento(d2, fakeRunner()), /\/necesidades\/0 \(infusion-fria\)\/buscado: pob_search \{"text":"nada"\} falla/);
+});
+
+test("con registro, toda búsqueda hecha está declarada (en una necesidad o sin necesidad, con su motivo)", async () => {
+  const reg = [
+    { tool: "pob_lookup", args: { name: "Spark" }, error: false },
+    { tool: "search_tree_nodes", args: { ascendancy: "Warbringer" }, error: false },
+    { tool: "pob_search", args: { limit: 30, text: "converted to life costs" }, error: false },
+    { tool: "pob_search", args: { text: "rota" }, error: true },
+  ];
+  const d = planLife();
+  const e = await checkPlanteamiento(d, fakeRunner(), { registro: reg });
+  assert.equal(e.length, 1, e.join("\n"));
+  has(e, /hiciste search_tree_nodes \{"ascendancy":"Warbringer"\} y no está en el 'buscado' de ninguna necesidad/);
+  d.busquedas_sin_necesidad = [{ llamada: ["search_tree_nodes", { ascendancy: "Warbringer" }], por_que: "Exploratoria: leer la ascendancia." }];
+  assert.deepEqual(await checkPlanteamiento(d, fakeRunner(), { registro: reg }), []);
+  delete d.busquedas_sin_necesidad;
+  assert.deepEqual(await checkPlanteamiento(d, fakeRunner()), [], "sin registro esa regla no se aplica");
+});
+
+test("sin-decidir.json: su huella no cuadra si se toca la lista o el planteamiento", async () => {
+  const d = planLife();
+  const text = JSON.stringify(d);
+  const sd = sinDecidirDoc(text, (await planteamiento(d, fakeRunner())).sinDecidir);
+  assert.equal(sinDecidirError(text, sd), null);
+  has([sinDecidirError(text, null)], /no existe sin-decidir.json/);
+  has([sinDecidirError(`${text} `, sd)], /no corresponde/);
+  sd.necesidades.mana.pop();
+  has([sinDecidirError(text, sd)], /no corresponde/);
 });
 
 // ---------- paso 2 ----------

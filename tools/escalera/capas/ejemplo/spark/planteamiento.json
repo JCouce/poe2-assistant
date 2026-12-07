@@ -12,6 +12,15 @@
         "nombre": "Spark",
         "linea": "Consumes a Cold Infusion if possible to fire many sparks in a circle."
       },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "cold infusion",
+            "limit": 20
+          }
+        ]
+      ],
       "proveedores": [
         {
           "citas": [
@@ -41,6 +50,15 @@
           "elegido": false,
           "por_que": "Cuesta un keystone y una segunda skill de apoyo; Frost Bomb lo hace sola."
         }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Frozen Limit",
+            "ColdDamageIfColdInfusionCollectedLast8Seconds"
+          ],
+          "por_que": "Suben el máximo de infusiones o dan daño por recogerlas; no crean ninguna."
+        }
       ]
     },
     {
@@ -52,6 +70,18 @@
         "nombre": "Spark",
         "linea": "Cost: 56 Mana"
       },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      ],
       "proveedores": [
         {
           "citas": [
@@ -104,6 +134,16 @@
           ],
           "elegido": true,
           "por_que": "El paso 2 vio que el maná no aguantaba (60.9/s gastados, 42.3/s de vuelta); regenera y además abarata."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Alternating Current",
+            "Ether Flow",
+            "Flesh Withstands"
+          ],
+          "por_que": "Piden una condición (Shock reciente, moverse, estar Shocked) que contra un jefe no está siempre."
         }
       ]
     }

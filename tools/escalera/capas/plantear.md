@@ -5,12 +5,16 @@ Tu objetivo: decir qué necesita esta build para funcionar y quién se lo da. Pa
 Entregas `<caso>/planteamiento.json` con la forma de `tools/escalera/capas/planteamiento.schema.json`:
 - `idea`: la build en una frase.
 - `necesidades[]`: qué hace falta, cuánto (`cantidad`, con número) y la línea del juego que lo crea (`lo_dice`).
-- en cada necesidad, `proveedores[]`: todos los que encuentres, elegidos o no; cada uno con sus `citas` (una si lo da directo, varias si es una cadena, con `como`).
+- en cada necesidad, `buscado[]`: las búsquedas (`pob_search`, `search_tree_nodes`) con que buscaste sus proveedores, tal como las lanzaste.
+- en cada necesidad, `proveedores[]`: los que eliges (`elegido: true`) y las alternativas (`elegido: false`); cada uno con sus `citas` (una si lo da directo, varias si es una cadena, con `como`).
+- en cada necesidad, si quieres, `descartados[]`: lo que enseñaron sus búsquedas y no sirve, `{nombres: [...], por_que}`; varios con el mismo motivo van juntos. Un mod, por su línea o su id.
+- `busquedas_sin_necesidad[]`: las búsquedas que no son de ninguna necesidad, con su `por_que`.
 - `piezas[]`: cada cosa que entra en la build por un proveedor elegido, con `para` (a qué necesidades sirve).
 - `abierto[]`: lo que queda sin decidir o no has podido ver.
 
 Condiciones:
 - Toda `linea` es texto literal de los datos de PoB de esa cosa, tal como sale en `pob_lookup`, `pob_search` o `search_tree_nodes` (los números pueden ser otros). Si los datos no enseñan algo que crees que existe, va a `abierto` con la llamada que lo buscó.
+- Cada búsqueda que hiciste (las apunta el lanzador) está en un `buscado` o en `busquedas_sin_necesidad`. El validador repite las de cada necesidad y apunta en `<caso>/sin-decidir.json` lo que enseñaron y no has citado ni descartado; no hace falta que te pronuncies sobre todo.
 - Los nombres, exactos de PoB. Términos del juego en inglés; lo demás en español.
 
 Las tools, solo las de tu paso (las demás se rechazan):

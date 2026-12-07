@@ -1,0 +1,83 @@
+{
+  "huella": "1e28e981cac44512f36c493cd3c6f7133dfae13216e5efc29bc9f1cda05ab305",
+  "necesidades": {
+    "infusion-fria": [],
+    "mana": [
+      {
+        "tipo": "notable",
+        "nombre": "Aspiring Genius",
+        "linea": "20% increased Mana Regeneration Rate",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Efficient Killing",
+        "linea": "15% increased Mana Regeneration Rate",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Flow State",
+        "linea": "15% increased Mana Regeneration Rate",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Frazzled",
+        "linea": "15% increased Mana Regeneration Rate",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Full Recovery",
+        "linea": "15% increased Mana Regeneration Rate",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased mana regeneration rate",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 10
+          }
+        ]
+      }
+    ]
+  }
+}

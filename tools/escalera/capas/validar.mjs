@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // Validador de las capas. Sin agente de por medio: forma, coherencia y, contra los datos y el motor de PoB, lo citado.
 //
-//   node validar.mjs 1 <carpeta>/planteamiento.json
+//   node validar.mjs 1 <carpeta>/planteamiento.json        (con OK escribe <carpeta>/sin-decidir.json)
 //   node validar.mjs 2 <carpeta>/comprobacion.json          (lee planteamiento.json y builds/ de la misma carpeta)
-//   node validar.mjs 3 <carpeta>/reto-<n>-ronda-<k>.json    (validate.mjs de la escalera + las piezas con papel)
+//   node validar.mjs 3 <carpeta>/reto-<n>-ronda-<k>.json    (validate.mjs de la escalera + las piezas con papel + sin-decidir.json al día)
 //
 // Sale con 0 (OK), 1 (NO VALE: la lista de fallos, cada uno con qué arreglar) o 2 (no se pudo medir).
 import fs from "node:fs";
 import path from "node:path";
 import { spawnSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { runTools, MCP_ROOT, capaErrors } from "../pob.mjs";
 import { parseRead, parseRotation, realOf, TOLERANCE } from "../validate.mjs";
@@ -139,6 +140,7 @@ export async function schemaErrors(doc, schemaFile) {
     .filter((e) => e.keyword !== "if")
     .map((e) => {
       const at = e.instancePath || "(raíz)";
+      if (e.keyword === "required" && e.params.missingProperty === "buscado") return `${at}: falta 'buscado': las búsquedas con que buscaste sus proveedores, [["pob_search", {args}], ["search_tree_nodes", {args}]] tal como las lanzaste ([] si no hubo).`;
       if (e.keyword === "required") return `${at}: falta '${e.params.missingProperty}' (ver ${schemaFile}).`;
       if (e.keyword === "additionalProperties") return `${at}: '${e.params.additionalProperty}' no está en el contrato; quítalo.`;
       if (e.keyword === "enum" || e.keyword === "const") return `${at}: valor no admitido; vale ${JSON.stringify(e.params.allowedValues ?? e.params.allowedValue)}.`;
@@ -197,12 +199,153 @@ function planThings(doc) {
   return out;
 }
 
-export async function checkPlanteamiento(doc, runner) {
+// ---------- lo visto y no decidido: lo que enseñaron las búsquedas de cada necesidad y nadie citó ni descartó ----------
+
+export const SEARCH_TOOLS = ["pob_search", "search_tree_nodes"];
+const KINDS = "skill|support|keystone|ascendancy|notable|unique|rune|charm|base|mod|special|small";
+const ROW = new RegExp(`^\\s*(?:- )?(${KINDS}) \\| (.+?) \\| "(.*?)"(?= \\[PoB| \\+ stat| \\||$)(.*)$`);
+const VIA = new RegExp(`^(${KINDS}) (.+?) \\(.*\\): "(.*?)"`);
+const sortKeys = (v) => (Array.isArray(v) ? v.map(sortKeys) : v && typeof v === "object" ? Object.fromEntries(Object.keys(v).sort().map((k) => [k, sortKeys(v[k])])) : v);
+/** La misma llamada aunque las claves vengan en otro orden. */
+export const searchKey = ([tool, args]) => `${tool} ${JSON.stringify(sortKeys(args ?? {}))}`;
+/** "Armour Break II" es "Armour Break" (pob_search da los soportes sin el tier). */
+const sinTier = (s) => norm(s).replace(/\s+(i|ii|iii|iv|v)$/, "");
+const esMod = (k) => k === "mod" || k === "special";
+
+/**
+ * Los candidatos que enseña la salida de una búsqueda: [{kind, name, line, via?}].
+ * pob_search: las filas de la lista y las del bloque "Through a conversion" (estas, con `via`: la cosa que convierte).
+ * No cuentan:
+ *   - "Where it comes from, by slot": repite las filas por hueco.
+ *   - lo que la salida no enseña ("Left out", "not listed", "+N more"): no se ha visto.
+ *   - los pasivos pequeños (small, los "small node" de ascendancia y los mods de joya "in Radius also grant"): relleno.
+ *   - los special que PoB no sabe en qué pieza van: no hay hueco con que citarlos.
+ *   - las filas cuya línea consume lo buscado ("Consume 3 Endurance Charges…"), si la búsqueda no era de consumir:
+ *     gastan, no dan.
+ * search_tree_nodes: solo notables y keystones (de árbol o de ascendancia), con sus stats por línea; los pequeños y el inicio, no.
+ */
+export function candidatos(tool, args, text) {
+  const out = [];
+  if (tool === "search_tree_nodes") {
+    for (const m of String(text).matchAll(/^\*\*(.+?)\*\* \[(NOTABLE|KEYSTONE)\]\n((?:[ \t]+.*\n?)*)/gm)) {
+      const stats = [...m[3].matchAll(/^\s+- (.*?)(?: \[PoB: [^\]]*\])?$/gm)].map((s) => s[1]);
+      out.push({ kind: m[2].toLowerCase(), name: m[1], line: stats.join(" / ") });
+    }
+    return out;
+  }
+  const buscaConsumir = /consum/i.test(args?.text ?? "");
+  let zona = "lista";
+  let via = null;
+  for (const l of String(text).split("\n")) {
+    if (/^== Through a conversion/.test(l)) zona = "conversion";
+    else if (/^== /.test(l)) zona = "fuera";
+    if (zona === "fuera") continue;
+    const v = zona === "conversion" && l.match(VIA);
+    if (v) { via = { kind: v[1], name: v[2], line: v[3] }; continue; }
+    const m = l.match(ROW);
+    if (!m) continue;
+    const [, kind, name, line, meta] = m;
+    if (kind === "small" || (kind === "ascendancy" && /small node/.test(meta)) || /in Radius also grant/i.test(line)) continue;
+    if (kind === "special" && /does not say on which/.test(meta)) continue;
+    if (!buscaConsumir && /\bconsum/i.test(line)) continue;
+    out.push({ kind, name: name.trim(), line, ...(zona === "conversion" && via ? { via } : {}) });
+  }
+  return out;
+}
+
+const candKey = (c) => (esMod(c.kind) ? `linea|${normLine(c.line)}` : `nombre|${sinTier(c.name)}`);
+
+/** Si el candidato está decidido en alguna necesidad: citado (la skill, lo_dice o un proveedor) o descartado; o lo trae una conversión descartada. */
+function decidido(c, doc) {
+  const nombres = doc.necesidades.flatMap((n) => (n.descartados ?? []).flatMap((d) => d.nombres));
+  const fuera = (x) => (esMod(x.kind)
+    ? nombres.some((y) => norm(y) === norm(x.name) || normLine(y) === normLine(x.line))
+    : nombres.some((y) => sinTier(y) === sinTier(x.name)));
+  if (fuera(c) || (c.via && fuera(c.via))) return true;
+  const citas = doc.necesidades.flatMap((n) => [n.lo_dice, ...n.proveedores.flatMap((p) => p.citas)]);
+  if (esMod(c.kind)) return citas.some((x) => ITEM_MOD.has(x.tipo) && normLine(x.linea) === normLine(c.line));
+  return [{ nombre: doc.skill }, ...citas.filter((x) => !ITEM_MOD.has(x.tipo))].some((x) => sinTier(x.nombre) === sinTier(c.name));
+}
+
+/**
+ * Repite las búsquedas de cada necesidad y devuelve, por necesidad, lo que enseñaron y nadie ha decidido:
+ * { errors, sinDecidir: { <id>: [{tipo, nombre, linea, busqueda, via?}] } }.
+ * registro: las llamadas del agente (registro-1.jsonl) o null; con él, toda búsqueda hecha tiene que estar declarada.
+ */
+export async function busquedas(doc, runner, registro) {
+  const errors = [];
+  const declaradas = new Set([
+    ...doc.necesidades.flatMap((n) => n.buscado.map(searchKey)),
+    ...(doc.busquedas_sin_necesidad ?? []).map((b) => searchKey(b.llamada)),
+  ]);
+  if (registro) {
+    const vistas = new Set();
+    for (const r of registro) {
+      if (!SEARCH_TOOLS.includes(r.tool) || r.error) continue;
+      const k = searchKey([r.tool, r.args]);
+      if (declaradas.has(k) || vistas.has(k)) continue;
+      vistas.add(k);
+      errors.push(`/necesidades: hiciste ${k} y no está en el 'buscado' de ninguna necesidad. Ponla en la necesidad para la que buscabas o en /busquedas_sin_necesidad con su por_que.`);
+    }
+  }
+  const calls = [];
+  const idx = new Map();
+  for (const n of doc.necesidades) for (const call of n.buscado) {
+    const k = searchKey(call);
+    if (!idx.has(k)) { idx.set(k, calls.length); calls.push(call); }
+  }
+  const res = calls.length ? await runner(calls) : [];
+  const sinDecidir = {};
+  doc.necesidades.forEach((n, i) => {
+    const lista = (sinDecidir[n.id] = []);
+    const vistos = new Set();
+    for (const call of n.buscado) {
+      const k = searchKey(call);
+      const r = res[idx.get(k)];
+      if (!r || r.error) { errors.push(`/necesidades/${i} (${n.id})/buscado: ${k} falla (${(r?.text ?? "sin respuesta").split("\n")[0].slice(0, 160)}). Corrígela o quítala.`); continue; }
+      for (const c of candidatos(call[0], call[1], r.text)) {
+        const ck = candKey(c);
+        if (vistos.has(ck)) continue;
+        vistos.add(ck);
+        if (!decidido(c, doc))
+          lista.push({ tipo: c.kind, nombre: c.name, linea: c.line, busqueda: call, ...(c.via ? { via: `${c.via.kind} ${c.via.name}: "${c.via.line}"` } : {}) });
+      }
+    }
+  });
+  return { errors, sinDecidir };
+}
+
+/** Valida el planteamiento: { errors, sinDecidir } (sinDecidir, solo si no hay errores de forma). */
+export async function planteamiento(doc, runner, { registro = null } = {}) {
   const s = await schemaErrors(doc, "planteamiento.schema.json");
-  if (s.length) return s;
+  if (s.length) return { errors: s, sinDecidir: null };
   const e = planStructureErrors(doc);
   const { errors } = await dataErrors(planThings(doc), runner);
-  return [...e, ...errors];
+  const b = await busquedas(doc, runner, registro);
+  return { errors: [...e, ...errors, ...b.errors], sinDecidir: b.sinDecidir };
+}
+
+export const checkPlanteamiento = async (...a) => (await planteamiento(...a)).errors;
+
+/** La huella de sin-decidir.json: el planteamiento del que sale y la lista misma; si se toca a mano una de las dos, no cuadra. */
+export const huellaSinDecidir = (planText, necesidades) => createHash("sha256").update(planText).update("\n").update(JSON.stringify(necesidades)).digest("hex");
+
+/** sin-decidir.json: { huella, necesidades: { <id>: [...] } }. */
+export function sinDecidirDoc(planText, sinDecidir) {
+  return { huella: huellaSinDecidir(planText, sinDecidir), necesidades: sinDecidir };
+}
+
+/** Si sin-decidir.json corresponde al planteamiento.json de al lado; null si sí, el motivo si no. */
+export function sinDecidirError(planText, doc) {
+  if (!doc) return "no existe sin-decidir.json junto al planteamiento";
+  if (doc.huella !== huellaSinDecidir(planText, doc.necesidades)) return "sin-decidir.json no corresponde a planteamiento.json (se ha tocado uno de los dos después del paso 1)";
+  return null;
+}
+
+/** registro-1.jsonl de la carpeta del caso: [{tool, args, error}], o null si no existe. */
+export function readRegistro(file) {
+  if (!fs.existsSync(file)) return null;
+  return fs.readFileSync(file, "utf8").split("\n").filter((l) => l.trim()).map((l) => JSON.parse(l));
 }
 
 // ---------- la build guardada ----------
@@ -364,9 +507,15 @@ async function main() {
   const buildsDir = path.join(dir, "builds");
   const runner = engineRunner(buildsDir);
   if (paso === "1") {
-    const e = await checkPlanteamiento(doc, runner);
-    if (e.length) return fail(e);
-    console.log(`OK: planteamiento de ${doc.skill}: ${doc.necesidades.length} necesidades, ${doc.piezas.length} piezas con papel; todo lo citado está en los datos de PoB.`);
+    const registro = readRegistro(path.join(dir, "registro-1.jsonl"));
+    const sdFile = path.join(dir, "sin-decidir.json");
+    fs.rmSync(sdFile, { force: true });
+    const { errors, sinDecidir } = await planteamiento(doc, runner, { registro });
+    const nota = registro ? "" : " Sin registro-1.jsonl en la carpeta: no se ha comprobado que estén declaradas todas las búsquedas hechas.";
+    if (errors.length) { fail(errors); if (nota) console.log(nota.trim()); return; }
+    fs.writeFileSync(sdFile, `${JSON.stringify(sinDecidirDoc(fs.readFileSync(file, "utf8"), sinDecidir), null, 2)}\n`);
+    const cuenta = Object.entries(sinDecidir).map(([id, l]) => `${id} ${l.length}`).join(", ");
+    console.log(`OK: planteamiento de ${doc.skill}: ${doc.necesidades.length} necesidades, ${doc.piezas.length} piezas con papel; todo lo citado está en los datos de PoB. Visto y sin decidir, en sin-decidir.json: ${cuenta}.${nota}`);
     return;
   }
   const planFile = path.join(dir, "planteamiento.json");
@@ -388,6 +537,9 @@ async function main() {
   const esc = spawnSync(process.execPath, [path.join(HERE, "..", "validate.mjs"), path.resolve(file)], { encoding: "utf8", env: process.env });
   if (esc.status === 2) { console.log(esc.stdout); process.exitCode = 2; return; }
   const e = [];
+  const sdFile = path.join(dir, "sin-decidir.json");
+  const sdError = sinDecidirError(fs.readFileSync(planFile, "utf8"), fs.existsSync(sdFile) ? readJson(sdFile) : null);
+  if (sdError) e.push(`${sdError}: vuelve a pasar 'node validar.mjs 1' al planteamiento.`);
   if (esc.status !== 0) e.push(`validate.mjs (la escalera) no da OK:\n  ${esc.stdout.trim().split("\n").join("\n  ")}`);
   doc = readJson(file); // validate.mjs puede haber escrito 'validated'
   const bp = path.join(buildsDir, `${doc.build?.name}.xml`);

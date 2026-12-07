@@ -16,7 +16,7 @@
       "items": {
         "type": "object",
         "additionalProperties": false,
-        "required": ["id", "que", "cantidad", "lo_dice", "proveedores"],
+        "required": ["id", "que", "cantidad", "lo_dice", "buscado", "proveedores"],
         "properties": {
           "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$", "description": "Corto, para referirse a ella: 'mana', 'infusion-fria'." },
           "que": { "$ref": "#/definitions/texto", "description": "Qué hace falta para que la skill se use sin parar o el mecanismo ocurra." },
@@ -39,7 +39,38 @@
               "if": { "properties": { "citas": { "minItems": 2 } } },
               "then": { "required": ["como"] }
             }
+          },
+          "buscado": {
+            "type": "array",
+            "items": { "$ref": "#/definitions/busqueda" },
+            "description": "Las búsquedas con las que se buscaron sus proveedores, tal como se lanzaron. El validador las repite y apunta en sin-decidir.json lo que enseñaron y no está citado ni descartado."
+          },
+          "descartados": {
+            "type": "array",
+            "description": "Opcional: lo que salió en sus búsquedas y no sirve, con el motivo. Varios con el mismo motivo van juntos.",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["nombres", "por_que"],
+              "properties": {
+                "nombres": { "type": "array", "minItems": 1, "items": { "$ref": "#/definitions/texto" }, "description": "Nombres exactos como salen en la búsqueda; un mod, por su línea o su id." },
+                "por_que": { "$ref": "#/definitions/texto", "description": "Por qué no sirven (un hecho)." }
+              }
+            }
           }
+        }
+      }
+    },
+    "busquedas_sin_necesidad": {
+      "type": "array",
+      "description": "Búsquedas hechas que no son de ninguna necesidad, con su motivo ('exploratoria: no salió nada útil').",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["llamada", "por_que"],
+        "properties": {
+          "llamada": { "$ref": "#/definitions/busqueda" },
+          "por_que": { "$ref": "#/definitions/texto" }
         }
       }
     },
@@ -64,6 +95,13 @@
   "definitions": {
     "texto": { "type": "string", "minLength": 1, "pattern": "\\S" },
     "linea": { "type": "string", "minLength": 8, "pattern": "\\S+\\s+\\S+" },
+    "busqueda": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": [{ "enum": ["pob_search", "search_tree_nodes"] }, { "type": "object" }],
+      "description": "[\"pob_search\", {args}] o [\"search_tree_nodes\", {args}], con los mismos args que se lanzaron."
+    },
     "tipo": {
       "enum": ["gema", "soporte", "nodo", "ascendencia", "unico", "base", "runa", "mod", "corrupcion", "desecrated", "esencia", "anoint"],
       "description": "gema/soporte/unico/base/runa: nombre exacto (pob_lookup). nodo/ascendencia: nombre del pasivo (search_tree_nodes). anoint: el notable que asigna, en el amuleto. mod/corrupcion/desecrated/esencia: nombre = el hueco ('Body Armour', 'Amulet'…) y linea = el mod."
