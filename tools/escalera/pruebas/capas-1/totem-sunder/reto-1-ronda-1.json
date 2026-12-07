@@ -1,0 +1,462 @@
+{
+  "schema_version": 4,
+  "run_id": "totem-sunder",
+  "brief": "Warbringer con Ancestral Warrior Totem y Sunder, nivel 90 (prueba de capas)",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-07",
+  "character": {
+    "role": "constructor",
+    "name": "Egilona",
+    "gender": "f",
+    "epithet": "la de la Lanza Prestada",
+    "archetype": "mercenaria venida a menos",
+    "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+    "personality": "Teatrera, curiosa como una urraca y pomposa",
+    "virtue": "oído fino",
+    "flaw": "pereza",
+    "motto": "Antes rota que doblada, pero mejor entera.",
+    "speech": "se ríe sola de sus propias metáforas",
+    "portrait": {
+      "seed": 1632548445,
+      "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+    },
+    "motivation": "Sube porque la echaron de la última compañía por hacer demasiadas preguntas; quiere demostrar que la constancia gana a la suerte."
+  },
+  "herald": "Egilona la de la Lanza Prestada, mercenaria venida a menos, planta tres tótems de guerreros ante la bestia de 5 M: 311.617 de ciclo, 16 s. Ja, ¡la lanza prestada resultó ser un martillo!",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Ancestral Warrior Totem",
+        "times": 3
+      },
+      {
+        "skill": "Sunder",
+        "part": "Wave",
+        "triggered_by": "Ancestral Warrior Totem",
+        "repeats": 3
+      },
+      {
+        "skill": "Armour Breaker",
+        "times": 7
+      }
+    ],
+    "how_to_play": {
+      "voice": "Tres tótems al suelo, y luego siete mazazos rompe-corazas mientras los espíritus golpean; vuelta a empezar cuando se apagan.",
+      "plain": "Coloca 3 Ancestral Warrior Totem (Sunder engarzado; cada guerrero sale cada 150% del tiempo de ataque de Sunder, 1,97 s, 4 por tótem en el ciclo de 9,1 s) y usa Armour Breaker 7 veces hasta recolocar."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Ancestral Warrior Totem",
+            "times": 3
+          },
+          {
+            "skill": "Sunder",
+            "part": "Wave",
+            "triggered_by": "Ancestral Warrior Totem",
+            "repeats": 3
+          },
+          {
+            "skill": "Armour Breaker",
+            "times": 2
+          },
+          {
+            "skill": "Mace Strike",
+            "times": 7
+          }
+        ],
+        "dps": 289947,
+        "seconds_real": 17.2,
+        "why_not": "17,2 s contra 16 s: Mace Strike pega menos que Armour Breaker y no mantiene la armadura rota."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Ancestral Warrior Totem",
+            "times": 3
+          },
+          {
+            "skill": "Sunder",
+            "part": "Wave",
+            "triggered_by": "Ancestral Warrior Totem",
+            "repeats": 2
+          },
+          {
+            "skill": "Armour Breaker",
+            "times": 2
+          },
+          {
+            "skill": "Mace Strike",
+            "times": 3
+          }
+        ],
+        "dps": 327475,
+        "seconds_real": 15.3,
+        "why_not": "15,3 s, pero el ciclo de 6,3 s recoloca los tótems antes de sus 10 s y el Spirit solo da para 3 (68 cada uno de 225): sin comprobar que el juego deje recolocar sin perder uno; no lo juego hasta probarlo."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Sunder [Wave]",
+        "assumes": "4 Sunder por tótem colocado (repeats 3): Sunder hace 0,761 usos/s en PoB (157.034 / 206.276), así que un guerrero cada 1,5 x 1,314 s = 1,97 s; en el ciclo de 9,13 s caben 4 (1,97, 3,94, 5,91, 7,88 s) y el tótem dura 10 s con calidad 20. Sin repeats salen 1 por tótem.",
+        "source": "pob_lookup {name: 'Ancestral Warrior Totem'}: 'Conjures a spirit warrior every 150% of socketed Attack time' [not in PoB's calc] y 'Quality: +2 seconds to Totem duration'; ritmo de pob_read {build: 'escalera-1'}."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 311617,
+      "dps_sustained": 311617,
+      "seconds_pob": 16,
+      "grade_pob": "outstanding",
+      "seconds_real": 16,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Ancestral Warrior Totem",
+        "part": null,
+        "hit_dps": 0,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Sunder",
+        "part": "Wave",
+        "hit_dps": 157034,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Armour Breaker",
+        "part": null,
+        "hit_dps": 48807,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Mace Strike",
+        "part": null,
+        "hit_dps": 41901,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 36510,
+      "life": 5308,
+      "lowest_max_hit": {
+        "value": 8005,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 78,
+        "cold": 77,
+        "lightning": 77,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "spent_per_s": 48.3,
+      "back_per_s": 102.2
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "spirit",
+        "where": "Spirit",
+        "reason": "Sobran 21 de Spirit y no caben un 4.º tótem (68) ni nada que dé algo: la única gema que cabe (Skeletal Cleric, 20) no mueve daño ni EHP y pide Int 157.",
+        "measured": "pob_next {\"build\":\"escalera-1\"}: Skeletal Cleric EHP +0,0%, dmg +0,0%, 20 Spirit, NEEDS Int 157 (107 now)"
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Is enemy Armour Broken [conditionEnemyArmourBroken]",
+      "comes_from": "support Armour Break II; support Uul-Netol's Embrace; ascendancy Anvil's Weight; skill Armour Breaker, uptime not in PoB",
+      "impact": "without it 125,028 DPS (-20%)"
+    },
+    {
+      "option": "TotemsSummoned",
+      "comes_from": "3 tótems en pie (Answered Call + Soul Mantle + 1 base, límite doblado por Ancestral Bond, Spirit para 3 a 68 cada uno), recolocados cada ciclo de 9,1 s, antes de sus 10 s.",
+      "impact": "not measured by pob_read"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Ancestral Warrior Totem",
+      "what": "\"Conjures a spirit warrior every 150% of socketed Attack time (not in PoB's calc)\"",
+      "handling": "estimated",
+      "note": "Declarado con repeats 3 (4 guerreros por tótem) según el ritmo de Sunder en PoB; hay que contar guerreros en el juego."
+    },
+    {
+      "skill": "Sunder",
+      "what": "\"+0.2 metres to wave length for each wave in the Sequence (not in PoB's calc)\"; \"Wave causes Shockwaves from up to 7 Enemies in each Area (not in PoB's calc)\"; \"Inflicts Sundered Armour on hitting Fully Armour Broken targets, causing 20% additional increased Physical damage taken (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "Sundered Armour (+20% de físico recibido) y las ondas extra contra un jefe grande no entran: el número es suelo. Comprobar en el juego."
+    }
+  ],
+  "ideas": [],
+  "tool_issues": [
+    {
+      "tool": "pob_measure",
+      "what_happened": "Wooden Wall ('20% of Damage from Hits is taken from your nearest Totem's Life before you', [PoB: calc] en search_tree_nodes) mide EHP +0,0% y max hit +0,0%.",
+      "workaround": "Se coge igual; el EHP de 36.510 no lo incluye."
+    },
+    {
+      "tool": "pob_sources",
+      "what_happened": "pob_sources {site: 'anoint', target hit Sunder} pasó de 180 s sin acabar y se paró.",
+      "workaround": "Unción Supportive Ancestors, la que proponía pob_next (+11,0%); medida al ponerla: Sunder 122.355 -> 135.638."
+    },
+    {
+      "tool": "validar_capas",
+      "what_happened": "Un relevo desecrated en la maza no pasa de ninguna forma: con nombre 'Two Hand Mace' los datos lo encuentran pero la comprobación de presencia busca un hueco con ese nombre ('no está en la build final'); con 'Weapon 1' la presencia valdría pero pob_lookup kind mods no conoce 'Weapon 1'.",
+      "workaround": "El relevo de spirit cita el mod del amuleto (+# to Spirit, de 40 a 50) y el desecrated '10% increased Spirit Reservation Efficiency' de la maza va en el por_que."
+    }
+  ],
+  "changes_since_previous": [
+    "Primera entrega desde la build de comprobacion (totem-sunder): calidad 20, soportes llenos, 38 puntos y 3 de ascendencia, todo el equipo de relleno sustituido, maza nueva, engarces, joyas, frascos, charms y unción."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Mi flaqueza está en lo que no se ve: quién paga cada golpe del espíritu y cuántos espíritus salen de verdad.",
+      "plain": "El golpe físico máximo es 8.005 (el más bajo). El número cuenta 4 guerreros por tótem declarados y que el jugador paga Sunder en vida (243,1/s gastados, 330,4/s de regeneración); Lifetap en el tótem que reserva Spirit y Ancestral Bond sin cargas siguen sin comprobar en el juego."
+    },
+    "next": {
+      "voice": "Probaré en la arena cuántos espíritus brotan y luego reforzaré la coraza contra el golpe bruto.",
+      "plain": "Contar guerreros por tótem en el juego; subir el max hit físico (armadura, Wooden Wall que PoB no cuenta) para los retos de 20 M y más."
+    }
+  },
+  "relevos": [
+    {
+      "necesidad": "maza",
+      "sale": {
+        "tipo": "base",
+        "nombre": "Ironwood Greathammer"
+      },
+      "entra": {
+        "tipo": "base",
+        "nombre": "Runeforged Forge Maul",
+        "linea": "Crushes Enemies on Hit"
+      },
+      "por_que": "pob_piece Weapon 1 goal damage: la mejor maza a dos manos es esta base; Sunder 14.975 -> 115.623 (+672%). Sigue siendo maza: las dos gemas funcionan."
+    },
+    {
+      "necesidad": "spirit",
+      "sale": {
+        "tipo": "runa",
+        "nombre": "Soul Core of Azcapa"
+      },
+      "entra": {
+        "tipo": "mod",
+        "nombre": "Amulet",
+        "linea": "+# to Spirit"
+      },
+      "por_que": "Los 60 de Spirit de los 4 Azcapa los cubren dos cosas: el amuleto sube de +40 a +50 to Spirit y la maza nueva lleva el desecrated '10% increased Spirit Reservation Efficiency', que baja cada tótem de 75 a 68. Con 225 de Spirit caben 3 tótems (204) y sobran 21 (pob_read). El desecrated no se puede citar aquí: ver tool_issues."
+    },
+    {
+      "necesidad": "vida-coste",
+      "sale": {
+        "tipo": "runa",
+        "nombre": "Perfect Rebirth Rune"
+      },
+      "entra": {
+        "tipo": "runa",
+        "nombre": "Perfect Body Rune",
+        "linea": "+75 to maximum Life"
+      },
+      "por_que": "La regeneración es en % de la vida: con 5.308 de vida (antes 2.633) el ciclo gasta 260,4/s de vida y vuelven 330,4/s (pob_rotation), sostenido sin las Rebirth."
+    }
+  ],
+  "validated": {
+    "at": "2026-12-07T02:10:54.204Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "136f5aca899df9f6c6802fc8adbc29ca874297f71e4c406b372243b81bc1f99f",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Ancestral Warrior Totem\",\"times\":3},{\"skill\":\"Sunder\",\"part\":\"Wave\",\"triggered_by\":\"Ancestral Warrior Totem\",\"repeats\":3},{\"skill\":\"Armour Breaker\",\"times\":7}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Ancestral Warrior Totem\",\"times\":3},{\"skill\":\"Sunder\",\"part\":\"Wave\",\"triggered_by\":\"Ancestral Warrior Totem\",\"repeats\":3},{\"skill\":\"Armour Breaker\",\"times\":2},{\"skill\":\"Mace Strike\",\"times\":7}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Ancestral Warrior Totem\",\"times\":3},{\"skill\":\"Sunder\",\"part\":\"Wave\",\"triggered_by\":\"Ancestral Warrior Totem\",\"repeats\":2},{\"skill\":\"Armour Breaker\",\"times\":2},{\"skill\":\"Mace Strike\",\"times\":3}],\"boss_life\":5000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 311617,
+        "dps_sustained": 311617,
+        "seconds_pob": 16,
+        "grade_pob": "outstanding",
+        "seconds_real": 16,
+        "grade_real": "outstanding",
+        "limited_by": null,
+        "dps_nonstop_ailments": null,
+        "seconds": 16,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 16 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 36510,
+        "life": 5308,
+        "lowest_max_hit": {
+          "value": 8005,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 78,
+          "cold": 77,
+          "lightning": 77,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": true,
+        "lasts_seconds": null,
+        "spent_per_s": 48.3,
+        "back_per_s": 102.2,
+        "damage_per_mana": 6448,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; mana taken by hits (Mind Over Matter) and the life flask; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 1
+      },
+      "skills": [
+        {
+          "skill": "Ancestral Warrior Totem",
+          "part": null,
+          "total": 0,
+          "hit": 0,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Sunder",
+          "part": "Wave",
+          "total": 157034,
+          "hit": 157034,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Armour Breaker",
+          "part": null,
+          "total": 48807,
+          "hit": 48807,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Mace Strike",
+          "part": null,
+          "total": 41901,
+          "hit": 41901,
+          "dot": 0,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Ancestral Warrior Totem",
+              "times": 3
+            },
+            {
+              "skill": "Sunder",
+              "part": "Wave",
+              "triggered_by": "Ancestral Warrior Totem",
+              "repeats": 3
+            },
+            {
+              "skill": "Armour Breaker",
+              "times": 2
+            },
+            {
+              "skill": "Mace Strike",
+              "times": 7
+            }
+          ],
+          "dps": 289947,
+          "dps_sustained": 289947,
+          "seconds_pob": 17.2,
+          "seconds_real": 17.2,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Ancestral Warrior Totem",
+              "times": 3
+            },
+            {
+              "skill": "Sunder",
+              "part": "Wave",
+              "triggered_by": "Ancestral Warrior Totem",
+              "repeats": 2
+            },
+            {
+              "skill": "Armour Breaker",
+              "times": 2
+            },
+            {
+              "skill": "Mace Strike",
+              "times": 3
+            }
+          ],
+          "dps": 327475,
+          "dps_sustained": 327475,
+          "seconds_pob": 15.3,
+          "seconds_real": 15.3,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "Spirit free: 21 of 225 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)"
+      ],
+      "pending": [
+        {
+          "kind": "spirit",
+          "where": "Spirit",
+          "count": 21,
+          "fill": "pob_next {\"build\":\"escalera-1\"}"
+        }
+      ],
+      "config": [
+        "Is enemy Armour Broken [conditionEnemyArmourBroken]: applied by support Armour Break II; support Uul-Netol's Embrace; ascendancy Anvil's Weight; skill Armour Breaker, uptime not in PoB → without it 125,028 DPS (-20%)",
+        "OFF enemy Heavy Stunned: passive Smash gives nothing now → on (conditionEnemyHeavyStunned: true): Sunder [Wave] +7.1%",
+        "Also set: TotemsSummoned=3"
+      ],
+      "not_calculated": [
+        "Ancestral Warrior Totem: \"Conjures a spirit warrior every 150% of socketed Attack time (not in PoB's calc)\"",
+        "Sunder: \"+0.2 metres to wave length for each wave in the Sequence (not in PoB's calc)\"; \"Wave causes Shockwaves from up to 7 Enemies in each Area (not in PoB's calc)\"; \"Inflicts Sundered Armour on hitting Fully Armour Broken targets, causing 20% additional increased Physical damage taken (not in PoB's calc)\""
+      ]
+    }
+  }
+}

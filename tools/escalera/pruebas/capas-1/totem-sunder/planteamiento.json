@@ -1,0 +1,819 @@
+{
+  "version": 1,
+  "skill": "Ancestral Warrior Totem",
+  "idea": "Warbringer con maza a dos manos que planta Ancestral Warrior Totems con Sunder engarzado; Ancestral Bond quita el coste de Endurance Charges a cambio de Spirit, y el jugador rompe la Armour del jefe con Armour Breaker para que Sunder aplique Sundered Armour.",
+  "necesidades": [
+    {
+      "id": "skill-engarzada",
+      "que": "Una skill de maza engarzada en el tótem: cada guerrero la usa una vez y desaparece. No vale una canalizada ni con cooldown.",
+      "cantidad": "1 Mace Skill de ataque engarzada, usada 1 vez por guerrero",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Ancestral Warrior Totem",
+        "linea": "Each warrior uses a socketed Mace Skill once, then disappears."
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Sunder",
+              "linea": "Slam the ground, creating a roiling fissure that damages enemies in a sequence of areas in front of you."
+            }
+          ],
+          "elegido": true,
+          "por_que": "Es el reto: slam de maza sin cooldown ni canalización (Skill types: Attack, Melee, Slam, Totemable)."
+        }
+      ]
+    },
+    {
+      "id": "cargas",
+      "que": "Poder colocar el tótem: cada colocación consume 3 Endurance Charges; sin ellas no se planta.",
+      "cantidad": "3 Endurance Charges por tótem colocado; cada tótem dura 8 s, así que 3 cada 8 s por tótem en pie",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Ancestral Warrior Totem",
+        "linea": "Consume 3 Endurance Charges to Raise a Totem that conjures spirit warriors."
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Ancestral Bond",
+              "linea": "No Charge requirement for placing Totems"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Quita la necesidad entera sin depender de aturdir al jefe; el precio es Spirit (75 por tótem, necesidad 'spirit') y además dobla el límite de tótems."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Enduring Impact II",
+              "linea": "Gain 3 Endurance Charges on Heavily Stunning a Unique Enemy with Supported Skill"
+            },
+            {
+              "tipo": "gema",
+              "nombre": "Armour Breaker",
+              "linea": "Strike with a forceful blow, knocking enemies back and weakening their Armour."
+            }
+          ],
+          "como": "Enduring Impact II en el Armour Breaker que usa el jugador: cada Heavy Stun a un jefe da 3 Endurance Charges, justo un tótem.",
+          "elegido": false,
+          "por_que": "Depende de cuántos Heavy Stun se hagan a un jefe pinnacle, que PoB no calcula ([PoB: no]); es la alternativa si no se coge Ancestral Bond."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Armour Break II",
+              "linea": "15% chance to gain an Endurance Charge when Supported Skills Fully Break Armour"
+            }
+          ],
+          "elegido": false,
+          "por_que": "15% por rotura completa: no da 3 cargas cada 8 s por sí solo."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Cranial Impact",
+              "linea": "Gain an Endurance Charge when you Heavy Stun a Rare or Unique Enemy"
+            }
+          ],
+          "elegido": false,
+          "por_que": "1 carga por Heavy Stun; complemento del camino sin Ancestral Bond."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Perpetual Charge",
+              "linea": "Supported Skills have 25% chance to not remove Charges but still count as consuming them"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Abarata el consumo en el camino sin Ancestral Bond; no genera cargas."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Resonance",
+              "linea": "Gain Endurance Charges instead of Power Charges"
+            },
+            {
+              "tipo": "unico",
+              "nombre": "Redflare Conduit",
+              "linea": "20% chance to gain a Power Charge on Hit"
+            }
+          ],
+          "como": "Resonance convierte las Power Charges en Endurance Charges; Redflare Conduit da Power Charges al golpear.",
+          "elegido": false,
+          "por_que": "Un keystone y la pechera (que va para Soul Mantle) para algo que Ancestral Bond hace solo."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Endurance",
+              "linea": "+2 to Maximum Endurance Charges"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo hace falta si se va por cargas y el máximo base no llega a 3."
+        }
+      ]
+    },
+    {
+      "id": "spirit",
+      "que": "Spirit para la reserva de Ancestral Bond: cada tótem en pie reserva 75.",
+      "cantidad": "75 de Spirit por tótem; 150 para 2 tótems, 225 para 3",
+      "lo_dice": {
+        "tipo": "nodo",
+        "nombre": "Ancestral Bond",
+        "linea": "Totems reserve 75 Spirit each"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Soul Mantle",
+              "linea": "+75 to Spirit"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Da justo un tótem de Spirit y además +1 tótem (necesidad 'totems')."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Amulet",
+              "linea": "+# to Spirit"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Prefijo normal de amuleto, hasta 50."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Soul Core of Azcapa",
+              "linea": "+15 to Spirit"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+15 por engarce del arma; la maza a dos manos admite hasta 4."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "corrupcion",
+              "nombre": "Helmet",
+              "linea": "+(20-30) to Spirit"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Corrupción de casco; queda para escalar si falta Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Body Armour",
+              "linea": "+# to Spirit"
+            }
+          ],
+          "elegido": false,
+          "por_que": "La pechera va para Soul Mantle."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Alpha's Howl",
+              "linea": "+100 to Spirit"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Casco de Evasion con Dex 91 de requisito; alternativa si falta Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Chober Chaber",
+              "linea": "+50 to Spirit"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Maza a dos manos con +100 Intelligence Requirement y daño de arma bajo."
+        }
+      ]
+    },
+    {
+      "id": "totems",
+      "que": "Tener tótems en pie todo el combate (cada uno dura 8 s y hay que recolocarlo); cuantos más a la vez, más guerreros con Sunder.",
+      "cantidad": "1 tótem como mínimo siempre en pie (8 s cada uno); con Answered Call, Soul Mantle y Ancestral Bond el límite sube",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Ancestral Warrior Totem",
+        "linea": "Totem duration is 8 seconds"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Answered Call",
+              "linea": "+1 to maximum number of Summoned Totems"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Warbringer; además da Ancestral Spirits al colocar cada tótem."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Soul Mantle",
+              "linea": "+1 to maximum number of Summoned Totems"
+            }
+          ],
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Ancestral Bond",
+              "linea": "Your Totem Limit is doubled"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Ya está por 'cargas'; el límite doblado lo acota el Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Ancestral Artifice",
+              "linea": "Melee Attack Skills have +1 to maximum number of Summoned Totems"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Notable o anoint; para escalar si sobra Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "desecrated",
+              "nombre": "Two Hand Mace",
+              "linea": "Melee Attack Skills have +1 to maximum number of Summoned Totems"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Prefijo desecrated de la maza; para escalar si sobra Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Ancestral Warrior Totem",
+              "linea": "Quality, at 20%: +2 seconds to Totem duration"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Calidad de la gema: 10 s en vez de 8; menos recolocaciones."
+        }
+      ]
+    },
+    {
+      "id": "armadura-rota",
+      "que": "Que el enemigo tenga Fully Broken Armour para que Sunder le aplique Sundered Armour. Sunder no rompe armadura (cannot_break_armour en sus dos partes), así que la rompe otra cosa.",
+      "cantidad": "Romper el 100% de la Armour del jefe y mantenerla rota; Sundered Armour dura 6 s",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Sunder",
+        "linea": "Hitting an enemy with Fully Broken Armour applies Sundered Armour, making it take additional increased Physical damage."
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "gema",
+              "nombre": "Armour Breaker",
+              "linea": "Hits Break 4918 Armour"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Skill de maza que usa el propio jugador entre tótem y tótem."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Armour Break II",
+              "linea": "Break Armour equal to 15% of Physical Damage dealt by Supported Skill"
+            }
+          ],
+          "elegido": true,
+          "por_que": "En Armour Breaker; suma rotura por daño físico y deja una opción de Endurance Charge."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Anvil's Weight",
+              "linea": "Break Armour equal to 10% of Hit Damage dealt"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Warbringer; rotura con cualquier golpe del jugador."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Armour Break",
+              "linea": "Break 25% increased Armour"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Nodos pequeños de Warbringer de camino a Anvil's Weight."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Armour Demolisher II",
+              "linea": "Supported Skills Break 50% more Armour"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Más rotura en Armour Breaker; para escalar si no llega a romperla entera."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Breakage",
+              "linea": "Break 60% increased Armour"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Notable de árbol; para escalar."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Shattering Blow",
+              "linea": "Break 50% of Armour on Heavy Stunning an Enemy"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Depende de Heavy Stun."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "desecrated",
+              "nombre": "Two Hand Mace",
+              "linea": "Break Armour equal to (4-7)% of Physical Damage dealt"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Sufijo desecrated de la maza; compite con el prefijo de tótem."
+        }
+      ]
+    },
+    {
+      "id": "maza",
+      "que": "Las dos gemas exigen maza.",
+      "cantidad": "1 maza (de una o dos manos)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Sunder",
+        "linea": "Requires: One Hand Mace, Two Hand Mace"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "base",
+              "nombre": "Ironwood Greathammer",
+              "linea": "item base, Two Hand Mace"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Maza a dos manos con 4 engarces (Soul Core of Azcapa) y el físico base más alto de las que he mirado; la base final la afina el paso 3."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Chober Chaber",
+              "linea": "Adds (58-65) to (102-110) Physical Damage"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Pide +100 Intelligence."
+        }
+      ]
+    },
+    {
+      "id": "mana",
+      "que": "Pagar el coste de colocar tótems y de Armour Breaker usado sin parar. El paso 2 vio que el maná no aguanta: gasta 127,5/s y vuelven 31,3/s (regeneración 20,8/s, leech 10,5/s); solo recolocar 3 tótems ya son 35/s.",
+      "cantidad": "91 por tótem colocado (273 cada ciclo de 7,7 s con 3 tótems, 35/s) + 38 por Armour Breaker (45/s en total); 127,5/s si el jugador paga además los 106 de Sunder por guerrero, como lo cuenta PoB",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Ancestral Warrior Totem",
+        "linea": "Cost: 91 Mana"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Lifetap",
+              "linea": "Supported Skills have Mana Costs Converted to Life Costs"
+            }
+          ],
+          "elegido": true,
+          "por_que": "En el grupo del tótem: el coste de colocarlo (y el de Sunder, si va al jugador y el soporte le alcanza) pasa a vida, que se paga con regeneración en % (necesidad vida-coste). Saca 35-117/s del maná."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Mana Leech",
+              "linea": "Leech 8% of Physical Attack Damage from Supported Skills as Mana"
+            }
+          ],
+          "elegido": true,
+          "por_que": "En Armour Breaker: con el tótem en vida solo queda Armour Breaker (38 por uso) en maná; el paso 2 midió 10,5/s de leech."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Efficient Casting",
+              "linea": "20% increased Mana Cost Efficiency"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Abarata lo que queda en maná (Armour Breaker) y da 15% de regeneración."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Conservative Casting",
+              "linea": "15% increased Mana Cost Efficiency"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Reserva por si Lifetap no se aplica al tótem en el juego ('Does not support Skills which reserve Spirit' y con Ancestral Bond el tótem reserva Spirit): entonces el tótem vuelve al maná (35/s + 7,2/s contra 34,4/s de vuelta) y esto da 15% de eficiencia y 20% de regeneración."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Blood Magic",
+              "linea": "Skill Mana Costs Converted to Life Costs"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Lo mismo que Lifetap para todas las skills sin ocupar soporte, pero es otro keystone con su camino y quita el maná; alternativa si Lifetap no alcanza a Sunder."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Rune of Vital Flame",
+              "linea": "15% of Skill Mana Costs Converted to Life Costs"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo el 15% y ocupa un engarce de la maza que va a Spirit."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "desecrated",
+              "nombre": "Two Hand Mace",
+              "linea": "(15-20)% of Skill Mana Costs Converted to Life Costs"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo hasta el 20%."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Pariah's Embrace",
+              "linea": "(20-40)% increased Mana Cost Efficiency"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Pechera: choca con Soul Mantle (Spirit y +1 tótem)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Ring",
+              "linea": "Leech #% of Physical Attack Damage as Mana"
+            }
+          ],
+          "elegido": false,
+          "por_que": "El leech depende del daño físico del jugador, que es bajo: no paga los tótems."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Gloves",
+              "linea": "Leech #% of Physical Attack Damage as Mana"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Mismo motivo que el anillo."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Font of Mana",
+              "linea": "Totems created by supported Skills generate a Font of Mana which will Leech Mana to Allies within it."
+            }
+          ],
+          "elegido": false,
+          "por_que": "PoB no lo calcula ([PoB: no]) y ocupa el hueco de Lifetap."
+        }
+      ]
+    },
+    {
+      "id": "vida-coste",
+      "que": "Recuperar la vida que se gasta al pagar con vida (Lifetap) el coste del tótem y el de Sunder, que PoB carga al jugador. El paso 2 midió LIFE NOT SUSTAINABLE: 117,6/s gastados y 102,8/s de vuelta con 2.602 de vida y 3,75% de regeneración.",
+      "cantidad": "117,6 de vida/s (tótem 35/s + Sunder 106 × 6 por ciclo de 7,7 s, 82/s); con 2.602 de vida hace falta un 4,5% de regeneración, y había 3,75%: faltan 0,6% o unos 375 de vida",
+      "lo_dice": {
+        "tipo": "soporte",
+        "nombre": "Lifetap",
+        "linea": "Supported Skills have Mana Costs Converted to Life Costs"
+      },
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Ancestral Mending",
+              "linea": "Regenerate 1% of maximum Life per second while you have a Totem"
+            }
+          ],
+          "elegido": true,
+          "por_que": "La build siempre tiene tótem."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Hard to Kill",
+              "linea": "Regenerate 0.75% of maximum Life per second"
+            }
+          ],
+          "elegido": true
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Relentless",
+              "linea": "Regenerate 0.5% of maximum Life per second"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Además da Armour y Strength."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Perfect Rebirth Rune",
+              "linea": "Regenerate 0.5% of maximum Life per second"
+            }
+          ],
+          "elegido": true,
+          "por_que": "En los engarces de casco, guantes y botas (0,5% cada una)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Mass Rejuvenation",
+              "linea": "Regenerate 0.5% of maximum Life per second"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+0,5% más de margen, por si la vida final baja o el ritmo de Sunder sube (la gema daría 2,3 guerreros por tótem, no 2)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Sanguimantic Rituals",
+              "linea": "Regenerate 1% of maximum Life per second"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Cubre el 0,6% que faltaba (+1%), con margen."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Stand Ground",
+              "linea": "Regenerate 1% of maximum Life per second while stationary"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Solo quieto; PoB necesita la condición puesta."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Cat O' Nine Tails",
+              "linea": "Regenerate 5% of maximum Life per second if you have been Hit Recently"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Cinturón; solo si te han golpeado hace poco."
+        }
+      ]
+    }
+  ],
+  "piezas": [
+    {
+      "tipo": "gema",
+      "nombre": "Sunder",
+      "para": [
+        "skill-engarzada"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Ancestral Bond",
+      "para": [
+        "cargas",
+        "totems"
+      ]
+    },
+    {
+      "tipo": "unico",
+      "nombre": "Soul Mantle",
+      "para": [
+        "spirit",
+        "totems"
+      ]
+    },
+    {
+      "tipo": "mod",
+      "nombre": "Amulet",
+      "linea": "+# to Spirit",
+      "para": [
+        "spirit"
+      ]
+    },
+    {
+      "tipo": "runa",
+      "nombre": "Soul Core of Azcapa",
+      "para": [
+        "spirit"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "Answered Call",
+      "para": [
+        "totems"
+      ]
+    },
+    {
+      "tipo": "gema",
+      "nombre": "Armour Breaker",
+      "para": [
+        "armadura-rota"
+      ]
+    },
+    {
+      "tipo": "soporte",
+      "nombre": "Armour Break II",
+      "para": [
+        "armadura-rota"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "Anvil's Weight",
+      "para": [
+        "armadura-rota"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "Armour Break",
+      "para": [
+        "armadura-rota"
+      ]
+    },
+    {
+      "tipo": "base",
+      "nombre": "Ironwood Greathammer",
+      "para": [
+        "maza"
+      ]
+    },
+    {
+      "tipo": "soporte",
+      "nombre": "Mana Leech",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "soporte",
+      "nombre": "Lifetap",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Efficient Casting",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Ancestral Mending",
+      "para": [
+        "vida-coste"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Hard to Kill",
+      "para": [
+        "vida-coste"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Relentless",
+      "para": [
+        "vida-coste"
+      ]
+    },
+    {
+      "tipo": "runa",
+      "nombre": "Perfect Rebirth Rune",
+      "para": [
+        "vida-coste"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Sanguimantic Rituals",
+      "para": [
+        "vida-coste"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Mass Rejuvenation",
+      "para": [
+        "vida-coste"
+      ]
+    }
+  ],
+  "abierto": [
+    "Paso 2, segunda vuelta: el maná ya se sostiene (7,2/s gastados, 34,4/s de vuelta). La vida no (117,6/s contra 102,8/s). Se añaden Sanguimantic Rituals y Mass Rejuvenation (+1,5% de regeneración, unos 39/s con 2.602 de vida) para cubrir los 14,8/s que faltaban.",
+    "Lifetap dice 'Does not support Skills which reserve Spirit' (pob_lookup {name: 'Lifetap'}), y con Ancestral Bond los tótems reservan 75 de Spirit. PoB lo aplica igual. Si el juego no lo aplica, el coste del tótem (35/s) vuelve al maná y no llega (42/s contra 34,4/s). En ese caso las salidas son Blood Magic (search_tree_nodes {query: 'Blood Magic'}), que convierte todos los costes sin ser soporte, o Conservative Casting y más eficiencia. Sin comprobar en el juego.",
+    "Quién paga el coste de Sunder cuando lo usa el guerrero del tótem: los datos no lo dicen (pob_lookup {name: 'Sunder'}); PoB lo carga al jugador y con eso se ha dimensionado la vida. Si no lo paga el jugador, sobra regeneración.",
+    "Ancestral Bond 'No Charge requirement for placing Totems' es [PoB: no]: se da por bueno por el texto del keystone (search_tree_nodes {query: 'Ancestral Bond'}).",
+    "Sundered Armour ('causing 20% additional increased Physical damage taken') es [PoB: no] (pob_lookup {name: 'Sunder'}): el número de PoB no lo incluye.",
+    "'Conjures a spirit warrior every 150% of socketed Attack time' no está en el cálculo de PoB (pob_lookup {name: 'Ancestral Warrior Totem'}); el paso 2 declaró 2 Sunder por tótem colocado (la gema daría unos 2,3).",
+    "Cuánto dura rota la armadura del jefe: PoB solo tiene el interruptor; el paso 2 contó a mano que se rompe en 2 golpes de Armour Breaker (8.063 de Armour del Pinnacle).",
+    "Imploding Impacts, sin decidir: lo mide el paso 3.",
+    "Strength 157 de las gemas y 163 de Ironwood Greathammer: se pagan con árbol y equipo."
+  ]
+}

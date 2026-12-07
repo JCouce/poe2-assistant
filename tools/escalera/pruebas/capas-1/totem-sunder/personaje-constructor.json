@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Egilona",
+  "gender": "f",
+  "epithet": "la de la Lanza Prestada",
+  "archetype": "mercenaria venida a menos",
+  "origin": "Bajó de las brañas de Cuetonegro con un hatillo y una lanza.",
+  "personality": "Teatrera, curiosa como una urraca y pomposa",
+  "virtue": "oído fino",
+  "flaw": "pereza",
+  "motto": "Antes rota que doblada, pero mejor entera.",
+  "speech": "se ríe sola de sus propias metáforas",
+  "portrait": {
+    "seed": 1632548445,
+    "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+  },
+  "motivation": "Sube porque la echaron de la última compañía por hacer demasiadas preguntas; quiere demostrar que la constancia gana a la suerte."
+}

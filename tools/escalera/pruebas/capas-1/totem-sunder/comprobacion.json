@@ -1,0 +1,242 @@
+{
+  "version": 1,
+  "build": "totem-sunder",
+  "necesidades": [
+    {
+      "id": "skill-engarzada",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_read",
+          {
+            "build": "totem-sunder"
+          }
+        ],
+        "dice": "3. Ancestral Warrior Totem (20/0q) + Sunder (20/0q) + Lifetap [main]"
+      },
+      "nota": "Sunder va en el tótem y PoB lo calcula: 3,096 por uso con la armadura rota. 'Conjures a spirit warrior every 150% of socketed Attack time' no está en PoB, así que el ritmo lo declaro yo en la secuencia: 2 Sunder por tótem colocado (repeats 1). Por la cuenta de la gema saldrían unos 2,3 por tótem en sus 8 s."
+    },
+    {
+      "id": "cargas",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_rotation",
+          {
+            "build": "totem-sunder",
+            "boss_life": 5000000,
+            "sequence": [
+              {
+                "skill": "Ancestral Warrior Totem",
+                "times": 3
+              },
+              {
+                "skill": "Sunder",
+                "part": "Wave",
+                "triggered_by": "Ancestral Warrior Totem",
+                "repeats": 1
+              },
+              {
+                "skill": "Armour Breaker",
+                "times": 2
+              },
+              {
+                "skill": "Mace Strike",
+                "times": 3
+              }
+            ]
+          }
+        ],
+        "dice": "places totems without charges: \"No Charge requirement for placing Totems\" (Ancestral Bond); its charge cost is not counted."
+      },
+      "nota": "Ancestral Bond está cogido. Que quite el requisito de cargas es [PoB: no]: se da por bueno por el texto del keystone, sin probarlo en el juego."
+    },
+    {
+      "id": "spirit",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_read",
+          {
+            "build": "totem-sunder"
+          }
+        ],
+        "dice": "Ancestral Bond: 75 Spirit per totem; with 275 Spirit, once the other reservations are paid, 3 fit."
+      },
+      "nota": "275 = Soul Mantle 75 + amuleto 40 + 4 Soul Core of Azcapa 60 + 100 del personaje."
+    },
+    {
+      "id": "totems",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_read",
+          {
+            "build": "totem-sunder"
+          }
+        ],
+        "dice": "PoB counts 3 for \"per summoned totem\" modifiers (config TotemsSummoned)"
+      },
+      "nota": "Límite: 1 + Answered Call + Soul Mantle = 3, que Ancestral Bond dobla a 6. El Spirit deja 3 en pie, que se recolocan cada 8 s."
+    },
+    {
+      "id": "armadura-rota",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_read",
+          {
+            "build": "totem-sunder"
+          }
+        ],
+        "dice": "Is enemy Armour Broken [conditionEnemyArmourBroken]: applied by support Armour Break II; ascendancy Anvil's Weight; skill Armour Breaker, uptime not in PoB"
+      },
+      "nota": "PoB solo tiene el interruptor; no calcula cuánta armadura se rompe ni cuánto dura rota. Cuenta a mano: unos 7.500 por golpe de Armour Breaker contra 8.063 de armadura del Pinnacle, así que se rompe entera en 2 golpes. Sundered Armour (+20% de físico recibido) es [PoB: no] y no entra en el número."
+    },
+    {
+      "id": "maza",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_read",
+          {
+            "build": "totem-sunder",
+            "slot": "Weapon 1"
+          }
+        ],
+        "dice": "Weapon 1: Comprobar Maul, Ironwood Greathammer, as PoB holds it."
+      }
+    },
+    {
+      "id": "mana",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_rotation",
+          {
+            "build": "totem-sunder",
+            "boss_life": 5000000,
+            "sequence": [
+              {
+                "skill": "Ancestral Warrior Totem",
+                "times": 3
+              },
+              {
+                "skill": "Sunder",
+                "part": "Wave",
+                "triggered_by": "Ancestral Warrior Totem",
+                "repeats": 1
+              },
+              {
+                "skill": "Armour Breaker",
+                "times": 2
+              },
+              {
+                "skill": "Mace Strike",
+                "times": 3
+              }
+            ]
+          }
+        ],
+        "dice": "Mana: sustainable (spends 7.2/s, gets back 34.4/s: regeneration 23.9/s, leech and on-hit 10.5/s)."
+      },
+      "nota": "Con Lifetap en el grupo del tótem, el tótem y Sunder cuestan vida. En maná solo queda Armour Breaker (28 por uso). Sin comprobar en el juego: Lifetap dice 'Does not support Skills which reserve Spirit' y con Ancestral Bond los tótems reservan Spirit. PoB lo aplica igual; si el juego no, el coste del tótem vuelve al maná."
+    },
+    {
+      "id": "vida-coste",
+      "cubierta": true,
+      "visto": {
+        "llamada": [
+          "pob_rotation",
+          {
+            "build": "totem-sunder",
+            "boss_life": 5000000,
+            "sequence": [
+              {
+                "skill": "Ancestral Warrior Totem",
+                "times": 3
+              },
+              {
+                "skill": "Sunder",
+                "part": "Wave",
+                "triggered_by": "Ancestral Warrior Totem",
+                "repeats": 1
+              },
+              {
+                "skill": "Armour Breaker",
+                "times": 2
+              },
+              {
+                "skill": "Mace Strike",
+                "times": 3
+              }
+            ]
+          }
+        ],
+        "dice": "Life: sustainable (spends 117.6/s, gets back 215.2/s: regeneration 215.2/s, leech and on-hit 0.0/s)."
+      },
+      "nota": "Montado con Ancestral Mending, Hard to Kill, Relentless, Sanguimantic Rituals, Mass Rejuvenation y una Perfect Rebirth Rune en casco, guantes y botas. Cuenta con lo peor: PoB carga al jugador el coste de Sunder (106 × 6 por ciclo), además del tótem (273 por ciclo). Ojo: la regeneración pasa de 102,8/s a 215,2/s y el +1,5% de los dos nodos nuevos solo explica unos 40/s (2.633 de vida). Puede que PoB cuente también para el jugador 'Allies in your Presence Regenerate 1% of your Maximum Life' de Mass Rejuvenation; sin aclarar. Aun quitando ese extra quedan unos 142/s contra 117,6/s, así que sigue cubierta. El coste en vida se paga de la vida que aguanta los golpes."
+    }
+  ],
+  "sin_parar": {
+    "valor": true,
+    "visto": {
+      "llamada": [
+        "pob_rotation",
+        {
+          "build": "totem-sunder",
+          "boss_life": 5000000,
+          "sequence": [
+            {
+              "skill": "Ancestral Warrior Totem",
+              "times": 3
+            },
+            {
+              "skill": "Sunder",
+              "part": "Wave",
+              "triggered_by": "Ancestral Warrior Totem",
+              "repeats": 1
+            },
+            {
+              "skill": "Armour Breaker",
+              "times": 2
+            },
+            {
+              "skill": "Mace Strike",
+              "times": 3
+            }
+          ]
+        }
+      ],
+      "dice": "Life: sustainable (spends 117.6/s, gets back 215.2/s"
+    }
+  },
+  "secuencia": [
+    {
+      "skill": "Ancestral Warrior Totem",
+      "times": 3
+    },
+    {
+      "skill": "Sunder",
+      "part": "Wave",
+      "triggered_by": "Ancestral Warrior Totem",
+      "repeats": 1
+    },
+    {
+      "skill": "Armour Breaker",
+      "times": 2
+    },
+    {
+      "skill": "Mace Strike",
+      "times": 3
+    }
+  ],
+  "numeros": {
+    "dps": 3105,
+    "segundos_real": 1610,
+    "ehp": 5630,
+    "vida": 2633
+  },
+  "veredicto": "pasa",
+  "motivo": "Todas las necesidades quedan cubiertas en PoB y la skill se usa sin parar. Maná: se gastan 7,2/s y vuelven 34,4/s. Vida pagada por las skills: se gastan 117,6/s y vuelven 215,2/s, contando que el jugador paga Sunder. Con 3 tótems, Sunder engarzado, la armadura rota y equipo mínimo salen 3.105 DPS de ciclo (1.610 s contra 5 M) y 5.630 de EHP: subir eso es cosa de escalar. Sin comprobar en el juego: si Lifetap apoya al tótem, que reserva Spirit; quién paga Sunder; Ancestral Bond sin cargas; Sundered Armour."
+}
