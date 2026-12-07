@@ -1,0 +1,1045 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T04:07:30.684Z",
+  "build": {
+    "name": "t10opus-amazon-rake-bloodhunt",
+    "file": "builds/t10opus-amazon-rake-bloodhunt.xml",
+    "from_delivery": "reto-2-ronda-1.json",
+    "mtime": "2026-12-05T23:35:00.731Z",
+    "sha256": "b9cd85165f983a077b2b9300dfdaabe6addfb31b72ee6824d066473964dc5af1"
+  },
+  "header": {
+    "file": "t10opus-amazon-rake-bloodhunt.xml",
+    "class": "Huntress",
+    "ascendancy": "Amazon",
+    "level": 92,
+    "status": "NOT finished: 3 problems · 26 things to fill."
+  },
+  "damage": [
+    {
+      "skill": "Blood Hunt",
+      "part": "Explosion",
+      "dps": 1178168,
+      "hit": 1178168,
+      "dot": 0,
+      "seconds": 4.2,
+      "note": null
+    },
+    {
+      "skill": "Spear Stab",
+      "part": null,
+      "dps": 159826,
+      "hit": 146399,
+      "dot": 13427,
+      "seconds": 31,
+      "note": null
+    },
+    {
+      "skill": "Gale Force",
+      "part": null,
+      "dps": 111846,
+      "hit": 101188,
+      "dot": 10657,
+      "seconds": 45,
+      "note": null
+    }
+  ],
+  "defence": {
+    "ehp": 23353,
+    "lowest_max_hit": {
+      "value": 2542,
+      "type": "physical"
+    },
+    "ehp_line": "EHP 23,353: 11,647 short of 35,000 (hardest content) · lowest max hit 2,542 physical · life 2,542",
+    "life": 2542,
+    "es": 0,
+    "mana": 433,
+    "spirit": 140,
+    "armour": 0,
+    "evasion": 21077,
+    "block": 21,
+    "resistances": {
+      "fire": 75,
+      "cold": 75,
+      "lightning": 75,
+      "chaos": 0
+    },
+    "versus": "vs Pinnacle boss (enemy lvl 82: 965 per damage type, chaos 386, 4,246 per hit, elemental penetration 3%; PoB's multipliers, not a PoE2 boss): EHP 23,353 = 5.5 hits of 4,246",
+    "max_hit": {
+      "physical": 2542,
+      "fire": 9079,
+      "cold": 9079,
+      "lightning": 9079,
+      "chaos": 2542
+    }
+  },
+  "config": [
+    "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 18,730 (-20%)",
+    "enemy Bleeding [conditionEnemyBleeding]: applied by passive Bleeding Chance on Critical; passive Bleeding Chance; skill Rake, uptime not in PoB → without it 603,822 DPS (-49%)",
+    "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 784,605 DPS (-33%)",
+    "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 984,496 DPS (-16%)",
+    "OFF you are surrounded: passive Focused Thrust gives nothing now → on (conditionSurrounded: true): Blood Hunt [Explosion] +12.4%",
+    "OFF you have Dodge Rolled Recently: passive Catlike Agility gives nothing now → on (conditionDodgeRolledRecently: true): EHP +5.0%",
+    "Also set: conditionAtCloseRange=true"
+  ],
+  "todo": [
+    "passive points: 129 used, 116 at most at this level (PoB lists 115 and lacks one endgame quest point; over by 13)",
+    "You are exceeding augment limit with: Soul Core of Vizoma",
+    "Weapon 1 Blood Fang, Spiked Spear cannot exist — fix: at most 1 of Soul Core of Vizoma",
+    "4 empty slots: Charm 1, Charm 2, Flask 1, Flask 2 (the belt opens 2 charm slots)",
+    "4 filler pieces still on (plain life and resistances, no damage): Helmet, Body Armour, Boots, Belt",
+    "3 of 3 allocated jewel sockets empty (add_item slot_name \"Jewel 46882\", \"Jewel 54127\", \"Jewel 60735\"; which jewel: pob_slot slot \"Jewel\")",
+    "6 empty sockets: Weapon 2 3, Gloves 3 (runes: pob_slot {\"slot\":…,\"source\":[\"socket\"]})",
+    "3 skills short of supports (of 5): damage Rake 3, Wind Dancer 0 · utility Attrition 0",
+    "Spirit free: 80 of 140 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+    "4 active gems under level or quality (a level 92 character): Rake q0, Blood Hunt q0, Attrition q0, Wind Dancer q0",
+    "Amulet Blood Charm, Bloodstone Amulet not anointed: {enchant}Allocates <notable> in its text"
+  ],
+  "notes": [
+    "Also: Spear Throw [Spear Throw] 90,277 · Rake 72,077",
+    "NOT IN POB'S NUMBERS — Blood Hunt, PoB's number is a FLOOR: life lost outside PoB's hit and damage over time, \"Enemies lose Life equal to 25% of Consumed Blood Loss\" (not in PoB's calc). Check it in game; hits_per_use does not cover it.",
+    "NOT IN POB'S NUMBERS — Rake, PoB's number is a FLOOR (up to x2.00 by the text): a multiplier PoB does not apply, \"Deals up to 100% more Damage, based on the distance travelled\" (shown, not calculated). Check it in game; hits_per_use does not cover it."
+  ],
+  "gems": [
+    {
+      "index": 1,
+      "active": [
+        {
+          "name": "Spear Throw",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 2,
+      "active": [
+        {
+          "name": "Spear Stab",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 3,
+      "active": [
+        {
+          "name": "Rake",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [
+        {
+          "name": "Deep Cuts II"
+        },
+        {
+          "name": "Close Combat II"
+        },
+        {
+          "name": "Heft"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 4,
+      "active": [
+        {
+          "name": "Blood Hunt",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [
+        {
+          "name": "Bloodlust"
+        },
+        {
+          "name": "Bleed IV"
+        },
+        {
+          "name": "Brutality III"
+        },
+        {
+          "name": "Concentrated Area"
+        },
+        {
+          "name": "Heavy Swing"
+        }
+      ],
+      "main": true,
+      "from_item": false,
+      "tags": [
+        "main"
+      ],
+      "empty": false
+    },
+    {
+      "index": 5,
+      "active": [
+        {
+          "name": "Attrition",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 6,
+      "active": [
+        {
+          "name": "Wind Dancer",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    }
+  ],
+  "parts": [
+    "Blood Hunt: Explosion 1,178,168 (selected) · Dash 369,398",
+    "Spear Throw: Explosion 169,594 · Spear Throw 90,277 (selected, PoB's default)"
+  ],
+  "tree": {
+    "ascendancy": [
+      "Critical Strike",
+      "In for the Kill",
+      "Penetrate",
+      "Predatory Instinct"
+    ],
+    "keystones": [],
+    "notables": [
+      "Acceleration",
+      "Afterimage",
+      "Bleeding Out",
+      "Blur",
+      "Catlike Agility",
+      "Coated Arms",
+      "Enduring Deflection",
+      "Falcon Dive",
+      "Focused Thrust",
+      "Giantslayer",
+      "Heavy Weaponry",
+      "Intense Dose",
+      "Javelin",
+      "Maiming Strike",
+      "Perfectly Placed Knife",
+      "Precise Point",
+      "Prolonged Assault",
+      "Roll and Strike",
+      "Sand in the Eyes",
+      "Spiked Shield",
+      "Strong Chin",
+      "Tainted Strike",
+      "The Wild Cat",
+      "Unexpected Finesse",
+      "Versatile Arms",
+      "Wasting"
+    ],
+    "line": "Tree: 129 of 116 passive points (over), 8 of 8 ascendancy, 139 nodes; version 0_5",
+    "node_ids": [
+      244,
+      331,
+      528,
+      1019,
+      3431,
+      3660,
+      4238,
+      4378,
+      4716,
+      5305,
+      6772,
+      9020,
+      9217,
+      9227,
+      9240,
+      9294,
+      10265,
+      10998,
+      11825,
+      11882,
+      13895,
+      15625,
+      16460,
+      16489,
+      16538,
+      16744,
+      17118,
+      17316,
+      17686,
+      17702,
+      18308,
+      18882,
+      18910,
+      18923,
+      19442,
+      19796,
+      20105,
+      20831,
+      21225,
+      21274,
+      21280,
+      21438,
+      21721,
+      21755,
+      22057,
+      22208,
+      22811,
+      22864,
+      23253,
+      23259,
+      23702,
+      24009,
+      24287,
+      24748,
+      24786,
+      24922,
+      25055,
+      25170,
+      25619,
+      26786,
+      28050,
+      28556,
+      29843,
+      30047,
+      30143,
+      30657,
+      30820,
+      31189,
+      32891,
+      33391,
+      33838,
+      33946,
+      33974,
+      34015,
+      34201,
+      35033,
+      35187,
+      35223,
+      35901,
+      35987,
+      36576,
+      36677,
+      36808,
+      37767,
+      38143,
+      38369,
+      38463,
+      38814,
+      39298,
+      39570,
+      41008,
+      41512,
+      41580,
+      41736,
+      42103,
+      42460,
+      43082,
+      43095,
+      43575,
+      43746,
+      44330,
+      46071,
+      46182,
+      46882,
+      48401,
+      48568,
+      49661,
+      50459,
+      51048,
+      51213,
+      51847,
+      52125,
+      53996,
+      54127,
+      54282,
+      54984,
+      55066,
+      55680,
+      55796,
+      55802,
+      56330,
+      56651,
+      56978,
+      57196,
+      57227,
+      58814,
+      59503,
+      60034,
+      60173,
+      60505,
+      60735,
+      61112,
+      61281,
+      61312,
+      62986,
+      63731,
+      63888,
+      64665,
+      64747
+    ],
+    "tree_version": "0_5"
+  },
+  "item_notes": [],
+  "pending": [
+    {
+      "kind": "problem",
+      "where": "passive points: 129 used, 116 at most at this level (PoB lists 115 and lacks one endgame quest point; over by 13)",
+      "count": 1,
+      "fill": "pob_tree {\"build\":\"t10opus-amazon-rake-bloodhunt\"} — 13 passive points over: its allocated list says which nodes give least; take them out with update_tree_delta {\"remove_nodes\":[ids]}"
+    },
+    {
+      "kind": "problem",
+      "where": "You are exceeding augment limit with: Soul Core of Vizoma",
+      "count": 1,
+      "fill": "fix \"You are exceeding augment limit with: Soul Core of Vizoma\""
+    },
+    {
+      "kind": "impossible",
+      "where": "Weapon 1 Blood Fang, Spiked Spear cannot exist — fix: at most 1 of Soul Core of Vizoma",
+      "count": 1,
+      "fill": "pob_lookup {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"kind\":\"check\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Charm 1",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Charm 1\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Charm 2",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Charm 2\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Flask 1",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Flask 1\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Flask 2",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Flask 2\"}"
+    },
+    {
+      "kind": "filler",
+      "where": "Helmet",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Helmet\"}"
+    },
+    {
+      "kind": "filler",
+      "where": "Body Armour",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Body Armour\"}"
+    },
+    {
+      "kind": "filler",
+      "where": "Boots",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Boots\"}"
+    },
+    {
+      "kind": "filler",
+      "where": "Belt",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Belt\"}"
+    },
+    {
+      "kind": "jewel",
+      "where": "Jewel 46882",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Jewel\",\"socket\":46882}"
+    },
+    {
+      "kind": "jewel",
+      "where": "Jewel 54127",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Jewel\",\"socket\":54127}"
+    },
+    {
+      "kind": "jewel",
+      "where": "Jewel 60735",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Jewel\",\"socket\":60735}"
+    },
+    {
+      "kind": "socket",
+      "where": "Weapon 2",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Weapon 2\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Gloves",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Gloves\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "support",
+      "where": "Rake",
+      "count": 2,
+      "fill": "pob_supports {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"skill\":\"Rake\"}"
+    },
+    {
+      "kind": "support",
+      "where": "Wind Dancer",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"skill\":\"Wind Dancer\"}"
+    },
+    {
+      "kind": "support",
+      "where": "Attrition",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"skill\":\"Attrition\"}"
+    },
+    {
+      "kind": "spirit",
+      "where": "Spirit",
+      "count": 80,
+      "fill": "pob_next {\"build\":\"t10opus-amazon-rake-bloodhunt\"}"
+    },
+    {
+      "kind": "gem",
+      "where": "Rake",
+      "count": 1,
+      "fill": "set_gem {\"gem\":\"Rake\",\"group\":3,\"quality\":20}"
+    },
+    {
+      "kind": "gem",
+      "where": "Blood Hunt",
+      "count": 1,
+      "fill": "set_gem {\"gem\":\"Blood Hunt\",\"group\":4,\"quality\":20}"
+    },
+    {
+      "kind": "gem",
+      "where": "Attrition",
+      "count": 1,
+      "fill": "set_gem {\"gem\":\"Attrition\",\"group\":5,\"quality\":20}"
+    },
+    {
+      "kind": "gem",
+      "where": "Wind Dancer",
+      "count": 1,
+      "fill": "set_gem {\"gem\":\"Wind Dancer\",\"group\":6,\"quality\":20}"
+    },
+    {
+      "kind": "anoint",
+      "where": "Amulet",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"slot\":\"Amulet\"}"
+    }
+  ],
+  "next": "fix the 1 piece that cannot exist (all fixes: pob_read {\"build\":\"t10opus-amazon-rake-bloodhunt\",\"detail\":\"full\"}; a piece: pob_lookup {\"kind\":\"check\"})",
+  "damage_basis": "Damage, each skill used alone, vs a 5M-life pinnacle boss (under 100,000 DPS does not reach)",
+  "config_basis": "Config (enemy Pinnacle lvl 82, PoB's default; each line measured alone on Blood Hunt [Explosion])",
+  "items_basis": "Items (10; 5 hand-written (not seen on the trade) that can exist, top tier in 9 of 30 mods; 1 more cannot exist; gear level: high (5 pieces))",
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Fang",
+      "base": "Spiked Spear",
+      "properties": [],
+      "runes": [
+        "Farrul's Rune of the Hunt",
+        "Soul Core of Vizoma",
+        "Soul Core of Vizoma"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 77,
+      "implicits": [
+        {
+          "text": "+300 to Accuracy Rating",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +1 to Level of all Attack Skills",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "50% increased Attack Damage against Rare or Unique Enemies",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bleeding you inflict deals Damage 15% faster",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "150% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "60% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "+150 to Accuracy Rating",
+          "tags": []
+        },
+        {
+          "text": "Adds 30 to 52 Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "20% increased Attack Speed",
+          "tags": []
+        },
+        {
+          "text": "+4% to Critical Hit Chance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Weapon 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Ward",
+      "base": "Aegis Buckler",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "814"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "95% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+200 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+160 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+35% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+35% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "Gain Deflection Rating equal to 20% of Evasion Rating",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Helmet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Filler Helmet",
+      "base": "Woven Cap",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "952"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 75,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+160 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "74% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+28% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+28% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Body Armour",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Filler Body",
+      "base": "Exquisite Vest",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "1276"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 75,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+160 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "74% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+28% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+28% to Cold Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Gloves",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Grip",
+      "base": "Stalking Bracers",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "274"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+130 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "Adds 18 to 30 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+80 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "14% increased Attack Speed",
+          "tags": []
+        },
+        {
+          "text": "+2 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "+35% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Boots",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Filler Boots",
+      "base": "Cinched Boots",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "464"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 75,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "25% increased Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "74% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+28% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+28% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Amulet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Charm",
+      "base": "Bloodstone Amulet",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 18,
+      "implicits": [
+        {
+          "text": "+35 to maximum Life",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+120 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+40 to Spirit",
+          "tags": []
+        },
+        {
+          "text": "40% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "35% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "+15% to all Elemental Resistances",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Ring 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Coil",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "+8% to all Elemental Resistances",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 12 to 20 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+300 to Accuracy Rating",
+          "tags": []
+        },
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+28 to Strength",
+          "tags": []
+        },
+        {
+          "text": "+30% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+30% to Cold Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Ring 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Loop",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "+8% to all Elemental Resistances",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 12 to 20 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+300 to Accuracy Rating",
+          "tags": []
+        },
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+28 to Strength",
+          "tags": []
+        },
+        {
+          "text": "+30% to Lightning Resistance",
+          "tags": []
+        },
+        {
+          "text": "+30% to Cold Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Belt",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Filler Belt",
+      "base": "Heavy Belt",
+      "properties": [
+        {
+          "key": "Charm Slots",
+          "value": "2"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 75,
+      "level_req": 50,
+      "implicits": [
+        {
+          "text": "25% increased Stun Threshold",
+          "tags": []
+        },
+        {
+          "text": "Has 2 Charm Slots",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+110 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+28% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+28% to Cold Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

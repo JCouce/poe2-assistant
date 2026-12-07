@@ -217,6 +217,13 @@ cd tools/escalera/web && ./serve.sh            # luego http://127.0.0.1:4747/fic
 - El cruce del planteamiento con la build está en `js/ficha-papel.js`: cada pieza de `piezas[]` se busca por su tipo
   (único, base, runa, mod con su línea, gema/soporte, nodo o unción, ascendencia). Lo que no aparece en la build se
   lista como ausente; una pieza que el planteamiento no nombra no lleva papel.
+- Primera pantalla: qué build es, Daño (con lo que el número da por hecho, en llano), Aguante y Gemas. Debajo,
+  Necesidades, Equipo, Árbol y, plegado al final, Detalle: fuentes, cuentas, pendientes y el texto del motor en inglés.
+  Las frases de PoB que se traducen están en `js/ficha-llano.js`; lo que no se sabe traducir va solo a Detalle.
+- El árbol se dibuja en SVG con `arbol/<versión>-pos.json` (posición de cada nodo, calculada como PoB, y sus uniones;
+  ~200 KB). Se genera con `node tools/escalera/web/build-tree-pos.mjs [0_5]` desde los datos de PoB de `pob2-mcp`. Los
+  nodos de la build salen del spec activo del XML (`ficha.json` → `tree.node_ids`). La ascendencia va en un recuadro
+  aparte. Dibujo en `js/ficha-arbol.js`.
 - Enlace a un caso: `ficha.html?caso=<i>/<ruta>` (p. ej. `?caso=0/capas-3/veneno`).
 - Tests: `node --test tools/escalera/web/ficha.test.mjs`.
 

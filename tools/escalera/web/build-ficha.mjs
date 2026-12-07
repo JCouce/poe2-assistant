@@ -31,6 +31,22 @@ export function chooseBuild(caseDir) {
   return pick ? { name: pick.slice(0, -4), delivery: null } : null;
 }
 
+/**
+ * Allocated node ids of the active spec, for the tree drawing. Only the <Tree activeSpec> and <Spec nodes>
+ * attributes are read: the rest of the build comes from the engine.
+ */
+export function specNodes(xmlText) {
+  const active = Number(/<Tree\b[^>]*\bactiveSpec="(\d+)"/.exec(xmlText)?.[1] ?? 1);
+  const specs = [...xmlText.matchAll(/<Spec\b[^>]*>/g)].map((m) => m[0]);
+  const spec = specs[active - 1] ?? specs[0];
+  if (!spec) return { node_ids: [], tree_version: null };
+  const attr = (k) => new RegExp(`\\b${k}="([^"]*)"`).exec(spec)?.[1] ?? null;
+  return {
+    node_ids: (attr('nodes') ?? '').split(',').map(Number).filter((n) => Number.isFinite(n) && n > 0),
+    tree_version: attr('treeVersion'),
+  };
+}
+
 export async function buildFicha(caseDir, { build } = {}) {
   const chosen = build ? { name: build, delivery: null } : chooseBuild(caseDir);
   if (!chosen) throw new Error(`sin builds/*.xml en ${caseDir}`);
@@ -50,6 +66,7 @@ export async function buildFicha(caseDir, { build } = {}) {
     if (item) items.push(item);
   });
   const { items_line, ...rest } = summary;
+  rest.tree = { ...rest.tree, ...specNodes(fs.readFileSync(xml, 'utf8')) };
   return {
     version: 1,
     generated_at: new Date().toISOString(),

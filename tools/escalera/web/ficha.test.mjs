@@ -177,3 +177,59 @@ test('roles: no planteamiento, no roles', () => {
   assert.equal(needs.length, 0);
   assert.equal(missing.length, 0);
 });
+
+// ---------- plain Spanish, tree positions, active spec ----------
+import { configLabel, impactText, needLabel, needTitle } from './js/ficha-llano.js';
+import { treePositions } from './build-tree-pos.mjs';
+import { specNodes } from './build-ficha.mjs';
+
+test('config labels: known PoB phrases in plain Spanish, unknown ones left out', () => {
+  assert.equal(configLabel('enemy has Open Weakness [conditionEnemyHasOpenWeakness]'), 'El jefe tiene una Open Weakness abierta');
+  assert.equal(configLabel('Wind Dancer Stacks 3 [windDancerStacks]'), 'Wind Dancer con 3 acumulaciones');
+  assert.equal(configLabel('# of Corrupted Blood stacks 10 [conditionCorruptingCryStages] (PoB por defecto)'), '10 acumulaciones de Corrupted Blood');
+  assert.equal(configLabel('enemy Bleeding'), 'El jefe sangra (Bleeding)');
+  assert.equal(configLabel('Rage 10'), '10 de Rage');
+  assert.equal(configLabel('Something PoB adds next league'), null);
+});
+
+test('impacts: English and Spanish forms, nothing invented', () => {
+  assert.equal(impactText('without it 1,143,116 DPS (-33%)'), 'Sin esto: −33 % de daño');
+  assert.equal(impactText('without it EHP 36,151 (-16%)'), 'Sin esto: −16 % de aguante');
+  assert.equal(impactText('without it 2,837,873 DPS (-22%), EHP 32,018 (-15%)'), 'Sin esto: −22 % de daño y −15 % de aguante');
+  assert.equal(impactText('-21% DPS sin ella (pob_read)'), 'Sin esto: −21 % de daño');
+  assert.equal(impactText('not measured by pob_read'), null);
+});
+
+test('need labels and titles', () => {
+  assert.equal(needLabel('limite-venenos'), 'Límite venenos');
+  assert.equal(needLabel('mana'), 'Maná');
+  assert.equal(needTitle('Que en el jefe cuenten varios Poison a la vez: atacar más rápido…'), 'Que en el jefe cuenten varios Poison a la vez');
+  assert.equal(needTitle('Tener tótems en pie todo el combate (cada uno dura 8 s)'), 'Tener tótems en pie todo el combate');
+});
+
+test('tree positions: PoB maths, 1-based groups, ascendancy links kept apart', () => {
+  const tree = {
+    constants: { orbitRadii: [0, 100], orbitAnglesByOrbit: [[0], [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2]] },
+    groups: [{ x: 1000, y: 2000 }, { x: 5000, y: 5000 }],
+    nodes: {
+      1: { group: 1, orbit: 0, orbitIndex: 0, name: 'Start', classesStart: ['X'], connections: [{ id: 2 }] },
+      2: { group: 1, orbit: 1, orbitIndex: 1, name: 'Big One', isNotable: true, connections: [{ id: 3 }] },
+      3: { group: 2, orbit: 0, orbitIndex: 0, name: 'Asc Root', ascendancyName: 'Amazon', isAscendancyStart: true, connections: [] },
+      4: { name: 'No group', connections: [] },
+    },
+  };
+  const out = treePositions(tree);
+  const byId = new Map(out.n.map((r) => [r[0], r]));
+  assert.deepEqual(byId.get(1).slice(1, 4), [1000, 2000, 4]);
+  assert.deepEqual(byId.get(2).slice(1, 4), [1100, 2000, 1]); // angle 90°: x + r, y unchanged
+  assert.equal(out.asc[byId.get(3)[4]], 'Amazon');
+  assert.ok(!byId.has(4));
+  assert.deepEqual(out.e, [1, 2]); // 2-3 crosses into the ascendancy: dropped
+  assert.equal(out.names[2], 'Big One');
+});
+
+test('spec nodes: the active spec of the XML', () => {
+  const xml = '<Tree activeSpec="2"><Spec treeVersion="0_4" nodes="1,2"/><Spec treeVersion="0_5" nodes="7,8,9"/></Tree>';
+  assert.deepEqual(specNodes(xml), { node_ids: [7, 8, 9], tree_version: '0_5' });
+  assert.deepEqual(specNodes('<PathOfBuilding2/>'), { node_ids: [], tree_version: null });
+});
