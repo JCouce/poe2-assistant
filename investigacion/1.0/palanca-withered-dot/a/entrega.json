@@ -1,0 +1,2025 @@
+{
+ "buscado": [
+  {
+   "para": "aplicadores",
+   "llamada": "pob_search {\"text\":\"Wither\"}",
+   "salio": "28 resultados: todo lo que pone Withered (5 skills, 1 soporte, 7 únicos), lo que lo alarga y lo que sube su Magnitude (runas, mods, pasivas).",
+   "me_quedo": [
+    "Withering Presence",
+    "Withering Touch",
+    "Chaos Bolt",
+    "Blackflame",
+    "Cospri's Will",
+    "The Wicked Quill",
+    "Right Hand of Darkness",
+    "Wither Away",
+    "Withered Magnitude (pasivas, Fenumus' Rune of Draining, Ancient Rune of Decay, Katla's Gloom, joyas)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Wither (Primordial Wand)"
+     ],
+     "por_que": "Es canalizada y su Withered dura 2.95 s: mientras se canaliza no se usa el motor y al soltarla se cae en menos de 3 s."
+    },
+    {
+     "nombres": [
+      "Wither Away (como único aplicador)"
+     ],
+     "por_que": "Solo marca a enemigos 'Unwithered' al entrar en tu Presence: por sí sola nunca pasa de 1 acumulación. Se queda por su 20% de Withered Magnitude."
+    },
+    {
+     "nombres": [
+      "Dark Entropy",
+      "Distant Dreamer"
+     ],
+     "por_que": "No ponen Withered: una baja el daño que hace el enemigo y la otra reduce el Withered que recibes tú."
+    },
+    {
+     "nombres": [
+      "Grip of Kulemak"
+     ],
+     "por_que": "5-10% de probabilidad y solo contra objetivos con Abyssal Wasting: con 4 s de duración base no sostiene acumulaciones."
+    },
+    {
+     "nombres": [
+      "Archon of Chayula",
+      "His Foul Emergence (The Unborn Lich)"
+     ],
+     "por_que": "No se descartan por un hecho: funcionan, pero van atados a una ascendencia (Acolyte of Chayula) y a un bastón único; quedan apuntados como alternativas sin desarrollar."
+    }
+   ]
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "pob_search {\"text\":\"Withered\"}",
+   "salio": "Lo mismo acotado a la palabra exacta (23): confirma duraciones (Chaos Bolt 4 s y 3 acumulaciones por golpe, Withering Presence 6 s) y de qué huecos sale la Magnitude.",
+   "me_quedo": [
+    "Chaos Bolt",
+    "Withering Presence",
+    "Cospri's Will",
+    "Blackflame"
+   ],
+   "descarto": []
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "pob_lookup {\"name\":\"Withering Touch\"} (y Withering Presence, Wither, Chaos Bolt, Blackflame, Cospri's Will, The Wicked Quill)",
+   "salio": "El texto completo de cada aplicador: Withering Touch da 1% de probabilidad por cada 0.57% del Ailment Threshold del enemigo hecho como daño de Chaos, así que solo funciona en golpes con Chaos.",
+   "me_quedo": [
+    "Withering Touch (para motores que golpean con Chaos)",
+    "Withering Presence (para el resto)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Withering Touch en Tornado, Incinerate, Molten Blast, Perforate"
+     ],
+     "por_que": "Su probabilidad se cuenta sobre el daño de Chaos del golpe; un golpe físico o de fuego da 0% (y Tornado ni golpea)."
+    }
+   ]
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "search_tree_nodes {\"query\":\"Wither\"}",
+   "salio": "6 nodos: 2 pasivas pequeñas de 10% Withered Magnitude, Wither Away, Right Hand of Darkness, y dos que no aplican.",
+   "me_quedo": [
+    "Withered Effect ×2",
+    "Wither Away",
+    "Right Hand of Darkness"
+   ],
+   "descarto": []
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "search_tree_nodes {\"ascendancy\":\"Infernalist\"}",
+   "salio": "La Infernalist de la versión anterior (sin Infernal Pact): sirve para ver qué había; Bringer of Flame, Grinning Immolation y Seething Body, que salen aquí, el parche los quita (L328).",
+   "me_quedo": [
+    "Loyal Hellhound (Summon Infernal Hound)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Bringer of Flame",
+      "Grinning Immolation",
+      "Seething Body"
+     ],
+     "por_que": "L328: eliminados de la ascendencia."
+    }
+   ]
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "pob_search {\"text\":\"damage over time\",\"kinds\":[\"support\",\"keystone\",\"notable\",\"unique\",\"rune\",\"mod\",\"ascendancy\"]}",
+   "salio": "Lo que escala o acompaña al DoT: 8 soportes (Acrimony, Derange, Swift Affliction, Intense Agony, Drain Ailments, Chaotic Freeze, Decaying Hex), y mods de DoT Multiplier por tipo de daño.",
+   "me_quedo": [
+    "Acrimony",
+    "Derange",
+    "Swift Affliction",
+    "Decaying Hex"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Heartstopper",
+      "Keeper of the Arc",
+      "Decree of Loyalty",
+      "The Black Doubt"
+     ],
+     "por_que": "Hablan del DoT que recibes tú, no del que haces."
+    }
+   ]
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "pob_search {\"text\":\"Chaos Damage taken\"}",
+   "salio": "Ningún otro debuff de 'Chaos Damage taken' sobre el enemigo aparte de Wither: lo que el parche le quita a los golpes de Chaos no lo repone otra pieza.",
+   "me_quedo": [],
+   "descarto": []
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "pob_search {\"text\":\"Decay\"}",
+   "salio": "Decaying Hex (Profane Decay, 286.9 Chaos/s durante 8 s en la versión anterior), Katla's Gloom (abre mods de Decay en guantes) y un mod de esencia de Decay al golpear.",
+   "me_quedo": [
+    "Decaying Hex",
+    "Katla's Gloom"
+   ],
+   "descarto": []
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"damage over time\",\"kinds\":[\"skill\"]}",
+   "salio": "17 skills con daño en el tiempo que no es ailment: de Chaos (Essence Drain, Contagion, Profane Ritual, Soulrend, Vine Arrow), físicas (Tornado, Tornado Shot, Spiraling Conspiracy) y de frío (Bitter Dead).",
+   "me_quedo": [
+    "Tornado",
+    "Essence Drain",
+    "Contagion",
+    "Profane Ritual",
+    "Soulrend",
+    "Vine Arrow",
+    "Tornado Shot",
+    "Bitter Dead",
+    "Spiraling Conspiracy"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Dark Effigy / Vile Effusion"
+     ],
+     "por_que": "Su daño es de golpe (69-128 Chaos por proyectil), no en el tiempo: Withered ya no lo sube. Pasa a ser una idea de nerf."
+    },
+    {
+     "nombres": [
+      "Profane Decay"
+     ],
+     "por_que": "L585: Decay deja de ser daño de Chaos en el tiempo y pasa a ser un debuff sin daño que se acumula; se usa como combustible de Soul Extraction."
+    },
+    {
+     "nombres": [
+      "Exsanguinate (la de Blood Barbs)"
+     ],
+     "por_que": "L314 la hace poner Corrupted Blood y L277 convierte Corrupted Blood en vida extra perdida al recibir daño: ya no es daño en el tiempo."
+    },
+    {
+     "nombres": [
+      "Toxic Rain",
+      "Winged Entropy"
+     ],
+     "por_que": "PoB no dice qué las concede: no son skills que un jugador pueda montar."
+    },
+    {
+     "nombres": [
+      "Archon of Chayula",
+      "Ball Lightning"
+     ],
+     "por_que": "Salen por coincidencia de palabras; su daño es de golpe."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"damage per second\",\"kinds\":[\"skill\"]}",
+   "salio": "20 skills con daño por segundo: añade las de fuego (Flame Wall 59.5/s, Incinerate 57.5/s) y las de Corrupted Blood.",
+   "me_quedo": [
+    "Incinerate",
+    "Flame Wall"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Twisted Pact",
+      "Corrupted Cry",
+      "Blood Boil"
+     ],
+     "por_que": "Su daño era Corrupted Blood por segundo; L277 y L423 lo convierten en una reserva que duplica la vida perdida: ya no es Damage over Time."
+    },
+    {
+     "nombres": [
+      "Toxic Domain",
+      "Toxic Growth",
+      "Fire Bomb"
+     ],
+     "por_que": "El 'por segundo' de las dos primeras es el ritmo al que crecen las pústulas, no daño al enemigo; Fire Bomb no la concede nada que PoB nombre."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"Ignite\",\"kinds\":[\"skill\"]}",
+   "salio": "31 skills que queman: las que llevan el Ignite dentro son Molten Blast (200% more Flammability), Incendiary Shot (Ignite 200% más rápido), Rolling Magma y Explosive Spear (100% Ignite Magnitude), Flame Wall, Incinerate, Solar Orb y Summon Infernal Hound.",
+   "me_quedo": [
+    "Molten Blast",
+    "Incinerate",
+    "Summon Infernal Hound",
+    "Incendiary Shot",
+    "Flame Wall",
+    "Rolling Magma",
+    "Explosive Spear"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Explosive Shot"
+     ],
+     "por_que": "L432: ya no puede poner Ignite; su explosión es un golpe calculado sobre el Ignite de otro."
+    },
+    {
+     "nombres": [
+      "Elemental Sundering",
+      "Snap",
+      "His Winnowing Flame / Grisly Pyre",
+      "Frostflame Nova"
+     ],
+     "por_que": "Consumen o congelan el Ignite: lo convierten en golpe, que Withered no sube."
+    },
+    {
+     "nombres": [
+      "Cast on Elemental Ailment",
+      "Elemental Invocation",
+      "Siphon Elements",
+      "Shard Scavenger",
+      "Herald of Ash"
+     ],
+     "por_que": "No son el motor: reaccionan a que otra skill queme."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"Bleeding\",\"kinds\":[\"skill\"]}",
+   "salio": "11 skills de sangrado de la versión anterior; con el Bleeding dentro: Rake (100% more Magnitude), Rapid Assault, Bleeding Concoction, Bone Blast. Las nuevas (Perforate, Haemorrhage) salen de poe2db-nuevo.",
+   "me_quedo": [
+    "Perforate (nueva)",
+    "Rake",
+    "Rapid Assault"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Blood Hunt",
+      "Bloodhound's Mark / Blood Explosion"
+     ],
+     "por_que": "Consumen el Bleeding o no pueden ponerlo: su daño es de golpe."
+    },
+    {
+     "nombres": [
+      "Herald of Blood"
+     ],
+     "por_que": "L443: pierde la probabilidad de Aggravate; ahora solo da 10-29% de Magnitude, es acompañante y no motor."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"Poison\",\"kinds\":[\"skill\"]}",
+   "salio": "16 skills de veneno; con el Poison dentro: Poisonburst Arrow, Toxic Domain, Vine Arrow, Gas Arrow/Gas Grenade (nube). Viper Strike, Poison Trap y Pestilent Volley, nuevas, salen de poe2db-nuevo.",
+   "me_quedo": [
+    "Viper Strike (nueva)",
+    "Poisonburst Arrow",
+    "Vine Arrow"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Plague Bearer",
+      "Plague Burst",
+      "Acidic Concoction"
+     ],
+     "por_que": "Convierten el Poison en un golpe físico (L459: además ya no le afectan los modificadores de daño)."
+    },
+    {
+     "nombres": [
+      "Mortar",
+      "Spike Mortar",
+      "Death Mortar"
+     ],
+     "por_que": "PoB no dice qué las concede."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"Ignited Ground\"}",
+   "salio": "Quién crea Ignited Ground (Incinerate con Fire Infusion, Explosive Spear, Spear of Solaris, Burning Inscription, Birth of Fury) y que Berek's Respite hace que las Wind Skills cuenten como potenciadas por Ignited Ground: es lo que alimenta el daño elemental de Tornado.",
+   "me_quedo": [
+    "Berek's Respite",
+    "Burning Inscription"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "The Taming"
+     ],
+     "por_que": "L767: ya no cuenta como los tres suelos a la vez; ahora es 25-50% de probabilidad por cada uno."
+    }
+   ]
+  },
+  {
+   "para": "motores",
+   "llamada": "pob_search {\"text\":\"Deals Chaos Damage\",\"kinds\":[\"skill\"]}",
+   "salio": "Las skills que golpean con Chaos, que son las que pierden Withered: Chaos Bolt, Coiling Bolts, Hexblast, Vile Effusion (Dark Effigy), Doom Blast, Dark Consequences.",
+   "me_quedo": [
+    "Chaos Bolt",
+    "Dark Effigy",
+    "Hexblast",
+    "Coiling Bolts"
+   ],
+   "descarto": []
+  }
+ ],
+ "aperturas": [
+  {
+   "id": "A1",
+   "titulo": "Tornado físico con aura de Withered",
+   "efecto": "buff",
+   "efecto_por": "Tornado no tenía Withered (era físico) y ahora lo recibe entero, a la vez que su base física sube un 50%.",
+   "que": "Un Tornado que tritura por segundo, con un aura que marchita a lo que tenga dentro y suelos elementales que le añaden daño.",
+   "motor": {
+    "nombre": "Tornado",
+    "por_que": "Todo su daño es Damage over Time y no golpea: el 100% de lo que hace pasa por Withered, y lo que absorbe de un suelo elemental (292.1/s por elemento) también es por segundo.",
+    "ritmo": "media: un cast cada 8 s"
+   },
+   "aplicador": {
+    "nombre": "Withering Presence",
+    "como": "Aura: una acumulación cada 1.42 s a lo que esté en tu Presence; con 6 s de duración se sostienen 4 (20% más DoT recibido).",
+    "cuesta": "30 Spirit y una gema de Spirit; hay que estar cerca del Tornado."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Tornado hace daño físico por segundo (146/s a nivel 20 en la versión anterior), no golpea, dura 8 s y tiene límite de 1.",
+     "apoyo": "pob_lookup {\"name\":\"Tornado\"}"
+    },
+    {
+     "texto": "Tornado hace ahora un 50% más de daño físico a todos los niveles.",
+     "apoyo": "skill:tornado"
+    },
+    {
+     "texto": "Withering Presence reserva 30 Spirit y pone una acumulación cada 1.42 s que dura 6 s, sin golpear.",
+     "apoyo": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "texto": "Antes Withered no tocaba a Tornado porque su daño es físico; ahora 4 acumulaciones le dan un 20% y 10 le darían un 50%, sobre una base que ya sube a unos 219/s.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "texto": "Tornado con Withering Presence es una build de DoT físico que antes no tenía este multiplicador y lo gana pagando solo Spirit, sin hueco de soporte ni botón extra.",
+     "apoyo": "deducción",
+     "de": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Hace que Withered valga para daño físico en el tiempo.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:tornado",
+     "aporta": "Sube la base física de Tornado un 50%.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:acrimony",
+     "aporta": "Ahora da 20% more non-Ailment Damage over Time (antes solo cortaba regeneración); Tornado es del tipo que admite.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:derange",
+     "aporta": "30% more non-Ailment DoT fijo en vez de 8% por 100 de Intelligence; a cambio cuesta Energy Shield igual al maná de la skill (110 de maná por Tornado).",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:swift affliction",
+     "aporta": "Sigue dando more non-Ailment DoT a cambio de 20% menos duración; lo nuevo (Magnitude de ailments) a Tornado no le sirve.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "mod:L904",
+     "aporta": "Nuevo prefijo Desecrated en wand: 74-89% increased Damage over Time, que vale para DoT físico.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L887",
+     "aporta": "Las joyas de radio pierden un 30% de radio: la joya Time-Lost que da Withered Magnitude por notable alcanza a menos notables.",
+     "sentido": "en contra"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Withering Presence",
+     "aporta": "Aura de 30 Spirit que pone una acumulación de Withered cada 1.42 s a lo que esté en tu Presence, con 6 s de duración.",
+     "llamada": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "nombre": "Berek's Respite",
+     "aporta": "Anillo que hace que las Wind Skills cuenten como potenciadas por Ignited Ground: le da a Tornado su daño de fuego sin poner suelo.",
+     "llamada": "pob_lookup {\"name\":\"Berek's Respite\",\"kind\":\"unique\"}"
+    },
+    {
+     "nombre": "Cospri's Will",
+     "aporta": "Pechera que concede Withering Presence y hace infinito el Withered que pones: lleva las acumulaciones a 10 en 14 s.",
+     "llamada": "pob_lookup {\"name\":\"Cospri's Will\",\"kind\":\"unique\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre el daño de Tornado, por acumulación",
+     "antes": "0%",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Daño físico por segundo de Tornado a nivel 20",
+     "antes": "146",
+     "ahora": "219 (146 × 1.5, calculado)",
+     "fuente": "L473"
+    },
+    {
+     "que": "Acrimony, more non-Ailment DoT",
+     "antes": "0%",
+     "ahora": "20%",
+     "fuente": "L543"
+    },
+    {
+     "que": "Derange, more non-Ailment DoT",
+     "antes": "8% por 100 Intelligence",
+     "ahora": "30%",
+     "fuente": "L587"
+    },
+    {
+     "que": "Acumulaciones de Withered que sostiene Withering Presence sola (6 s / 1.42 s)",
+     "antes": "4",
+     "ahora": "4",
+     "fuente": "pob_lookup {\"name\":\"Withering Presence\"}"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Si el daño elemental absorbido (292.1/s por elemento en la versión anterior; PoB no lo calcula) sigue igual: L473 solo habla del físico.",
+    "Con Cospri's Will el Withered no caduca y se llegaría a 10 acumulaciones (50%); cuesta el hueco de pechera.",
+    "Withered Magnitude (datos de la versión anterior: 2 pasivas de 10%, Wither Away 20%, Fenumus' Rune of Draining 20% en guantes, sufijo de 25-35% en guantes con Katla's Gloom, Ancient Rune of Decay 25% en wand, joyas 5-10%) debería subir el 5% por acumulación; no se sabe si el parche lo ha tocado.",
+    "La misma cuenta vale para Tornado Shot (208.7/s físico, arco, escala con daño de proyectil) y para la runa de Bitter Dead (221.3/s de frío): son DoT que no es de Chaos y antes no recibía Withered. El parche no les sube la base.",
+    "Si 'increased Damage over Time taken' se suma con otros debuffs de daño recibido o va aparte."
+   ],
+   "como_se_comprueba": "En PoB cuando tenga los datos de 1.0: Tornado con y sin Withered a 4 y a 10 acumulaciones, y con Acrimony, Derange y Swift Affliction juntos. En el juego: mirar si el daño absorbido de un Ignited Ground sube con Withered."
+  },
+  {
+   "id": "A2",
+   "titulo": "Incinerate con Pact of Ghorr",
+   "efecto": "buff",
+   "efecto_por": "La Infernalist recibe un aplicador de Withered propio que además da more Damage over Time, y el fuego en el tiempo ahora sí recibe Withered.",
+   "que": "Una Infernalist que paga vida para tener moscas que marchitan y un buff de DoT, y quema con un chorro cuyo daño es todo en el tiempo.",
+   "motor": {
+    "nombre": "Incinerate",
+    "por_que": "Sus tres partes son daño en el tiempo: el chorro (fuego por segundo), los Ignites que se acumulan ('Compound') y el Ignited Ground; nada de su daño es golpe.",
+    "ritmo": "lenta: canalizada y con combustible"
+   },
+   "aplicador": {
+    "nombre": "Pact of Ghorr (Infernal Pact, Infernalist)",
+    "como": "Mientras el Pact está activo sale un enjambre de Withering Flies 'cada pocos segundos', y tú y tus aliados dentro del área hacéis more Damage over Time.",
+    "cuesta": "Puntos de ascendencia (es una opción de Infernal Pact, excluye Pact of Beidat y Pact of Kosis) y vida drenada de forma continua."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Pact of Ghorr drena tu vida mientras está activo, suelta Withering Flies cada pocos segundos y da more Damage over Time a ti y a tus aliados en su área.",
+     "apoyo": "regla:L322 (L324)"
+    },
+    {
+     "texto": "Incinerate hace fuego por segundo, sus Ignites se acumulan dentro de un mismo uso y con Fire Infusion deja Ignited Ground que quema como si golpeara por 912-1367.",
+     "apoyo": "pob_lookup {\"name\":\"Incinerate\"}"
+    },
+    {
+     "texto": "Incinerate gana combustible gastando maná en cualquier skill (2 ms por punto de maná, 5 s como mucho) y no lo gana mientras se usa.",
+     "apoyo": "pob_lookup {\"name\":\"Incinerate\"}"
+    },
+    {
+     "texto": "Con el Pact, el fuego de Incinerate recibe dos cosas que antes no tenía: Withered (antes solo valía para Chaos) y un more DoT de ascendencia, las dos sin gastar soporte ni Spirit.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "Incinerate en Infernalist con Pact of Ghorr es una build de fuego en el tiempo que el parche abre, pero se juega a tirones: hay que llenar el depósito con otras skills y luego canalizar.",
+     "apoyo": "deducción",
+     "de": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Hace que Withered valga para fuego en el tiempo e Ignite.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L322",
+     "aporta": "Trae Pact of Ghorr: moscas que ponen Withered y more Damage over Time, pagado con vida.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:derange",
+     "aporta": "Ahora puede apoyar skills canalizadas, pero su 30% more es solo para DoT que no sea ailment: sube el chorro, no los Ignites.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:acrimony",
+     "aporta": "20% more non-Ailment DoT: igual que Derange, solo para la parte del chorro.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:swift affliction",
+     "aporta": "Swift Affliction I y II dan ahora 30% more Magnitude de ailments dañinos: sube los Ignites de Incinerate, con 20% menos duración.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "mod:L904",
+     "aporta": "Prefijo Desecrated de wand con 74-89% increased Damage over Time.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Incinerate",
+     "aporta": "El motor: chorro canalizado de fuego por segundo con Ignites que se acumulan.",
+     "llamada": "pob_lookup {\"name\":\"Incinerate\"}"
+    },
+    {
+     "nombre": "Fire Infusion (la consume Incinerate)",
+     "aporta": "Para que Incinerate deje Ignited Ground, su parte con más base.",
+     "llamada": "pob_lookup {\"name\":\"Incinerate\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre fuego en el tiempo e Ignite, por acumulación",
+     "antes": "0% (salvo con Blackflame)",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "more Damage over Time de Pact of Ghorr",
+     "antes": null,
+     "ahora": "sin cifra en el parche",
+     "fuente": "L324"
+    },
+    {
+     "que": "Derange sobre skills canalizadas",
+     "antes": "no podía apoyarlas",
+     "ahora": "puede; 30% more non-Ailment DoT",
+     "fuente": "L587"
+    }
+   ],
+   "depende_de": "Cuántas acumulaciones de Withered sostienen las Withering Flies sobre un jefe: el parche solo dice 'cada pocos segundos' y no da ni duración ni cuántas pone cada enjambre.",
+   "sin_comprobar": [
+    "Cuánta vida drena el Pact y cuánto more DoT da.",
+    "L318: el nuevo Pyromantic Pact solo vale para Spells que no son canalizados, así que a Incinerate no le da nada; a Flame Wall sí le tocaría.",
+    "El Pact no depende del motor: Flame Wall (59.5/s y quema como si golpeara por 181-271, 1 s de cast, se deja puesto), Essence Drain o Tornado reciben las mismas moscas y el mismo more.",
+    "Si las moscas son minions que mueren o un efecto que no se puede matar."
+   ],
+   "como_se_comprueba": "Leer la gema de Pact of Ghorr en poe2db cuando salga (drenaje, more, frecuencia y duración del Withered de las moscas) y contar acumulaciones sobre un jefe en el juego."
+  },
+  {
+   "id": "A3",
+   "titulo": "Jauría de Hellhounds que quema",
+   "efecto": "buff",
+   "efecto_por": "El more DoT de Pact of Ghorr dice 'tú y tus aliados', el Ignite de los perros es DoT que antes no recibía Withered, y ahora hay tres perros en vez de uno.",
+   "que": "Tres Hellhounds que queman a lo que tengan cerca sin que pulses nada, dentro de un Pact que marchita y sube el daño en el tiempo de los aliados.",
+   "motor": {
+    "nombre": "Summon Infernal Hound (Loyal Hellhound + Loyal Pack)",
+    "por_que": "El perro quema en un radio de 2.5 m como si hiciera de base el 20% de su vida máxima: es daño en el tiempo puro, que escala con vida de minion y no con arma.",
+    "ritmo": "rápida: quema sin pulsar nada"
+   },
+   "aplicador": {
+    "nombre": "Pact of Ghorr (Infernal Pact, Infernalist)",
+    "como": "Withering Flies cada pocos segundos y more Damage over Time para los aliados dentro del área del Pact.",
+    "cuesta": "Tres notables de ascendencia (Loyal Hellhound, Loyal Pack, Infernal Pact), vida drenada, y renunciar a Pact of Kosis, que es la opción de daño de minions."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Pact of Ghorr da more Damage over Time a ti y a los aliados dentro de su área, y suelta Withering Flies.",
+     "apoyo": "regla:L322 (L324)"
+    },
+    {
+     "texto": "El Hellhound quema a los enemigos a 2.5 m como si les hiciera de base fuego igual al 20% de su vida máxima.",
+     "apoyo": "pob_lookup {\"name\":\"Summon Infernal Hound\"}"
+    },
+    {
+     "texto": "Loyal Pack, nuevo, invoca 2 Hellhounds más; ya no son Companions y tienen una orden para cargar y explotar.",
+     "apoyo": "L319-L320"
+    },
+    {
+     "texto": "El Ignite de los perros es Damage over Time hecho por aliados: recibe el more del Pact y el Withered de las moscas, dos multiplicadores que antes no existían para él.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "Tres perros que queman dentro de Pact of Ghorr es un motor pasivo de fuego en el tiempo: el jugador se mueve y mantiene el Pact, y el número depende de la vida de los perros.",
+     "apoyo": "deducción",
+     "de": [
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Hace que Withered valga para el Ignite de los perros.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L322",
+     "aporta": "Pact of Ghorr: more DoT para aliados y moscas que marchitan. Pact of Kosis, la otra opción, es la que da more Minion Damage.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L302",
+     "aporta": "Los Companions reviven ahora a los 15 s, pero el Hellhound deja de ser Companion (L319), así que revive a los 7.5 s.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Summon Infernal Hound",
+     "aporta": "El motor: minion que quema en área según su vida.",
+     "llamada": "pob_lookup {\"name\":\"Summon Infernal Hound\"}"
+    },
+    {
+     "nombre": "Right Hand of Darkness",
+     "aporta": "Notable: los minions tienen 10% de probabilidad de poner Withered al golpear; segunda fuente de acumulaciones.",
+     "llamada": "search_tree_nodes {\"query\":\"Wither\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Hellhounds",
+     "antes": "1",
+     "ahora": "3 (con Loyal Pack)",
+     "fuente": "L320"
+    },
+    {
+     "que": "Withered sobre el Ignite de los perros, por acumulación",
+     "antes": "0%",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Base del Ignite del perro",
+     "antes": "20% de su vida máxima",
+     "ahora": "sin cambios en el parche",
+     "fuente": "pob_lookup {\"name\":\"Summon Infernal Hound\"}"
+    }
+   ],
+   "depende_de": "Que el Ignite del Hellhound dé un número serio: PoB no lo calcula y no se sabe si los Ignites de tres perros se suman sobre el mismo enemigo o solo cuenta el mayor.",
+   "sin_comprobar": [
+    "Infernal Legion III vuelve (L629): cualquier minion quema a 2 m con el 15% de su vida; es el mismo motor con otros minions y un hueco de soporte.",
+    "Si el Ignite de un minion escala con Ignite Magnitude del jugador o solo con la vida del minion.",
+    "Cuántas acumulaciones sostienen las moscas (igual que en A2)."
+   ],
+   "como_se_comprueba": "En el juego: un perro frente a tres sobre el mismo jefe, mirando si el Ignite sube; y con el Pact puesto y quitado. En poe2db, el texto final de Summon Infernal Hound y de Loyal Pack."
+  },
+  {
+   "id": "A4",
+   "titulo": "Ignite de Molten Blast marchitado",
+   "efecto": "buff",
+   "efecto_por": "El Ignite de fuego recibe Withered sin tener que convertirlo a Chaos, y Molten Blast pasa a atacar a velocidad normal.",
+   "que": "Un mazo que lanza roca fundida, quema fuerte y largo, y lleva un aura que sube lo que el enemigo recibe del Ignite.",
+   "motor": {
+    "nombre": "Molten Blast",
+    "por_que": "Trae 200% more Flammability Magnitude y 100% more duración de Ignite, y es un ataque a distancia que no para de refrescar el Ignite.",
+    "ritmo": "rápida: ataque de proyectil a velocidad base"
+   },
+   "aplicador": {
+    "nombre": "Withering Presence",
+    "como": "Aura: una acumulación cada 1.42 s, 4 sostenidas (20% más Ignite recibido) a lo que esté en tu Presence.",
+    "cuesta": "30 Spirit; pide pelear cerca aunque Molten Blast sea de proyectil."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Molten Blast lleva 200% more Flammability Magnitude y 100% more duración de Ignite en sus dos partes.",
+     "apoyo": "pob_lookup {\"name\":\"Molten Blast\"}"
+    },
+    {
+     "texto": "Molten Blast pasa a 100% de velocidad de ataque base (era 75%) con 0.2 s añadidos, y su Ignite pone Armour Break igual al 50% del daño del Ignite.",
+     "apoyo": "L455"
+    },
+    {
+     "texto": "Withering Presence reserva 30 Spirit y pone una acumulación cada 1.42 s que dura 6 s, sin golpear.",
+     "apoyo": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "texto": "Withering Touch calcula su probabilidad sobre el daño de Chaos del golpe.",
+     "apoyo": "pob_lookup {\"name\":\"Withering Touch\"}"
+    },
+    {
+     "texto": "El Ignite de Molten Blast es fuego en el tiempo: antes Withered no le hacía nada salvo con Blackflame; ahora un aura de 30 Spirit le da un 20%, y Withering Touch no sirve porque el golpe no lleva Chaos.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Hace que Withered valga para el Ignite de fuego.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:blackflame",
+     "aporta": "Su línea de fuego ya solo vale para golpes; lo que queda útil es que el Withered no caduca en enemigos que has quemado, pagando con que el Ignite pase a Chaos.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:swift affliction",
+     "aporta": "Swift Affliction I y II: 30% more Magnitude de ailments dañinos, con 20% menos duración.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L811",
+     "aporta": "Las armas marciales a dos manos bajan de 1.4 a 1.3 veces el daño de las de una mano: toca a un mazo a dos manos.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "mod:L812",
+     "aporta": "Los mods de daño añadido en armas a dos manos bajan un 9%.",
+     "sentido": "en contra"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Withering Presence",
+     "aporta": "Aura de 30 Spirit que pone una acumulación de Withered cada 1.42 s a lo que esté en tu Presence, con 6 s de duración.",
+     "llamada": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "nombre": "Blackflame",
+     "aporta": "Anillo: el Withered que pones no caduca en enemigos que has quemado (y tu Ignite hace daño de Chaos, con 80-100% Magnitude y 60-75% menos duración).",
+     "llamada": "pob_lookup {\"name\":\"Blackflame\",\"kind\":\"unique\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre Ignite de fuego, por acumulación",
+     "antes": "0% (5% solo con Blackflame)",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Velocidad de ataque de Molten Blast",
+     "antes": "75% de la base",
+     "ahora": "100% de la base + 0.2 s",
+     "fuente": "L455"
+    },
+    {
+     "que": "Swift Affliction I/II, more Magnitude de ailments dañinos",
+     "antes": "0%",
+     "ahora": "30%",
+     "fuente": "L706"
+    },
+    {
+     "que": "Ignite III, more Flammability Magnitude",
+     "antes": "200%",
+     "ahora": "50% (y el Ignite hace daño un 30% más rápido)",
+     "fuente": "L624"
+    },
+    {
+     "que": "Searing Flame II, more Magnitude de Ignite",
+     "antes": "100%",
+     "ahora": "75% (con 20% menos daño de golpe en vez de 30%)",
+     "fuente": "L691"
+    },
+    {
+     "que": "Acumulaciones de Withered que sostiene Withering Presence sola (6 s / 1.42 s)",
+     "antes": "4",
+     "ahora": "4",
+     "fuente": "pob_lookup {\"name\":\"Withering Presence\"}"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Variante con Blackflame: como el Withered no caduca en enemigos quemados, el aura sola llegaría a 10 acumulaciones (50%) en unos 14 s; cuesta un anillo, que el Ignite pase a Chaos y que dure un 60-75% menos, lo que choca con el 100% more duración de Molten Blast.",
+    "La misma idea vale con otros motores de Ignite que salen en la búsqueda: Incendiary Shot (Ignite 200% más rápido, ballesta), Rolling Magma (100% more Magnitude, Wyvern), Explosive Spear y la nueva Fire Trap (400% more Flammability, 100% more Ignite Magnitude, con cooldown de 6 s).",
+    "Withered Magnitude (datos de la versión anterior: 2 pasivas de 10%, Wither Away 20%, Fenumus' Rune of Draining 20% en guantes, sufijo de 25-35% en guantes con Katla's Gloom, Ancient Rune of Decay 25% en wand, joyas 5-10%) debería subir el 5% por acumulación; no se sabe si el parche lo ha tocado.",
+    "Si el radio de Presence alcanza a la distancia a la que se juega Molten Blast."
+   ],
+   "como_se_comprueba": "PoB con datos de 1.0: Ignite de Molten Blast con 0, 4 y 10 acumulaciones, y la misma build con Blackflame. En el juego: cuántas acumulaciones se ven sobre un jefe quemado con el anillo puesto."
+  },
+  {
+   "id": "A5",
+   "titulo": "Sangrado de Perforate marchitado",
+   "efecto": "buff",
+   "efecto_por": "El Bleeding es daño físico en el tiempo y antes Withered no le hacía nada; ahora lo sube, y Perforate lo pone solo, sin depender de las fuentes de probabilidad que el parche quita.",
+   "que": "Una espada que apuñala tres veces y taladra, dejando un sangrado enorme que un aura de Withered hace más grande.",
+   "motor": {
+    "nombre": "Perforate (nueva)",
+    "por_que": "El taladro final pone Bleeding siempre y con 400% more Magnitude: casi todo su daño acaba siendo sangrado.",
+    "ritmo": "rápida: tres estocadas al 130% de velocidad"
+   },
+   "aplicador": {
+    "nombre": "Withering Presence",
+    "como": "Aura: una acumulación cada 1.42 s, 4 sostenidas (20% más Bleeding recibido); es cuerpo a cuerpo, el enemigo siempre está en tu Presence.",
+    "cuesta": "30 Spirit."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Perforate: tres estocadas al 130% de velocidad base; la última taladra con golpes rápidos que ponen Bleeding con 400% more Magnitude. Pide espada.",
+     "apoyo": "poe2db-nuevo.jsonl, skill:perforate"
+    },
+    {
+     "texto": "Withering Presence reserva 30 Spirit y pone una acumulación cada 1.42 s que dura 6 s, sin golpear.",
+     "apoyo": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "texto": "Withering Touch calcula su probabilidad sobre el daño de Chaos del golpe.",
+     "apoyo": "pob_lookup {\"name\":\"Withering Touch\"}"
+    },
+    {
+     "texto": "El sangrado de Perforate es físico en el tiempo: no recibía Withered y ahora recibe un 20% con el aura; como sus golpes son físicos, el aplicador tiene que ser el aura y no Withering Touch.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3,
+      4
+     ]
+    },
+    {
+     "texto": "Perforate con Withering Presence es una build de sangrado rápida y cuerpo a cuerpo a la que el parche le regala un multiplicador por 30 Spirit.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Hace que Withered valga para el Bleeding.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:swift affliction",
+     "aporta": "Swift Affliction I y II: 30% more Magnitude de ailments dañinos, con 20% menos duración del sangrado.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Withering Presence",
+     "aporta": "Aura de 30 Spirit que pone una acumulación de Withered cada 1.42 s a lo que esté en tu Presence, con 6 s de duración.",
+     "llamada": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "nombre": "Rake",
+     "aporta": "Motor de sangrado que ya existía, por si Perforate no cuadra: lanza, embestida, pone Bleeding siempre con 100% more Magnitude (+0.4 s de tiempo de ataque).",
+     "llamada": "pob_lookup {\"name\":\"Rake\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre Bleeding, por acumulación",
+     "antes": "0%",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Soportes Bleed I-IV",
+     "antes": "existían",
+     "ahora": "ya no se pueden conseguir",
+     "fuente": "L553"
+    },
+    {
+     "que": "Duración base del Bleeding en monstruos",
+     "antes": "5 s",
+     "ahora": "8 s",
+     "fuente": "L926"
+    },
+    {
+     "que": "Herald of Blood",
+     "antes": "43-59% de probabilidad de Aggravate",
+     "ahora": "10-29% increased Magnitude de Bleeding",
+     "fuente": "L443"
+    },
+    {
+     "que": "Acumulaciones de Withered que sostiene Withering Presence sola (6 s / 1.42 s)",
+     "antes": "4",
+     "ahora": "4",
+     "fuente": "pob_lookup {\"name\":\"Withering Presence\"}"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "El texto de Perforate sale de poe2db a nivel 20 y puede cambiar; no hay datos en PoB.",
+    "El parche quita probabilidad de Bleeding de joyas, corrupciones, runas y varios únicos (L900, L740, L775, L791-L794): no toca a Perforate ni a Rake porque lo ponen ellas, pero sí a un sangrado montado sobre otra skill.",
+    "Haemorrhage (nueva, espada) 'rompe' el Bleeding para que haga su daño más deprisa: si ese daño acelerado sigue contando como Damage over Time, Withered también lo sube.",
+    "Withered Magnitude (datos de la versión anterior: 2 pasivas de 10%, Wither Away 20%, Fenumus' Rune of Draining 20% en guantes, sufijo de 25-35% en guantes con Katla's Gloom, Ancient Rune of Decay 25% en wand, joyas 5-10%) debería subir el 5% por acumulación; no se sabe si el parche lo ha tocado."
+   ],
+   "como_se_comprueba": "Leer Perforate en el juego o en PoB cuando lo traiga, y medir el Bleeding con 0 y 4 acumulaciones. En el juego: Haemorrhage sobre un enemigo con Withered y sin él."
+  },
+  {
+   "id": "A6",
+   "titulo": "Essence Drain con Withering Touch gratis",
+   "efecto": "buff",
+   "efecto_por": "La regla nueva no le cambia nada (su DoT es de Chaos y ya recibía Withered), pero el aplicador deja de costarle un 25% de daño y dos soportes de DoT suben.",
+   "que": "La build clásica de Chaos en el tiempo, que ahora lleva el soporte que pone Withered sin perder daño por llevarlo.",
+   "motor": {
+    "nombre": "Essence Drain (con Contagion para repartir)",
+    "por_que": "Su proyectil golpea con Chaos, que es lo que Withering Touch necesita para poner Withered, y su daño de verdad es el debuff por segundo.",
+    "ritmo": "media: 0.8 s de cast y repartir"
+   },
+   "aplicador": {
+    "nombre": "Withering Touch",
+    "como": "En cada golpe del proyectil: 1% de probabilidad por cada 0.57% del Ailment Threshold del enemigo hecho como Chaos; puede pasar de 100%. El Withered dura 4 s.",
+    "cuesta": "Un hueco de soporte en Essence Drain; ya no quita daño."
+   },
+   "pasos": [
+    {
+     "texto": "Withered subía el daño de Chaos recibido y ahora sube el Damage over Time recibido, el mismo 5% por acumulación.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Essence Drain golpea con 138-257 de Chaos y deja un debuff de Chaos por segundo durante 4 s.",
+     "apoyo": "pob_lookup {\"name\":\"Essence Drain\"}"
+    },
+    {
+     "texto": "Withering Touch pierde el 25% less damage que imponía a la skill apoyada.",
+     "apoyo": "soporte:withering touch"
+    },
+    {
+     "texto": "Acrimony da ahora 20% more non-Ailment DoT y Derange un 30% fijo; Essence Drain sube de 443.5 a 454.8 por segundo a nivel 20.",
+     "apoyo": "soporte:acrimony, soporte:derange, skill:essence drain"
+    },
+    {
+     "texto": "Para el debuff de Essence Drain la regla nueva es un cambio de nombre: era Chaos recibido y es DoT recibido, el mismo número; lo que pierde Withered es el golpe del proyectil, que pesa poco.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2
+     ]
+    },
+    {
+     "texto": "Lo que gana esta build no viene de la regla sino de alrededor: llevar Withering Touch ya no multiplica su daño por 0.75 y hay dos soportes de DoT con more nuevo.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Para DoT de Chaos deja el número igual; le quita Withered al golpe.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:withering touch",
+     "aporta": "Quita el 25% less: quien ya lo llevaba hace 1/0.75 = un 33% más con esa skill.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:acrimony",
+     "aporta": "20% more non-Ailment DoT nuevo, con coste ×1.2.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:derange",
+     "aporta": "30% more fijo en vez de 8% por 100 Intelligence; cuesta Energy Shield igual al maná de la skill.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:essence drain",
+     "aporta": "Sube la base a nivel 20 de 443.5 a 454.8 por segundo (baja a nivel 1).",
+     "sentido": "a favor"
+    },
+    {
+     "id": "calidad-gemling:contagion",
+     "aporta": "La calidad de Advanced Thaumaturgy para Contagion baja de 50% a 20% more Area: solo a Gemling.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "mod:L904",
+     "aporta": "Prefijo Desecrated de wand con 74-89% increased Damage over Time.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "arbol:withering collapse",
+     "aporta": "Keystone que no puede coger: prohíbe hacer Damage over Time.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Essence Drain",
+     "aporta": "El motor.",
+     "llamada": "pob_lookup {\"name\":\"Essence Drain\"}"
+    },
+    {
+     "nombre": "Contagion",
+     "aporta": "Reparte Essence Drain y los demás debuffs de Chaos cuando muere el enemigo.",
+     "llamada": "pob_lookup {\"name\":\"Contagion\"}"
+    },
+    {
+     "nombre": "The Wicked Quill",
+     "aporta": "Wand: los Spells tienen 25% de probabilidad de poner Withered al golpear (4 s) y concede Chaos Bolt; aplicador sin gastar soporte.",
+     "llamada": "pob_lookup {\"name\":\"The Wicked Quill\",\"kind\":\"unique\"}"
+    },
+    {
+     "nombre": "Chaos Bolt",
+     "aporta": "Skill de wand: 3 acumulaciones por golpe (4 s, 0.75 s de cast); para subir a 10 sobre un jefe a mano.",
+     "llamada": "pob_lookup {\"name\":\"Chaos Bolt\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre el DoT de Essence Drain, por acumulación",
+     "antes": "5% (como Chaos recibido)",
+     "ahora": "5% (como DoT recibido)",
+     "fuente": "L289"
+    },
+    {
+     "que": "Daño de la skill apoyada por Withering Touch",
+     "antes": "25% less",
+     "ahora": "sin penalización",
+     "fuente": "L726"
+    },
+    {
+     "que": "Essence Drain, Chaos por segundo a nivel 20",
+     "antes": "443.5",
+     "ahora": "454.8",
+     "fuente": "L430"
+    },
+    {
+     "que": "Acrimony, more non-Ailment DoT",
+     "antes": "0%",
+     "ahora": "20%",
+     "fuente": "L543"
+    },
+    {
+     "que": "Derange, more non-Ailment DoT",
+     "antes": "8% por 100 Intelligence",
+     "ahora": "30%",
+     "fuente": "L587"
+    },
+    {
+     "que": "Pasivas pequeñas de Chaos Damage",
+     "antes": "7%",
+     "ahora": "13%",
+     "fuente": "L397"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Cuántas acumulaciones pone Withering Touch sobre un jefe con el golpe pequeño de Essence Drain: la probabilidad va por Ailment Threshold, que en jefes es alto.",
+    "Lo mismo vale para el resto de DoT de Chaos que sale en la búsqueda (Soulrend, Profane Ritual, Vine Arrow): Withered les da lo de antes y los soportes les suben igual.",
+    "Qué dicen las 12 pasivas nuevas de Decay y si alguna toca Withered (L353, sin texto).",
+    "Derange con más de 375 de Intelligence daba antes más de 30%: para esas builds es una bajada."
+   ],
+   "como_se_comprueba": "PoB con datos de 1.0: Essence Drain con Withering Touch, Acrimony y Derange frente a la misma build en la versión anterior. En el juego: acumulaciones de Withered sobre un jefe solo con Withering Touch."
+  },
+  {
+   "id": "A7",
+   "titulo": "Veneno de Viper Strike marchitado",
+   "efecto": "mixto",
+   "efecto_por": "El Poison recibe de Withered lo mismo que antes y el soporte que lo pone ya no quita daño, pero el golpe pierde Withered y la probabilidad de Poison sale del árbol, las joyas y las corrupciones.",
+   "que": "Una daga que envenena en cada puñalada y marchita con el mismo golpe.",
+   "motor": {
+    "nombre": "Viper Strike (nueva)",
+    "por_que": "Pone Poison siempre con 100% more Magnitude y lleva la etiqueta Chaos; no depende de la probabilidad de Poison que el parche quita.",
+    "ritmo": "rápida: estocada con embestida"
+   },
+   "aplicador": {
+    "nombre": "Withering Touch",
+    "como": "En cada golpe, con probabilidad según el daño de Chaos hecho frente al Ailment Threshold; el Withered dura 4 s.",
+    "cuesta": "Un hueco de soporte, ya sin el 25% less."
+   },
+   "pasos": [
+    {
+     "texto": "Withered subía el daño de Chaos recibido y ahora sube el Damage over Time recibido, el mismo 5% por acumulación.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Viper Strike: daga, los golpes ponen Poison con 100% more Magnitude; embiste si el objetivo está lejos.",
+     "apoyo": "poe2db-nuevo.jsonl, skill:viper strike"
+    },
+    {
+     "texto": "Withering Touch pierde el 25% less damage; su probabilidad se cuenta sobre el daño de Chaos del golpe.",
+     "apoyo": "soporte:withering touch; pob_lookup {\"name\":\"Withering Touch\"}"
+    },
+    {
+     "texto": "El Poison dura ahora 3 s de base (antes 2), y el árbol, las joyas y los mods de base Corrupted ya no dan probabilidad de Poison.",
+     "apoyo": "regla:L278, regla:L279"
+    },
+    {
+     "texto": "El Poison es Chaos en el tiempo, así que Withered le da lo mismo que antes; lo que cambia es que llevar Withering Touch ya no baja el golpe del que sale el Poison.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      3
+     ]
+    },
+    {
+     "texto": "Un veneno que la skill pone sola, como el de Viper Strike, se queda con la mejora del soporte y esquiva la pérdida de probabilidad; pierde solo el Withered sobre el golpe.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Deja igual el Poison y le quita Withered al golpe.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:withering touch",
+     "aporta": "Quita el 25% less del golpe, que es de donde se calcula el Poison.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L278",
+     "aporta": "Poison de 2 a 3 s de duración base.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L279",
+     "aporta": "El árbol, las joyas y las bases Corrupted dejan de dar probabilidad de Poison.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:swift affliction",
+     "aporta": "Swift Affliction I y II: 30% more Magnitude de ailments dañinos, con 20% menos duración.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Withering Touch",
+     "aporta": "El aplicador.",
+     "llamada": "pob_lookup {\"name\":\"Withering Touch\"}"
+    },
+    {
+     "nombre": "Withering Presence",
+     "aporta": "Aura de 30 Spirit que pone una acumulación de Withered cada 1.42 s a lo que esté en tu Presence, con 6 s de duración.",
+     "llamada": "pob_lookup {\"name\":\"Withering Presence\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre Poison, por acumulación",
+     "antes": "5%",
+     "ahora": "5%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Withered sobre el golpe de Chaos, por acumulación",
+     "antes": "5%",
+     "ahora": "0%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Daño de la skill apoyada por Withering Touch",
+     "antes": "25% less",
+     "ahora": "sin penalización",
+     "fuente": "L726"
+    },
+    {
+     "que": "Duración base de Poison",
+     "antes": "2 s",
+     "ahora": "3 s",
+     "fuente": "L278"
+    },
+    {
+     "que": "Soportes Poison I-III",
+     "antes": "existían",
+     "ahora": "ya no se pueden conseguir",
+     "fuente": "L656"
+    }
+   ],
+   "depende_de": "Que el golpe de Viper Strike lleve daño de Chaos de verdad (lleva la etiqueta, pero el texto no da conversión): si es físico, Withering Touch da 0% y el aplicador pasa a ser Withering Presence, con 30 Spirit y 4 acumulaciones.",
+   "sin_comprobar": [
+    "El texto de Viper Strike es de poe2db a nivel 13; no hay datos en PoB.",
+    "Poisonburst Arrow es el motor equivalente con arco, pero su estallido 'no golpea': Withering Touch solo actuaría con la flecha.",
+    "Cuántos Poison a la vez admite un enemigo y si los 3 s de duración suben el daño o solo lo alargan."
+   ],
+   "como_se_comprueba": "Leer la gema de Viper Strike en el juego (conversión a Chaos) y contar acumulaciones de Withered sobre un jefe con Withering Touch."
+  },
+  {
+   "id": "A8",
+   "titulo": "Dark Effigy pierde Withered",
+   "efecto": "nerf",
+   "efecto_por": "Su daño es de golpe de Chaos, que ya no recibe Withered, y el keystone que lo devuelve le prohíbe el DoT que necesita para disparar.",
+   "que": "El tótem que bombardea a los enemigos con debuffs de Chaos en el tiempo, que ahora dispara sin el multiplicador de Withered.",
+   "motor": {
+    "nombre": "Dark Effigy (Vile Effusion)",
+    "por_que": "Dispara un proyectil de golpe por cada debuff de Chaos en el tiempo que tenga el enemigo: vivía de Withered sobre golpes de Chaos y de tener DoT puesto.",
+    "ritmo": "media: tótem de 8 s"
+   },
+   "aplicador": {
+    "nombre": "Withering Collapse (keystone)",
+    "como": "Haría que tu Withered también suba el daño de Chaos de golpes.",
+    "cuesta": "El keystone y no poder hacer Damage over Time: sin debuffs de Chaos en el tiempo, el tótem no tiene a quién disparar."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Dark Effigy dispara Vile Effusion, un golpe de 69-128 de Chaos, a cada enemigo con un debuff de Chaos en el tiempo, y más proyectiles cuantos más debuffs.",
+     "apoyo": "pob_lookup {\"name\":\"Dark Effigy\"}"
+    },
+    {
+     "texto": "Withering Collapse: tu Withered también sube el daño de Chaos de golpes, pero no puedes hacer Damage over Time.",
+     "apoyo": "arbol:withering collapse"
+    },
+    {
+     "texto": "Dark Effigy tiene ahora 70% menos coste de maná.",
+     "apoyo": "skill:dark effigy"
+    },
+    {
+     "texto": "Los proyectiles del tótem son golpes: con 10 acumulaciones tenían un 50% de Withered y ahora tienen 0%.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2
+     ]
+    },
+    {
+     "texto": "No puede recuperarlo con el keystone porque sin DoT no hay debuffs que le den objetivos; a Dark Effigy el parche le quita daño y solo le devuelve maná.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Le quita Withered a los golpes de Chaos.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "arbol:withering collapse",
+     "aporta": "Devuelve Withered a los golpes pero prohíbe el DoT del que depende el tótem.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "skill:dark effigy",
+     "aporta": "70% menos coste de maná.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L364",
+     "aporta": "El crítico sale del árbol: toca a un golpe con 7% de crítico base.",
+     "sentido": "en contra"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Dark Effigy",
+     "aporta": "El motor.",
+     "llamada": "pob_lookup {\"name\":\"Dark Effigy\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre los golpes de Vile Effusion, a 10 acumulaciones",
+     "antes": "50%",
+     "ahora": "0%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Coste de maná de Dark Effigy",
+     "antes": "133 a nivel 20",
+     "ahora": "70% menos",
+     "fuente": "L425"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Si con Withering Collapse un debuff de Chaos puede seguir puesto haciendo 0 de daño y contar para el tótem.",
+    "Si un Ignite convertido a Chaos por Blackflame cuenta como 'Chaos damage over time Debuff' para Dark Effigy."
+   ],
+   "como_se_comprueba": "En el juego: Dark Effigy con el keystone cogido, ver si dispara; y su daño contra un enemigo con 10 de Withered frente a ninguno."
+  },
+  {
+   "id": "A9",
+   "titulo": "Chaos Bolt con Withering Collapse",
+   "efecto": "nerf",
+   "efecto_por": "Los golpes de Chaos tenían Withered gratis y ahora hay que pagarlo con un keystone que prohíbe todo el DoT.",
+   "que": "Un wand que dispara Chaos, pone él mismo el Withered y coge el keystone para que vuelva a contar en sus golpes.",
+   "motor": {
+    "nombre": "Chaos Bolt",
+    "por_que": "Es golpe de Chaos y aplicador a la vez: cada golpe pone 3 acumulaciones, así que se sostiene las 10 sin ayuda.",
+    "ritmo": "media: 0.75 s de cast"
+   },
+   "aplicador": {
+    "nombre": "Chaos Bolt + Withering Collapse",
+    "como": "Cada golpe pone 3 de Withered durante 4 s; con 0.75 s de cast caben 5 casts en 4 s, de sobra para tener 10. El keystone hace que ese Withered suba los golpes de Chaos.",
+    "cuesta": "Un keystone al noreste del inicio de Witch y Sorceress, y renunciar a Poison, Ignite, Bleeding y cualquier DoT."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Withering Collapse: tu Withered también sube el daño de Chaos de golpes; no puedes hacer Damage over Time.",
+     "apoyo": "arbol:withering collapse"
+    },
+    {
+     "texto": "Chaos Bolt (concedida por varias bases de wand) hace 200-371 de Chaos, pone 3 Withered por golpe durante 4 s y tiene 0.75 s de cast.",
+     "apoyo": "pob_lookup {\"name\":\"Chaos Bolt\"}"
+    },
+    {
+     "texto": "Sin el keystone, las acumulaciones que pone Chaos Bolt ya no suben su propio daño, que es de golpe.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      3
+     ]
+    },
+    {
+     "texto": "Con el keystone recupera lo que tenía, pagando un punto de keystone y todo el daño en el tiempo: para una build de golpes de Chaos el parche es una pérdida, o como mucho un empate con coste.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Le quita Withered a los golpes de Chaos.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "arbol:withering collapse",
+     "aporta": "Lo devuelve a cambio de no hacer DoT; el parche no dice cuánto 'increased'.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L364",
+     "aporta": "El crítico sale del árbol salvo excepciones: Chaos Bolt es un golpe con 7% de crítico base.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "mod:L903",
+     "aporta": "Las joyas ya no llevan Critical Hit Chance.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:withering touch",
+     "aporta": "Sin el 25% less: otros golpes de Chaos (Hexblast, Coiling Bolts) pueden ponerse su propio Withered sin perder daño.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Chaos Bolt",
+     "aporta": "Motor y aplicador.",
+     "llamada": "pob_lookup {\"name\":\"Chaos Bolt\"}"
+    },
+    {
+     "nombre": "The Wicked Quill",
+     "aporta": "Wand único que concede Chaos Bolt y da a los Spells 25% de probabilidad de Withered al golpear.",
+     "llamada": "pob_lookup {\"name\":\"The Wicked Quill\",\"kind\":\"unique\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Withered sobre golpes de Chaos, por acumulación, sin keystone",
+     "antes": "5%",
+     "ahora": "0%",
+     "fuente": "L289"
+    },
+    {
+     "que": "Withered sobre golpes de Chaos, por acumulación, con Withering Collapse",
+     "antes": null,
+     "ahora": "sin cifra en el parche",
+     "fuente": "L341"
+    },
+    {
+     "que": "Acumulaciones que sostiene Chaos Bolt sola (3 por golpe, 4 s, 0.75 s de cast)",
+     "antes": "10",
+     "ahora": "10",
+     "fuente": "pob_lookup {\"name\":\"Chaos Bolt\"}"
+    }
+   ],
+   "depende_de": "Cuánto sube Withering Collapse los golpes de Chaos: si es el mismo 5% por acumulación es un empate con coste; si es menos, es una bajada neta.",
+   "sin_comprobar": [
+    "Si con el keystone el enemigo sigue recibiendo además el DoT aumentado de otros jugadores o minions (el 'no puedes hacer DoT' es tuyo).",
+    "Lo mismo vale para Hexblast (725-1347 de Chaos) y Coiling Bolts con Withering Touch como aplicador.",
+    "Chaos Bolt con Blackflame: el anillo sigue subiendo el daño de golpe de fuego con Withered, por si el golpe se pasa a fuego."
+   ],
+   "como_se_comprueba": "Leer el keystone en el árbol de 1.0 (la cifra) y medir Chaos Bolt con 10 de Withered con y sin él."
+  },
+  {
+   "id": "A10",
+   "titulo": "Soul Extraction sobre Decay marchitado",
+   "efecto": "buff",
+   "efecto_por": "Es una skill nueva cuyo daño es Chaos por segundo, con un combustible (Decay) que el parche rehace para ella, y Withered le sirve entero.",
+   "que": "Maldices para cargar al enemigo de Decay y luego le arrancas el alma con un cono canalizado que se come ese Decay para pegar muchísimo más.",
+   "motor": {
+    "nombre": "Soul Extraction (nueva)",
+    "por_que": "Su daño es por segundo y casi todo viene de consumir Decay: +334.5 Chaos/s sobre 18.1 de base a nivel 9.",
+    "ritmo": "lenta: canalizada, cono de 3.8 m"
+   },
+   "aplicador": {
+    "nombre": "Withering Presence",
+    "como": "Aura: una acumulación cada 1.42 s, 4 sostenidas; el cono es de 3.8 m, así que el enemigo está siempre en tu Presence.",
+    "cuesta": "30 Spirit. El Decay lo pone aparte una maldición con Decaying Hex (un botón más y un hueco de soporte)."
+   },
+   "pasos": [
+    {
+     "texto": "Withered pasa de subir el daño de Chaos recibido a subir el Damage over Time recibido: 5% por acumulación, hasta 10.",
+     "apoyo": "regla:L289"
+    },
+    {
+     "texto": "Soul Extraction: canalizada, 0.25 s de cast, cono de 3.8 m; 18.1 Chaos por segundo, +334.5 por segundo si el objetivo tiene Decay, y quita 334.5 de Decay por segundo (nivel 9).",
+     "apoyo": "poe2db-nuevo.jsonl, skill:soul extraction"
+    },
+    {
+     "texto": "Decaying Hex pone ahora un debuff sin daño que va acumulando Decay de forma continua; antes hacía Chaos en el tiempo.",
+     "apoyo": "soporte:decaying hex"
+    },
+    {
+     "texto": "Derange puede apoyar ahora skills canalizadas y da 30% more non-Ailment DoT.",
+     "apoyo": "soporte:derange"
+    },
+    {
+     "texto": "Decay deja de ser un daño y pasa a ser una carga que la maldición pone y Soul Extraction gasta para multiplicar su daño por segundo.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "Si ese daño por segundo cuenta como Damage over Time, Withered, Derange y Acrimony le valen enteros: es una build de Chaos en el tiempo canalizada que antes no existía.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L289",
+     "aporta": "Withered vale para su daño si es DoT; al ser Chaos, con la regla antigua también habría valido.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "skill:soul extraction",
+     "aporta": "La skill nueva que hace de motor.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:decaying hex",
+     "aporta": "Convierte Decay en combustible que se acumula.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:derange",
+     "aporta": "30% more y ahora admite canalizadas.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:acrimony",
+     "aporta": "20% more non-Ailment DoT.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "arbol:withering collapse",
+     "aporta": "No se puede coger si el daño de Soul Extraction es DoT.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Withering Presence",
+     "aporta": "Aura de 30 Spirit que pone una acumulación de Withered cada 1.42 s a lo que esté en tu Presence, con 6 s de duración.",
+     "llamada": "pob_lookup {\"name\":\"Withering Presence\"}"
+    },
+    {
+     "nombre": "Decaying Hex",
+     "aporta": "Soporte de maldiciones que pone Decay en cada objetivo maldito.",
+     "llamada": "pob_lookup {\"name\":\"Decaying Hex\"}"
+    },
+    {
+     "nombre": "Katla's Gloom",
+     "aporta": "Runa de guantes que abre mods de Decay (y el sufijo de 25-35% Withered Magnitude).",
+     "llamada": "pob_search {\"text\":\"Decay\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Soul Extraction, Chaos por segundo a nivel 9",
+     "antes": null,
+     "ahora": "18.1, y +334.5 si hay Decay",
+     "fuente": "poe2db-nuevo.jsonl"
+    },
+    {
+     "que": "Decay de Decaying Hex",
+     "antes": "286.9 Chaos por segundo durante 8 s (nivel 20)",
+     "ahora": "debuff sin daño que acumula Decay",
+     "fuente": "L585"
+    },
+    {
+     "que": "Acumulaciones de Withered que sostiene Withering Presence sola (6 s / 1.42 s)",
+     "antes": "4",
+     "ahora": "4",
+     "fuente": "pob_lookup {\"name\":\"Withering Presence\"}"
+    }
+   ],
+   "depende_de": "Que el daño por segundo de Soul Extraction sea Damage over Time y no golpes rápidos: si son golpes, Withered no lo toca y la idea se cae (pasaría a Withering Collapse).",
+   "sin_comprobar": [
+    "A qué ritmo acumula Decay la maldición frente a los 334.5 por segundo que gasta Soul Extraction: si acumula menos, el daño alto dura poco.",
+    "Qué dan las 12 pasivas nuevas de Decay (L353) y el único nuevo Feast of Decay (L43): no hay texto.",
+    "Las cifras de poe2db son de nivel 9."
+   ],
+   "como_se_comprueba": "Leer la gema en el juego (si dice 'damage over time' o 'Hits'), y las pasivas de Decay en el árbol de 1.0; en el juego, cuánto tarda en vaciarse el Decay de un jefe."
+  }
+ ],
+ "cartas": [
+  {
+   "id": "regla:L281",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L883",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L904",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2",
+    "A6"
+   ]
+  },
+  {
+   "id": "unico:keeper of the arc",
+   "estado": "no-toca",
+   "detalle": "Habla del DoT que recibes tú."
+  },
+  {
+   "id": "regla:L290",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:acrimony",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2",
+    "A6",
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L811",
+   "estado": "usa",
+   "detalle": [
+    "A4"
+   ]
+  },
+  {
+   "id": "regla:L294",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L284",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L277",
+   "estado": "no-toca",
+   "detalle": "No entra en ninguna idea, pero es el hecho que saca del daño en el tiempo a Corrupted Blood (Twisted Pact, Corrupting Cry, Blood Boil, Exsanguinate de Blood Barbs): ya no son motores de esta palanca."
+  },
+  {
+   "id": "skill:tornado",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "skill:essence drain",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "soporte:sandstorm",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L292",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L364",
+   "estado": "usa",
+   "detalle": [
+    "A8",
+    "A9"
+   ]
+  },
+  {
+   "id": "regla:L949",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:supercritical",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L366",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L287",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L291",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L941",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L288",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "arbol:flashfire",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L280",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:enduring impact",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L880",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L302",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "agregado:L353",
+   "estado": "falta-leer",
+   "detalle": "12 pasivas nuevas de Decay en la zona de Witch y Sorceress sin texto: pueden cambiar A6 y A10 si dan Withered Magnitude o daño de Decay."
+  },
+  {
+   "id": "arbol:withering collapse",
+   "estado": "usa",
+   "detalle": [
+    "A6",
+    "A8",
+    "A9",
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L282",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:pitiless critical",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L882",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "skill:dark effigy",
+   "estado": "usa",
+   "detalle": [
+    "A8"
+   ]
+  },
+  {
+   "id": "mod:L888",
+   "estado": "no-toca",
+   "detalle": "Against the Darkness da menos Spirit por keystone; no cambia ninguna idea aunque el aplicador principal cueste 30 Spirit."
+  },
+  {
+   "id": "unico:feast of decay",
+   "estado": "falta-leer",
+   "detalle": "Solo hay nombre (L43) y poe2db no tiene ficha: por el nombre puede tocar Decay o Withered; falta su texto."
+  },
+  {
+   "id": "soporte:break endurance",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L365",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:inhibitor",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L289",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2",
+    "A3",
+    "A4",
+    "A5",
+    "A6",
+    "A7",
+    "A8",
+    "A9",
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:swift affliction",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2",
+    "A4",
+    "A5",
+    "A7"
+   ]
+  },
+  {
+   "id": "regla:L391",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L283",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "soporte:heightened charges",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L812",
+   "estado": "usa",
+   "detalle": [
+    "A4"
+   ]
+  },
+  {
+   "id": "regla:L293",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "mod:L903",
+   "estado": "usa",
+   "detalle": [
+    "A9"
+   ]
+  },
+  {
+   "id": "regla:L296",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L285",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "skill:boneshatter",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L887",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "soporte:pinpoint critical",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "unico:blackflame",
+   "estado": "usa",
+   "detalle": [
+    "A4"
+   ]
+  },
+  {
+   "id": "regla:L322",
+   "estado": "usa",
+   "detalle": [
+    "A2",
+    "A3"
+   ]
+  },
+  {
+   "id": "soporte:decaying hex",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:withering touch",
+   "estado": "usa",
+   "detalle": [
+    "A6",
+    "A7",
+    "A9"
+   ]
+  },
+  {
+   "id": "skill:charge regulation",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "calidad-gemling:contagion",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "regla:L392",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L301",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L286",
+   "estado": "no-toca",
+   "detalle": "Explosión al quitar Impale de un envenenado: es daño de golpe secundario, no DoT."
+  },
+  {
+   "id": "skill:soul extraction",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:derange",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2",
+    "A6",
+    "A10"
+   ]
+  },
+  {
+   "id": "arbol:ursine fury",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L295",
+   "estado": "no-toca",
+   "detalle": ""
+  },
+  {
+   "id": "regla:L278",
+   "estado": "usa",
+   "detalle": [
+    "A7"
+   ]
+  },
+  {
+   "id": "regla:L279",
+   "estado": "usa",
+   "detalle": [
+    "A7"
+   ]
+  }
+ ]
+}

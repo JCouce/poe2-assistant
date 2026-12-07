@@ -1,0 +1,3090 @@
+{
+ "buscado": [
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Break Armour\"}",
+   "salio": "76 resultados: skills que rompen con cifra fija, 16 soportes, nodos 'Break X% increased Armour', runas y mods; ninguno habla de Sand Disks (PoB es de la versión anterior).",
+   "me_quedo": [
+    "Armour Demolisher II",
+    "Mark for Death II",
+    "Armour Explosion",
+    "Armour Breaker (como referencia de escala por nivel)",
+    "corrupción de guantes Break (25-40)% increased Armour",
+    "mod de joya Ruby Break (5-15)% increased Armour"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Armour Break I/II/III"
+     ],
+     "por_que": "L545: ya no se consigue; las gemas que quedan pasan a hacer lo de Break Endurance."
+    },
+    {
+     "nombres": [
+      "Breakage",
+      "Cruel Methods",
+      "Reverberating Impact",
+      "Exposed Wounds",
+      "nodos pequeños Armour Break"
+     ],
+     "por_que": "L363: 'Removed sources of Armour Break from the Passive Skill Tree'."
+    },
+    {
+     "nombres": [
+      "Rending Apex"
+     ],
+     "por_que": "L682: ya no se consigue (y pide Final Strike, que Cyclone no tiene)."
+    },
+    {
+     "nombres": [
+      "Wylund's Stake",
+      "Sculpted Suffering",
+      "Ancient Rune of Shattering",
+      "mod desecrated de Mace",
+      "Mail Breaker"
+     ],
+     "por_que": "Son mazas, runa de maza o daga; la ficha de Cyclone pide Dual Swords o Two Hand Sword."
+    },
+    {
+     "nombres": [
+      "Breachlord's Rift",
+      "Brittle Armour",
+      "Eroding Chains",
+      "Shattering Blow",
+      "Undermine"
+     ],
+     "por_que": "Rompen al congelar, electrocutar, hacer Pin, Heavy Stun o consumir Maim: ninguna de esas cosas la hace Cyclone físico con arena por sí solo."
+    },
+    {
+     "nombres": [
+      "Uul-Netol's Embrace",
+      "Corrosion"
+     ],
+     "por_que": "Rompen con daño de chaos o de Poison, que la build no hace, y el parche los recorta (L717: 5% era 20%; L578: 30% era 80%)."
+    },
+    {
+     "nombres": [
+      "Anvil's Weight",
+      "Imploding Impacts"
+     ],
+     "por_que": "Son nodos de Warbringer (Warrior); la semilla es un Duelist."
+    },
+    {
+     "nombres": [
+      "Ferocious Roar",
+      "Armour Piercing Rounds",
+      "Resonating Shield",
+      "Styrn's Ferocity",
+      "Runas Iron en wand/staff"
+     ],
+     "por_que": "Piden forma de oso, ballesta, escudo o hechizos."
+    }
+   ]
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Armour Break\"}",
+   "salio": "Los mismos 76 resultados que 'Break Armour' (mismas dos palabras).",
+   "me_quedo": [],
+   "descarto": []
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Broken Armour\",\"limit\":120}",
+   "salio": "35 resultados: lo que cobra sobre la armadura rota (Exploit Weakness, Battershout, Runeforged Blades, Leap Slam, High Velocity Rounds) y lo que sube su efecto (nodos, runa Iron, mods).",
+   "me_quedo": [
+    "Pile On",
+    "Material Solidification",
+    "Tempered Mind",
+    "The Molten One's Gift",
+    "nodos pequeños Armour Break Effect",
+    "Iron Rune (bonded en arma: 20% increased effect of Fully Broken Armour)",
+    "mod de joya 'increased Damage against Enemies with Fully Broken Armour'"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Exploit Weakness"
+     ],
+     "por_que": "Su ficha: la skill soportada no puede romper y consume la rotura para un 40% more; en Cyclone solo cobra un golpe por cada rotura (cuenta en A2)."
+    },
+    {
+     "nombres": [
+      "Runeforged Blades"
+     ],
+     "por_que": "pob_lookup: 'Cannot support: skills with the type ... Channel, Sustained'; Cyclone es las dos cosas."
+    },
+    {
+     "nombres": [
+      "Battershout"
+     ],
+     "por_que": "Solo soporta Warcries y la explosión es el 40% de la armadura rota: 3.225 de daño sobre los 8.063 de un pinnacle, a cambio de quitar la rotura."
+    },
+    {
+     "nombres": [
+      "Leap Slam",
+      "High Velocity Rounds",
+      "Shard Scavenger",
+      "Ironbound",
+      "Passthrough Rounds",
+      "Runeforged Warpick",
+      "Emergent Instinct"
+     ],
+     "por_que": "Skills o piezas de maza, ballesta, arco o Thorns."
+    },
+    {
+     "nombres": [
+      "Storm's Rebuke",
+      "Breachlord's Rift"
+     ],
+     "por_que": "Hacen que la rotura suba el daño de frío y rayo; solo valdrían en la variante elemental (A9), y Storm's Rebuke no está en el árbol (solo por unción)."
+    },
+    {
+     "nombres": [
+      "Syzygy"
+     ],
+     "por_que": "pob_lookup: solo soporta Slams."
+    }
+   ]
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Break Armour\",\"kinds\":[\"unique\",\"rune\",\"base\",\"mod\",\"special\",\"small\"],\"limit\":80}",
+   "salio": "Lo que la primera búsqueda cortaba: únicos, runas, bases, mods y nodos pequeños que rompen o suben la rotura.",
+   "me_quedo": [
+    "corrupción de guantes Break (10-15)% / (25-40)% increased Armour",
+    "mod de joya Break (5-15)% increased Armour",
+    "mod Armour Break Duration"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Warding Rune of Disintegration"
+     ],
+     "por_que": "Rompe según el Runic Ward máximo, que esta build no tiene."
+    },
+    {
+     "nombres": [
+      "mods Minion Armour Break",
+      "mods de Wand y de Shield"
+     ],
+     "por_que": "Piden minions, hechizos o escudo."
+    }
+   ]
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Sundered\"}",
+   "salio": "En la versión anterior solo Sunder ponía Sundered Armour.",
+   "me_quedo": [
+    "Empire's Grasp (por la carta, L741)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Sunder"
+     ],
+     "por_que": "Es un Slam; la calidad de Gemling (L521) es de Sunder; con espadas no hay forma de usarlo sin dejar de girar."
+    }
+   ]
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_search {\"text\":\"Fully Break\"}",
+   "salio": "Lo que se dispara al romper del todo: Armour Explosion, la Endurance Charge de Armour Break (hoy Break Endurance), Scavenged Plating, Uruk's Smelting.",
+   "me_quedo": [
+    "Armour Explosion",
+    "Scavenged Plating",
+    "Uruk's Smelting (Lineage: 70% more rotura y hasta 20% increased Physical permanente)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Punctured Lung"
+     ],
+     "por_que": "Quita regeneración y pone Maim: no da daño ni sostiene el giro."
+    },
+    {
+     "nombres": [
+      "Wylund's Stake"
+     ],
+     "por_que": "Maza."
+    }
+   ]
+  },
+  {
+   "para": "armadura rota",
+   "llamada": "pob_lookup de Exploit Weakness, Armour Explosion, Battershout, Runeforged Blades, Armour Demolisher II, Uruk's Smelting, Mark for Death II, Scavenged Plating, Syzygy, Empire's Grasp, Knockback, Armour Break III, Armour Breaker (niveles 13 y 20) y {\"name\":\"boss\",\"kind\":\"boss\"}",
+   "salio": "Qué soporta cada uno y sus cifras: Exploit Weakness 40% more consumiendo, Demolisher II 70% more, Armour Breaker rompe 791 a nivel 13 y 4.918 a nivel 20, pinnacle con 8.063 de armadura y enemigo normal de nivel 82 con 5.375.",
+   "me_quedo": [
+    "Armour Demolisher II",
+    "Knockback",
+    "Scavenged Plating"
+   ],
+   "descarto": []
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_lookup {\"name\":\"Cyclone\"}",
+   "salio": "PoB no la conoce (es nueva); sus etiquetas salen de la ficha de poe2db: Attack, AoE, Melee, Strike, Sustained, Channelling, Wind.",
+   "me_quedo": [],
+   "descarto": []
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_search {\"text\":\"Channelling\",\"limit\":150}",
+   "salio": "41 resultados: soportes de Channelling (Burgeon, Deadly Resolve, Steadfast, Crackling Barrier, Window of Opportunity) y nodos 'Channelling Skills deal X% increased Damage'.",
+   "me_quedo": [
+    "Burgeon II",
+    "Deadly Resolve",
+    "Steadfast II",
+    "Focused Channel",
+    "Draiocht Cleansing",
+    "nodos pequeños Channelling Damage"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Window of Opportunity"
+     ],
+     "por_que": "Pide Perfect Timing y la ficha de Cyclone no lo tiene."
+    },
+    {
+     "nombres": [
+      "Runic Infusion",
+      "Olroth's Hubris",
+      "Expand",
+      "Untouchable",
+      "Fist Of Kalguur",
+      "Prototype Seventeen",
+      "Spectral Volley",
+      "Derange (versión anterior)"
+     ],
+     "por_que": "Su texto dice 'Cannot support Channelling Skills' (o Sustained)."
+    },
+    {
+     "nombres": [
+      "Crackling Barrier"
+     ],
+     "por_que": "Da Thorns de rayo según el maná máximo; la build gasta maná girando, no lo acumula."
+    }
+   ]
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_search {\"text\":\"Sustained\",\"limit\":60}",
+   "salio": "5 resultados; el único soporte que nombra las Sustained a favor es Cadence.",
+   "me_quedo": [
+    "Cadence (en Sustained gana velocidad de ataque de forma periódica)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Ice-Tipped Arrows"
+     ],
+     "por_que": "'Cannot Empower Sustained Skills'."
+    }
+   ]
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_search {\"text\":\"Wind Skills\",\"limit\":60}",
+   "salio": "17 resultados: los anillos Berek's (la skill de viento cuenta como potenciada por un suelo elemental), The Taming, Impact Shockwave y la Soul Core que da +1 a Wind Skills.",
+   "me_quedo": [
+    "Berek's Grip",
+    "Berek's Pass",
+    "Berek's Respite",
+    "Jiquani's Soul Core of Squalls",
+    "Impact Shockwave"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Fan The Flames",
+      "Tasalio's Rhythm",
+      "Assailum",
+      "Opportunity"
+     ],
+     "por_que": "Piden Ignite que propagar o Perfect Timing."
+    },
+    {
+     "nombres": [
+      "The Taming"
+     ],
+     "por_que": "L767-770: ya no cuenta los tres suelos a la vez; ahora es 25-50% de probabilidad por suelo."
+    }
+   ]
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_search {\"text\":\"Stance\"}, {\"text\":\"Sand\"}, {\"text\":\"Disk\"}",
+   "salio": "Nada de Sand Stance, Ready Stance ni Sand Disks en la versión anterior: todo lo de las Stances y los discos sale de las fichas de poe2db.",
+   "me_quedo": [
+    "Stance Breaker (25% increased Damage with Swords)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Unwavering Stance",
+      "Defensive Stance",
+      "Mystic Stance"
+     ],
+     "por_que": "Solo coinciden en el nombre; Unwavering Stance se usa en A13 por otro motivo."
+    }
+   ]
+  },
+  {
+   "para": "cyclone",
+   "llamada": "pob_search {\"text\":\"Strike Skills\",...}, {\"text\":\"Ancestrally Boosted\"}, {\"text\":\"Supports Melee Attacks\",\"kinds\":[\"support\"]}, {\"text\":\"Damage with Swords\"}, {\"text\":\"Dual Wielding\",...}, {\"text\":\"Two Handed\",...}",
+   "salio": "Soportes de Strike y de Melee, fuentes de Ancestral Boost, tres notables de espada y los nodos de dos manos y de dos armas.",
+   "me_quedo": [
+    "Heavy Swing",
+    "Rage III",
+    "Ancestral Call II",
+    "Guided Hand",
+    "Heavy Blade",
+    "Ripping Blade",
+    "Stance Breaker",
+    "Overwhelm",
+    "Singular Purpose",
+    "Blade Flurry",
+    "Jiquani's Soul Core of Severing (+1 Strike Skill Gems)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Crescendo",
+      "Rending Apex",
+      "Combo Finisher",
+      "Culmination",
+      "Practiced Combo"
+     ],
+     "por_que": "Piden Final Strike o Combo; Cyclone no tiene ninguno."
+    },
+    {
+     "nombres": [
+      "Fist of War"
+     ],
+     "por_que": "pob_search: solo soporta Slams."
+    },
+    {
+     "nombres": [
+      "Ancestral Cry"
+     ],
+     "por_que": "pob_lookup: 'Converts 100% of Physical Damage to Fire damage with Boosted Attacks'; deja de pegar físico sobre la armadura rota."
+    },
+    {
+     "nombres": [
+      "Behead",
+      "Culling Strike"
+     ],
+     "por_que": "Dan algo al matar raros o rematan; no escalan el giro ni la rotura."
+    },
+    {
+     "nombres": [
+      "Bloodlust",
+      "Rip",
+      "Tear"
+     ],
+     "por_que": "Cobran sobre Bleeding, que es la otra Stance (Blood), no la de arena."
+    }
+   ]
+  },
+  {
+   "para": "sostener",
+   "llamada": "pob_search {\"text\":\"Leech Mana\",\"limit\":60}",
+   "salio": "30 resultados: soporte Mana Leech (8% del físico), runas Mind en arma, mod de arma, guantes y anillo (4-8,9%), Mark of Siphoning y nodos de 'increased amount of Mana Leeched'.",
+   "me_quedo": [
+    "Mind Rune en el arma",
+    "mod 'Leeches % of Physical Damage as Mana' en arma, guantes o anillo",
+    "Mana Leech (soporte)",
+    "Mark of Siphoning"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Font of Mana",
+      "Font of Power",
+      "Slivertongue",
+      "Crone Knife",
+      "Oisin's Oath"
+     ],
+     "por_que": "Piden tótems, cetro, arco, daga o daño elemental."
+    }
+   ]
+  },
+  {
+   "para": "sostener",
+   "llamada": "pob_search {\"text\":\"Mana Cost Efficiency\",\"limit\":60}",
+   "salio": "34 resultados; casi todo vive en la zona de hechizos del árbol o en wands y staves.",
+   "me_quedo": [
+    "Lavianga's Brew (30% para Attacks con frasco de maná)",
+    "mod desecrated de guantes o casco (6-10%)",
+    "Pariah's Embrace (20-40%)"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Zenith II",
+      "runas Inspiration"
+     ],
+     "por_que": "Zenith pide estar por encima del 90% de maná; las runas solo dan eso en staff o wand."
+    }
+   ]
+  },
+  {
+   "para": "sostener",
+   "llamada": "pob_search {\"text\":\"gain Frenzy Charge\",\"limit\":80}",
+   "salio": "18 resultados: Combat Frenzy, Sniper's Mark, Frenzied Riposte, el charm Valako's Roar y mods de carga al matar.",
+   "me_quedo": [
+    "Combat Frenzy",
+    "Valako's Roar",
+    "Sniper's Mark",
+    "mod 'chance to gain a Power, Frenzy, or Endurance Charge on kill'"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Cull The Weak",
+      "Mist Raven"
+     ],
+     "por_que": "Dan la carga al matar o rematar; contra un jefe solo no hay a quién."
+    },
+    {
+     "nombres": [
+      "Frenzied Riposte",
+      "Disengage"
+     ],
+     "por_que": "Consumen Parried; no hay dato de que se pueda hacer Parry con dos espadas o con espada a dos manos."
+    },
+    {
+     "nombres": [
+      "Avidity"
+     ],
+     "por_que": "Nodo de Deadeye."
+    },
+    {
+     "nombres": [
+      "Ferocity",
+      "Perpetual Charge"
+     ],
+     "por_que": "No dan cargas: las gastan o las conservan."
+    }
+   ]
+  },
+  {
+   "para": "sostener",
+   "llamada": "pob_search {\"text\":\"Mana per second Cost\"} y {\"text\":\"Heavy Stun Primed\"}",
+   "salio": "Nada que baje el coste por segundo de una canalizada; el Heavy Stun a un enemigo Primed lo hacen Boneshatter, Seismic Cry y skills de otras armas.",
+   "me_quedo": [],
+   "descarto": [
+    {
+     "nombres": [
+      "Boneshatter",
+      "Seismic Cry",
+      "Hollow Focus",
+      "Wing Blast"
+     ],
+     "por_que": "Son de maza, de bastón o de forma animal, o un botón aparte; Sand Scour ya hace Heavy Stun a los Primed."
+    }
+   ]
+  },
+  {
+   "para": "sostener",
+   "llamada": "pob_lookup de Deadly Resolve, Ancestral Call II, Burgeon II, Cadence, Impact Shockwave, Berek's Grip, Ancestral Cry, Combat Frenzy, Mana Leech, Steadfast II, Valako's Roar, Iron Rune, Mind Rune, Heavy Swing, Rage III; search_tree_nodes de Ursine Fury, Unwavering Stance, Pile On, Stance Breaker; pob_search {\"text\":\"Knockback\",...}",
+   "salio": "Las cifras de cada pieza: Burgeon II 20% more por segundo hasta 40% y multiplicador de coste 120%, Combat Frenzy una carga cada 6,1 s por 30 de Spirit, Ancestral Call no soporta Channel, Ursine Fury no está en el árbol de PoB.",
+   "me_quedo": [
+    "Burgeon II",
+    "Combat Frenzy",
+    "Steadfast II",
+    "Heavy Swing"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Cadence"
+     ],
+     "por_que": "pob_lookup: sus dos líneas no las calcula PoB y lo que hace en Sustained ('gana velocidad de forma periódica') no trae cifra; además más velocidad sube el coste de Cyclone."
+    }
+   ]
+  }
+ ],
+ "aperturas": [
+  {
+   "id": "A1",
+   "titulo": "Los discos rompen al jefe",
+   "para": "jefe",
+   "efecto": "buff",
+   "efecto_por": "Eroding Sands es una rotura nueva que no gasta botón ni toca el daño del giro, justo cuando el soporte genérico Armour Break y los nodos del árbol desaparecen.",
+   "que": "Cyclone desde Sand Stance suelta discos que golpean cada 0,15 s y cada golpe quita una cantidad fija de armadura hasta dejar al jefe roto 15 s.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "No convierte daño: todo lo que pega es físico, que es lo único que sube con la armadura rota.",
+    "ritmo": "rápida: canalizada, 330% de velocidad"
+   },
+   "aplicador": {
+    "nombre": "Eroding Sands en Cyclone",
+    "como": "Un disco cada 0,33 s durante los 8 s de Sand; cada disco golpea cada 0,15 s y cada golpe rompe una cifra fija.",
+    "cuesta": "Un hueco de soporte en Cyclone; para romper antes, otro para Armour Demolisher II y un Mark con Mark for Death II (un botón, que se puede dar sin salir de Ready Stance)."
+   },
+   "pasos": [
+    {
+     "texto": "Eroding Sands: los Sand Disks de la skill soportada rompen 88 de armadura por golpe a nivel 13, y copia el nivel de la gema en la que va.",
+     "apoyo": "soporte:eroding sands (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Cyclone desde Sand Stance: 1 disco cada 0,33 s, cada disco golpea cada 0,15 s, y la mejora de arena dura 8 s.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Otra rotura de cifra fija, Armour Breaker, rompe 791 a nivel 13 y 4.918 a nivel 20: 6,2 veces más.",
+     "apoyo": "pob_lookup {\"name\":\"Armour Breaker\",\"level\":13} y {\"name\":\"Armour Breaker\"}"
+    },
+    {
+     "texto": "PoB pone 8.063 de armadura a un pinnacle, y la rotura completa dura ahora 15 s.",
+     "apoyo": "pob_lookup {\"name\":\"boss\",\"kind\":\"boss\"}; L282"
+    },
+    {
+     "texto": "Si Eroding Sands crece con el nivel como Armour Breaker, a nivel 20 rompe unos 547 por golpe: 15 golpes de disco para un pinnacle (2,3 s con un solo disco encima) en vez de los 92 que salen con la cifra de nivel 13.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      3,
+      4
+     ]
+    },
+    {
+     "texto": "Los 8 s de discos sobran para romper y lo roto dura 15 s, así que contra un jefe basta con volver a entrar en Sand Stance una vez cada 15 s y el resto del tiempo se gira.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "soporte:eroding sands",
+     "aporta": "La rotura nueva: cifra fija por golpe de disco.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:cyclone",
+     "aporta": "El ritmo de los discos: uno cada 0,33 s, golpe cada 0,15 s, 8 s.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L282",
+     "aporta": "La rotura dura 15 s (eran 12): más margen entre dos entradas en Sand Stance.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:armour break",
+     "aporta": "El soporte genérico que rompía por % del físico ya no existe: sin Eroding Sands, Cyclone no tiene con qué romper.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "regla:L363",
+     "aporta": "Los nodos que subían la rotura salen del árbol: la velocidad de rotura solo se sube con soportes, guantes corruptos y joyas.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:armour demolisher",
+     "aporta": "Ahora soporta cualquier skill que golpee; con el II, 70% more rotura si cuenta para los discos.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:mark for death",
+     "aporta": "El enemigo marcado recibe 40% increased Armour Break (con el II): ya no depende del daño físico del golpe, así que sirve a una rotura de cifra fija.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:armour breaker",
+     "aporta": "Referencia de cuánto crece con el nivel una rotura de cifra fija (791 a 4.918).",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:elysium",
+     "aporta": "Otra rotura fija para una espada de una mano: 'Hits Break 102 Armour', en cada golpe del arma y no solo en los discos.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:perforate",
+     "aporta": "Otro creador de Sand Disks (326% de daño, un disco por lado) si se usa desde Ready Stance estando en Sand Stance: Eroding Sands también le vale, pero es un botón aparte.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:shattering parry",
+     "aporta": "Otra rotura fija nueva (50 a nivel 1), pero al aplicar Parried.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:uul-netol's embrace",
+     "aporta": "La rotura por daño de chaos baja del 20% al 5%: no es alternativa.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:corrosion",
+     "aporta": "La rotura por Poison baja del 80% al 30%: no es alternativa.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Armour Demolisher II",
+     "aporta": "70% more rotura de la skill soportada",
+     "llamada": "pob_lookup {\"name\":\"Armour Demolisher II\"}"
+    },
+    {
+     "nombre": "Mark for Death II",
+     "aporta": "Texto anterior (rompía por % del físico); el nuevo es el de L638",
+     "llamada": "pob_lookup {\"name\":\"Mark for Death II\"}"
+    },
+    {
+     "nombre": "Corrupción de guantes 'Break (25-40)% increased Armour' y mod de joya Ruby 'Break (5-15)% increased Armour'",
+     "aporta": "Lo que queda fuera del árbol para subir la rotura",
+     "llamada": "pob_search {\"text\":\"Break Armour\",\"kinds\":[\"unique\",\"rune\",\"base\",\"mod\",\"special\",\"small\"],\"limit\":80}"
+    },
+    {
+     "nombre": "Uruk's Smelting",
+     "aporta": "Lineage de la familia de Armour Demolisher: 70% more rotura y cada rotura completa deja hasta un 20% increased Physical permanente en el objetivo",
+     "llamada": "pob_lookup {\"name\":\"Uruk's Smelting\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Rotura por golpe de disco (Eroding Sands)",
+     "antes": null,
+     "ahora": "88 a nivel 13; unos 547 a nivel 20 si crece como Armour Breaker",
+     "fuente": "soporte:eroding sands; pob_lookup Armour Breaker niveles 13 y 20"
+    },
+    {
+     "que": "Golpes de disco para romper un pinnacle (8.063)",
+     "antes": null,
+     "ahora": "92 a nivel 13; 15 a nivel 20 deducido; 9 con Armour Demolisher II; 7 con Mark for Death II además",
+     "fuente": "cuenta sobre soporte:eroding sands, pob_lookup boss, pob_lookup Armour Demolisher II y L638"
+    },
+    {
+     "que": "Duración de Armour Break y Fully Broken Armour",
+     "antes": "12 s",
+     "ahora": "15 s",
+     "fuente": "L282"
+    },
+    {
+     "que": "Mark for Death II",
+     "antes": "rompe el 15% del físico del golpe",
+     "ahora": "el marcado recibe 40% increased Armour Break",
+     "fuente": "L638"
+    }
+   ],
+   "depende_de": "Que la cifra de Eroding Sands suba con el nivel de la gema: con los 88 de nivel 13 un jefe tarda 92 golpes de disco y la rotura llega tarde.",
+   "sin_comprobar": [
+    "Cuánto vive cada disco y cuántos golpean a la vez al mismo enemigo; el alcance (radio 0,9 m, crece hasta 150% more en 1,2 s) dice que hay que girar pegado.",
+    "Si Armour Demolisher y los 'increased Armour Break' cuentan para una rotura que hace el disco y no el golpe de la skill.",
+    "Si L363 se lleva también los nodos de duración de la rotura.",
+    "La armadura real de cada jefe: los 8.063 son la tabla de PoB para un pinnacle, no un jefe concreto."
+   ],
+   "como_se_comprueba": "Leer el tooltip de Eroding Sands a nivel 20 en el juego y contar segundos hasta el icono de Fully Broken Armour girando sobre un jefe, con y sin Armour Demolisher II."
+  },
+  {
+   "id": "A2",
+   "titulo": "Mantener la rotura, no consumirla",
+   "para": "jefe",
+   "efecto": "buff",
+   "efecto_por": "Lo que se cobra por mantener sube (25% increased físico, era 20%, y 15 s en vez de 12), mientras que lo que se cobra por consumir solo vale para un golpe por rotura.",
+   "que": "El giro pega sobre el jefe roto todo el tiempo y la rotura se deja puesta; el hueco que ocuparía Exploit Weakness se usa para subir el efecto de la rotura.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Da muchos golpes por segundo: un efecto que vale para todos los golpes le rinde más que uno que vale para un golpe y se gasta.",
+    "ritmo": "rápida: no se suelta el giro"
+   },
+   "aplicador": {
+    "nombre": "Fully Broken Armour mantenida, con su efecto subido",
+    "como": "La rotura de A1 se queda 15 s; su efecto se sube con la runa Iron en el arma (bonded) y con los nodos de efecto si siguen en el árbol.",
+    "cuesta": "Engarces del arma para las runas Iron con su bonded y puntos de árbol; ningún hueco de soporte."
+   },
+   "pasos": [
+    {
+     "texto": "Fully Broken Armour hace que el objetivo reciba 25% increased Physical Damage (era 20%) durante 15 s (eran 12).",
+     "apoyo": "L283; L282"
+    },
+    {
+     "texto": "Exploit Weakness: la skill soportada no puede romper armadura y consume la rotura completa para hacer 40% more daño.",
+     "apoyo": "pob_lookup {\"name\":\"Exploit Weakness\"}"
+    },
+    {
+     "texto": "Cyclone ataca al 330% de la velocidad base y sus discos son los que rompen.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Con Exploit Weakness en Cyclone el primer golpe consume la rotura, los discos del propio Cyclone ya no pueden reponerla y habría que romper con otra skill antes de cada golpe cobrado: el 40% more cae en un golpe por rotura y el resto de golpes pierde el 25%.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "El efecto de la rotura se sube: runa Iron en arma, bonded '20% increased effect of Fully Broken Armour'; Pile On 30%; Material Solidification, Tempered Mind y The Molten One's Gift 15% cada uno; nodos pequeños de 10%.",
+     "apoyo": "pob_lookup {\"name\":\"Iron Rune\"}; pob_search {\"text\":\"Broken Armour\",\"limit\":120}"
+    },
+    {
+     "texto": "En Cyclone rinde más mantener: 25% increased en todos los golpes durante 15 s, que con un 50% de efecto añadido pasa a 37,5%, frente a un 40% more en un solo golpe.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L283",
+     "aporta": "El pago por mantener: 25% increased Physical recibido.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L282",
+     "aporta": "15 s de rotura: se cobra más tiempo por cada vez que se rompe.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:exploit weakness",
+     "aporta": "El pago por consumir (40% more) baja de coste (120%, era 130%), pero impide que la skill soportada rompa.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "runa:iron rune",
+     "aporta": "L801 solo cambia el bonded en wands y staves; el de arma marcial (20% increased effect of Fully Broken Armour) no se toca.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "regla:L363",
+     "aporta": "Si 'sources of Armour Break' incluye los nodos de efecto de la rotura, Pile On y compañía desaparecen y solo queda la runa.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "regla:L364",
+     "aporta": "El crítico sale del árbol: el multiplicador grande de esta build tiene que ser el físico recibido por el enemigo, no el crítico.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:brittle armour",
+     "aporta": "Ahora la rotura que pone también sube el daño de frío recibido, pero su rotura pide congelar con la skill soportada: no le vale a un giro físico.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Iron Rune (bonded en arma)",
+     "aporta": "20% increased effect of Fully Broken Armour, además de 16% increased Physical Damage local",
+     "llamada": "pob_lookup {\"name\":\"Iron Rune\"}"
+    },
+    {
+     "nombre": "Pile On",
+     "aporta": "30% increased effect of Fully Broken Armour",
+     "llamada": "search_tree_nodes {\"query\":\"Pile On\"}"
+    },
+    {
+     "nombre": "Material Solidification, Tempered Mind, The Molten One's Gift",
+     "aporta": "15% increased effect cada uno",
+     "llamada": "pob_search {\"text\":\"Broken Armour\",\"limit\":120}"
+    },
+    {
+     "nombre": "Mod de joya 'increased Damage against Enemies with Fully Broken Armour' (15-25%)",
+     "aporta": "Daño condicionado a la rotura, en joyas de fuerza",
+     "llamada": "pob_search {\"text\":\"Broken Armour\",\"limit\":120}"
+    },
+    {
+     "nombre": "Exploit Weakness",
+     "aporta": "La forma de consumir, descartada para Cyclone por la cuenta del paso 4",
+     "llamada": "pob_lookup {\"name\":\"Exploit Weakness\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Físico recibido con Fully Broken Armour",
+     "antes": "20% increased",
+     "ahora": "25% increased",
+     "fuente": "L283"
+    },
+    {
+     "que": "Con 50% increased effect (Pile On + bonded de Iron)",
+     "antes": "30% increased",
+     "ahora": "37,5% increased",
+     "fuente": "cuenta sobre L283, search_tree_nodes Pile On y pob_lookup Iron Rune"
+    },
+    {
+     "que": "Exploit Weakness: multiplicador de coste",
+     "antes": "130%",
+     "ahora": "120%",
+     "fuente": "L602"
+    },
+    {
+     "que": "Exploit Weakness: daño al consumir",
+     "antes": "40% more",
+     "ahora": "40% more (el parche no lo toca)",
+     "fuente": "pob_lookup {\"name\":\"Exploit Weakness\"}"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Si los nodos 'increased effect of Fully Broken Armour' sobreviven a L363.",
+    "Cómo se suma el 25% increased del enemigo con otros 'increased damage taken' (Intimidate da 10% según la ficha de poe2db).",
+    "Cuántas runas Iron hacen falta para activar el bonded y si varias suman.",
+    "Otros pagos que consumen: Battershout (solo Warcries, 40% de la armadura rota como daño) y Runeforged Blades (no soporta Channel ni Sustained) quedan fuera por su ficha; Armour Implosion, nuevo, no tiene texto."
+   ],
+   "como_se_comprueba": "Mirar en el árbol de 1.0 si Pile On y los nodos de efecto siguen; en PoB, cuando traiga Cyclone, medir el giro con y sin la condición de armadura rota y con Exploit Weakness."
+  },
+  {
+   "id": "A3",
+   "titulo": "Sundered Armour con guantes y Knockback",
+   "para": "jefe",
+   "efecto": "buff",
+   "efecto_por": "Sundered Armour era cosa de un Slam de maza; ahora unos guantes lo ponen con cualquier golpe que empuje a un enemigo roto, y da 25% more físico (era 20%).",
+   "que": "El giro empuja con cada golpe y, sobre un enemigo ya roto, cada empujón pone Sundered Armour encima de la rotura.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Golpea varias veces por segundo sin convertir: cada golpe es una ocasión de empujar y todo el daño es físico.",
+    "ritmo": "rápida: no añade botón"
+   },
+   "aplicador": {
+    "nombre": "Empire's Grasp + soporte Knockback en Cyclone",
+    "como": "Knockback hace que los golpes de Cyclone empujen; con los guantes, empujar a un enemigo con Fully Broken Armour le pone Sundered Armour.",
+    "cuesta": "El hueco de guantes (y con él la corrupción de rotura de A1) y un soporte en Cyclone. Forma B: en vez del soporte, pulsar Engage, que empuja de serie y puede interrumpir otra skill; es un botón más."
+   },
+   "pasos": [
+    {
+     "texto": "Empire's Grasp: empujar a enemigos con Fully Broken Armour ahora les pone Sundered Armour; pierde el 10-20% increased Global Physical Damage.",
+     "apoyo": "L741"
+    },
+    {
+     "texto": "Sundered Armour hace que el objetivo reciba 25% more Physical Damage (era 20%).",
+     "apoyo": "L284"
+    },
+    {
+     "texto": "El soporte Knockback vale para cualquier skill que golpee y hace que sus golpes empujen; los guantes conservan en la versión anterior 'Knockback direction is reversed'.",
+     "apoyo": "pob_lookup {\"name\":\"Knockback\"}; pob_lookup {\"name\":\"Empire's Grasp\",\"kind\":\"unique\"}"
+    },
+    {
+     "texto": "Las otras fuentes de Sundered son de maza: el implícito nuevo de Morning Star y la skill Sunder; Cyclone pide Dual Swords o Two Hand Sword.",
+     "apoyo": "L877; skill:sunder; skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Para un giro con espadas la única vía a Sundered son los guantes: sobre el jefe roto se juntan 25% increased y 25% more físico, y con el empujón invertido los grupos son arrastrados hacia el giro en vez de salir despedidos.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "unico:empire's grasp",
+     "aporta": "Pone Sundered Armour al empujar a un enemigo roto; a cambio pierde 10-20% increased Global Physical Damage.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L284",
+     "aporta": "Sundered Armour sube a 25% more físico.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "base:L877",
+     "aporta": "Morning Star da 15-20% de probabilidad de Sundered, pero es una maza: Cyclone no puede llevarla.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "calidad-gemling:sunder",
+     "aporta": "La calidad de Sunder da Sundered con 10% increased, pero Sunder es un Slam aparte.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "skill:sunder",
+     "aporta": "Sunder conserva la inercia al usarlo en movimiento; sigue siendo un Slam de otra arma.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "skill:engage",
+     "aporta": "Skill de espada que empuja de serie (200% more Knockback Distance) y puede interrumpir otra skill: la forma sin soporte.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Knockback",
+     "aporta": "Hace que los golpes de la skill soportada empujen",
+     "llamada": "pob_lookup {\"name\":\"Knockback\"}"
+    },
+    {
+     "nombre": "Empire's Grasp",
+     "aporta": "Texto anterior: armadura, fuerza, vida al matar y 'Knockback direction is reversed'",
+     "llamada": "pob_lookup {\"name\":\"Empire's Grasp\",\"kind\":\"unique\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Sundered Armour",
+     "antes": "20% more Physical recibido",
+     "ahora": "25% more",
+     "fuente": "L284"
+    },
+    {
+     "que": "Empire's Grasp: increased Global Physical Damage",
+     "antes": "10-20%",
+     "ahora": "0",
+     "fuente": "L741"
+    },
+    {
+     "que": "Morning Star: probabilidad de Sundered al golpear a un roto",
+     "antes": null,
+     "ahora": "15-20%",
+     "fuente": "L877"
+    }
+   ],
+   "depende_de": "Que a un jefe se le pueda empujar: PoB le pone 75% less Knockback Distance, no inmunidad, pero es una constante de PoB y no un dato del juego.",
+   "sin_comprobar": [
+    "Cuánto dura Sundered Armour y si se refresca con cada empujón.",
+    "Si los guantes nuevos conservan 'Knockback direction is reversed' (L741 no lo nombra).",
+    "Compite con A1 por los guantes: la corrupción 'Break (25-40)% increased Armour' va en otros guantes.",
+    "Si los discos también empujan con el soporte Knockback puesto en Cyclone."
+   ],
+   "como_se_comprueba": "En el juego: Cyclone con Knockback y Empire's Grasp nuevos sobre un jefe roto, mirar si sale el icono de Sundered Armour y cuánto dura."
+  },
+  {
+   "id": "A4",
+   "titulo": "Explosión al romper cada enemigo",
+   "para": "limpiar",
+   "efecto": "buff",
+   "efecto_por": "Armour Explosion pasa de un 30% fijo a 75-365% del daño de ataque según el nivel y gana radio: romper a un enemigo del grupo ya hace daño de verdad a los de al lado.",
+   "que": "Los discos salen del giro, rompen a los enemigos que cruzan y cada uno que queda roto del todo revienta en fuego sobre sus vecinos.",
+   "motor": {
+    "nombre": "Armour Explosion (disparada por los discos de Cyclone)",
+    "por_que": "Escala con el nivel de Cyclone y salta una vez por enemigo roto: cuantos más enemigos, más explosiones.",
+    "ritmo": "rápida: salta sola al girar"
+   },
+   "aplicador": {
+    "nombre": "Armour Explosion junto a Eroding Sands en Cyclone",
+    "como": "24 discos por entrada en Sand Stance (uno cada 0,33 s durante 8 s) que golpean cada 0,15 s y crecen hasta 150% more área; al completar la rotura de un enemigo salta la explosión de 1,6 m.",
+    "cuesta": "Dos huecos de soporte en Cyclone (Eroding Sands y Armour Explosion). Contra un jefe solo salta una vez cada 15 s: ese hueco ahí no da nada."
+   },
+   "pasos": [
+    {
+     "texto": "Armour Explosion: la explosión ahora hace 75-365% del daño de ataque según el nivel de la gema activa (era 30%) y su radio es 1,6 m (era 1,4).",
+     "apoyo": "L547"
+    },
+    {
+     "texto": "Soporta Attacks y Warcries y salta cuando la skill soportada rompe del todo a un enemigo; la explosión convierte el 100% del físico a fuego.",
+     "apoyo": "pob_lookup {\"name\":\"Armour Explosion\"}"
+    },
+    {
+     "texto": "Cyclone en Sand suelta un disco cada 0,33 s durante 8 s; cada disco golpea cada 0,15 s y gana hasta 150% more área en 1,2 s.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "PoB pone 5.375 de armadura a un enemigo normal de nivel 82.",
+     "apoyo": "pob_lookup {\"name\":\"boss\",\"kind\":\"boss\"}"
+    },
+    {
+     "texto": "Con unos 547 de rotura por golpe (la deducción de A1) un enemigo normal necesita 10 golpes de disco, 1,5 s de un disco encima: la explosión llega en los que aguantan ese tiempo (raros, grupos densos donde solapan varios discos), no en los que mueren antes.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      4
+     ]
+    },
+    {
+     "texto": "Romper rinde contra grupos por dos lados: los discos dejan rotos 15 s a los que tocan, y el giro les pega con 25% increased físico, y cada rotura completa añade una explosión de fuego en área que no depende del arma del golpe siguiente.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "soporte:armour explosion",
+     "aporta": "La explosión escala con el nivel de la gema: de 30% a 75-365% del daño de ataque, radio 1,6 m.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:eroding sands",
+     "aporta": "Lo que hace que los discos rompan; sin él no hay rotura que dispare la explosión.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L283",
+     "aporta": "Los que quedan rotos reciben 25% increased físico del giro.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L295",
+     "aporta": "Con dos armas, un ataque disparado que no viene del golpe de un arma alterna entre las dos: la explosión usará una u otra espada.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Armour Explosion",
+     "aporta": "Texto anterior: explosión de fuego al romper del todo, 30% del daño de ataque, 1,4 m, 'Cannot Break Armour' en la propia explosión",
+     "llamada": "pob_lookup {\"name\":\"Armour Explosion\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Daño de la explosión de Armour Explosion",
+     "antes": "30% del daño de ataque",
+     "ahora": "75-365% según nivel 1-20",
+     "fuente": "L547"
+    },
+    {
+     "que": "Radio de la explosión",
+     "antes": "1,4 m",
+     "ahora": "1,6 m",
+     "fuente": "L547"
+    },
+    {
+     "que": "Golpes de disco para romper a un enemigo normal de nivel 82 (5.375)",
+     "antes": null,
+     "ahora": "10 con la cifra deducida de nivel 20; 62 con los 88 de nivel 13",
+     "fuente": "pob_lookup boss; soporte:eroding sands"
+    }
+   ],
+   "depende_de": "Que la rotura hecha por un disco cuente como que Cyclone 'Fully Breaks' al enemigo: si la explosión solo salta con golpes de la propia skill, no hay disparo.",
+   "sin_comprobar": [
+    "La armadura real de los monstruos: la tabla de PoB da la misma a todos los de un nivel y muchos tendrán menos.",
+    "La explosión es de fuego: no cobra el 25% increased físico de la rotura ni lo que suba el físico.",
+    "Si la explosión hereda los soportes de Cyclone.",
+    "Compite por hueco con A5 (Sandstorm) y con los soportes de jefe (A1 Armour Demolisher, A3 Knockback, A7 Deadly Resolve)."
+   ],
+   "como_se_comprueba": "En el juego, Cyclone con Eroding Sands y Armour Explosion sobre un grupo de raros: ver si explotan al completarse la rotura por discos."
+  },
+  {
+   "id": "A5",
+   "titulo": "Discos con rayo añadido",
+   "para": "limpiar",
+   "efecto": "mixto",
+   "efecto_por": "Sandstorm da a los discos un 40% del daño como rayo extra, pero les quita físico y ese rayo no cobra la armadura rota.",
+   "que": "Los discos que salen del giro pegan además con rayo, para limpiar a distancia mientras se gira.",
+   "motor": {
+    "nombre": "Sand Disks de Cyclone",
+    "por_que": "Son 24 por entrada, golpean cada 0,15 s y crecen de área: son lo que llega a los enemigos que el giro no toca.",
+    "ritmo": "rápida: salen solos"
+   },
+   "aplicador": {
+    "nombre": "Sandstorm en Cyclone",
+    "como": "Los Sand Disks de la skill soportada ganan 40% del daño como Lightning extra y hacen menos físico.",
+    "cuesta": "Un hueco de soporte en Cyclone y parte del físico de los discos (la ficha no dice cuánto)."
+   },
+   "pasos": [
+    {
+     "texto": "Sandstorm: 'Sand Disks created by Supported Skills Gain 40% of damage as extra Lightning Damage', a cambio de menos daño físico.",
+     "apoyo": "soporte:sandstorm (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Los discos de Cyclone llevan 62% de daño de ataque, golpean cada 0,15 s y salen uno cada 0,33 s.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "La armadura rota solo sube el daño físico recibido.",
+     "apoyo": "L283"
+    },
+    {
+     "texto": "El rayo añadido no cobra el 25% increased de la rotura y el físico que se pierde sí lo cobraba: la pieza rinde donde los enemigos mueren antes de romperse (grupos de normales) y resta contra lo que ya está roto.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      3
+     ]
+    },
+    {
+     "texto": "Sandstorm y Eroding Sands pueden ir juntos en Cyclone porque son soportes distintos de discos, pero cada uno ocupa un hueco y solo el segundo trabaja para el jefe.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "soporte:sandstorm",
+     "aporta": "40% del daño de los discos como rayo extra, con menos físico.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L283",
+     "aporta": "La rotura solo paga al físico: el rayo queda fuera.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:elemental penetration",
+     "aporta": "El soporte nuevo de penetración (30% según la ficha) junta los tres de antes; sería otro hueco para que el rayo rinda contra resistencias.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [],
+   "numeros": [
+    {
+     "que": "Daño extra de los discos con Sandstorm",
+     "antes": null,
+     "ahora": "40% como Lightning",
+     "fuente": "soporte:sandstorm (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "Daño de ataque de cada disco de Cyclone",
+     "antes": null,
+     "ahora": "62%",
+     "fuente": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    }
+   ],
+   "depende_de": "Cuánto físico quita Sandstorm a los discos: la ficha dice 'less Physical damage' sin cifra.",
+   "sin_comprobar": [
+    "Si el 62% de 'Sand-Enhanced' es el daño de cada disco o el del giro mientras dura la arena.",
+    "Si el rayo de los discos puede hacer Shock (subiría el daño de todo, también del giro).",
+    "Compite por hueco con A4 (Armour Explosion)."
+   ],
+   "como_se_comprueba": "Tooltip de Sandstorm en el juego para la cifra de 'less Physical', y el de Cyclone en Sand Stance para ver a qué se aplica el 62%."
+  },
+  {
+   "id": "A6",
+   "titulo": "Cada rotura da Endurance Charge",
+   "para": "limpiar",
+   "efecto": "buff",
+   "efecto_por": "Break Endurance vuelve a estar disponible y convierte cada enemigo roto en una probabilidad de Endurance Charge, que varias piezas cambiadas del parche gastan en defensa.",
+   "que": "Mientras limpia, cada enemigo que los discos rompen puede dar una Endurance Charge, y esas cargas pagan la defensa del giro.",
+   "motor": {
+    "nombre": "Sand Disks de Cyclone",
+    "por_que": "Rompen a muchos enemigos por pasada: muchas tiradas de carga.",
+    "ritmo": "rápida: salta sola"
+   },
+   "aplicador": {
+    "nombre": "Break Endurance en Cyclone",
+    "como": "Cuando la skill soportada rompe del todo a un enemigo: 10% de probabilidad por punto del enemigo (la nota dice 'Energy'), y puede pasar del 100%.",
+    "cuesta": "Un hueco de soporte en Cyclone. Contra un jefe solo hay una rotura cada 15 s: ahí da una tirada cada 15 s."
+   },
+   "pasos": [
+    {
+     "texto": "Break Endurance vuelve: al romper del todo a un enemigo con la skill soportada, 10% de probabilidad por punto de 'Energy' del enemigo de ganar una Endurance Charge; puede superar el 100%.",
+     "apoyo": "L561"
+    },
+    {
+     "texto": "Biting Gale (antes Kingsguard): mientras tienes una Endurance Charge todos los golpes contra ti son Deflected, y pierdes una carga al recibir daño de un golpe Deflected.",
+     "apoyo": "L751"
+    },
+    {
+     "texto": "Otros gastos de la carga en el parche: Flashfire da 15% del daño como fuego extra si has consumido una Endurance Charge en los últimos 8 s; los nodos de armadura por carga consumida pasan a contar 8 s; The Leviathan da 3 Leviathan Scales por carga consumida.",
+     "apoyo": "L374; L392; unico:leviathan (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Scavenged Plating: romper del todo da acumulaciones (1 normal, 2 mágico, 5 raro, 10 único), 4% more Armour cada una, máximo 10, 8 s, por 30 de Spirit.",
+     "apoyo": "pob_lookup {\"name\":\"Scavenged Plating\"}"
+    },
+    {
+     "texto": "Limpiando, los discos rompen a muchos enemigos y eso da cargas y acumulaciones de sobra; contra un jefe solo hay una rotura cada 15 s, así que la defensa que dependa de esto aguanta en mapas y se queda corta en la pelea larga.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "soporte:break endurance",
+     "aporta": "Reactivado: Endurance Charge al romper del todo.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:armour break",
+     "aporta": "Las gemas viejas de Armour Break pasan a hacer esto mismo.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:kingsguard",
+     "aporta": "Biting Gale: con una carga, todos los golpes recibidos son Deflected.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:leviathan",
+     "aporta": "Pechera nueva que da Leviathan Scales por Endurance Charge consumida; no se sabe qué hace una Scale.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "arbol:flashfire",
+     "aporta": "15% del daño como fuego extra si se ha consumido una Endurance Charge en 8 s; fijo, ya no por carga.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "regla:L392",
+     "aporta": "La armadura por carga consumida ya no pide 'Recently' sino 8 s.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "regla:L365",
+     "aporta": "El árbol deja de dar máximo de cargas salvo +1 en algunos notables: caben menos Endurance Charges.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "regla:L366",
+     "aporta": "Los notables que daban +1 al máximo ya no lo dan.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:enduring impact",
+     "aporta": "Otra fuente de Endurance Charge, por Heavy Stun (10-15% por Power del enemigo): pide aturdir, no romper.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Scavenged Plating",
+     "aporta": "Armadura por cada rotura completa; el jefe (único) da 10 acumulaciones de golpe",
+     "llamada": "pob_lookup {\"name\":\"Scavenged Plating\"}"
+    },
+    {
+     "nombre": "Armour Break III",
+     "aporta": "Texto anterior de la Endurance Charge al romper (20% fijo)",
+     "llamada": "pob_lookup {\"name\":\"Armour Break III\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Probabilidad de Endurance Charge al romper del todo",
+     "antes": "15-20% fijo (Armour Break II/III)",
+     "ahora": "10% por punto del enemigo, puede pasar de 100%",
+     "fuente": "L561; pob_lookup {\"name\":\"Armour Break III\"}"
+    },
+    {
+     "que": "Scavenged Plating",
+     "antes": null,
+     "ahora": "4% more Armour por acumulación, máximo 10, 8 s, 30 Spirit",
+     "fuente": "pob_lookup {\"name\":\"Scavenged Plating\"}"
+    }
+   ],
+   "depende_de": "Que la rotura hecha por un disco cuente como rotura de la skill soportada (lo mismo que en A4).",
+   "sin_comprobar": [
+    "Qué es el 'Energy' del enemigo en L561 (Enduring Impact usa 'Power' en la misma frase).",
+    "Qué hace una Leviathan Scale.",
+    "Biting Gale quita 'Recover 5% of maximum Life for each Endurance Charge consumed' que tenía Kingsguard.",
+    "Charge Inhibitor en Cyclone ('more Damage' mientras tengas cargas) cobraría estas cargas como daño; la nota no da la cifra.",
+    "Compite por hueco de soporte con A4, A5 y los soportes de jefe."
+   ],
+   "como_se_comprueba": "En el juego: Cyclone con Eroding Sands y Break Endurance en un mapa, contar cargas por grupo; leer el tooltip de Break Endurance para 'Energy'."
+  },
+  {
+   "id": "A7",
+   "titulo": "Tajo de respuesta mientras gira",
+   "para": "jefe",
+   "efecto": "buff",
+   "efecto_por": "Deadly Resolve sube de 367% a 438% a nivel 20 y Cyclone, que se canaliza sin parar, tiene sus etapas siempre cargadas.",
+   "que": "Mientras gira acumula etapas; cuando el jefe le pega, suelta solo un tajo físico que escala con la armadura del personaje.",
+   "motor": {
+    "nombre": "Deadly Resolve (disparado al recibir un golpe)",
+    "por_que": "Es físico, así que cobra la armadura rota, y no depende del arma sino de la armadura propia.",
+    "ritmo": "rápida: salta sola"
+   },
+   "aplicador": {
+    "nombre": "Deadly Resolve en Cyclone",
+    "como": "Una etapa por segundo canalizando, máximo 3; cada golpe recibido gasta una y dispara el tajo (uno cada 0,3 s como mucho).",
+    "cuesta": "Un hueco de soporte en Cyclone y hay que recibir golpes."
+   },
+   "pasos": [
+    {
+     "texto": "Deadly Resolve soporta skills de Channelling: gana una etapa por segundo canalizando (máximo 3) y gasta una cuando un enemigo te golpea para disparar un tajo.",
+     "apoyo": "pob_lookup {\"name\":\"Deadly Resolve\"}"
+    },
+    {
+     "texto": "El tajo hace ahora 90-438% del daño de ataque a niveles 1-20 (era 90-367%).",
+     "apoyo": "L584"
+    },
+    {
+     "texto": "El tajo no usa el arma: 196-294 de físico base a nivel 20, y 1% more por cada 108 de armadura hasta 200%.",
+     "apoyo": "pob_lookup {\"name\":\"Deadly Resolve\"}"
+    },
+    {
+     "texto": "Como solo se gana una etapa por segundo, girando sin parar el tajo sale como mucho una vez por segundo: unos 1.070 de físico base por tajo a 438%, hasta unos 3.220 con 21.600 de armadura, antes de lo que sume el resto de la build.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "Es daño físico añadido al del giro que también cobra la rotura, pero su techo lo ponen la armadura del personaje y un tajo por segundo, no el arma.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "soporte:deadly resolve",
+     "aporta": "El tajo sube de 367% a 438% a nivel 20.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L283",
+     "aporta": "El tajo es físico: cobra el 25% increased del enemigo roto.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:knight-errant",
+     "aporta": "Las botas dan hasta 40% more Armour y Evasion por moverse (Valour): más armadura es más daño del tajo.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L811",
+     "aporta": "El tajo no usa el arma: no le afecta que las de dos manos pasen de x1,4 a x1,3.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Deadly Resolve",
+     "aporta": "Etapas, base y escalado con armadura del tajo",
+     "llamada": "pob_lookup {\"name\":\"Deadly Resolve\"}"
+    },
+    {
+     "nombre": "Scavenged Plating",
+     "aporta": "Hasta 40% more Armour tras romper al jefe: sube el tajo durante 8 s",
+     "llamada": "pob_lookup {\"name\":\"Scavenged Plating\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Daño de ataque del tajo a nivel 20",
+     "antes": "367%",
+     "ahora": "438%",
+     "fuente": "L584"
+    },
+    {
+     "que": "Físico base del tajo a nivel 20",
+     "antes": "196-294",
+     "ahora": "sin dato nuevo",
+     "fuente": "pob_lookup {\"name\":\"Deadly Resolve\"}"
+    },
+    {
+     "que": "Armadura para el tope de 200% more",
+     "antes": "21.600",
+     "ahora": "sin dato nuevo",
+     "fuente": "pob_lookup {\"name\":\"Deadly Resolve\"}"
+    }
+   ],
+   "depende_de": "Que los 'increased' y 'more' de ataque de la build se apliquen a un ataque que no usa el arma: sin eso el tajo se queda en los 1.070-3.220 por segundo de la cuenta.",
+   "sin_comprobar": [
+    "Cada cuánto pega un jefe: sin golpes recibidos no hay tajo.",
+    "Si el nivel del tajo sale del nivel de Cyclone.",
+    "Compite por hueco de soporte con A1 (Armour Demolisher), A3 (Knockback) y Burgeon."
+   ],
+   "como_se_comprueba": "En PoB, cuando traiga Cyclone: añadir Deadly Resolve y leer el daño del tajo con la armadura de la build; en el juego, contar tajos por segundo contra un jefe."
+  },
+  {
+   "id": "A8",
+   "titulo": "Dos ancestros girando contigo",
+   "para": "jefe",
+   "efecto": "buff",
+   "efecto_por": "Las Strikes canalizadas ahora pueden recibir Ancestral Boost y los ancestros canalizan lo mismo que el jugador: Cyclone es Strike y Channelling.",
+   "que": "Dos ancestros giran sobre el mismo jefe mientras dura la canalización, cada uno con la mitad del daño.",
+   "motor": {
+    "nombre": "Cyclone (copiado por los ancestros)",
+    "por_que": "Es Strike, Channelling y Sustained: los ancestros canalizan tanto como el jugador y su daño cuenta como propio.",
+    "ritmo": "rápida: no añade botón"
+   },
+   "aplicador": {
+    "nombre": "Una fuente de Ancestral Boost que admita Cyclone",
+    "como": "Ancestral Call II lo da cada 3 s, pero en la versión anterior no soporta Channel; Guided Hand lo da al siguiente ataque tras un Heavy Stun a raro o único.",
+    "cuesta": "Un hueco de soporte (Ancestral Call, 120% de coste) o un notable."
+   },
+   "pasos": [
+    {
+     "texto": "Las Channelling Strike Skills ahora pueden ser Ancestrally Boosted; los espíritus canalizan lo mismo que el jugador y, en Sustained, no más de lo que la skill puede sostenerse.",
+     "apoyo": "L406"
+    },
+    {
+     "texto": "Una Strike con Ancestral Boost invoca ahora 2 ancestros que golpean al mismo objetivo; su daño cuenta como tuyo y hacen 50% less.",
+     "apoyo": "L405"
+    },
+    {
+     "texto": "Cyclone lleva las etiquetas Strike, Sustained y Channelling.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "En la versión anterior Ancestral Call II no soporta skills de tipo Channel; Fist of War solo soporta Slams; Ancestral Cry convierte el 100% del físico a fuego en los ataques potenciados.",
+     "apoyo": "pob_lookup {\"name\":\"Ancestral Call II\"}; pob_search {\"text\":\"Ancestrally Boosted\",\"limit\":40}; pob_lookup {\"name\":\"Ancestral Cry\"}"
+    },
+    {
+     "texto": "Si L406 viene con que Ancestral Call acepte canalizadas, dos ancestros al 50% suman hasta otro giro entero sobre el jefe roto mientras dure la canalización; sin ese cambio la única fuente que queda es Guided Hand, que pide un Heavy Stun.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L406",
+     "aporta": "Abre el Ancestral Boost a las Strikes canalizadas.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L405",
+     "aporta": "Dos ancestros en vez de uno, al 50% de daño, y su daño cuenta como propio.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "soporte:fist of war",
+     "aporta": "Fist of War III baja a una vez cada 10 s, pero solo soporta Slams: no le llega a Cyclone.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "skill:cyclone",
+     "aporta": "Tiene las tres etiquetas que nombra L406.",
+     "sentido": "a favor"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Ancestral Call II",
+     "aporta": "Ancestral Boost cada 3 s; 'Cannot support: Channel' en la versión anterior",
+     "llamada": "pob_lookup {\"name\":\"Ancestral Call II\"}"
+    },
+    {
+     "nombre": "Guided Hand",
+     "aporta": "El siguiente ataque en 4 s tras un Heavy Stun a raro o único va potenciado",
+     "llamada": "pob_search {\"text\":\"Ancestrally Boosted\",\"limit\":40}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Ancestros por Strike potenciada",
+     "antes": "1",
+     "ahora": "2, con 50% less daño cada uno",
+     "fuente": "L405"
+    },
+    {
+     "que": "Fist of War III",
+     "antes": "una vez cada 14 s",
+     "ahora": "una vez cada 10 s",
+     "fuente": "L606"
+    }
+   ],
+   "depende_de": "Que Ancestral Call (u otra fuente continua) acepte skills canalizadas en 1.0; la nota abre la regla pero no dice qué soporte la da.",
+   "sin_comprobar": [
+    "Cuánto dura 'lo que la skill puede sostenerse' en Cyclone: si es el coste de maná, los ancestros giran mientras gire el jugador.",
+    "Si los ancestros sueltan discos o cobran los soportes de Cyclone.",
+    "Compite por hueco de soporte con el resto de piezas de jefe."
+   ],
+   "como_se_comprueba": "En el juego: intentar engarzar Ancestral Call en Cyclone; si entra, contar ancestros y cuánto giran."
+  },
+  {
+   "id": "A9",
+   "titulo": "Giro con elemento por un anillo",
+   "para": "jefe",
+   "efecto": "mixto",
+   "efecto_por": "Cyclone gana 50% del daño como elemento sobre un suelo elemental y un anillo Berek's lo da sin suelo; pero The Taming, que daba los tres a la vez, se recorta a probabilidades, y ese daño añadido no cobra la armadura rota.",
+   "que": "El giro cuenta como si pisara Shocked Ground: suma la mitad de su daño como rayo y aplica Shock a lo que toca.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Es una Wind skill que toma el elemento del suelo que pisa: 50% del daño como ese elemento y el debuff del suelo en cada golpe.",
+    "ritmo": "rápida: no añade botón"
+   },
+   "aplicador": {
+    "nombre": "Berek's Grip (o Berek's Pass, Berek's Respite)",
+    "como": "El anillo hace que las Wind skills que se potencian con suelos elementales cuenten como potenciadas por Shocked Ground (Chilled o Ignited en los otros dos).",
+    "cuesta": "Un hueco de anillo. Forma B: las botas Birth of Fury, que ahora dejan Ignited Ground al activar su skill Firewalker (un botón)."
+   },
+   "pasos": [
+    {
+     "texto": "Cyclone sobre un Elemental Ground Surface toma ese elemento: gana 50% del daño como daño de ese tipo y aplica el debuff del suelo a los enemigos que golpea.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Berek's Grip: 'Wind Skills which can be boosted by Elemental Ground Surfaces count as being boosted by Shocked Ground'.",
+     "apoyo": "pob_lookup {\"name\":\"Berek's Grip\",\"kind\":\"unique\"}"
+    },
+    {
+     "texto": "The Taming ya no cuenta los tres suelos a la vez: ahora da 25-50% de probabilidad de contar cada uno.",
+     "apoyo": "L767-770"
+    },
+    {
+     "texto": "La armadura rota solo sube el daño físico recibido.",
+     "apoyo": "L283"
+    },
+    {
+     "texto": "Con un anillo Berek's el giro suma un 50% de daño elemental fijo sin pisar nada; ese 50% no lo sube la rotura y lo frenan las resistencias del jefe, así que se suma a la build de rotura, no la sustituye.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "texto": "The Taming deja de ser la forma de tener los tres: un Berek's fijo da más que sus probabilidades y ocupa el mismo hueco.",
+     "apoyo": "deducción",
+     "de": [
+      2,
+      3
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "skill:cyclone",
+     "aporta": "La línea de los suelos elementales: 50% del daño como ese elemento.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:taming",
+     "aporta": "Pierde los tres suelos a la vez; ahora 25-50% de probabilidad por suelo.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "unico:birth of fury",
+     "aporta": "Las botas ya no dejan Ignited Ground al andar: lo deja la skill Firewalker al activarla, una pulsación más.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:corona of the red sun",
+     "aporta": "El casco ahora da 5-15% del físico de ataque como Life Leech contra enemigos Ignited: encaja con la variante de fuego.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:elemental penetration",
+     "aporta": "Soporte nuevo que junta las tres penetraciones (30% según la ficha): lo que pediría el 50% elemental contra un jefe.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "regla:L283",
+     "aporta": "La rotura no paga al daño elemental añadido.",
+     "sentido": "en contra"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Berek's Grip",
+     "aporta": "La Wind skill cuenta como potenciada por Shocked Ground",
+     "llamada": "pob_lookup {\"name\":\"Berek's Grip\",\"kind\":\"unique\"}"
+    },
+    {
+     "nombre": "Berek's Pass, Berek's Respite",
+     "aporta": "Lo mismo con Chilled Ground e Ignited Ground",
+     "llamada": "pob_search {\"text\":\"Wind Skills\",\"limit\":60}"
+    },
+    {
+     "nombre": "Jiquani's Soul Core of Squalls",
+     "aporta": "+1 al nivel de las Wind Skill Gems, en arma",
+     "llamada": "pob_search {\"text\":\"Wind Skills\",\"limit\":60}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Daño añadido de Cyclone sobre suelo elemental",
+     "antes": null,
+     "ahora": "50% del daño como ese elemento",
+     "fuente": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "The Taming: suelos que cuenta",
+     "antes": "los tres a la vez",
+     "ahora": "25-50% de probabilidad cada uno",
+     "fuente": "L767-770"
+    }
+   ],
+   "depende_de": "Que el 'boosted by Elemental Ground Surfaces' de los anillos sea lo mismo que el 'Overlapping an Elemental Ground Surface' de Cyclone; L767 lo llama 'Empowered'.",
+   "sin_comprobar": [
+    "Si los Berek's siguen igual en 1.0 (el parche solo nombra The Taming).",
+    "Si los discos también toman el elemento.",
+    "Si el Shock aplicado así sube también el daño físico del giro."
+   ],
+   "como_se_comprueba": "En el juego: Cyclone con Berek's Grip, mirar si el giro cambia de aspecto y si el tooltip suma rayo."
+  },
+  {
+   "id": "A10",
+   "titulo": "Entrar en Sand Stance con Frenzy",
+   "para": "sostener",
+   "efecto": "mixto",
+   "efecto_por": "Sand Scour mete en Sand Stance gastando una Frenzy Charge y puede interrumpir el giro sin pararlo apenas; pero hace falta una carga cada 15 s contra un jefe solo y el árbol ha perdido casi todo lo que subía el máximo de cargas.",
+   "que": "Cada 15 s (o cada 8 si se quieren discos siempre) se corta el giro con Sand Scour, que gasta una Frenzy Charge, deja en Sand Stance y suelta tres discos, y se vuelve a girar.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Solo suelta discos si se usa desde Sand Stance y solo durante 8 s.",
+    "ritmo": "rápida: un corte de 0,25 s"
+   },
+   "aplicador": {
+    "nombre": "Sand Scour + una fuente de Frenzy Charge",
+    "como": "Sand Scour puede usarse en mitad de otra skill; si consume una Frenzy Charge (o hace Heavy Stun) y se mantiene pulsado, deja en Sand Stance.",
+    "cuesta": "Un botón cada 8-15 s y una Frenzy Charge por uso: Combat Frenzy (30 Spirit, una carga cada 6,1 s si se congela, electrocuta o hace Pin), el charm Valako's Roar (una carga al recibir un golpe de rayo) o Sniper's Mark (al activarse con un crítico)."
+   },
+   "pasos": [
+    {
+     "texto": "Sand Scour: +0,25 s de tiempo de ataque, se puede usar interrumpiendo otra skill, y al mantenerlo deja en Sand Stance si ha consumido una Frenzy Charge o ha hecho Heavy Stun (si no, en Ready Stance); con la carga dispara además 3 Sand Disks.",
+     "apoyo": "skill:sand scour (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Cyclone suelta discos solo desde Sand Stance y la mejora dura 8 s; la rotura dura 15 s.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl); L282"
+    },
+    {
+     "texto": "Fuentes de Frenzy Charge que no piden matar: Combat Frenzy (una cada 6,1 s al Freeze, Electrocute o Pin, 30 Spirit), Valako's Roar (charm, al recibir un golpe de rayo), Sniper's Mark (al activarse con un crítico).",
+     "apoyo": "pob_lookup {\"name\":\"Combat Frenzy\"}; pob_lookup {\"name\":\"Valako's Roar\",\"kind\":\"unique\"}; pob_search {\"text\":\"gain Frenzy Charge\",\"limit\":80}"
+    },
+    {
+     "texto": "Elysium (espada de una mano nueva): 'Gain Sand-Ingrained after using a Skill from Ready Stance'.",
+     "apoyo": "unico:elysium (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Contra un jefe hace falta una Frenzy Charge cada 15 s como mínimo (cada 8 s para tener discos siempre): no hace falta acumular cargas, solo que llegue una a tiempo, y ninguna de las tres fuentes es automática contra un jefe que no se congela ni pega con rayo.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "El corte es corto y no obliga a quedarse quieto, pero la entrada depende de tener la carga: Elysium puede ser la entrada sin carga, porque Sand Scour sin Frenzy deja en Ready Stance y el arma da Sand-Ingrained al usar una skill desde ahí.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "skill:sand scour",
+     "aporta": "La puerta a Sand Stance: gasta una Frenzy Charge o pide un Heavy Stun.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "clase:duelist",
+     "aporta": "Su lista de gemas trae Sand Scour, Engage, Combat Frenzy y Blood Rage junto a Cyclone.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:elysium",
+     "aporta": "Sand-Ingrained tras usar una skill desde Ready Stance: posible entrada sin carga, y trae la skill Siege of Sands.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:engage",
+     "aporta": "Da una Frenzy Charge al consumir Parried y puede interrumpir otra skill; pide haber hecho Parry.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "arbol:ursine fury",
+     "aporta": "25% increased Damage y 5% Skill Speed si has consumido una Frenzy Charge en los últimos 8 s: el ciclo de Sand Scour cada 8 s lo mantiene encendido solo (era 30% y 10%).",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L280",
+     "aporta": "Seis huecos de charm en vez de tres: cabe Valako's Roar sin quitar otro.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L365",
+     "aporta": "El árbol casi no da ya máximo de Frenzy Charges: no se pueden guardar varias entradas por adelantado.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "regla:L366",
+     "aporta": "Los notables de +1 al máximo de cargas ya no lo dan.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "skill:charge regulation",
+     "aporta": "Consume cargas cada pocos segundos para dar velocidad: se come la Frenzy Charge que necesita Sand Scour, y baja de 24-25% a 18-19% de velocidad.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "soporte:inhibitor",
+     "aporta": "Charge Inhibitor en Sand Scour impediría consumir la carga y por tanto entrar en Sand Stance; en Cyclone, que no gasta cargas, daría 'more Damage' mientras se tenga alguna.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:heightened charges",
+     "aporta": "25% de probabilidad (era 20%) de doblar lo que da consumir la carga: en Sand Scour podrían ser 6 discos.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:oro's sacrifice",
+     "aporta": "Espada de dos manos que da una Frenzy Charge por segundo con Sacrificial Flame al máximo, pero 'No Physical Damage': el giro dejaría de ser físico y no cobraría la rotura.",
+     "sentido": "en contra"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Combat Frenzy",
+     "aporta": "Una Frenzy Charge cada 6,1 s al Freeze, Electrocute o Pin; 30 Spirit",
+     "llamada": "pob_lookup {\"name\":\"Combat Frenzy\"}"
+    },
+    {
+     "nombre": "Valako's Roar",
+     "aporta": "Charm: una Frenzy Charge al usarse, y se usa al recibir daño de rayo de un golpe",
+     "llamada": "pob_lookup {\"name\":\"Valako's Roar\",\"kind\":\"unique\"}"
+    },
+    {
+     "nombre": "Sniper's Mark",
+     "aporta": "El siguiente crítico sobre el marcado da una Frenzy Charge",
+     "llamada": "pob_search {\"text\":\"gain Frenzy Charge\",\"limit\":80}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Duración de los discos por entrada",
+     "antes": null,
+     "ahora": "8 s",
+     "fuente": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "Tiempo añadido de Sand Scour",
+     "antes": null,
+     "ahora": "+0,25 s",
+     "fuente": "skill:sand scour (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "Ursine Fury",
+     "antes": "30% increased Damage y 10% Skill Speed si has consumido Frenzy 'Recently'",
+     "ahora": "25% y 5%, en los últimos 8 s",
+     "fuente": "L375"
+    },
+    {
+     "que": "Charge Regulation, velocidad de ataque con Frenzy (niveles 14-20)",
+     "antes": "24-25%",
+     "ahora": "18-19%",
+     "fuente": "L421"
+    }
+   ],
+   "depende_de": "Que haya una Frenzy Charge fiable cada 15 s contra un jefe solo: las tres fuentes vistas piden congelar o hacer Pin, recibir rayo o hacer crítico.",
+   "sin_comprobar": [
+    "Si Sand Stance se pierde al empezar a girar o se queda: si se queda, bastaría una entrada por pelea para tener discos en cada arranque.",
+    "Qué es Sand-Ingrained y qué hace Siege of Sands.",
+    "Qué da Blood Rage en 1.0 (está en la lista del Duelist, sin ficha).",
+    "Si se puede hacer Parry con dos espadas o con espada a dos manos (Engage y Arcane Parry dependen de eso).",
+    "Dónde está Ursine Fury en el árbol: PoB no lo encuentra con ese nombre.",
+    "Los soportes nuevos Cleaving Stance y Defensive Stance y la skill Sand Surge no tienen texto: pueden ser otra entrada."
+   ],
+   "como_se_comprueba": "En el juego: Sand Scour con y sin Frenzy Charge y Cyclone después, ver cuánto duran los discos y si la Stance se queda; probar Combat Frenzy contra un jefe."
+  },
+  {
+   "id": "A11",
+   "titulo": "Pagar el maná del giro",
+   "para": "sostener",
+   "efecto": "buff",
+   "efecto_por": "El parche corrige que la velocidad base de la skill multiplicase el coste por segundo de las canalizadas y sube el Mana Leech de la runa Mind en armas.",
+   "que": "El giro cuesta maná por segundo y lo devuelve con Mana Leech del propio daño físico.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Pega físico sin convertir y muchas veces por segundo: todo su daño cuenta para el Mana Leech.",
+    "ritmo": "rápida: no añade botón"
+   },
+   "aplicador": {
+    "nombre": "Mana Leech en el arma",
+    "como": "Runas Mind en los engarces del arma, el mod de arma, guantes o anillo, o el soporte Mana Leech: un % del físico de cada golpe vuelve como maná.",
+    "cuesta": "Engarces del arma (los mismos que piden las runas Iron de A2), un sufijo, o un hueco de soporte."
+   },
+   "pasos": [
+    {
+     "texto": "Cyclone cuesta 49,3 de maná por segundo a nivel 20 y 'Other modifiers to Attack speed also affect this Skill's cost'; con dos armas lleva 35% less attack speed.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Se corrige el fallo por el que la velocidad de ataque base de la skill se aplicaba al coste por segundo de las canalizadas.",
+     "apoyo": "L972"
+    },
+    {
+     "texto": "Mana Leech: la runa Mind en armas marciales pasa a 5/6/7/8% del físico (era 2/3/4/5%); además, mod de arma, guantes o anillo 4-8,9%, soporte Mana Leech 8% y Mark of Siphoning 8% sobre el marcado.",
+     "apoyo": "L802; pob_search {\"text\":\"Leech Mana\",\"limit\":60}"
+    },
+    {
+     "texto": "Lo que encarece: Burgeon II y Exploit Weakness multiplican el coste por 120%, Steadfast II por 110%; lo que abarata: Heavy Swing quita 10% de velocidad de ataque.",
+     "apoyo": "pob_lookup {\"name\":\"Burgeon II\"}; L602; pob_lookup {\"name\":\"Steadfast II\"}; pob_lookup {\"name\":\"Heavy Swing\"}"
+    },
+    {
+     "texto": "El coste parte de 49,3 por segundo y sube con cada % de velocidad y cada soporte con multiplicador; con 50% de velocidad añadida y dos soportes de 120% ronda los 106 por segundo.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      4
+     ]
+    },
+    {
+     "texto": "Con un 8% de Mana Leech en el arma hacen falta unos 1.330 de físico por segundo llegando al enemigo para cubrir esos 106: el giro se paga solo mientras golpee, y se queda sin maná cuando no hay a quién pegar.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L972",
+     "aporta": "El 330% de velocidad base de Cyclone ya no multiplica su coste por segundo.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "regla:L971",
+     "aporta": "Arregla skills cuyo coste no seguía a la velocidad de ataque: confirma que en las canalizadas de ataque más velocidad es más coste.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "skill:cyclone",
+     "aporta": "49,3 de maná por segundo a nivel 20 y el coste sigue a la velocidad de ataque.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "soporte:exploit weakness",
+     "aporta": "Ejemplo de soporte con multiplicador de coste (120%, era 130%).",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:bluetongue",
+     "aporta": "Espada de una mano nueva: 100% increased Attack Damage mientras no estés en Low Mana y pierdes 3 de maná por enemigo matado: premia tener el maná cubierto.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Mind Rune",
+     "aporta": "Mana Leech local en el arma (3% en la versión anterior)",
+     "llamada": "pob_lookup {\"name\":\"Mind Rune\"}"
+    },
+    {
+     "nombre": "Mana Leech",
+     "aporta": "Soporte: 8% del físico de ataque como maná",
+     "llamada": "pob_lookup {\"name\":\"Mana Leech\"}"
+    },
+    {
+     "nombre": "Heavy Swing",
+     "aporta": "35% more Melee Physical Damage y 10% less Attack Speed: más daño por golpe y menos coste por segundo",
+     "llamada": "pob_lookup {\"name\":\"Heavy Swing\"}"
+    },
+    {
+     "nombre": "Burgeon II",
+     "aporta": "20% more por segundo canalizando hasta 40%; multiplicador de coste 120%",
+     "llamada": "pob_lookup {\"name\":\"Burgeon II\"}"
+    },
+    {
+     "nombre": "Lavianga's Brew",
+     "aporta": "30% increased Mana Cost Efficiency of Attacks con un frasco de maná activo",
+     "llamada": "pob_search {\"text\":\"Mana Cost Efficiency\",\"limit\":60}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Coste de Cyclone a nivel 20",
+     "antes": null,
+     "ahora": "49,3 de maná por segundo",
+     "fuente": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "Mind Rune en arma marcial (Mana Leech)",
+     "antes": "2/3/4/5%",
+     "ahora": "5/6/7/8%",
+     "fuente": "L802"
+    },
+    {
+     "que": "Coste con 50% de velocidad y dos soportes de 120%",
+     "antes": null,
+     "ahora": "unos 106 por segundo (49,3 x 1,5 x 1,2 x 1,2)",
+     "fuente": "cuenta sobre skill:cyclone, pob_lookup Burgeon II y L602"
+    },
+    {
+     "que": "Físico por segundo que cubre 106 con 8% de leech",
+     "antes": null,
+     "ahora": "unos 1.330",
+     "fuente": "cuenta sobre L802"
+    }
+   ],
+   "depende_de": null,
+   "sin_comprobar": [
+    "Si los 49,3 de la ficha son de antes o de después del arreglo de L972.",
+    "Si el 35% less attack speed con dos armas baja también el coste.",
+    "El tope de velocidad del leech y si los discos (que también golpean) cuentan para el leech del arma.",
+    "Cuántos engarces tiene una espada nueva: las runas Mind y las Iron de A2 se reparten los mismos."
+   ],
+   "como_se_comprueba": "En el juego: tooltip de coste de Cyclone con distinta velocidad de ataque y con una y dos armas; girar sobre un jefe y ver si el maná baja."
+  },
+  {
+   "id": "A12",
+   "titulo": "Dos espadas igualan a la grande",
+   "para": "sostener",
+   "efecto": "mixto",
+   "efecto_por": "Las armas de dos manos bajan de x1,4 a x1,3 y sus mods de daño añadido un 9%: la espada grande pierde, y con ello dos espadas (que en Cyclone pegan por separado a 35% less velocidad) quedan a la par y abren el hueco para Elysium.",
+   "que": "El giro con dos espadas de una mano: cada vuelta pega con las dos, una de ellas puede ser la que rompe armadura en cada golpe.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Con dos armas las dos golpean por separado a cambio de 35% less velocidad de ataque.",
+    "ritmo": "rápida: igual que con una"
+   },
+   "aplicador": {
+    "nombre": "Dos espadas de una mano en vez de una de dos",
+    "como": "Cada giro pega con las dos; la segunda puede ser Elysium (rotura fija en cada golpe y Sand-Ingrained).",
+    "cuesta": "Dos armas que equipar y encantar en vez de una, y lo que valga la segunda mano frente a los nodos de dos manos (Overwhelm, Singular Purpose: 40% increased cada uno)."
+   },
+   "pasos": [
+    {
+     "texto": "Cyclone pide Dual Swords o Two Hand Sword; con dos armas, 35% less attack speed y las dos golpean por separado.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Las armas marciales de dos manos hacen ahora unas 1,3 veces el daño de las de una mano (eran 1,4), y sus mods de daño físico y elemental añadido bajan un 9%.",
+     "apoyo": "L811; L812"
+    },
+    {
+     "texto": "Con dos armas, los ataques que pegan con las dos a la vez usan la velocidad media de ambas.",
+     "apoyo": "L294"
+    },
+    {
+     "texto": "Elysium es una espada de una mano: 'Hits Break 102 Armour', 23% increased Area of Effect, 14% increased Attack Speed y Sand-Ingrained tras usar una skill desde Ready Stance.",
+     "apoyo": "unico:elysium (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Dos golpes de arma de una mano al 65% de velocidad dan 1,3 golpes de una mano por unidad de tiempo, lo mismo que un golpe de dos manos a x1,3: en daño bruto de arma quedan a la par, cuando antes la de dos manos iba por delante (1,4 frente a 1,3).",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2
+     ]
+    },
+    {
+     "texto": "A igualdad de daño, dos espadas dan lo que la grande no puede: un hueco para Elysium, que rompe en cada golpe del giro y no solo con los discos, y dos juegos de engarces para repartir runas Iron y Mind.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      4,
+      5
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "regla:L811",
+     "aporta": "Las de dos manos bajan de x1,4 a x1,3 (la nota nombra Quarterstaves, Two Hand Maces y Crossbows; las espadas son nuevas).",
+     "sentido": "en contra"
+    },
+    {
+     "id": "mod:L812",
+     "aporta": "Los mods de daño añadido en armas de dos manos bajan un 9%.",
+     "sentido": "en contra"
+    },
+    {
+     "id": "regla:L294",
+     "aporta": "Con dos armas el giro usa la velocidad media de las dos: una espada lenta frena a la rápida.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "unico:elysium",
+     "aporta": "La razón para ir a dos armas: rotura fija por golpe y Sand-Ingrained.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:bluetongue",
+     "aporta": "Otra espada de una mano nueva: 100% increased Attack Damage sin Low Mana; base de nivel 1, como segunda mano pega poco por sí misma.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "mod:L880",
+     "aporta": "El crítico de arma marcial pasa a ser % local (T1 57-66%, era +4,41-5%): cambia qué espada es buena para crítico, no para esta build.",
+     "sentido": "neutro"
+    },
+    {
+     "id": "skill:cyclone",
+     "aporta": "La línea de Dual Wielding: 35% less attack speed, las dos armas golpean por separado.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Overwhelm, Singular Purpose",
+     "aporta": "40% increased Damage with Two Handed Weapons cada uno: lo que se deja por ir a dos armas",
+     "llamada": "pob_search {\"text\":\"Two Handed\",\"kinds\":[\"support\",\"notable\",\"keystone\"],\"limit\":40}"
+    },
+    {
+     "nombre": "Heavy Blade, Ripping Blade, Stance Breaker",
+     "aporta": "25% increased Damage with Swords cada uno: valen para las dos formas",
+     "llamada": "pob_search {\"text\":\"Damage with Swords\",\"limit\":40}"
+    },
+    {
+     "nombre": "Blade Flurry",
+     "aporta": "6% increased Attack Speed while Dual Wielding",
+     "llamada": "pob_search {\"text\":\"Dual Wielding\",...}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Daño de un arma de dos manos frente a una de una mano",
+     "antes": "x1,4",
+     "ahora": "x1,3",
+     "fuente": "L811"
+    },
+    {
+     "que": "Mods de daño añadido en armas de dos manos",
+     "antes": "100%",
+     "ahora": "un 9% menos",
+     "fuente": "L812"
+    },
+    {
+     "que": "Cyclone con dos armas",
+     "antes": null,
+     "ahora": "35% less attack speed, dos golpes por vuelta: 1,3 golpes de una mano",
+     "fuente": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "que": "Rotura fija de Elysium",
+     "antes": null,
+     "ahora": "102 por golpe",
+     "fuente": "unico:elysium (ficha de poe2db-nuevo.jsonl)"
+    }
+   ],
+   "depende_de": "Que las espadas de dos manos nuevas sigan la regla de x1,3 de L811, que solo nombra otras tres clases de arma.",
+   "sin_comprobar": [
+    "Las más de 40 bases de espada nuevas (L18) no tienen ficha: velocidad, alcance e implícitos deciden esto.",
+    "Si los 102 de Elysium suben con algo: frente a 8.063 son 80 golpes, pocos segundos a dos golpes por vuelta, pero es una espada de nivel 27 con poco daño.",
+    "Si el daño de los discos sale de un arma, de la otra o de las dos.",
+    "Master-at-Arms (la otra ascendencia del Duelist) da, según una ficha no oficial, un tercer hueco de arma: cambiaría esta cuenta."
+   ],
+   "como_se_comprueba": "Comparar en el juego el tooltip de Cyclone con una espada de dos manos y con dos de una mano de nivel parecido; en PoB cuando traiga las bases."
+  },
+  {
+   "id": "A13",
+   "titulo": "Girar sin que te aturdan",
+   "para": "sostener",
+   "efecto": "buff",
+   "efecto_por": "Unwavering Stance quita los Light Stuns y, con el texto nuevo, ya no prohíbe el Dodge Roll: un giro pegado al jefe deja de cortarse con cada golpe recibido.",
+   "que": "El giro aguanta los golpes del jefe sin interrumpirse, y moverse girando sube la armadura y la evasión.",
+   "motor": {
+    "nombre": "Cyclone",
+    "por_que": "Es canalizada y se juega pegada al enemigo: cada stun corta la canalización y los discos.",
+    "ritmo": "rápida: no añade botón"
+   },
+   "aplicador": {
+    "nombre": "Unwavering Stance",
+    "como": "Keystone: no se te puede hacer Light Stun.",
+    "cuesta": "Los puntos hasta la keystone, o el casco Ezomyte Peak, o su runa Legacy en el casco. Forma B: Steadfast II en Cyclone (50% more Stun Threshold canalizando), que ocupa un soporte y sube el coste un 10%."
+   },
+   "pasos": [
+    {
+     "texto": "Unwavering Stance, texto nuevo: 'You cannot be Light Stunned'; los golpes recibidos al esprintar acumulan 35% de un Heavy Stun y las bonificaciones de Sprint se reducen a la mitad.",
+     "apoyo": "L356"
+    },
+    {
+     "texto": "En la versión anterior la keystone decía 'Cannot be Light Stunned' y 'Cannot Dodge Roll or Sprint', y también se tiene por el casco Ezomyte Peak o la runa Legacy of Ezomyte Peak.",
+     "apoyo": "search_tree_nodes {\"query\":\"Unwavering Stance\"}"
+    },
+    {
+     "texto": "Cyclone no puede ser empujado mientras canaliza, pero la ficha no dice nada de stuns.",
+     "apoyo": "skill:cyclone (ficha de poe2db-nuevo.jsonl)"
+    },
+    {
+     "texto": "Knight-errant: 1 Valour por metro recorrido, cada punto 1% more Armour y Evasion hasta 40%; Valour sustituye a Rage.",
+     "apoyo": "L752"
+    },
+    {
+     "texto": "La keystone nueva quita el Light Stun sin el precio de antes (no poder esquivar): para un giro que vive pegado al jefe es la forma de que los discos y la rotura no se corten.",
+     "apoyo": "deducción",
+     "de": [
+      1,
+      2,
+      3
+     ]
+    },
+    {
+     "texto": "Cyclone se mueve mientras canaliza, así que las botas se cargan solas girando; a cambio dejan fuera cualquier pieza que use Rage.",
+     "apoyo": "deducción",
+     "de": [
+      3,
+      4
+     ]
+    }
+   ],
+   "cartas": [
+    {
+     "id": "arbol:unwavering stance",
+     "aporta": "Sin Light Stun y sin la prohibición de Dodge Roll del texto anterior.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "unico:knight-errant",
+     "aporta": "Hasta 40% more Armour y Evasion por moverse; sustituye Rage por Valour y pierde Iron Reflexes.",
+     "sentido": "a favor"
+    },
+    {
+     "id": "skill:cyclone",
+     "aporta": "No puede ser empujado al canalizar; de stuns no dice nada.",
+     "sentido": "neutro"
+    }
+   ],
+   "piezas_previas": [
+    {
+     "nombre": "Unwavering Stance",
+     "aporta": "Texto anterior y las otras formas de tenerla (Ezomyte Peak, Legacy of Ezomyte Peak)",
+     "llamada": "search_tree_nodes {\"query\":\"Unwavering Stance\"}"
+    },
+    {
+     "nombre": "Steadfast II",
+     "aporta": "50% more Stun Threshold y 100% more Ailment Threshold canalizando",
+     "llamada": "pob_lookup {\"name\":\"Steadfast II\"}"
+    },
+    {
+     "nombre": "Rage III",
+     "aporta": "5 de Rage por golpe cuerpo a cuerpo: lo que Knight-errant deja fuera",
+     "llamada": "pob_lookup {\"name\":\"Rage III\"}"
+    }
+   ],
+   "numeros": [
+    {
+     "que": "Unwavering Stance",
+     "antes": "Cannot be Light Stunned; Cannot Dodge Roll or Sprint",
+     "ahora": "Cannot be Light Stunned; esprintando, 35% de Heavy Stun por golpe y media bonificación de Sprint",
+     "fuente": "L356; search_tree_nodes {\"query\":\"Unwavering Stance\"}"
+    },
+    {
+     "que": "Knight-errant: Valour",
+     "antes": null,
+     "ahora": "1 por metro, 1% more Armour y Evasion por punto, máximo 40%",
+     "fuente": "L752"
+    }
+   ],
+   "depende_de": "Que un Light Stun corte la canalización de Cyclone: si el giro ya no se interrumpe con ellos, la keystone no aporta.",
+   "sin_comprobar": [
+    "Dónde queda la keystone respecto al arranque del Duelist en el árbol nuevo.",
+    "Si el texto nuevo conserva en silencio el 'Cannot Dodge Roll'.",
+    "Cuántos metros recorre un giro alrededor de un jefe y cuánto tarda en perderse el Valour.",
+    "El Heavy Stun sigue cortando: Unwavering Stance no lo quita."
+   ],
+   "como_se_comprueba": "En el juego: girar bajo golpes con y sin la keystone y ver si la canalización se corta; leer el texto de la keystone en el árbol de 1.0."
+  }
+ ],
+ "cartas": [
+  {
+   "id": "soporte:pinpoint critical",
+   "estado": "no-toca",
+   "detalle": "Soporte de crítico que desaparece; la build no escala crítico."
+  },
+  {
+   "id": "unico:candlemaker",
+   "estado": "no-toca",
+   "detalle": "Guantes de fuego con skill canalizada propia."
+  },
+  {
+   "id": "runa:desert rune",
+   "estado": "no-toca",
+   "detalle": "Cambia solo en wands y staves."
+  },
+  {
+   "id": "soporte:sandstorm",
+   "estado": "usa",
+   "detalle": [
+    "A5"
+   ]
+  },
+  {
+   "id": "skill:blade of night",
+   "estado": "no-toca",
+   "detalle": "Skill nueva de otra arma (daga)."
+  },
+  {
+   "id": "soporte:brittle armour",
+   "estado": "usa",
+   "detalle": [
+    "A2"
+   ]
+  },
+  {
+   "id": "regla:L392",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "runa:glacial rune",
+   "estado": "no-toca",
+   "detalle": "Cambia solo en wands y staves."
+  },
+  {
+   "id": "regla:L279",
+   "estado": "no-toca",
+   "detalle": "Poison fuera del árbol; la build no envenena."
+  },
+  {
+   "id": "regla:L283",
+   "estado": "usa",
+   "detalle": [
+    "A2",
+    "A4",
+    "A5",
+    "A7",
+    "A9"
+   ]
+  },
+  {
+   "id": "base:L877",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "agregado:L344",
+   "estado": "falta-leer",
+   "detalle": "140 pasivas nuevas del Duelist sin texto: ahí estarán los nodos de espada, Stance y quizá rotura."
+  },
+  {
+   "id": "unico:leviathan",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "regla:L291",
+   "estado": "no-toca",
+   "detalle": "Jagged Ground; nada de la build lo crea."
+  },
+  {
+   "id": "soporte:supercritical",
+   "estado": "no-toca",
+   "detalle": "Soporte de crítico."
+  },
+  {
+   "id": "unico:oro's sacrifice",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L391",
+   "estado": "no-toca",
+   "detalle": "Power Charges y crítico."
+  },
+  {
+   "id": "arbol:return to nature",
+   "estado": "no-toca",
+   "detalle": "Notable de Plant Skills (pierde su rotura, que no era para esta build)."
+  },
+  {
+   "id": "agregado:L18",
+   "estado": "falta-leer",
+   "detalle": "Más de 40 bases de espada nuevas sin ficha: deciden A12."
+  },
+  {
+   "id": "soporte:window of opportunity",
+   "estado": "no-toca",
+   "detalle": "Pide Perfect Timing y la ficha de Cyclone no lo tiene."
+  },
+  {
+   "id": "soporte:rakiata's flow",
+   "estado": "no-toca",
+   "detalle": "Pasa a soportar solo skills Empowered; Cyclone físico no usa resistencias invertidas."
+  },
+  {
+   "id": "soporte:deadly resolve",
+   "estado": "usa",
+   "detalle": [
+    "A7"
+   ]
+  },
+  {
+   "id": "soporte:spectral volley",
+   "estado": "no-toca",
+   "detalle": "Proyectiles de arco o lanza; no soporta Channelling."
+  },
+  {
+   "id": "skill:lacerate",
+   "estado": "falta-leer",
+   "detalle": "Solo el nombre; la ficha de poe2db mezcla la de PoE 1 (en Sand Stance ensancha el ángulo, sin discos)."
+  },
+  {
+   "id": "regla:L277",
+   "estado": "no-toca",
+   "detalle": "Corrupted Blood; ninguna pieza de la build lo pone."
+  },
+  {
+   "id": "unico:empire's grasp",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "skill:whirling blades",
+   "estado": "no-toca",
+   "detalle": "Skill de daga (Impale)."
+  },
+  {
+   "id": "regla:L293",
+   "estado": "no-toca",
+   "detalle": "Combo; Cyclone no lo usa."
+  },
+  {
+   "id": "unico:elysium",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A10",
+    "A12"
+   ]
+  },
+  {
+   "id": "ascendencia-clase:knight",
+   "estado": "falta-leer",
+   "detalle": "Solo hay una ficha de wiki comunitaria (banners, Squire, Glory, Valour); nada de rotura ni de Stances. Falta el texto oficial para elegir ascendencia."
+  },
+  {
+   "id": "ascendencia-clase:master-at-arms",
+   "estado": "falta-leer",
+   "detalle": "La ficha dice 'not official, could be fake': tercer hueco de arma y efecto extra de la calidad del arma. Falta el texto oficial."
+  },
+  {
+   "id": "mod:L882",
+   "estado": "no-toca",
+   "detalle": "Crítico en guantes."
+  },
+  {
+   "id": "regla:L280",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "skill:duplicity",
+   "estado": "no-toca",
+   "detalle": "Skill de daga con Parrying Shield."
+  },
+  {
+   "id": "unico:sands of time",
+   "estado": "falta-leer",
+   "detalle": "Único nuevo sin ficha."
+  },
+  {
+   "id": "soporte:uul-netol's embrace",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "soporte:exploit weakness",
+   "estado": "usa",
+   "detalle": [
+    "A2",
+    "A11"
+   ]
+  },
+  {
+   "id": "skill:high velocity rounds",
+   "estado": "no-toca",
+   "detalle": "Ballesta."
+  },
+  {
+   "id": "skill:earthrend",
+   "estado": "no-toca",
+   "detalle": "Skill de espada aparte (Buried Blades, rayo); no toca rotura ni discos."
+  },
+  {
+   "id": "soporte:armour demolisher",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "agregado:L885",
+   "estado": "falta-leer",
+   "detalle": "16 mods de joya nuevos sin texto."
+  },
+  {
+   "id": "skill:perforate",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "regla:L295",
+   "estado": "usa",
+   "detalle": [
+    "A4"
+   ]
+  },
+  {
+   "id": "regla:L972",
+   "estado": "usa",
+   "detalle": [
+    "A11"
+   ]
+  },
+  {
+   "id": "mod:L888",
+   "estado": "no-toca",
+   "detalle": "Against the Darkness da menos Spirit por keystone; la build no lo lleva."
+  },
+  {
+   "id": "skill:molten blast",
+   "estado": "no-toca",
+   "detalle": "Skill de otra arma; rompe por Ignite."
+  },
+  {
+   "id": "regla:L292",
+   "estado": "no-toca",
+   "detalle": "Minions."
+  },
+  {
+   "id": "regla:L282",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2"
+   ]
+  },
+  {
+   "id": "runa:iron rune",
+   "estado": "usa",
+   "detalle": [
+    "A2"
+   ]
+  },
+  {
+   "id": "unico:windripper",
+   "estado": "no-toca",
+   "detalle": "Arco."
+  },
+  {
+   "id": "soporte:inhibitor",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "arbol:ursine fury",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "unico:taming",
+   "estado": "usa",
+   "detalle": [
+    "A9"
+   ]
+  },
+  {
+   "id": "unico:sentry",
+   "estado": "no-toca",
+   "detalle": "Quarterstaff de Ignite."
+  },
+  {
+   "id": "skill:sand scour",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:fire penetration",
+   "estado": "no-toca",
+   "detalle": "Desaparece; lo sustituye Elemental Penetration (visto en A5 y A9)."
+  },
+  {
+   "id": "soporte:armour implosion",
+   "estado": "falta-leer",
+   "detalle": "Soporte nuevo sin texto: por el nombre puede ser otra forma de cobrar la rotura (A2, A4)."
+  },
+  {
+   "id": "unico:thunderstep",
+   "estado": "no-toca",
+   "detalle": "Deja Shocked Ground al caer de una Leap skill; la build no salta."
+  },
+  {
+   "id": "soporte:fist of war",
+   "estado": "usa",
+   "detalle": [
+    "A8"
+   ]
+  },
+  {
+   "id": "agregado:L886",
+   "estado": "falta-leer",
+   "detalle": "14 mods de joya Time-Lost nuevos sin texto."
+  },
+  {
+   "id": "soporte:heightened charges",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:rending apex",
+   "estado": "no-toca",
+   "detalle": "Desaparece, y pedía Final Strike."
+  },
+  {
+   "id": "regla:L366",
+   "estado": "usa",
+   "detalle": [
+    "A6",
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L284",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "regla:L288",
+   "estado": "no-toca",
+   "detalle": "Consumir Freeze o Pin; la build no consume ninguno."
+  },
+  {
+   "id": "arbol:emergency aid",
+   "estado": "no-toca",
+   "detalle": "Keystone de Companions."
+  },
+  {
+   "id": "skill:shadow assault",
+   "estado": "no-toca",
+   "detalle": "Skill del Shadow."
+  },
+  {
+   "id": "mod:L812",
+   "estado": "usa",
+   "detalle": [
+    "A12"
+   ]
+  },
+  {
+   "id": "regla:L278",
+   "estado": "no-toca",
+   "detalle": "Duración de Poison."
+  },
+  {
+   "id": "calidad-gemling:hailstorm rounds",
+   "estado": "no-toca",
+   "detalle": "Calidad de una skill de ballesta."
+  },
+  {
+   "id": "skill:armour breaker",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "mod:L883",
+   "estado": "no-toca",
+   "detalle": "Crítico en guantes."
+  },
+  {
+   "id": "skill:boneshatter",
+   "estado": "no-toca",
+   "detalle": "Skill de maza."
+  },
+  {
+   "id": "regla:L406",
+   "estado": "usa",
+   "detalle": [
+    "A8"
+   ]
+  },
+  {
+   "id": "skill:ancestral warrior totem",
+   "estado": "no-toca",
+   "detalle": "Tótem de skills de maza; no usa canalizadas."
+  },
+  {
+   "id": "soporte:break endurance",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "regla:L949",
+   "estado": "no-toca",
+   "detalle": "Interfaz."
+  },
+  {
+   "id": "soporte:shattering parry",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "regla:L290",
+   "estado": "no-toca",
+   "detalle": "Jagged Ground."
+  },
+  {
+   "id": "unico:requiem",
+   "estado": "no-toca",
+   "detalle": "Ballesta."
+  },
+  {
+   "id": "skill:blade vortex",
+   "estado": "no-toca",
+   "detalle": "Skill de daga (Impale)."
+  },
+  {
+   "id": "unico:bluetongue",
+   "estado": "usa",
+   "detalle": [
+    "A11",
+    "A12"
+   ]
+  },
+  {
+   "id": "unico:birth of fury",
+   "estado": "usa",
+   "detalle": [
+    "A9"
+   ]
+  },
+  {
+   "id": "soporte:cold penetration",
+   "estado": "no-toca",
+   "detalle": "Desaparece; lo sustituye Elemental Penetration."
+  },
+  {
+   "id": "unico:knight-errant",
+   "estado": "usa",
+   "detalle": [
+    "A7",
+    "A13"
+   ]
+  },
+  {
+   "id": "skill:cyclone",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A8",
+    "A9",
+    "A11",
+    "A12",
+    "A13"
+   ]
+  },
+  {
+   "id": "skill:charge regulation",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L289",
+   "estado": "no-toca",
+   "detalle": "Withered y daño en el tiempo."
+  },
+  {
+   "id": "calidad-gemling:ancestral warrior totem",
+   "estado": "no-toca",
+   "detalle": "Calidad del tótem de maza."
+  },
+  {
+   "id": "regla:L363",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A2"
+   ]
+  },
+  {
+   "id": "soporte:enduring impact",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "regla:L296",
+   "estado": "no-toca",
+   "detalle": "Movimiento de animación; L300 deja fuera las skills donde moverse es lo principal, como Cyclone."
+  },
+  {
+   "id": "unico:quatl's molt",
+   "estado": "no-toca",
+   "detalle": "Pechera de veneno al esprintar."
+  },
+  {
+   "id": "calidad-gemling:despair",
+   "estado": "no-toca",
+   "detalle": "Curse de chaos."
+  },
+  {
+   "id": "skill:soul extraction",
+   "estado": "no-toca",
+   "detalle": "Skill del Shadow."
+  },
+  {
+   "id": "soporte:corrosion",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "calidad-gemling:lunar assault",
+   "estado": "no-toca",
+   "detalle": "Forma de lobo."
+  },
+  {
+   "id": "skill:rain of steel",
+   "estado": "no-toca",
+   "detalle": "Skill de espada que pide Glory por Heavy Stun y deja Buried Blades; no toca rotura ni discos."
+  },
+  {
+   "id": "regla:L405",
+   "estado": "usa",
+   "detalle": [
+    "A8"
+   ]
+  },
+  {
+   "id": "soporte:mark for death",
+   "estado": "usa",
+   "detalle": [
+    "A1"
+   ]
+  },
+  {
+   "id": "regla:L941",
+   "estado": "no-toca",
+   "detalle": "Interfaz del trade."
+  },
+  {
+   "id": "soporte:elemental penetration",
+   "estado": "usa",
+   "detalle": [
+    "A5",
+    "A9"
+   ]
+  },
+  {
+   "id": "mod:L903",
+   "estado": "no-toca",
+   "detalle": "Crítico en joyas."
+  },
+  {
+   "id": "skill:charged slash",
+   "estado": "no-toca",
+   "detalle": "Skill de espada de rayo (convierte el 75% del físico)."
+  },
+  {
+   "id": "arbol:flashfire",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "soporte:eroding sands",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A4"
+   ]
+  },
+  {
+   "id": "soporte:cleaving stance",
+   "estado": "falta-leer",
+   "detalle": "Soporte nuevo sin texto en el parche ni en poe2db: puede tocar a las Stances (A10)."
+  },
+  {
+   "id": "unico:kingsguard",
+   "estado": "usa",
+   "detalle": [
+    "A6"
+   ]
+  },
+  {
+   "id": "skill:engage",
+   "estado": "usa",
+   "detalle": [
+    "A3",
+    "A10"
+   ]
+  },
+  {
+   "id": "unico:nightscale",
+   "estado": "no-toca",
+   "detalle": "Guantes de crítico y Energy Shield."
+  },
+  {
+   "id": "mod:L880",
+   "estado": "usa",
+   "detalle": [
+    "A12"
+   ]
+  },
+  {
+   "id": "soporte:lightning penetration",
+   "estado": "no-toca",
+   "detalle": "Desaparece; lo sustituye Elemental Penetration."
+  },
+  {
+   "id": "skill:sunder",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "skill:rending dash",
+   "estado": "no-toca",
+   "detalle": "Skill de viaje con 4,5 s de cooldown que cobra Wind Blades y Blood Loss; no toca rotura ni discos."
+  },
+  {
+   "id": "skill:sand surge",
+   "estado": "falta-leer",
+   "detalle": "Skill nueva sin ficha: por el nombre puede crear discos o dar Sand Stance."
+  },
+  {
+   "id": "regla:L301",
+   "estado": "no-toca",
+   "detalle": "El Power del jugador; Break Endurance mira el del enemigo."
+  },
+  {
+   "id": "soporte:defensive stance",
+   "estado": "falta-leer",
+   "detalle": "Soporte nuevo sin texto; la ficha de poe2db es la de un notable viejo con el mismo nombre."
+  },
+  {
+   "id": "unico:melting maelstrom",
+   "estado": "no-toca",
+   "detalle": "Frasco."
+  },
+  {
+   "id": "regla:L281",
+   "estado": "no-toca",
+   "detalle": "Critical Weakness."
+  },
+  {
+   "id": "soporte:armour explosion",
+   "estado": "usa",
+   "detalle": [
+    "A4"
+   ]
+  },
+  {
+   "id": "regla:L811",
+   "estado": "usa",
+   "detalle": [
+    "A7",
+    "A12"
+   ]
+  },
+  {
+   "id": "regla:L286",
+   "estado": "no-toca",
+   "detalle": "Impale sobre envenenados."
+  },
+  {
+   "id": "skill:shadow extraction",
+   "estado": "no-toca",
+   "detalle": "Skill del Shadow."
+  },
+  {
+   "id": "skill:ferocious roar",
+   "estado": "no-toca",
+   "detalle": "Forma de oso."
+  },
+  {
+   "id": "clase:duelist",
+   "estado": "usa",
+   "detalle": [
+    "A10"
+   ]
+  },
+  {
+   "id": "regla:L287",
+   "estado": "no-toca",
+   "detalle": "Impale."
+  },
+  {
+   "id": "regla:L887",
+   "estado": "no-toca",
+   "detalle": "Radio de joyas de radio; ninguna pieza de la build depende de una."
+  },
+  {
+   "id": "soporte:overloaded channelling",
+   "estado": "falta-leer",
+   "detalle": "Soporte nuevo sin texto: por el nombre le llega a Cyclone."
+  },
+  {
+   "id": "ascendencia:pyromantic pact",
+   "estado": "no-toca",
+   "detalle": "Infernalist."
+  },
+  {
+   "id": "regla:L364",
+   "estado": "usa",
+   "detalle": [
+    "A2"
+   ]
+  },
+  {
+   "id": "runa:legacy of the smiling knight rune",
+   "estado": "no-toca",
+   "detalle": "Agrava Bleeding con críticos."
+  },
+  {
+   "id": "regla:L294",
+   "estado": "usa",
+   "detalle": [
+    "A12"
+   ]
+  },
+  {
+   "id": "soporte:acrimony",
+   "estado": "no-toca",
+   "detalle": "Daño en el tiempo que no es ailment."
+  },
+  {
+   "id": "skill:haemorrhage",
+   "estado": "no-toca",
+   "detalle": "Skill de espada que cobra Bleeding: es la vía de Blood Stance, no la de arena."
+  },
+  {
+   "id": "regla:L365",
+   "estado": "usa",
+   "detalle": [
+    "A6",
+    "A10"
+   ]
+  },
+  {
+   "id": "soporte:pitiless critical",
+   "estado": "no-toca",
+   "detalle": "Soporte de crítico que desaparece."
+  },
+  {
+   "id": "unico:seed of cataclysm",
+   "estado": "no-toca",
+   "detalle": "Crítico de hechizos."
+  },
+  {
+   "id": "unico:gloomform",
+   "estado": "no-toca",
+   "detalle": "Pechera de evasión y Sprint."
+  },
+  {
+   "id": "regla:L971",
+   "estado": "usa",
+   "detalle": [
+    "A11"
+   ]
+  },
+  {
+   "id": "soporte:armour break",
+   "estado": "usa",
+   "detalle": [
+    "A1",
+    "A6"
+   ]
+  },
+  {
+   "id": "unico:blackflame",
+   "estado": "no-toca",
+   "detalle": "Withered y fuego."
+  },
+  {
+   "id": "arbol:unwavering stance",
+   "estado": "usa",
+   "detalle": [
+    "A13"
+   ]
+  },
+  {
+   "id": "calidad-gemling:sunder",
+   "estado": "usa",
+   "detalle": [
+    "A3"
+   ]
+  },
+  {
+   "id": "regla:L302",
+   "estado": "no-toca",
+   "detalle": "Companions."
+  },
+  {
+   "id": "soporte:derange",
+   "estado": "no-toca",
+   "detalle": "Daño en el tiempo con coste de Energy Shield."
+  },
+  {
+   "id": "unico:corona of the red sun",
+   "estado": "usa",
+   "detalle": [
+    "A9"
+   ]
+  },
+  {
+   "id": "skill:ethereal knives",
+   "estado": "no-toca",
+   "detalle": "Skill de daga."
+  },
+  {
+   "id": "skill:viper strike",
+   "estado": "no-toca",
+   "detalle": "Skill de veneno del Shadow."
+  },
+  {
+   "id": "skill:worldcutter",
+   "estado": "no-toca",
+   "detalle": "Skill de espada a dos manos con tiempo propio de 2,67 s (lenta); su versión de arena crea una Sandstorm, no Sand Disks, así que Eroding Sands no le vale."
+  },
+  {
+   "id": "regla:L285",
+   "estado": "no-toca",
+   "detalle": "Impale."
+  },
+  {
+   "id": "unico:wasted hours",
+   "estado": "no-toca",
+   "detalle": "Guantes de hechizos."
+  },
+  {
+   "id": "skill:slicing winds",
+   "estado": "no-toca",
+   "detalle": "Skill de espada de nivel bajo que pone Wind Blades; no toca rotura ni discos."
+  },
+  {
+   "id": "soporte:punch through",
+   "estado": "no-toca",
+   "detalle": "Easy Target para proyectiles."
+  }
+ ]
+}
