@@ -1,0 +1,346 @@
+{
+ "aperturas": [
+  {
+   "id": "A1",
+   "que": "Los tótems dejan de atacar gratis: plantar Ancestral Warrior Totem ya no cuesta maná y Shockwave Totem cuesta un 70% menos, pero cada uso de skill del tótem lo paga el jugador, así que una build de tótems pasa a necesitar sostener maná por golpe y deja de poder gastar su maná en otra cosa mientras los tótems pegan.",
+   "cartas": [
+    "regla:L407",
+    "skill:ancestral warrior totem",
+    "skill:shockwave totem"
+   ],
+   "pieza_previa": "Font of Mana (soporte de tótem: los aliados en la fuente hacen Leech de maná del 12% del daño físico del tótem) pasa de adorno a la pieza que paga el coste; pob_lookup 'Font of Mana'. Costes de antes: Ancestral Warrior Totem 91 de maná por plantar, Shockwave Totem 103, Earthquake 56 por uso (pob_lookup de cada una). Ancestral Warrior Totem 'conjures a spirit warrior every 150% of socketed Attack time' (pob_lookup): ese es el ritmo al que se paga.",
+   "sin_comprobar": "Si lo que se paga por uso es el coste de la skill engarzada (Earthquake, 56) o el de la gema del tótem; si el 70% de Shockwave Totem se aplica al plantar, al Slam o a ambos; qué hace el tótem cuando no hay maná (¿se para?); si Font of Mana da para cubrirlo (PoB no la calcula: 'not in PoB's calc'). PoB tiene datos de antes: no puede medir nada de esto."
+  },
+  {
+   "id": "A2",
+   "que": "Oracle pasa a ser ascendencia de tótems: Harmony Within da 50% de Cost Efficiency a las skills que usan los tótems, justo el coste nuevo por uso, y la ascendencia ya traía un tótem extra.",
+   "cartas": [
+    "ascendencia:harmony within",
+    "regla:L407"
+   ],
+   "pieza_previa": "Unnamed Heartwood (Oracle: +1 to maximum number of Summoned Totems; los tótems mueren 6 s después de quedarse sin vida) y el nodo pequeño Totem Cast and Attack Speed (5%); search_tree_nodes {ascendancy:'Oracle'}. Harmony Within ya tenía: daño de golpes al maná antes que a la vida si el maná es mayor, 15% less maximum Life y 15% less maximum Mana (misma llamada).",
+   "sin_comprobar": "Si Harmony Within y Unnamed Heartwood van en la misma rama o se pisan (la tool da los nodos, no sus conexiones); cuánto pesa el 15% less Life/Mana; si las 37 pasivas nuevas de tótem de la zona Warrior/Druid (L349, sin texto) quedan cerca del arranque del Druid."
+  },
+  {
+   "id": "A3",
+   "que": "Tótems de ataque pagados con vida: el Blood Price nuevo da Blood Magic y daño físico añadido a los ataques igual al 25-33% de su Life Cost; como ahora cada ataque del tótem tiene coste que paga el jugador, un Ancestral Warrior Totem (gratis de plantar) con una skill de maza cara convertiría ese coste en daño.",
+   "cartas": [
+    "unico:blood price",
+    "regla:L407",
+    "skill:ancestral warrior totem"
+   ],
+   "pieza_previa": "Font of Blood (soporte de tótem: los aliados en la fuente hacen Leech de vida del 12% del daño físico del tótem) para devolver la vida gastada; pob_lookup 'Font of Blood'. Atalui's Bloodletting (soporte de cualquier skill: coste a vida y 2% de daño como físico extra por cada 20 de Life cost, hasta 40%) como segunda vía que también cobra del coste; pob_lookup \"Atalui's Bloodletting\". El Blood Price de antes no tenía nada de esto (pob_lookup 'Blood Price': armadura, regeneración, Presence y 10% de vida reservada a enemigos). Blood Magic ya existía como keystone (search_tree_nodes 'Blood Magic').",
+   "sin_comprobar": "Lo principal: si 'Attacks gain Added Physical damage equal to % of their Life Cost' cuenta para los ataques que hace el tótem (los paga el jugador, pero no los hace él). Si antes del parche los soportes de coste ya contaban en skills de tótem. Si el gasto de vida por ataque de varios tótems es sostenible. Font of Blood y Font of Mana son de la misma familia (una por skill)."
+  },
+  {
+   "id": "A4",
+   "que": "Spell Totem puede lanzar la versión infusionada de los hechizos: los tótems ahora pueden consumir las Infusions (y cargas) del jugador para la skill que usan.",
+   "cartas": [
+    "regla:L408"
+   ],
+   "pieza_previa": "Spell Totem (usa los Spells engarzados; límite 2; no admite skills con Cooldown ni con condición de uso) y los hechizos que consumen una Infusion 'if possible': Arc, Comet, Fireball, Spark, Frost Darts, Ice Nova, Ember Fusillade, Firestorm, Ball Lightning, Flame Wall; pob_lookup 'Spell Totem' y pob_search 'consume infusion' kinds skill/support.",
+   "sin_comprobar": "Que antes no pudieran (lo deduzco del 'can also' de la línea 408). Quién genera las Infusions al ritmo de dos tótems lanzando. Si el tótem las recoge a distancia o solo las que tiene ya el jugador. Línea 511 (fuera de mi lista): Ice Nova baja a 20% de no gastar Infusions."
+  },
+  {
+   "id": "A5",
+   "que": "Bucle de Jagged Ground solo con tótems: un Ancestral Warrior Totem con un Slam de maza y el soporte Jagged Ground gastaría las Endurance Charges del jugador para crear Jagged Ground, que ahora frena un 40% y dura 4 s fijos, y un Shockwave Totem (un 70% más barato) lo hace estallar.",
+   "cartas": [
+    "regla:L408",
+    "regla:L291",
+    "regla:L290",
+    "skill:shockwave totem"
+   ],
+   "pieza_previa": "Shockwave Totem: 'Jagged Ground erupts when hit by this Slam' (parte Jagged Ground Eruption, 237% de daño de ataque) y 'The Totem cannot create Jagged Ground'; pob_lookup 'Shockwave Totem'. Jagged Ground I (soporte de Slams: gasta una Endurance Charge por uso para crear Jagged Ground de 4 s); pob_lookup 'Jagged Ground I'. Earthquake crea Jagged Ground sin cargas, es de maza y lleva el tipo Totemable (pob_lookup 'Earthquake'): esa mitad ya existía. Spike Pit (enemigos en tu Jagged Ground reciben 10% increased Damage) y Perforation (40% Jagged Ground Duration); pob_search 'Jagged Ground'.",
+   "sin_comprobar": "Si el soporte Jagged Ground se puede poner a una skill dentro de Ancestral Warrior Totem (el tótem excluye skills con condición de uso; el soporte añade 'consume carga', que no es lo mismo, pero no lo he visto resuelto). Si el Jagged Ground creado por los ancestros cuenta como 'you create' para Spike Pit. L290 no cambia el número de estas dos fuentes (ya eran 4 s): solo fija la ventana. El estallido de Earthquake y el de Shockwave Totem compiten por el mismo parche."
+  },
+  {
+   "id": "A6",
+   "que": "Se cierra el banco de Endurance Charges para tótems: plantar Ancestral Warrior Totem o Spell Totem gasta 3 cargas cada vez, el árbol pierde casi todo el máximo de cargas y encima los tótems pueden gastar las cargas del jugador, así que encadenar varios tótems con cargas guardadas deja de salir y la vía que queda es Ancestral Bond.",
+   "cartas": [
+    "regla:L365",
+    "regla:L408",
+    "skill:ancestral warrior totem"
+   ],
+   "pieza_previa": "Ancestral Warrior Totem: 'Consume 3 Endurance Charges', tope de 10 tótems; Spell Totem: 3 Power/Endurance Charges, 10% more damage por Power Charge y 20% more vida y duración por Endurance Charge gastada (pob_lookup de ambas). Antes el árbol daba hasta +5 de máximo de Endurance Charges: Endurance +2, Grit +1, Guts +1, Strength of the Deep +1 (pob_search 'maximum Endurance Charges'); con L365 queda +1 (solo el notable que daba +2). Ancestral Bond: 'No Charge requirement for placing Totems', límite doble, 75 de Spirit por tótem (search_tree_nodes 'Ancestral Bond'). Perpetual Charge: 25% de no gastar las cargas (pob_lookup).",
+   "sin_comprobar": "El máximo base de cargas (la tool de capa 1 no lo da). Si el bonus de Spell Totem por carga gastada pasa de 3 cargas (parece que no: gasta 3). Fuera del árbol siguen el corrupto de cinturón, Idol of Oak y Grip of Kulemak (misma búsqueda); el parche no los nombra. Fuentes nuevas de cargas fuera de mi lista: líneas 420 (Boneshatter), 561 (Break Endurance), 596-597 (Enduring Impact)."
+  },
+  {
+   "id": "A7",
+   "que": "Gemling Legionnaire con muchos Ancestral Warrior Totem: la calidad extra de Advanced Thaumaturgy pasa de vida de tótem a 6% de Attack Speed por tótem activo, que se suma al nodo que ya daba 4% por tótem; con plantar gratis, el límite es el coste por ataque y las cargas.",
+   "cartas": [
+    "calidad-gemling:ancestral warrior totem",
+    "skill:ancestral warrior totem",
+    "regla:L407"
+   ],
+   "pieza_previa": "Ancestral Unity (notable: los ataques de los tótems tienen 4% increased Attack Speed por tótem invocado); search_tree_nodes 'Ancestral Unity'. Advanced Thaumaturgy existe en Gemling Legionnaire ('Gem Quality grants Socketed Skills an additional effect'); search_tree_nodes 'Advanced Thaumaturgy'. Ancestral Warrior Totem admite hasta 10 activos (pob_lookup). Línea 404 del parche (fuera de mi lista): las skills de maza pierden la penalización de Attack Speed.",
+   "sin_comprobar": "Cuánto es '6% per active Totem' con la calidad que se lleve (la carta da un número, no dice a qué calidad). Si cuenta todos los tótems o solo los de esta skill. Cuántos se sostienen de verdad a 3 cargas cada uno (ver A6). Más velocidad es más coste por segundo (A1): no medido."
+  },
+  {
+   "id": "A8",
+   "que": "Se cierra multiplicar granadas con varios Mortar Cannon: los tótems usan ahora el cooldown del jugador en vez de uno propio, así que varios cañones comparten los mismos usos de la granada.",
+   "cartas": [
+    "regla:L408"
+   ],
+   "pieza_previa": "Mortar Cannon (tótem ballista que usa las granadas engarzadas, 100% increased Cooldown Recovery Rate, 50% less velocidad y daño; límite 1); pob_lookup 'Mortar Cannon'. Lo que subía el límite de ballistas: Artillery Strike (+1), implícito de Cumbrous Crossbow (+1), prefijo desecrated de ballesta (+1); pob_search 'ballista'. Es el único tótem que admite skills con Cooldown: Ancestral Warrior Totem y Spell Totem las excluyen (pob_lookup de ambos).",
+   "sin_comprobar": "Si el cooldown compartido es solo el de la gema metida en el cañón o también el de la misma granada puesta aparte. Si Ancestral Warrior Totem y Spell Totem pierden su 'Cannot use Skills with Cooldowns' ahora que hay regla para ello: el parche no lo dice. Línea 401 (fuera de mi lista): cada granada gasta 1 Cooldown Use."
+  },
+  {
+   "id": "A9",
+   "que": "Splinter Totem deja de frenar: los tótems partidos ya no pierden Skill Speed ni vida, solo área y daño, así que un tótem de límite 1 como Shockwave Totem se multiplica pegando al mismo ritmo, con el coste por golpe rebajado.",
+   "cartas": [
+    "soporte:splinter totem",
+    "skill:shockwave totem",
+    "regla:L407"
+   ],
+   "pieza_previa": "Splinter Totem I/II: un solo tótem activo que se parte hasta 2 veces tras 1 acción; por cada partición 20%/15% less área y daño (y antes 10%/7% less Skill Speed y 20%/15% less vida, que es lo que se quita); Cost Multiplier 120%; pob_lookup 'Splinter Totem I' y 'Splinter Totem II'. Shockwave Totem es 'Limit 1 Totem' (pob_lookup). Compite en familia con Cirel's Cultivation (10% more damage por tótem aliado cerca, hasta 5); pob_lookup \"Cirel's Cultivation\".",
+   "sin_comprobar": "Cuántos tótems salen de 'splinter up to 2 times' (3 o 4). Si los partidos cuentan como tótems para 'per active Totem' (A7) o para Cirel's. Cada partido paga su golpe (L407) con el 120% del soporte: no medido. PoB no calcula ninguna línea de Splinter Totem."
+  },
+  {
+   "id": "A10",
+   "que": "Se cierra la velocidad de ataque y de lanzamiento de tótems por soporte: Urgent Totems III, el único tier que daba 20% de Attack y Cast Speed a los tótems, deja de conseguirse.",
+   "cartas": [
+    "soporte:urgent totems"
+   ],
+   "pieza_previa": "Urgent Totems III: 20% increased Attack Speed y Cast Speed para los tótems más 100% de Totem Placement speed; Urgent Totems II solo tiene el 100% de Placement speed; pob_lookup de los dos.",
+   "sin_comprobar": "Si las gemas que ya existen siguen funcionando. Si Enhanced Totems (soporte nuevo, solo nombre) ocupa ese hueco: no hay texto."
+  },
+  {
+   "id": "A11",
+   "que": "Dark Effigy cambia de alimento: Withered ya no sube el daño de sus golpes de Chaos (pasa a subir solo daño en el tiempo), mientras que Poison dura 3 s en vez de 2 y mantiene más tiempo al enemigo marcado para el tótem, pero con menos fuentes de probabilidad de Poison.",
+   "cartas": [
+    "regla:L289",
+    "regla:L278",
+    "regla:L279"
+   ],
+   "pieza_previa": "Dark Effigy: tótem que dispara un proyectil de Chaos (golpe, 69-128 a nivel 20) por cada Debuff de Chaos en el tiempo que tenga cada enemigo cercano; PoB modela el Poison como uno de esos debuffs (lo añade a mano: 'Multiplier:ChaosDebuff ... Condition:Poisoned'); pob_lookup 'Dark Effigy'. Fuentes de Withered de antes: Withering Presence, Withering Touch, Wither Away; pob_search 'Withered'.",
+   "sin_comprobar": "Que en el juego el Poison cuente como 'Chaos damage over time Debuff' para Dark Effigy: es modelado a mano de PoB, no un dato. Cuánto perdía en la práctica sin las 10 acumulaciones de Withered. Qué fuentes de Poison quedan tras L279."
+  }
+ ],
+ "cartas": [
+  {
+   "id": "regla:L301",
+   "estado": "no-toca",
+   "detalle": "El Power del jugador (1 en vez de 5) lo usan skills que cuentan Power de enemigos o del jugador; ninguna de tótem (pob_search '\"Power\" per')."
+  },
+  {
+   "id": "regla:L290",
+   "estado": "usa",
+   "detalle": "A5"
+  },
+  {
+   "id": "regla:L277",
+   "estado": "no-toca",
+   "detalle": "Corrupted Blood rehecho: regla general de un debuff; ningún tótem ni soporte de tótem lo aplica en los datos vistos."
+  },
+  {
+   "id": "regla:L288",
+   "estado": "falta-leer",
+   "detalle": "Artillery Ballista ya clavaba Pin (pob_lookup: 'Hits are Pinning', 600% more buildup), y ahora Pin se puede consumir hasta 3 veces en un único; pero en los datos de antes no hay nada que consuma Pin (pob_search 'consume pin': 0 resultados). Falta el texto de qué skill o soporte nuevo lo consume para saber si la ballista sirve de alimentador."
+  },
+  {
+   "id": "skill:ancestral warrior totem",
+   "estado": "usa",
+   "detalle": "A1 (también A3, A6, A7)"
+  },
+  {
+   "id": "regla:L295",
+   "estado": "no-toca",
+   "detalle": "Ataques disparados (Triggered) con dos armas: los tótems no disparan por golpe de arma; Ancestral Warrior Totem excluye skills Triggered (pob_lookup)."
+  },
+  {
+   "id": "soporte:enhanced totems",
+   "estado": "falta-leer",
+   "detalle": "Solo hay nombre: ni el parche (línea 175) ni poe2db-nuevo.jsonl (encontrada=false) traen el texto del soporte. Por el nombre es de tótems y podría ocupar el hueco de Urgent Totems III (A10)."
+  },
+  {
+   "id": "regla:L400",
+   "estado": "no-toca",
+   "detalle": "Recarga de munición de ballesta del jugador; las ballistas-tótem usan su propia skill (Ballista Bolt, Artillery), no munición."
+  },
+  {
+   "id": "soporte:uhtred's rite",
+   "estado": "no-toca",
+   "detalle": "Soporta skills con Cooldown y su condición es del jugador (haber usado frasco); el cambio es de ventana (8 s en vez de durante el frasco), no de tótems. El único puente sería una granada dentro de Mortar Cannon, y no lo cuento: sería forzarlo."
+  },
+  {
+   "id": "regla:L287",
+   "estado": "no-toca",
+   "detalle": "Regla de Impale; nada de tótems."
+  },
+  {
+   "id": "skill:elemental sundering",
+   "estado": "no-toca",
+   "detalle": "Skill de lanza que el jugador usa él mismo; Ancestral Warrior Totem solo usa skills de maza (pob_lookup)."
+  },
+  {
+   "id": "soporte:urgent totems",
+   "estado": "usa",
+   "detalle": "A10"
+  },
+  {
+   "id": "calidad-gemling:ancestral warrior totem",
+   "estado": "usa",
+   "detalle": "A7"
+  },
+  {
+   "id": "regla:L282",
+   "estado": "no-toca",
+   "detalle": "Duración de Armour Break: regla general de daño físico, no cambia nada propio de los tótems."
+  },
+  {
+   "id": "regla:L291",
+   "estado": "usa",
+   "detalle": "A5"
+  },
+  {
+   "id": "regla:L365",
+   "estado": "usa",
+   "detalle": "A6"
+  },
+  {
+   "id": "regla:L285",
+   "estado": "no-toca",
+   "detalle": "Regla de Impale; nada de tótems."
+  },
+  {
+   "id": "unico:raven's flock",
+   "estado": "no-toca",
+   "detalle": "Cambio solo de descripción en un bastón de minions (pob_lookup \"The Raven's Flock\")."
+  },
+  {
+   "id": "soporte:splinter totem",
+   "estado": "usa",
+   "detalle": "A9"
+  },
+  {
+   "id": "calidad-gemling:contagion",
+   "estado": "no-toca",
+   "detalle": "Menos área en la calidad extra de Gemling para Contagion. Contagion es un debuff de Chaos de los que alimentan a Dark Effigy, pero el cambio es solo su área: no abre ni cierra nada de tótems."
+  },
+  {
+   "id": "regla:L283",
+   "estado": "no-toca",
+   "detalle": "Fully Broken Armour 25%: regla general de daño físico."
+  },
+  {
+   "id": "regla:L289",
+   "estado": "usa",
+   "detalle": "A11"
+  },
+  {
+   "id": "arbol:rending earth",
+   "estado": "no-toca",
+   "detalle": "Dice 'Mace Slam Skills you use yourself': los Slams que hace un tótem quedan fuera. En PoB el notable de ese texto se llama Split the Earth y ya decía 'you use yourself' (pob_search 'aftershock'), así que para tótems no cambia nada."
+  },
+  {
+   "id": "unico:blood price",
+   "estado": "usa",
+   "detalle": "A3"
+  },
+  {
+   "id": "regla:L278",
+   "estado": "usa",
+   "detalle": "A11"
+  },
+  {
+   "id": "runa:legacy of the bloom of malice rune",
+   "estado": "no-toca",
+   "detalle": "Cambia un bonus de Bleeding por Fuerza en una runa; nada de tótems."
+  },
+  {
+   "id": "regla:L294",
+   "estado": "no-toca",
+   "detalle": "Velocidad de ataque con dos armas del jugador; nada propio de tótems."
+  },
+  {
+   "id": "regla:L242",
+   "estado": "no-toca",
+   "detalle": "Es la decoración de escondite 'Totem' de los desafíos de liga: solo comparte la palabra."
+  },
+  {
+   "id": "regla:L284",
+   "estado": "no-toca",
+   "detalle": "Sundered Armour 25%: regla general de daño físico."
+  },
+  {
+   "id": "regla:L296",
+   "estado": "no-toca",
+   "detalle": "Movimiento del personaje dentro de sus skills; los tótems no se mueven."
+  },
+  {
+   "id": "regla:L286",
+   "estado": "no-toca",
+   "detalle": "Explosión al quitar Impale de un envenenado; nada de tótems."
+  },
+  {
+   "id": "regla:L280",
+   "estado": "no-toca",
+   "detalle": "Huecos de Charm; nada de tótems."
+  },
+  {
+   "id": "skill:shockwave totem",
+   "estado": "usa",
+   "detalle": "A1 (también A5, A9)"
+  },
+  {
+   "id": "agregado:L349",
+   "estado": "falta-leer",
+   "detalle": "La línea 349 solo dice que hay 37 pasivas nuevas de tótem en la zona Warrior/Druid; no hay texto de ninguna. Pueden cambiar A1, A2 y A6 (coste, cargas, límite de tótems)."
+  },
+  {
+   "id": "arbol:hardy traveller",
+   "estado": "no-toca",
+   "detalle": "Cargas de frasco de vida del jugador. En PoB no hay notable con ese nombre (el más parecido es Hale Traveller, 0.1 cargas/s; pob_search 'Life Flask Charges per second'); en cualquier caso no toca tótems."
+  },
+  {
+   "id": "regla:L949",
+   "estado": "no-toca",
+   "detalle": "Interfaz: nivel de monstruo en el tooltip de Waystones."
+  },
+  {
+   "id": "regla:L403",
+   "estado": "no-toca",
+   "detalle": "Banners y Glory. La Glory se genera 'on Hitting with an Attack' (pob_search 'Glory') y no he visto nada que diga que los golpes de tótem la generen; no fuerzo la relación."
+  },
+  {
+   "id": "regla:L281",
+   "estado": "no-toca",
+   "detalle": "Critical Weakness: regla general de críticos."
+  },
+  {
+   "id": "regla:L407",
+   "estado": "usa",
+   "detalle": "A1 (también A2, A3, A7, A9)"
+  },
+  {
+   "id": "regla:L292",
+   "estado": "no-toca",
+   "detalle": "Archon of Undeath: minions no muertos, no tótems."
+  },
+  {
+   "id": "regla:L293",
+   "estado": "no-toca",
+   "detalle": "Combo: lo acumula el jugador con sus golpes; ninguna skill de tótem lo usa en los datos vistos."
+  },
+  {
+   "id": "regla:L408",
+   "estado": "usa",
+   "detalle": "A4 (también A5, A6, A8)"
+  },
+  {
+   "id": "ascendencia:harmony within",
+   "estado": "usa",
+   "detalle": "A2"
+  },
+  {
+   "id": "regla:L279",
+   "estado": "usa",
+   "detalle": "A11"
+  },
+  {
+   "id": "regla:L302",
+   "estado": "no-toca",
+   "detalle": "Tiempo de Revive de Companions y minions; los tótems no reviven."
+  }
+ ]
+}

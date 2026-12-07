@@ -1,0 +1,1286 @@
+{
+  "aperturas": [
+    {
+      "id": "A1",
+      "titulo": "El tótem se paga por uso",
+      "signo": "cambia",
+      "que": "Mantener tótems deja de costar solo al plantarlos: ahora cada ataque o hechizo del tótem lo paga el jugador, así que más tótems y más velocidad de tótem suben el gasto por segundo.",
+      "pasos": [
+        {
+          "texto": "Desde 1.0 el jugador paga el coste de la skill cada vez que un tótem la usa.",
+          "apoyo": "regla:L407"
+        },
+        {
+          "texto": "Antes el único coste escrito era el de plantarlo: 103 Mana Shockwave Totem, 133 Dark Effigy, 121 Mortar Cannon, 91 Ancestral Warrior Totem, 95 Artillery Ballista y 121 Siege Ballista a nivel 20.",
+          "apoyo": "pob_lookup {\"name\":\"Shockwave Totem\"} y las otras cinco"
+        },
+        {
+          "texto": "El parche rebaja el coste a tres de ellas (Shockwave Totem y Dark Effigy 70% reduced, Mortar Cannon 50% less en la colocación y en la granada) y quita el Mana de plantar Ancestral Warrior Totem.",
+          "apoyo": "L466, L425, L456, L412"
+        },
+        {
+          "texto": "Artillery Ballista y Siege Ballista no reciben ninguna rebaja de coste: buscando 'mana cost' en el parche solo salen esas tres skills de tótem.",
+          "apoyo": "consulta 9 (búsqueda 'mana cost')"
+        },
+        {
+          "texto": "El gasto por segundo pasa a ser coste por uso × usos por segundo × número de tótems, de modo que lo que antes solo daba daño (un tótem más, velocidad de ataque de tótem) ahora también multiplica el gasto.",
+          "apoyo": "deducción"
+        },
+        {
+          "texto": "Una build de tótems necesita ahora sostener Mana (o Life) de forma continua, y las ballistas son las que entran en la regla nueva sin compensación de coste.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "regla:L407",
+          "aporta": "La regla: cada uso del tótem lo paga el jugador."
+        },
+        {
+          "id": "skill:shockwave totem",
+          "aporta": "70% reduced Mana Cost: la compensación para el tótem que pega solo."
+        },
+        {
+          "id": "skill:dark effigy",
+          "aporta": "70% reduced Mana Cost: la misma compensación en el tótem de Chaos."
+        },
+        {
+          "id": "skill:mortar cannon",
+          "aporta": "50% less en colocar y en el Mana de la granada que dispara."
+        },
+        {
+          "id": "skill:ancestral warrior totem",
+          "aporta": "Plantarlo ya no cuesta Mana; lo que se paga es la skill de maza de cada guerrero."
+        },
+        {
+          "id": "skill:artillery ballista",
+          "aporta": "Sube daño pero no baja coste: paga la regla nueva entera."
+        },
+        {
+          "id": "skill:siege ballista",
+          "aporta": "Igual: más daño y más duración, sin rebaja de coste."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Ancestral Unity (notable)",
+          "aporta": "4% increased Attack Speed de tótems por tótem plantado: ejemplo de bono que ahora también sube el gasto",
+          "llamada": "pob_search {\"text\":\"Totem\"}"
+        },
+        {
+          "nombre": "Cannons, Ready! (Tactician)",
+          "aporta": "30% more Skill Speed de tótems y +1 tótem: lo mismo, más usos que pagar",
+          "llamada": "pob_search {\"text\":\"Totem\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "quién paga cada uso del tótem",
+          "antes": "nadie (solo se pagaba plantarlo)",
+          "ahora": "el jugador, cada uso",
+          "fuente": "L407"
+        },
+        {
+          "que": "coste de Shockwave Totem (103 Mana a nivel 20 en PoB)",
+          "antes": "100%",
+          "ahora": "30% (unos 31 Mana)",
+          "fuente": "L466"
+        },
+        {
+          "que": "coste de Dark Effigy (133 Mana a nivel 20 en PoB)",
+          "antes": "100%",
+          "ahora": "30% (unos 40 Mana)",
+          "fuente": "L425"
+        },
+        {
+          "que": "coste de plantar Mortar Cannon y Mana de su granada",
+          "antes": "100%",
+          "ahora": "50%",
+          "fuente": "L456"
+        },
+        {
+          "que": "Mana por plantar Ancestral Warrior Totem",
+          "antes": "91 a nivel 20",
+          "ahora": "0",
+          "fuente": "L412"
+        },
+        {
+          "que": "rebaja de coste de Artillery Ballista y Siege Ballista",
+          "antes": null,
+          "ahora": "ninguna",
+          "fuente": "L418, L467"
+        }
+      ],
+      "depende_de": null,
+      "sin_comprobar": [
+        "Cuánto cuesta cada uso en los tótems que pegan solos (Shockwave Slam, Vile Effusion, Ballista Bolt, Artillery): PoB solo trae el coste de la gema; no sé si el uso cuesta lo mismo que plantarlo.",
+        "Si la rebaja del 70% se aplica al plantarlo, a cada uso o a los dos.",
+        "Qué pasa cuando no puedes pagar: si el tótem se queda parado o desaparece.",
+        "Qué dan los 37 nodos nuevos de tótem (L349): podrían traer rebajas de coste."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: plantar un Shockwave Totem y una Artillery Ballista y mirar cuánto Mana baja en cada golpe. En PoB cuando tenga la 1.0, leer el coste de las skills internas."
+    },
+    {
+      "id": "A2",
+      "titulo": "Oracle abarata los tótems",
+      "signo": "abre",
+      "que": "Oracle pasa a ser la única ascendencia con una rebaja escrita para el coste que ahora generan los tótems, en el mismo nodo que ya tenía para aguantar con Mana.",
+      "pasos": [
+        {
+          "texto": "Cada uso de un tótem lo paga ahora el jugador.",
+          "apoyo": "regla:L407"
+        },
+        {
+          "texto": "Harmony Within da además 50% increased Cost Efficiency a las skills que usan los tótems.",
+          "apoyo": "ascendencia:harmony within (L305)"
+        },
+        {
+          "texto": "Harmony Within ya hacía que el daño de golpes saliera del Mana antes que de la Life si tienes más Mana que Life, con 15% less de las dos.",
+          "apoyo": "search_tree_nodes {\"query\":\"Harmony Within\"}"
+        },
+        {
+          "texto": "Oracle ya tenía Unnamed Heartwood (+1 tótem, y los tótems tardan 6 segundos en morir al quedarse sin vida) y un nodo pequeño de 5% de velocidad de ataque y de casteo de tótems.",
+          "apoyo": "pob_search {\"text\":\"Totem\"}"
+        },
+        {
+          "texto": "El gasto continuo de los tótems y la defensa de Harmony Within tiran del mismo Mana; la rebaja del propio nodo es lo que reduce ese choque.",
+          "apoyo": "deducción"
+        },
+        {
+          "texto": "Una Oracle de tótems con mucho Mana es una forma que antes no tenía sentido (el tótem no gastaba) y ahora tiene la pieza de coste dentro de la ascendencia.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "ascendencia:harmony within",
+          "aporta": "50% increased Cost Efficiency para las skills que usan los tótems."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Crea el coste que esa rebaja ataca."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Harmony Within (texto anterior)",
+          "aporta": "el daño sale del Mana antes que de la Life; 15% less Life y Mana",
+          "llamada": "search_tree_nodes {\"query\":\"Harmony Within\"}"
+        },
+        {
+          "nombre": "Unnamed Heartwood",
+          "aporta": "+1 tótem y 6 segundos de vida extra del tótem",
+          "llamada": "search_tree_nodes {\"query\":\"Unnamed Heartwood\"}"
+        },
+        {
+          "nombre": "Otras fuentes de Cost Efficiency (Deep Trance 15%, Idol of Eeshta 15%, Price of Freedom 15% en ataques)",
+          "aporta": "lo que había antes para bajar costes; ninguna hablaba de tótems",
+          "llamada": "pob_search {\"text\":\"Cost Efficiency\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "Cost Efficiency de skills usadas por tótems en Harmony Within",
+          "antes": "0%",
+          "ahora": "50% increased",
+          "fuente": "L305"
+        }
+      ],
+      "depende_de": "Que la Cost Efficiency genérica del jugador NO se aplique ya a lo que usan los tótems; si se aplica, Harmony Within es un 50% más entre otros y no algo propio de Oracle.",
+      "sin_comprobar": [
+        "Cómo se junta el 50% increased Cost Efficiency con el 70% reduced Mana Cost de Shockwave Totem y Dark Effigy.",
+        "Si el gasto de los tótems deja el Mana por debajo de la Life y apaga la protección de Harmony Within en la práctica.",
+        "Si los 37 nodos nuevos de tótem (L349) traen Cost Efficiency para cualquiera."
+      ],
+      "como_se_comprueba": "En PoB con la 1.0: montar un tótem con y sin Harmony Within y con Deep Trance, y leer el coste por uso. En el juego: mirar el Mana por golpe del tótem."
+    },
+    {
+      "id": "A3",
+      "titulo": "Ancestral Warrior Totem: mandan las cargas",
+      "signo": "cambia",
+      "que": "Ancestral Warrior Totem ya no cuesta Mana al plantarlo y gana velocidad por cada tótem en pie, pero cada guerrero cobra la skill de maza y las Endurance Charges escasean más.",
+      "pasos": [
+        {
+          "texto": "Ancestral Warrior Totem consume 3 Endurance Charges al plantarlo, admite hasta 10 tótems y saca un guerrero cada 150% del tiempo de ataque de la skill de maza engarzada.",
+          "apoyo": "pob_lookup {\"name\":\"Ancestral Warrior Totem\"}"
+        },
+        {
+          "texto": "Plantarlo ya no cuesta Mana (eran 91), y la calidad da 6% increased Attack Speed por tótem activo en lugar de 50% de vida de tótem.",
+          "apoyo": "L412, L480"
+        },
+        {
+          "texto": "Cada guerrero usa la skill engarzada, así que cada uno cobra su coste al jugador: Sunder son 106 Mana, Boneshatter 60, Earthquake 56 a nivel 20.",
+          "apoyo": "regla:L407; pob_lookup {\"name\":\"Sunder\"}"
+        },
+        {
+          "texto": "Las cargas máximas bajan: el árbol solo conserva notables de +1 (eran +2) y pierde el resto de aumentos; además los tótems pueden consumir tus cargas para las skills que las gastan.",
+          "apoyo": "regla:L365, regla:L408"
+        },
+        {
+          "texto": "Con 3 cargas por tótem, llegar a varios tótems (y al 6% por tótem de la calidad) depende de generar Endurance Charges más deprisa de lo que duran los tótems (8 segundos).",
+          "apoyo": "deducción"
+        },
+        {
+          "texto": "El cuello de botella pasa del Mana de plantar a dos cosas: el ritmo de Endurance Charges y el Mana por segundo, que crece con cada tótem y con su propia velocidad.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "skill:ancestral warrior totem",
+          "aporta": "Plantarlo deja de costar Mana."
+        },
+        {
+          "id": "calidad-gemling:ancestral warrior totem",
+          "aporta": "6% increased Attack Speed por tótem activo: premia tener muchos."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada guerrero cobra la skill de maza al jugador."
+        },
+        {
+          "id": "regla:L365",
+          "aporta": "Menos Endurance Charges máximas desde el árbol."
+        },
+        {
+          "id": "regla:L408",
+          "aporta": "Los tótems pueden gastar tus cargas: compiten con las 3 que pide cada tótem."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Ancestral Warrior Totem",
+          "aporta": "3 Endurance Charges por tótem, hasta 10, duración 8 s, un guerrero cada 150% del tiempo de ataque; no admite Channelling ni skills con cooldown",
+          "llamada": "pob_lookup {\"name\":\"Ancestral Warrior Totem\"}"
+        },
+        {
+          "nombre": "Sunder / Boneshatter / Earthquake",
+          "aporta": "skills de maza con el tipo Totemable y su coste por uso",
+          "llamada": "pob_lookup {\"name\":\"Sunder\"}"
+        },
+        {
+          "nombre": "Ancestral Bond (keystone)",
+          "aporta": "quita el requisito de cargas para plantar tótems y dobla el límite, a cambio de 75 Spirit por tótem",
+          "llamada": "search_tree_nodes {\"query\":\"Ancestral Bond\"}"
+        },
+        {
+          "nombre": "Jagged Ground I",
+          "aporta": "ejemplo de soporte que hace que la skill consuma una Endurance Charge en cada uso",
+          "llamada": "pob_lookup {\"name\":\"Jagged Ground I\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "Mana por plantar Ancestral Warrior Totem",
+          "antes": "91 a nivel 20",
+          "ahora": "0",
+          "fuente": "L412"
+        },
+        {
+          "que": "calidad de Ancestral Warrior Totem",
+          "antes": "50% increased Totem Life",
+          "ahora": "6% increased Attack Speed por tótem activo (60% con 10)",
+          "fuente": "L480"
+        },
+        {
+          "que": "notables de cargas máximas del árbol",
+          "antes": "+2",
+          "ahora": "+1, y el resto de aumentos fuera",
+          "fuente": "L365"
+        },
+        {
+          "que": "coste de cada guerrero con Sunder",
+          "antes": "0",
+          "ahora": "el de Sunder (106 Mana a nivel 20 en PoB, antes de soportes)",
+          "fuente": "L407"
+        }
+      ],
+      "depende_de": "Que el tótem siga pidiendo 3 Endurance Charges al plantarlo: L412 solo quita el Mana, y la descripción de 1.0 no la he podido leer.",
+      "sin_comprobar": [
+        "Si el 6% por tótem cuenta todos tus tótems o solo los Ancestral Warrior Totem.",
+        "Fuera de mi lista: L404 quita penalizaciones de Attack Speed a muchas skills de maza, y L420, L561 y L596-597 dan formas nuevas de ganar Endurance Charges; no sé cuántas cargas por segundo dan en un jefe.",
+        "Si un soporte que gasta cargas (Jagged Ground I) engarzado en la skill del tótem tira de tus cargas en cada guerrero, como sugiere L408.",
+        "Si Ancestral Bond sigue igual en 1.0 (no aparece en el parche)."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: leer la gema, plantar tótems contra un jefe y contar cuántos se mantienen y cuánto Mana baja por guerrero. En PoB con la 1.0: coste por uso de la skill engarzada."
+    },
+    {
+      "id": "A4",
+      "titulo": "Splinter Totem ya no frena",
+      "signo": "abre",
+      "que": "Los tótems que salen de Splinter Totem ya no pierden velocidad ni vida, así que un tótem de límite 1 se convierte en varios que usan la skill a ritmo completo, cada uno cobrando su uso.",
+      "pasos": [
+        {
+          "texto": "Splinter Totem deja un solo tótem activo, que se parte en copias tras cada acción, hasta 2 veces; cada partición quitaba área, daño, vida y Skill Speed.",
+          "apoyo": "pob_lookup {\"name\":\"Splinter Totem I\"}"
+        },
+        {
+          "texto": "El parche quita la pérdida de Skill Speed (10% en el I, 7% en el II) y la de vida (20% y 15%) por partición; la de daño y la de área no se mencionan.",
+          "apoyo": "L695, L696"
+        },
+        {
+          "texto": "Urgent Totems III, el único soporte que daba velocidad de ataque y de casteo a los tótems (20%), deja de poder conseguirse.",
+          "apoyo": "L716; pob_lookup {\"name\":\"Urgent Totems III\"}"
+        },
+        {
+          "texto": "Cada copia paga su uso al jugador, y Shockwave Totem (límite 1 tótem) trae ahora 70% reduced Mana Cost.",
+          "apoyo": "regla:L407, L466"
+        },
+        {
+          "texto": "Para una skill de un solo tótem, Splinter Totem pasa a dar más usos por segundo sin el freno de antes, y el precio es el Mana de cada copia y el daño que sigue perdiendo cada partición.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "soporte:splinter totem",
+          "aporta": "Las copias ya no pierden Skill Speed ni vida."
+        },
+        {
+          "id": "soporte:urgent totems",
+          "aporta": "Desaparece el soporte que daba velocidad a los tótems: Splinter queda como la vía de soporte para más usos."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada copia cobra su uso."
+        },
+        {
+          "id": "skill:shockwave totem",
+          "aporta": "Tótem de límite 1 con el coste rebajado un 70%: el candidato claro."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Splinter Totem I / II",
+          "aporta": "un tótem que se parte hasta 2 veces; 20% / 15% less daño y área por partición; multiplicador de coste 120%",
+          "llamada": "pob_lookup {\"name\":\"Splinter Totem I\"}"
+        },
+        {
+          "nombre": "Cirel's Cultivation",
+          "aporta": "misma familia (Totemic Control): no se puede llevar junto a Splinter Totem",
+          "llamada": "pob_search {\"text\":\"Totem\"}"
+        },
+        {
+          "nombre": "Shockwave Totem, Dark Effigy, ballistas, Mortar Cannon",
+          "aporta": "skills con 'Limit 1 Totem' de base, a las que el límite de Splinter no les quita nada",
+          "llamada": "pob_search {\"text\":\"Totem\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "Skill Speed por partición, Splinter Totem I",
+          "antes": "10% less",
+          "ahora": "sin penalización",
+          "fuente": "L695"
+        },
+        {
+          "que": "vida por partición, Splinter Totem I",
+          "antes": "20% less",
+          "ahora": "sin penalización",
+          "fuente": "L695"
+        },
+        {
+          "que": "Skill Speed por partición, Splinter Totem II",
+          "antes": "7% less",
+          "ahora": "sin penalización",
+          "fuente": "L696"
+        },
+        {
+          "que": "vida por partición, Splinter Totem II",
+          "antes": "15% less",
+          "ahora": "sin penalización",
+          "fuente": "L696"
+        },
+        {
+          "que": "Urgent Totems III (20% de velocidad de ataque y casteo de tótems)",
+          "antes": "se podía conseguir",
+          "ahora": "no",
+          "fuente": "L716"
+        }
+      ],
+      "depende_de": "Que cada partición añada un tótem que ataca a la vez que los demás (cuántos hay tras 2 particiones no lo dice ni PoB ni el parche).",
+      "sin_comprobar": [
+        "Si las copias cobran el coste con el multiplicador 120% del soporte.",
+        "Si el soporte nuevo Enhanced Totems (L175, sin texto) es el relevo de Urgent Totems III.",
+        "Si las copias cuentan como tótems para bonos por tótem (Ancestral Unity, calidad de Ancestral Warrior Totem)."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: Shockwave Totem con Splinter Totem II, contar tótems tras dos particiones y golpes por segundo. PoB no calcula este soporte (0 de 7 parámetros)."
+    },
+    {
+      "id": "A5",
+      "titulo": "Mortar Cannon gasta tu cooldown",
+      "signo": "cambia",
+      "que": "Las granadas del Mortar Cannon salen ahora del cooldown del jugador, así que plantar más cañones ya no añade granadas: lo que las limita son los usos de cooldown y su recuperación.",
+      "pasos": [
+        {
+          "texto": "Mortar Cannon usa granadas engarzadas con 100% increased Cooldown Recovery Rate, 50% less Attack Speed y 50% less daño; su límite real era de 2.",
+          "apoyo": "pob_lookup {\"name\":\"Mortar Cannon\"}; L456"
+        },
+        {
+          "texto": "Los tótems ya no tienen cooldowns propios: usan los del jugador.",
+          "apoyo": "regla:L408"
+        },
+        {
+          "texto": "El cooldown del propio Mortar Cannon pasa a ser el de la granada engarzada, dura 12 segundos en vez de 8, y colocarlo y el Mana de la granada cuestan la mitad.",
+          "apoyo": "L456"
+        },
+        {
+          "texto": "Si los dos cañones tiran de la misma reserva de usos, el segundo no dobla las granadas: reparte las mismas.",
+          "apoyo": "deducción"
+        },
+        {
+          "texto": "El techo de granadas por segundo lo ponen los usos guardados y la recuperación del cooldown, no el número de cañones; y cada granada la paga el jugador, a mitad de precio.",
+          "apoyo": "deducción; regla:L407"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "regla:L408",
+          "aporta": "El tótem usa el cooldown del jugador."
+        },
+        {
+          "id": "skill:mortar cannon",
+          "aporta": "Cooldown igual al de la granada, 12 s de duración, mitad de coste, límite 2 confirmado."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada granada del cañón se paga."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Mortar Cannon",
+          "aporta": "100% increased Cooldown Recovery Rate para las granadas engarzadas; 121 Mana a nivel 20",
+          "llamada": "pob_lookup {\"name\":\"Mortar Cannon\"}"
+        },
+        {
+          "nombre": "Gas Grenade",
+          "aporta": "ejemplo de granada: cooldown 3 s con 3 usos guardados, 86 Mana, calidad 20% Cooldown Recovery Rate",
+          "llamada": "pob_lookup {\"name\":\"Gas Grenade\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "cooldown que gastan las granadas del cañón",
+          "antes": "uno propio del tótem",
+          "ahora": "el del jugador",
+          "fuente": "L408"
+        },
+        {
+          "que": "duración de Mortar Cannon",
+          "antes": "8 s",
+          "ahora": "12 s",
+          "fuente": "L456"
+        },
+        {
+          "que": "vida de Mortar Cannon",
+          "antes": "100%",
+          "ahora": "35% less",
+          "fuente": "L456"
+        },
+        {
+          "que": "coste de colocar y Mana de la granada",
+          "antes": "100%",
+          "ahora": "50% less",
+          "fuente": "L456"
+        },
+        {
+          "que": "usos de cooldown de Gas Grenade a nivel 20 (fuera de mi lista)",
+          "antes": "3",
+          "ahora": "6",
+          "fuente": "L438"
+        }
+      ],
+      "depende_de": "Que los dos cañones compartan una sola reserva de usos de la granada engarzada (es lo que dice L408 al pie de la letra, pero no está probado).",
+      "sin_comprobar": [
+        "Si el cañón conserva el 100% increased Cooldown Recovery Rate en 1.0.",
+        "Si la granada engarzada en el cañón comparte cooldown con la misma granada disparada a mano desde otra gema.",
+        "Fuera de mi lista, lo que ahora empuja ese techo: L401 (cada granada gasta 1 uso), L576-577 (Cooldown Recovery I/II a 30% y 40%), L840 (Trarthan Cannon Crossbow, 15-25% para granadas)."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: dos Mortar Cannon con Gas Grenade y contar granadas en 12 segundos frente a uno solo."
+    },
+    {
+      "id": "A6",
+      "titulo": "Shockwave Totem sobre Jagged Ground",
+      "signo": "abre",
+      "que": "Shockwave Totem cuesta un 70% menos y el Jagged Ground que necesita para pegar fuerte aparece por más sitios y además frena a los enemigos dentro.",
+      "pasos": [
+        {
+          "texto": "El golpe de Shockwave Totem hace 66% del daño de ataque, pero el Jagged Ground que toca revienta con 237%; el tótem no puede crear Jagged Ground, lo tiene que poner otro.",
+          "apoyo": "pob_lookup {\"name\":\"Shockwave Totem\"}"
+        },
+        {
+          "texto": "El tótem cuesta un 70% menos, lo que compensa que cada golpe se pague.",
+          "apoyo": "L466, regla:L407"
+        },
+        {
+          "texto": "Jagged Ground tiene ahora una duración base de 4 segundos para todas las fuentes y quita 40% de Movement Speed a los enemigos que lo pisan.",
+          "apoyo": "regla:L290, regla:L291"
+        },
+        {
+          "texto": "Fuera de mi lista hay más formas de ponerlo: Jagged Ground I dura 8 segundos, Construct Hammer y Fortified Hammer dan 25% de crearlo con Slams, y Earthquake puede crearlo encima de otro.",
+          "apoyo": "L632, L878, L427"
+        },
+        {
+          "texto": "El tótem tiene más suelo que reventar, los enemigos tardan más en salir de sus 3 metros, y mantenerlo cuesta menos que antes de plantarlo.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "skill:shockwave totem",
+          "aporta": "70% reduced Mana Cost."
+        },
+        {
+          "id": "regla:L290",
+          "aporta": "Duración base de 4 s para todo Jagged Ground."
+        },
+        {
+          "id": "regla:L291",
+          "aporta": "40% reduced Movement Speed dentro del Jagged Ground."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada golpe del tótem se paga: por eso importa la rebaja."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Shockwave Totem",
+          "aporta": "golpe 66%, erupción de Jagged Ground 237%, radio 3 m, 12 s, límite 1, 50% de la velocidad de ataque base",
+          "llamada": "pob_lookup {\"name\":\"Shockwave Totem\"}"
+        },
+        {
+          "nombre": "Earthquake",
+          "aporta": "crea Jagged Ground (límite 4 parches, 4 s)",
+          "llamada": "pob_lookup {\"name\":\"Earthquake\"}"
+        },
+        {
+          "nombre": "Jagged Ground I",
+          "aporta": "cualquier Slam crea Jagged Ground gastando una Endurance Charge",
+          "llamada": "pob_lookup {\"name\":\"Jagged Ground I\"}"
+        },
+        {
+          "nombre": "Spike Pit y Perforation (notables)",
+          "aporta": "10% increased daño recibido en tu Jagged Ground; 40% de duración",
+          "llamada": "pob_search {\"text\":\"Jagged Ground\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "coste de Shockwave Totem",
+          "antes": "100% (103 Mana a nivel 20)",
+          "ahora": "30%",
+          "fuente": "L466"
+        },
+        {
+          "que": "Movement Speed de enemigos en Jagged Ground",
+          "antes": null,
+          "ahora": "40% reduced",
+          "fuente": "L291"
+        },
+        {
+          "que": "duración de Jagged Ground I (fuera de mi lista)",
+          "antes": "4 s",
+          "ahora": "8 s",
+          "fuente": "L632"
+        }
+      ],
+      "depende_de": "Que la erupción que provoca el tótem no gaste el parche de Jagged Ground (si lo gasta, más duración no da más erupciones: solo cuenta cuántos parches pones).",
+      "sin_comprobar": [
+        "Si el Jagged Ground tenía ya algún freno antes de L291 (Earthquake decía 'slows enemies').",
+        "Si las cifras de daño de Shockwave Totem siguen igual: el parche solo le toca el coste.",
+        "Si el Jagged Ground de los guerreros de Ancestral Warrior Totem con Earthquake sirve al Shockwave Totem."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: Earthquake bajo un Shockwave Totem y contar erupciones por parche. PoB no modela cuántas veces revienta."
+    },
+    {
+      "id": "A7",
+      "titulo": "Ballistas: más daño, pagando salvas",
+      "signo": "cambia",
+      "que": "Artillery Ballista y Siege Ballista pegan alrededor de un 30% más por golpe, pero tienen menos vida, pagan cada salva sin rebaja y dos bases de ballesta atacan más lento.",
+      "pasos": [
+        {
+          "texto": "Artillery Ballista sube de 40% a 52% del daño de ataque a nivel 20; Siege Ballista, de 66% a 87% el bombardeo y de 132% a 174% la explosión.",
+          "apoyo": "L418, L467"
+        },
+        {
+          "texto": "Siege Ballista dura 12 segundos en vez de 8, y las dos tienen 35% less vida.",
+          "apoyo": "L467, L418"
+        },
+        {
+          "texto": "Las dos atacan al 25% de la velocidad base del arma, así que las Siege Crossbow (1,65 a 1,55) y las Stout Crossbow (1,55 a 1,45) las hacen un 6% más lentas.",
+          "apoyo": "pob_lookup {\"name\":\"Artillery Ballista\"}; base:L859, base:L860"
+        },
+        {
+          "texto": "Cada salva la paga el jugador y ninguna de las dos recibe rebaja de coste (95 y 121 Mana por plantar a nivel 20).",
+          "apoyo": "regla:L407; pob_lookup {\"name\":\"Siege Ballista\"}"
+        },
+        {
+          "texto": "Sale más daño por salva y, en Siege Ballista, menos replantar; a cambio hay un gasto continuo que antes no existía y tótems que mueren antes.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "skill:artillery ballista",
+          "aporta": "40% a 52% de daño; 35% less vida."
+        },
+        {
+          "id": "skill:siege ballista",
+          "aporta": "132% a 174% en la explosión; 12 s; 35% less vida."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada salva se paga, sin rebaja para ballistas."
+        },
+        {
+          "id": "base:L859",
+          "aporta": "Siege Crossbow: 1,65 a 1,55 ataques por segundo."
+        },
+        {
+          "id": "base:L860",
+          "aporta": "Stout Crossbow: 1,55 a 1,45 ataques por segundo."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Artillery Ballista",
+          "aporta": "25% de la velocidad base, 4 golpes por salva, Pin con 600% more, 12 s, límite 1",
+          "llamada": "pob_lookup {\"name\":\"Artillery Ballista\"}"
+        },
+        {
+          "nombre": "Siege Ballista",
+          "aporta": "25% de la velocidad base, 3 proyectiles, 60-100% a Fire, límite 1",
+          "llamada": "pob_lookup {\"name\":\"Siege Ballista\"}"
+        },
+        {
+          "nombre": "Fuentes de +1 Ballista Totem (Artillery Strike, Cumbrous Crossbow, prefijo desecrated de ballesta)",
+          "aporta": "más ballistas: ahora también más gasto",
+          "llamada": "pob_search {\"text\":\"Totem\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "daño de Artillery Ballista a nivel 20",
+          "antes": "40%",
+          "ahora": "52%",
+          "fuente": "L418"
+        },
+        {
+          "que": "explosión de Siege Ballista a nivel 20",
+          "antes": "132%",
+          "ahora": "174%",
+          "fuente": "L467"
+        },
+        {
+          "que": "bombardeo de Siege Ballista a nivel 20",
+          "antes": "66%",
+          "ahora": "87%",
+          "fuente": "L467"
+        },
+        {
+          "que": "duración de Siege Ballista",
+          "antes": "8 s",
+          "ahora": "12 s",
+          "fuente": "L467"
+        },
+        {
+          "que": "vida de las ballistas",
+          "antes": "100%",
+          "ahora": "35% less",
+          "fuente": "L418, L467"
+        },
+        {
+          "que": "ataques por segundo de Siege Crossbow",
+          "antes": "1,65",
+          "ahora": "1,55",
+          "fuente": "L859"
+        },
+        {
+          "que": "ataques por segundo de Stout Crossbow",
+          "antes": "1,55",
+          "ahora": "1,45",
+          "fuente": "L860"
+        }
+      ],
+      "depende_de": null,
+      "sin_comprobar": [
+        "Cuánto cuesta cada salva (PoB solo trae el coste de plantar).",
+        "Artillery Ballista hace Pin, y L288 dice que el Pin ahora se puede consumir varias veces (3 en únicos): no sé qué skills lo consumen (Breaking Pin, L163, viene sin texto), así que no sé si la ballista sirve para alimentarlas.",
+        "Si la duración de Artillery Ballista cambia (ya era de 12 s en PoB)."
+      ],
+      "como_se_comprueba": "En PoB con la 1.0: misma ballesta, Siege Ballista antes y después, y leer DPS y coste. En el juego: Mana por salva."
+    },
+    {
+      "id": "A8",
+      "titulo": "Dark Effigy: barata, sin Withered",
+      "signo": "cambia",
+      "que": "Dark Effigy cuesta un 70% menos, pero Withered deja de subir su daño (es de golpe, no en el tiempo) y el veneno que la activa dura más y tiene menos fuentes.",
+      "pasos": [
+        {
+          "texto": "Dark Effigy dispara un proyectil de daño de Chaos de golpe a cada enemigo con un debuff de daño de Chaos en el tiempo, y uno más por cada debuff; PoB cuenta el veneno como uno de ellos.",
+          "apoyo": "pob_lookup {\"name\":\"Dark Effigy\"}"
+        },
+        {
+          "texto": "Cuesta un 70% menos, y cada disparo lo paga el jugador.",
+          "apoyo": "L425, regla:L407"
+        },
+        {
+          "texto": "Withered pasa de 5% increased Chaos Damage taken por acumulación a 5% increased Damage over Time taken: hasta 10 acumulaciones que ya no tocan el golpe de la Effigy.",
+          "apoyo": "regla:L289"
+        },
+        {
+          "texto": "El veneno dura 3 segundos de base en vez de 2, pero el árbol, las bases corruptas y las joyas dejan de dar probabilidad de envenenar.",
+          "apoyo": "regla:L278, regla:L279"
+        },
+        {
+          "texto": "La Effigy pierde hasta un 50% de daño aumentado que le daba Withered, tiene más tiempo de disparo por cada veneno y necesita la probabilidad de envenenar de gemas u objetos.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "skill:dark effigy",
+          "aporta": "70% reduced Mana Cost."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Cada disparo se paga."
+        },
+        {
+          "id": "regla:L289",
+          "aporta": "Withered ya no sube el daño de Chaos de golpe."
+        },
+        {
+          "id": "regla:L278",
+          "aporta": "El veneno que la activa dura 3 s en vez de 2."
+        },
+        {
+          "id": "regla:L279",
+          "aporta": "Menos sitios de donde sacar probabilidad de envenenar."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Dark Effigy / Vile Effusion",
+          "aporta": "69-128 de Chaos por proyectil a nivel 20, 8 s, límite 1, 133 Mana; un proyectil por debuff",
+          "llamada": "pob_lookup {\"name\":\"Dark Effigy\"}"
+        },
+        {
+          "nombre": "Fuentes de Withered (Withering Presence, Withering Touch, Chaos Bolt)",
+          "aporta": "lo que antes subía el daño de la Effigy",
+          "llamada": "pob_search {\"text\":\"Withered\",\"kinds\":[\"skill\",\"support\"]}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "coste de Dark Effigy",
+          "antes": "100% (133 Mana a nivel 20)",
+          "ahora": "30%",
+          "fuente": "L425"
+        },
+        {
+          "que": "Withered, por acumulación (máximo 10)",
+          "antes": "5% increased Chaos Damage taken",
+          "ahora": "5% increased Damage over Time taken",
+          "fuente": "L289"
+        },
+        {
+          "que": "duración base de Poison",
+          "antes": "2 s",
+          "ahora": "3 s",
+          "fuente": "L278"
+        }
+      ],
+      "depende_de": null,
+      "sin_comprobar": [
+        "Si Withered cuenta por sí mismo como debuff que hace disparar a la Effigy.",
+        "Fuera de mi lista, la keystone nueva Withering Collapse (L341) devuelve el daño de Chaos de golpes a Withered pero impide hacer daño en el tiempo: no sé si con ella sigues pudiendo poner el debuff que activa a la Effigy.",
+        "Si las cifras de daño de la Effigy cambian (el parche solo toca el coste)."
+      ],
+      "como_se_comprueba": "En PoB con la 1.0: Dark Effigy con 10 de Withered en la config y ver si el daño se mueve. En el juego: Withering Collapse con un veneno y mirar si la Effigy dispara."
+    },
+    {
+      "id": "A9",
+      "titulo": "Font of Rage: Rage desde tótem",
+      "signo": "abre",
+      "que": "Vuelve un soporte que hace que el tótem cree una zona donde los aliados reciben Rage, lo que da una fuente de Rage que no pasa por golpear tú.",
+      "pasos": [
+        {
+          "texto": "Font of Rage aparece como soporte nuevo; la ficha de poe2db dice que estaba desactivado desde la 0.4.0 y PoB no lo tiene.",
+          "apoyo": "soporte:font of rage (L179); consulta 4; pob_lookup {\"name\":\"Font of Rage\"}"
+        },
+        {
+          "texto": "Soporta skills que crean tótems: el tótem genera una Font of Rage de 4 metres que da Leech de Rage a los aliados dentro; es de la familia Font, con Font of Blood y Font of Mana.",
+          "apoyo": "consulta 4 (poe2db-nuevo.jsonl, soporte:font of rage)"
+        },
+        {
+          "texto": "Font of Blood y Font of Mana, que ya existían, dan Leech del 12% del daño físico que hace el tótem, a los aliados en 4 metros.",
+          "apoyo": "pob_lookup {\"name\":\"Font of Blood\"}"
+        },
+        {
+          "texto": "Quien use Rage puede recibirla de un tótem plantado al lado, ocupando un soporte del tótem y renunciando a las otras dos Font.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "soporte:font of rage",
+          "aporta": "El soporte que convierte un tótem en fuente de Rage."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Font of Blood / Font of Mana",
+          "aporta": "el molde de la familia: Leech del 12% del daño físico del tótem en 4 m; solo una Font por skill",
+          "llamada": "pob_lookup {\"name\":\"Font of Blood\"}"
+        },
+        {
+          "nombre": "Berserk",
+          "aporta": "consumidor de Rage: quita 0,1% de Life por Rage y segundo mientras no pierdes Rage",
+          "llamada": "pob_search {\"text\":\"Rage\",\"kinds\":[\"skill\"]}"
+        },
+        {
+          "nombre": "Eternal Rage",
+          "aporta": "la otra forma de tener Rage sin golpear: 5 Rage por segundo, gema Persistent",
+          "llamada": "pob_search {\"text\":\"Rage\",\"kinds\":[\"skill\"]}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "radio de la Font of Rage",
+          "antes": null,
+          "ahora": "4 metres (font of rage radius 40)",
+          "fuente": "poe2db-nuevo.jsonl, soporte:font of rage"
+        }
+      ],
+      "depende_de": "Cuánta Rage da: la ficha no trae ninguna cifra (ni porcentaje de Leech ni Rage por segundo).",
+      "sin_comprobar": [
+        "Si la Rage sale del daño del tótem (como el Leech de las otras Font) o es fija; la ficha lista un buff 'You are regenerating Rage while nearby a Font of Rage' con un stat 'should not lose rage'.",
+        "Si no perder Rage dentro de la zona choca con Berserk, que quita Life mientras no la pierdes.",
+        "Si los propios tótems cuentan como aliados y les sirve de algo.",
+        "Si el texto de la ficha es el de 1.0 o el de antes de desactivarlo."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: leer la gema y plantar un tótem con ella al lado del personaje, mirando la barra de Rage."
+    },
+    {
+      "id": "A10",
+      "titulo": "Blood Price y tótems con Life",
+      "signo": "abre",
+      "que": "Con el Blood Price nuevo los tótems de ataque se pagan con Life en cada uso, y ese coste podría volver como daño físico añadido al golpe del tótem.",
+      "pasos": [
+        {
+          "texto": "El Blood Price rehecho da Blood Magic y hace que los ataques ganen daño físico añadido igual al 25-33% de su Life Cost; el anterior no tenía ninguna de las dos cosas.",
+          "apoyo": "unico:blood price (L735); pob_lookup {\"name\":\"Blood Price\"}"
+        },
+        {
+          "texto": "Blood Magic deja sin Mana y convierte los costes de Mana en costes de Life.",
+          "apoyo": "pob_search {\"text\":\"Blood Magic\"}"
+        },
+        {
+          "texto": "Cada uso de un tótem lo paga el jugador, así que con el yelmo cada golpe de un tótem de ataque sale de la Life.",
+          "apoyo": "regla:L407"
+        },
+        {
+          "texto": "Antes un ataque de tótem no tenía coste por uso, así que una línea que lee el Life Cost del ataque no podía darle nada; ahora ese ataque tiene coste.",
+          "apoyo": "deducción"
+        },
+        {
+          "texto": "Si el golpe del tótem cuenta como ataque con Life Cost, las skills caras (Sunder en Ancestral Warrior Totem, 106 a nivel 20, más los multiplicadores de sus soportes) ganan físico añadido; lo seguro es que el gasto pasa a ser Life.",
+          "apoyo": "deducción"
+        }
+      ],
+      "cartas": [
+        {
+          "id": "unico:blood price",
+          "aporta": "Blood Magic y físico añadido del 25-33% del Life Cost del ataque."
+        },
+        {
+          "id": "regla:L407",
+          "aporta": "Da coste por uso a los ataques de los tótems."
+        }
+      ],
+      "piezas_previas": [
+        {
+          "nombre": "Blood Magic (keystone)",
+          "aporta": "sin Mana; costes de Mana pasan a Life",
+          "llamada": "pob_search {\"text\":\"Blood Magic\"}"
+        },
+        {
+          "nombre": "Sunder",
+          "aporta": "ataque Totemable caro: 106 Mana a nivel 20",
+          "llamada": "pob_lookup {\"name\":\"Sunder\"}"
+        },
+        {
+          "nombre": "Tecrod's Gaze",
+          "aporta": "25% increased Life Cost Efficiency: lo que había para abaratar costes de Life",
+          "llamada": "pob_search {\"text\":\"Cost Efficiency\"}"
+        }
+      ],
+      "numeros": [
+        {
+          "que": "físico añadido a ataques por su Life Cost (Blood Price)",
+          "antes": "0",
+          "ahora": "25-33% del Life Cost",
+          "fuente": "L735"
+        },
+        {
+          "que": "físico añadido por uso de Sunder a 106 de Life Cost",
+          "antes": "0",
+          "ahora": "26-35 antes de soportes (cuenta sobre el coste de PoB)",
+          "fuente": "deducción de L735"
+        }
+      ],
+      "depende_de": "Que el golpe que da el tótem cuente como un ataque con Life Cost para la línea del yelmo; si solo vale para lo que ataca el jugador, queda solo el cambio de Mana a Life.",
+      "sin_comprobar": [
+        "Si el coste que paga el jugador por el tótem se convierte a Life con Blood Magic (lo doy por hecho por el texto de la keystone).",
+        "Si bajar el coste (Cost Efficiency, 70% reduced de Shockwave Totem) baja también el daño añadido.",
+        "El yelmo es para cualquier ataque: lo propio de tótems es solo que antes no tenían coste por uso."
+      ],
+      "como_se_comprueba": "En el juego con la 1.0: Blood Price puesto, Ancestral Warrior Totem con Sunder, y comparar el golpe del guerrero con y sin yelmo. En PoB con la 1.0, si modela la línea."
+    }
+  ],
+  "cartas": [
+    {
+      "id": "regla:L281",
+      "estado": "no-toca",
+      "detalle": "Critical Weakness es una regla de críticos para cualquiera; nada propio de tótems."
+    },
+    {
+      "id": "soporte:brambleslam",
+      "estado": "no-toca",
+      "detalle": "El cambio es de daño del soporte; su texto anterior dice que no modifica skills usadas por tótems."
+    },
+    {
+      "id": "regla:L292",
+      "estado": "no-toca",
+      "detalle": "Archon of Undeath es de minions no muertos, no de tótems."
+    },
+    {
+      "id": "soporte:urgent totems",
+      "estado": "usa",
+      "detalle": [
+        "A4"
+      ]
+    },
+    {
+      "id": "regla:L278",
+      "estado": "usa",
+      "detalle": [
+        "A8"
+      ]
+    },
+    {
+      "id": "unico:blood price",
+      "estado": "usa",
+      "detalle": [
+        "A10"
+      ]
+    },
+    {
+      "id": "calidad-gemling:supercharged slam",
+      "estado": "no-toca",
+      "detalle": "Es Channelling, y Ancestral Warrior Totem no admite skills de Channelling; el cambio es de Stun."
+    },
+    {
+      "id": "base:L874",
+      "estado": "no-toca",
+      "detalle": "Implícito para Empowered Slams del jugador; no hay nada que diga que los guerreros del tótem hagan Slams Empowered."
+    },
+    {
+      "id": "regla:L290",
+      "estado": "usa",
+      "detalle": [
+        "A6"
+      ]
+    },
+    {
+      "id": "mod:L922",
+      "estado": "no-toca",
+      "detalle": "Quita un mod de Daze en guantes; sin relación con tótems."
+    },
+    {
+      "id": "regla:L291",
+      "estado": "usa",
+      "detalle": [
+        "A6"
+      ]
+    },
+    {
+      "id": "skill:artillery ballista",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A7"
+      ]
+    },
+    {
+      "id": "regla:L286",
+      "estado": "no-toca",
+      "detalle": "Explosión al quitar Impale de un envenenado; regla de Impale, no de tótems."
+    },
+    {
+      "id": "regla:L277",
+      "estado": "no-toca",
+      "detalle": "Corrupted Blood rehecho; ninguna skill de tótem de mi lista lo pone."
+    },
+    {
+      "id": "regla:L285",
+      "estado": "no-toca",
+      "detalle": "Impale más fácil y con tope de 20; regla general."
+    },
+    {
+      "id": "skill:mortar cannon",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A5"
+      ]
+    },
+    {
+      "id": "regla:L407",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A2",
+        "A3",
+        "A4",
+        "A5",
+        "A6",
+        "A7",
+        "A8",
+        "A10"
+      ]
+    },
+    {
+      "id": "regla:L282",
+      "estado": "no-toca",
+      "detalle": "Armour Break dura 15 s; sirve igual a cualquier golpe físico, no es de tótems."
+    },
+    {
+      "id": "base:L859",
+      "estado": "usa",
+      "detalle": [
+        "A7"
+      ]
+    },
+    {
+      "id": "regla:L949",
+      "estado": "no-toca",
+      "detalle": "Interfaz de Waystones."
+    },
+    {
+      "id": "regla:L287",
+      "estado": "no-toca",
+      "detalle": "Regla de Impale y Dreadfist."
+    },
+    {
+      "id": "calidad-gemling:vulnerability",
+      "estado": "no-toca",
+      "detalle": "Calidad de una maldición; sin relación con tótems."
+    },
+    {
+      "id": "soporte:splinter totem",
+      "estado": "usa",
+      "detalle": [
+        "A4"
+      ]
+    },
+    {
+      "id": "agregado:L349",
+      "estado": "falta-leer",
+      "detalle": "Solo dice que hay 37 nodos nuevos de tótem en la zona de Warrior y Druid; falta el texto de los nodos (PoB tiene el árbol anterior). Pueden cambiar A1, A2 y A3."
+    },
+    {
+      "id": "calidad-gemling:ancestral warrior totem",
+      "estado": "usa",
+      "detalle": [
+        "A3"
+      ]
+    },
+    {
+      "id": "calidad-gemling:twister",
+      "estado": "no-toca",
+      "detalle": "Calidad de una skill de lanza; no es de tótems."
+    },
+    {
+      "id": "soporte:crater",
+      "estado": "no-toca",
+      "detalle": "Su texto anterior dice que no puede soportar skills de tótem; el cambio es de daño y duración de la fisura."
+    },
+    {
+      "id": "regla:L284",
+      "estado": "no-toca",
+      "detalle": "Sundered Armour sube a 25% more; vale para quien pegue físico (Sunder incluido, dentro o fuera de un tótem), no es propio de tótems."
+    },
+    {
+      "id": "base:L860",
+      "estado": "usa",
+      "detalle": [
+        "A7"
+      ]
+    },
+    {
+      "id": "skill:shockwave totem",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A4",
+        "A6"
+      ]
+    },
+    {
+      "id": "regla:L279",
+      "estado": "usa",
+      "detalle": [
+        "A8"
+      ]
+    },
+    {
+      "id": "skill:exsanguinate",
+      "estado": "falta-leer",
+      "detalle": "En PoB tiene el tipo Totemable y poe2db le pone Cost 0 Mana, pero falta saber si en 1.0 es una gema que se pueda engarzar en Spell Totem o sigue siendo solo concedida (Offering Wand, y Blood Barbs según L314)."
+    },
+    {
+      "id": "skill:siege ballista",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A7"
+      ]
+    },
+    {
+      "id": "skill:dark effigy",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A8"
+      ]
+    },
+    {
+      "id": "regla:L400",
+      "estado": "no-toca",
+      "detalle": "Recarga de munición de ballesta del jugador; las ballistas no usan munición."
+    },
+    {
+      "id": "soporte:enhanced totems",
+      "estado": "falta-leer",
+      "detalle": "Solo el nombre (L175); poe2db no tiene ficha y PoB no lo conoce. Falta el texto del soporte."
+    },
+    {
+      "id": "soporte:font of rage",
+      "estado": "usa",
+      "detalle": [
+        "A9"
+      ]
+    },
+    {
+      "id": "regla:L288",
+      "estado": "falta-leer",
+      "detalle": "Artillery Ballista hace Pin, pero falta saber qué consume Pin en 1.0 (Breaking Pin, L163, viene sin texto; PoB anterior no tiene nada que lo consuma)."
+    },
+    {
+      "id": "skill:ethereal knives",
+      "estado": "no-toca",
+      "detalle": "La skill nueva es un ataque de Dagger; el 'Totemable' de la ficha de poe2db es de otra entrada con el mismo nombre (un Spell), y ningún tótem usa skills de daga."
+    },
+    {
+      "id": "regla:L301",
+      "estado": "no-toca",
+      "detalle": "Power del jugador de 5 a 1; no interviene en ninguna skill de tótem de mi lista."
+    },
+    {
+      "id": "skill:ancestral warrior totem",
+      "estado": "usa",
+      "detalle": [
+        "A1",
+        "A3"
+      ]
+    },
+    {
+      "id": "regla:L302",
+      "estado": "no-toca",
+      "detalle": "Tiempo de revivir de Companions."
+    },
+    {
+      "id": "regla:L294",
+      "estado": "no-toca",
+      "detalle": "Velocidad de ataque con dos armas; regla general del jugador."
+    },
+    {
+      "id": "regla:L296",
+      "estado": "no-toca",
+      "detalle": "Movimiento de las animaciones del jugador; los tótems no se mueven."
+    },
+    {
+      "id": "regla:L887",
+      "estado": "no-toca",
+      "detalle": "Radio de las joyas un 30% menor; afecta a cualquier build con joyas de radio, nada propio de tótems."
+    },
+    {
+      "id": "regla:L280",
+      "estado": "no-toca",
+      "detalle": "Charm Slots máximos."
+    },
+    {
+      "id": "regla:L293",
+      "estado": "no-toca",
+      "detalle": "Decaimiento de Combo."
+    },
+    {
+      "id": "skill:perforate",
+      "estado": "no-toca",
+      "detalle": "La skill nueva es un Strike de espada; el 'Totemable' de la ficha de poe2db es de otra entrada con el mismo nombre (un Slam antiguo), y Ancestral Warrior Totem solo usa skills de maza."
+    },
+    {
+      "id": "regla:L295",
+      "estado": "no-toca",
+      "detalle": "Ataques activados con dos armas; regla general."
+    },
+    {
+      "id": "regla:L365",
+      "estado": "usa",
+      "detalle": [
+        "A3"
+      ]
+    },
+    {
+      "id": "regla:L289",
+      "estado": "usa",
+      "detalle": [
+        "A8"
+      ]
+    },
+    {
+      "id": "regla:L242",
+      "estado": "no-toca",
+      "detalle": "El 'Totem' es una decoración de guarida de la liga."
+    },
+    {
+      "id": "regla:L408",
+      "estado": "usa",
+      "detalle": [
+        "A3",
+        "A5"
+      ]
+    },
+    {
+      "id": "soporte:frozen spite",
+      "estado": "no-toca",
+      "detalle": "Ahora soporta cualquier skill que golpee, pero su texto anterior dice que no puede soportar skills de tótem y el parche no lo levanta."
+    },
+    {
+      "id": "regla:L283",
+      "estado": "no-toca",
+      "detalle": "Fully Broken Armour sube a 25%; vale para cualquier golpe físico, no es de tótems."
+    },
+    {
+      "id": "ascendencia:harmony within",
+      "estado": "usa",
+      "detalle": [
+        "A2"
+      ]
+    }
+  ]
+}
