@@ -11,6 +11,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex } from './build-index.mjs';
 import { listCases } from './build-ficha.mjs';
+import { buildIdeas, guardarVeredicto } from './build-ideas.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -30,6 +31,9 @@ for (const d of dirs) {
   }
 }
 
+// Ideas de build (ideas.html): entregas de investigacion/<versión>/. IDEAS_DIR para otra carpeta.
+const ideasDir = path.resolve(process.env.IDEAS_DIR ?? path.join(HERE, '../../../investigacion/1.0'));
+
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
 function send(res, status, body, type = 'text/plain; charset=utf-8') {
@@ -48,10 +52,22 @@ function serveFile(res, base, rel) {
 }
 
 const server = http.createServer(async (req, res) => {
+  // Lo único que se escribe: el veredicto de Javier sobre una idea. Sin --lan, solo desde esta máquina.
+  if (req.method === 'POST' && req.url === '/data/veredictos') {
+    if (!lan && !['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)) return send(res, 403, 'Solo desde esta máquina');
+    let body = '';
+    req.on('data', (c) => { body += c; if (body.length > 4000) req.destroy(); });
+    req.on('end', () => {
+      try { send(res, 200, JSON.stringify(guardarVeredicto(ideasDir, JSON.parse(body))), TYPES['.json']); }
+      catch (err) { send(res, 400, String(err?.message || err)); }
+    });
+    return;
+  }
   if (req.method !== 'GET' && req.method !== 'HEAD') return send(res, 405, 'Solo lectura');
   const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   try {
     if (p === '/data/index.json') return send(res, 200, JSON.stringify(await buildIndex(dirs)), TYPES['.json']);
+    if (p === '/data/ideas.json') return send(res, 200, JSON.stringify(fs.existsSync(ideasDir) ? buildIdeas(ideasDir) : { grupos: [], notas: {}, veredictos: {} }), TYPES['.json']);
     if (p === '/data/fichas.json') return send(res, 200, JSON.stringify({ cases: listCases(dirs) }), TYPES['.json']);
     const m = /^\/data\/(\d+)(\/.+)$/.exec(p);
     if (m) return dirs[m[1]] ? serveFile(res, dirs[m[1]], m[2]) : send(res, 404, 'No encontrado');
@@ -68,6 +84,6 @@ server.on('error', (err) => {
 });
 server.listen(port, host, () => {
   console.log(`La escalera: http://127.0.0.1:${port}/`);
-  if (lan) console.log(`  abierta a la red local, solo lectura: http://<ip-de-este-equipo>:${port}/ (ciérrala al acabar)`);
+  if (lan) console.log(`  abierta a la red local (solo se escriben los veredictos de ideas): http://<ip-de-este-equipo>:${port}/ (ciérrala al acabar)`);
   for (const d of dirs) console.log(`  pruebas de ${d}`);
 });

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ideas de build</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317181c'/%3E%3Cpath d='M6 9h7M6 16h7M6 23h7M19 16h7M13 9l6 7M13 16h6M13 23l6-7' fill='none' stroke='%23e6c35c' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="ficha.css">
+  <link rel="stylesheet" href="ideas.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <p class="top__brand"><a href="./">La escalera</a> <span aria-hidden="true">/</span> <a href="ficha.html">Ficha de build</a> <span aria-hidden="true">·</span> Ideas</p>
+    <nav class="top__pick" aria-label="Grupos">
+      <label for="grupo-select">Grupo</label>
+      <select id="grupo-select"><option>Cargando…</option></select>
+    </nav>
+    <div class="top__pick">
+      <label for="f-ver">Veredicto</label>
+      <select id="f-ver"><option value="">Todas</option><option value="sin">Sin mirar</option><option value="interesante">Interesante</option><option value="semilla">Semilla</option><option value="descartada">Descartada</option></select>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="status" class="status" role="status"></p>
+    <div id="view">
+      <noscript>
+        <section class="empty"><h1>Esta página necesita JavaScript</h1>
+          <p>Lee las entregas de ideas y las dibuja en el navegador. Actívalo y <a href="ideas.html">vuelve a cargar</a>.</p></section>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p>Cada idea es una lectura del parche hecha por un agente: nada está medido, porque Path of Building aún no tiene la versión nueva. Lo que dice del juego sale de una línea del parche, de una carta o de una consulta a Path of Building, y va apuntado al lado.</p>
+    <p class="keys">Teclado: <kbd>←</kbd> <kbd>→</kbd> cambiar de idea · <kbd>1</kbd> interesante · <kbd>2</kbd> semilla · <kbd>3</kbd> descartada · <kbd>0</kbd> quitar veredicto · <kbd>v</kbd> cambiar de redacción</p>
+  </footer>
+  <script type="module" src="js/ideas.js"></script>
+</body>
+</html>

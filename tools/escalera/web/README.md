@@ -265,3 +265,17 @@ cd tools/escalera/web && ./serve.sh            # luego http://127.0.0.1:4747/fic
 - Casi todo lo que tiene más información la enseña al pasar el ratón o con el foco del teclado (`Esc` la cierra).
 - «Volver arriba» aparece al bajar.
 - Para depurar la cola desde la consola: `escalera.director.timeline` (inicio y fin de cada suceso).
+
+## Ideas de build (`ideas.html`)
+
+Tercera página, enlazada desde la ficha. Enseña las ideas que sacan los agentes de un parche (`investigacion/<versión>/prueba-*/`),
+una por pantalla y en tres zonas: lo que cambia (las cartas del parche y las piezas que ya existían), el razonamiento
+(los pasos, cada uno unido por un hilo a lo que lo apoya) y la conclusión (qué se puede hacer, la duda que la tumba y el
+veredicto). Debajo, los números con su antes y su ahora, la fuente de lo que se pinche (la línea del parche o lo que
+devolvió Path of Building), el índice de todas las ideas y el libro de cartas.
+
+- Datos: `/data/ideas.json`, que arma `build-ideas.mjs` en cada petición. Funde las ideas que dos agentes sacan iguales
+  (comparten la mitad de las cartas o del título). La carpeta se cambia con `IDEAS_DIR`.
+- Veredictos: es lo único que la web escribe. `POST /data/veredictos` guarda en `<carpeta>/veredictos.json`. Sin `--lan` solo se
+  acepta desde esta máquina; con `--lan`, desde cualquier equipo de la red local.
+- Teclado: flechas para cambiar de idea, `1` interesante, `2` semilla, `3` descartada, `0` quitar, `v` cambiar de redacción.
