@@ -30,6 +30,11 @@ async function getJson(url) {
 }
 const tryJson = (url) => getJson(url).catch(() => null);
 
+/** One page section: a one-word title in the margin and its body. Order of the page = order of these calls. */
+const section = (id, title, ...kids) => h('section', { class: `block block--${id}`, id, 'aria-labelledby': `${id}-t` },
+  h('h2', { id: `${id}-t`, class: 'block__t' }, title),
+  h('div', { class: 'block__b' }, kids));
+
 // ---------- names ----------
 const SLOT_ES = {
   'Weapon 1': 'Arma', 'Weapon 2': 'Mano secundaria', 'Weapon 1 Swap': 'Arma (cambio)', 'Weapon 2 Swap': 'Mano secundaria (cambio)',
@@ -137,10 +142,9 @@ function renderGear(ficha) {
   const cols = DOLL.map((col, i) => h('div', { class: `doll__col doll__col--${i}` },
     col.map((slot) => (bySlot.get(slot) ? itemCard(bySlot.get(slot)) : h('div', { class: 'card card--empty', 'aria-label': `${slotEs(slot)}: vacío` }, h('p', { class: 'card__slot' }, slotEs(slot)), h('p', { class: 'card__name' }, 'Vacío'))))));
   const rest = ficha.items.filter((it) => !used.has(it.slot));
-  const groups = [['jewel', 'Joyas'], ['flask', 'Frascos'], ['charm', 'Charms'], ['equip', 'Otros huecos']]
+  const groups = [['jewel', 'Joyas'], ['flask', 'Frascos'], ['charm', 'Charms'], ['equip', 'Otros']]
     .map(([g, title]) => [title, rest.filter((it) => it.group === g)]).filter(([, l]) => l.length);
-  return h('section', { class: 'gear', 'aria-labelledby': 'gear-t' },
-    h('h2', { id: 'gear-t', class: 'h2' }, 'Equipo'),
+  return section('equipo', 'Equipo',
     h('div', { class: 'doll' }, cols),
     groups.length ? h('div', { class: 'belt' }, groups.map(([title, list]) => h('section', { class: 'belt__g', 'aria-label': title },
       h('h3', { class: 'h3' }, title, h('span', { class: 'count' }, ` ${list.length}`)),
@@ -167,8 +171,7 @@ function renderGems(ficha, plan) {
       !support && asks.get(g.name.toLowerCase()) ? h('span', { class: 'gem__asks' }, 'Pide: ', asks.get(g.name.toLowerCase()).map((id) => needChip(id, 'need-chip--quiet'))) : null);
   };
   const groups = ficha.gems.filter((g) => !g.empty).sort((a, b) => Number(b.main) - Number(a.main));
-  return h('section', { class: 'gems', 'aria-labelledby': 'gems-t' },
-    h('h2', { id: 'gems-t', class: 'h2' }, 'Gemas'),
+  return section('gemas', 'Gemas',
     h('ol', { class: 'gem-groups' }, groups.map((g) => h('li', { class: `ggroup${g.main ? ' ggroup--main' : ''}` },
       h('p', { class: 'ggroup__tag' }, g.main ? 'Principal' : g.from_item ? 'Viene de un objeto' : `Grupo ${g.index}`),
       h('ul', { class: 'ggroup__act' }, g.active.map((a) => gem(a, false))),
@@ -187,8 +190,7 @@ function renderTree(ficha) {
   const block = (title, list, kind, cls = '') => (list?.length ? h('div', { class: `tree__b ${cls}` }, h('h3', { class: 'h3' }, title, h('span', { class: 'count' }, ` ${list.length}`)), h('ul', { class: 'nodes' }, list.map((n) => node(n, kind)))) : null);
   // Nodes with a role first: they are why the tree goes where it goes.
   const notables = [...(t.notables ?? [])].sort((a, b) => Number(rolesFor(`node:${b.toLowerCase()}`).length > 0) - Number(rolesFor(`node:${a.toLowerCase()}`).length > 0));
-  return h('section', { class: 'tree', 'aria-labelledby': 'tree-t' },
-    h('h2', { id: 'tree-t', class: 'h2' }, 'Árbol'),
+  return section('arbol', 'Árbol',
     h('p', { class: 'tree__who' }, h('strong', null, ficha.header?.class ?? '—'), ficha.header?.ascendancy ? ` · ${ficha.header.ascendancy}` : ''),
     t.points != null ? h('p', { class: 'small muted' }, `${t.points} de ${t.points_max} puntos · ${t.ascendancy_points} de ${t.ascendancy_points_max} de ascendencia · ${t.nodes} nodos · versión ${t.version}`) : null,
     block('Ascendencia', t.ascendancy, 'ascendancy', 'tree__b--asc'),
@@ -229,8 +231,7 @@ function renderNumbers(delivery, ficha, plan) {
   ];
   const res = N.defence?.resistances ?? fd.resistances ?? {};
   const RES = [['fire', 'Fuego'], ['cold', 'Frío'], ['lightning', 'Rayo'], ['chaos', 'Caos']];
-  return h('section', { class: 'numbers', 'aria-labelledby': 'num-t' },
-    h('h2', { id: 'num-t', class: 'visually-hidden' }, 'Números'),
+  return [section('numeros', 'Números',
     h('div', { class: 'record' },
       h('p', { class: 'record__k' }, `Contra un jefe de ${fmtM(N.bossLife)} de vida`),
       h('p', { class: 'record__v' }, seconds != null ? h('span', { class: 'big' }, fmt(seconds, 1), h('small', null, ' s')) : h('span', { class: 'big muted' }, 'sin medir')),
@@ -241,16 +242,15 @@ function renderNumbers(delivery, ficha, plan) {
       N.skills.length > 1 || (!N.cycle && N.skills.length) ? h('table', { class: 'skills' },
         h('caption', { class: 'visually-hidden' }, 'Daño por skill, cada una sola'),
         h('thead', null, h('tr', null, h('th', { scope: 'col' }, 'Skill, sola'), h('th', { scope: 'col' }, 'Golpe'), h('th', { scope: 'col' }, 'DoT'), h('th', { scope: 'col' }, 'Total'))),
-        h('tbody', null, N.skills.map((s) => h('tr', null, h('th', { scope: 'row' }, s.skill, s.part ? h('span', { class: 'muted' }, ` [${s.part}]`) : null), h('td', null, fmt(s.hit)), h('td', null, fmt(s.dot)), h('td', null, fmt(s.total)))))) : null),
-    h('div', { class: 'assume' },
-      h('h3', { class: 'h3' }, 'Con qué supuestos sale ese daño'),
+        h('tbody', null, N.skills.map((s) => h('tr', null, h('th', { scope: 'row' }, s.skill, s.part ? h('span', { class: 'muted' }, ` [${s.part}]`) : null), h('td', null, fmt(s.hit)), h('td', null, fmt(s.dot)), h('td', null, fmt(s.total)))))) : null)),
+    section('supuestos', 'Supuestos',
+      h('p', { class: 'small muted' }, 'Con qué sale el daño de arriba.'),
       assumptions.length ? h('ul', { class: 'assume__list' }, assumptions.map((a) => h('li', null,
         h('p', { class: 'assume__what' }, a.what), a.why ? h('p', { class: 'assume__why' }, a.why) : null, a.impact ? h('p', { class: 'assume__impact' }, a.impact) : null)))
         : ficha?.config?.length ? h('ul', { class: 'assume__list' }, ficha.config.map((c) => h('li', null, h('p', { class: 'assume__why' }, c))))
           : h('p', { class: 'muted' }, 'La entrega no declara supuestos.'),
       delivery && ficha?.config?.length ? h('details', { class: 'more' }, h('summary', null, 'La config tal como la lee PoB'), h('p', { class: 'small muted' }, ficha.config_basis ?? ''), h('ul', { class: 'small' }, ficha.config.map((c) => h('li', null, c)))) : null),
-    h('div', { class: 'hold' },
-      h('h3', { class: 'h3' }, 'Aguante'),
+    section('aguante', 'Aguante',
       h('dl', { class: 'stats' },
         stat('EHP', fmt(N.defence?.ehp ?? fd.ehp), 'stat--big'),
         stat('Golpe máximo', N.defence?.lowest_max_hit ? `${fmt(N.defence.lowest_max_hit.value)} ${N.defence.lowest_max_hit.type === 'physical' ? 'físico' : N.defence.lowest_max_hit.type}` : '—'),
@@ -263,7 +263,7 @@ function renderNumbers(delivery, ficha, plan) {
         fd.block ? stat('Bloqueo', `${fmt(fd.block)} %`) : null),
       h('ul', { class: 'res', 'aria-label': 'Resistencias' }, RES.map(([k, label]) => h('li', { class: `res__i res--${k}` }, h('span', null, label), h('strong', null, res[k] != null ? `${res[k]} %` : '—')))),
       N.mana ? h('p', { class: 'small' }, N.mana.sustainable ? 'El maná se sostiene' : 'El maná no se sostiene', N.mana.spent_per_s != null ? `: gasta ${fmt(N.mana.spent_per_s, 1)}/s, vuelve ${fmt(N.mana.back_per_s, 1)}/s` : '', N.mana.lasts_seconds ? `, dura ${fmt(N.mana.lasts_seconds, 1)} s` : '', '.') : null,
-      fd.versus ? h('p', { class: 'small muted' }, fd.versus) : null));
+      fd.versus ? h('p', { class: 'small muted' }, fd.versus) : null)];
 }
 const stat = (k, v, cls = '') => h('div', { class: `stat ${cls}` }, h('dt', null, k), h('dd', null, v));
 
@@ -291,9 +291,8 @@ function renderNeeds() {
       p.por_que ? h('p', { class: 'prov__why' }, p.por_que) : null,
       h('p', { class: `prov__where${p.places.length ? '' : ' warn'}` }, where));
   };
-  return h('section', { class: 'needs', 'aria-labelledby': 'needs-t' },
-    h('h2', { id: 'needs-t', class: 'h2' }, 'Qué necesita la build'),
-    h('p', { class: 'small muted' }, 'Pulsa una necesidad para ver qué la cubre en el equipo, las gemas y el árbol.'),
+  return section('necesidades', 'Necesidades',
+    h('p', { class: 'small muted' }, 'Qué necesita la build y qué la cubre. Pulsa una para resaltarla en Equipo, Gemas y Árbol; otra vez (o Esc) para quitarlo.'),
     missing.length ? h('p', { class: 'warn small' }, `${missing.length} ${missing.length === 1 ? 'pieza' : 'piezas'} del planteamiento no ${missing.length === 1 ? 'está' : 'están'} en esta build: ${missing.map((m) => m.nombre + (m.linea ? ` (${m.linea})` : '')).join(', ')}.`) : null,
     h('ol', { class: 'need-list' }, needs.map((n) => {
       const chosen = n.proveedores.filter((p) => p.elegido);
@@ -325,13 +324,12 @@ function renderOpen(delivery, ficha, plan) {
   const notes = ficha?.notes ?? [];
   const open = plan?.abierto ?? [];
   if (!pending.length && !todo.length && !notes.length && !open.length) return null;
-  return h('section', { class: 'open', 'aria-labelledby': 'open-t' },
-    h('h2', { id: 'open-t', class: 'h2' }, 'Lo que queda abierto'),
+  return section('abierto', 'Abierto',
     delivery?.validity?.verdict ? h('p', { class: 'small' }, `Veredicto: ${delivery.validity.verdict === 'finished' ? 'terminada' : 'sin terminar'}.`) : null,
-    pending.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Pendiente, con su motivo'), h('ul', null, pending.map((p) => h('li', null, h('strong', null, `${p.where} (${p.kind})`), ': ', p.reason, p.measured ? h('p', { class: 'small muted mono' }, p.measured) : null)))) : null,
-    todo.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Por hacer según PoB'), h('ul', null, todo.map((t) => h('li', null, t)))) : null,
-    notes.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Avisos del motor'), h('ul', null, notes.map((t) => h('li', null, t)))) : null,
-    open.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Sin cerrar en el planteamiento'), h('ul', null, open.map((t) => h('li', null, t)))) : null);
+    pending.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Pendiente'), h('ul', null, pending.map((p) => h('li', null, h('strong', null, `${p.where} (${p.kind})`), ': ', p.reason, p.measured ? h('p', { class: 'small muted mono' }, p.measured) : null)))) : null,
+    todo.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Tareas'), h('ul', null, todo.map((t) => h('li', null, t)))) : null,
+    notes.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Avisos'), h('ul', null, notes.map((t) => h('li', null, t)))) : null,
+    open.length ? h('div', { class: 'open__b' }, h('h3', { class: 'h3' }, 'Planteamiento'), h('ul', null, open.map((t) => h('li', null, t)))) : null);
 }
 
 // ---------- page ----------
@@ -344,21 +342,21 @@ function renderCase() {
   const skill = plan?.skill ?? ficha?.gems?.find((g) => g.main)?.active.at(-1)?.name ?? null;
   const missingFiles = [!ficha && 'ficha.json (objetos, gemas y árbol)', !plan && 'planteamiento (el «para qué»)', !delivery && 'entrega (números validados)'].filter(Boolean);
 
-  view.replaceChildren(
+  view.replaceChildren(...[
     h('header', { class: 'ident' },
       h('p', { class: 'ident__case mono small' }, caseInfo.label, ficha ? ` · ${ficha.build.name}` : '', ficha?.header?.level ? ` · nivel ${ficha.header.level}` : ''),
       h('h1', { class: 'ident__name' }, skill ? h('span', { class: 'ident__skill' }, skill) : null, h('span', { class: 'ident__who' }, name)),
       plan?.idea ? h('p', { class: 'ident__idea' }, plan.idea) : delivery?.brief ? h('p', { class: 'ident__idea' }, delivery.brief) : null,
       missingFiles.length ? h('p', { class: 'warn small' }, `Este caso no tiene ${missingFiles.join(', ')}.`, !ficha ? [' Genérala desde la raíz del repo con ', h('code', null, caseInfo.command)] : null) : null,
       caseInfo.ficha?.stale ? h('p', { class: 'warn small' }, 'La build ha cambiado después de generar ficha.json: vuelve a generarla desde la raíz del repo con ', h('code', null, caseInfo.command)) : null),
-    (delivery || ficha) ? renderNumbers(delivery, ficha, plan) : null,
-    // Needs come first in the DOM (they are what this page adds); on wide screens they sit in the right rail.
-    h('div', { class: plan ? 'body' : 'body body--norail' },
-      plan ? h('aside', { class: 'body__rail', 'aria-label': 'Necesidades de la build' }, renderNeeds()) : null,
-      h('div', { class: 'body__main' },
-        ficha ? renderGear(ficha) : null,
-        ficha ? h('div', { class: 'pair' }, renderGems(ficha, plan), renderTree(ficha)) : null)),
-    renderOpen(delivery, ficha, plan));
+    // One column of sections, in reading order: Números, Supuestos, Aguante, Necesidades, Equipo, Gemas, Árbol, Abierto.
+    ...((delivery || ficha) ? renderNumbers(delivery, ficha, plan) : []),
+    plan ? renderNeeds() : null,
+    ficha ? renderGear(ficha) : null,
+    ficha ? renderGems(ficha, plan) : null,
+    ficha ? renderTree(ficha) : null,
+    renderOpen(delivery, ficha, plan),
+  ].filter(Boolean));
   document.title = `${skill ? `${skill} · ` : ''}${name} · Ficha`;
   $('#foot-info').textContent = ficha ? `ficha.json generado ${new Date(ficha.generated_at).toLocaleString('es-ES')} de ${ficha.build.file}${delivery ? ` · entrega ${caseInfo.deliveries[0]}` : ''}` : '';
   applyLines();
