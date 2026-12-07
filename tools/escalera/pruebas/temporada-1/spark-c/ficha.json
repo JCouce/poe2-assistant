@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T04:06:15.144Z",
+  "generated_at": "2026-12-07T04:27:07.288Z",
   "build": {
     "name": "escalera-4",
     "file": "builds/escalera-4.xml",
@@ -1049,5 +1049,669 @@
       "explicits": [],
       "flags": []
     }
-  ]
+  ],
+  "aporte": {
+    "against": {
+      "skill": "Spark",
+      "part": "Cold-Infused",
+      "dps": 5128568,
+      "ehp": 10663
+    },
+    "measured_in_ms": 35155,
+    "lines": {
+      "Weapon 1": [
+        {
+          "text": "+1 to Level of all Lightning Spell Skills",
+          "dmg": -11.9,
+          "ehp": 0
+        },
+        {
+          "text": "119% increased Spell Damage",
+          "dmg": -11.3,
+          "ehp": 0
+        },
+        {
+          "text": "119% increased Lightning Damage",
+          "dmg": -9,
+          "ehp": 0
+        },
+        {
+          "text": "Gain 30% of Damage as Extra Lightning Damage",
+          "dmg": -10.9,
+          "ehp": 0
+        },
+        {
+          "text": "+5 to Level of all Lightning Spell Skills",
+          "dmg": -46.5,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Critical Spell Damage Bonus",
+          "dmg": -5.5,
+          "ehp": 0
+        },
+        {
+          "text": "35% increased Cast Speed",
+          "dmg": -11.7,
+          "ehp": 0
+        }
+      ],
+      "Weapon 2": [
+        {
+          "text": "89% increased Spell Damage",
+          "dmg": -8.5,
+          "ehp": 0
+        },
+        {
+          "text": "89% increased Lightning Damage",
+          "dmg": -6.7,
+          "ehp": 0
+        },
+        {
+          "text": "+164 to maximum Mana",
+          "dmg": -3.5,
+          "ehp": -3.5
+        },
+        {
+          "text": "+2 to Level of all Spell Skills",
+          "dmg": -22.3,
+          "ehp": 0
+        },
+        {
+          "text": "59% increased Critical Hit Chance for Spells",
+          "dmg": -7.9,
+          "ehp": 0
+        },
+        {
+          "text": "34% increased Critical Spell Damage Bonus",
+          "dmg": -4.8,
+          "ehp": 0
+        }
+      ],
+      "Helmet": [
+        {
+          "text": "100% increased Energy Shield",
+          "dmg": -3.5,
+          "ehp": -4.1
+        },
+        {
+          "text": "+73 to maximum Energy Shield",
+          "dmg": -5.2,
+          "ehp": -4.5
+        },
+        {
+          "text": "42% increased Energy Shield",
+          "dmg": -1.7,
+          "ehp": -1.7
+        },
+        {
+          "text": "+49 to maximum Life",
+          "dmg": 0,
+          "ehp": -1
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "dmg": -4.5,
+          "ehp": 0
+        },
+        {
+          "text": "+36 to Intelligence",
+          "dmg": -1.7,
+          "ehp": -1.5
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        }
+      ],
+      "Body Armour": [
+        {
+          "text": "110% increased Energy Shield",
+          "dmg": -6.9,
+          "ehp": -7.5
+        },
+        {
+          "text": "+96 to maximum Energy Shield",
+          "dmg": -5.2,
+          "ehp": -5.1
+        },
+        {
+          "text": "+214 to maximum Life",
+          "dmg": 0,
+          "ehp": -4.2
+        },
+        {
+          "text": "+33 to Intelligence",
+          "dmg": -1.7,
+          "ehp": -1.4
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        },
+        {
+          "text": "20% of Damage is taken from Mana before Life",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Gloves": [
+        {
+          "text": "40% increased Projectile Damage",
+          "dmg": -3.8,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.9
+        },
+        {
+          "text": "100% increased Energy Shield",
+          "dmg": -1.7,
+          "ehp": -1.1
+        },
+        {
+          "text": "+2 to Level of all Projectile Skills",
+          "dmg": -22.3,
+          "ehp": 0
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "dmg": -4.5,
+          "ehp": 0
+        },
+        {
+          "text": "34% increased Critical Damage Bonus",
+          "dmg": -4.8,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        }
+      ],
+      "Boots": [
+        {
+          "text": "35% increased Movement Speed",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.9
+        },
+        {
+          "text": "+60 to maximum Energy Shield",
+          "dmg": -1.7,
+          "ehp": -1.5
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -5.6
+        },
+        {
+          "text": "+15 to Strength and Dexterity",
+          "dmg": 0,
+          "ehp": -0.6
+        }
+      ],
+      "Amulet": [
+        {
+          "text": "Allocates Cooked",
+          "dmg": -8.5,
+          "ehp": 0
+        },
+        {
+          "text": "+50 to Spirit",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "50% increased maximum Energy Shield",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.9
+        },
+        {
+          "text": "+3 to Level of all Spell Skills",
+          "dmg": -31.4,
+          "ehp": 0
+        },
+        {
+          "text": "+3 to Level of all Projectile Skills",
+          "dmg": -31.4,
+          "ehp": 0
+        },
+        {
+          "text": "28% increased Cast Speed",
+          "dmg": -9.3,
+          "ehp": 0
+        }
+      ],
+      "Ring 1": [
+        {
+          "text": "30% increased Damage",
+          "dmg": -2.9,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Spell Damage",
+          "dmg": -3.7,
+          "ehp": 0
+        },
+        {
+          "text": "+1 to Level of all Spell Skills",
+          "dmg": -11.9,
+          "ehp": 0
+        },
+        {
+          "text": "24% increased Cast Speed",
+          "dmg": -8.2,
+          "ehp": 0
+        },
+        {
+          "text": "29% increased Critical Spell Damage Bonus",
+          "dmg": -4.1,
+          "ehp": 0
+        },
+        {
+          "text": "25% increased Critical Hit Chance for Spells",
+          "dmg": -3.3,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -5.6
+        }
+      ],
+      "Ring 2": [
+        {
+          "text": "30% increased Damage",
+          "dmg": -2.9,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Spell Damage",
+          "dmg": -3.7,
+          "ehp": 0
+        },
+        {
+          "text": "+1 to Level of all Spell Skills",
+          "dmg": -11.9,
+          "ehp": 0
+        },
+        {
+          "text": "24% increased Cast Speed",
+          "dmg": -8.2,
+          "ehp": 0
+        },
+        {
+          "text": "29% increased Critical Spell Damage Bonus",
+          "dmg": -4.1,
+          "ehp": 0
+        },
+        {
+          "text": "25% increased Critical Hit Chance for Spells",
+          "dmg": -3.3,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -5.6
+        }
+      ],
+      "Belt": [
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -3.4
+        },
+        {
+          "text": "+124 to maximum Mana",
+          "dmg": -3.5,
+          "ehp": -2.6
+        },
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -12.1
+        },
+        {
+          "text": "+17% to Lightning and Chaos Resistances",
+          "dmg": 0,
+          "ehp": -3
+        }
+      ]
+    },
+    "runes": {
+      "Weapon 1": [
+        {
+          "dmg": -11.9,
+          "ehp": 0
+        },
+        {
+          "dmg": -4.3,
+          "ehp": 0
+        },
+        {
+          "dmg": -4.3,
+          "ehp": 0
+        }
+      ],
+      "Gloves": [
+        {
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "dmg": 0,
+          "ehp": 0
+        }
+      ]
+    },
+    "slots": {
+      "Jewel 7960": {
+        "dmg": -11.3,
+        "ehp": 0
+      },
+      "Jewel 21984": {
+        "dmg": -20.5,
+        "ehp": -0.4
+      }
+    },
+    "supports": {
+      "Elemental Storm": {},
+      "Spark": {
+        "Rakiata's Flow": {
+          "dmg": -44.4,
+          "ehp": 0
+        },
+        "Considered Casting": {
+          "dmg": -13,
+          "ehp": 0
+        },
+        "Deliberation": {
+          "dmg": -16.7,
+          "ehp": 0
+        },
+        "Inexorable Critical I": {
+          "dmg": -13.4,
+          "ehp": 0
+        },
+        "Lightning Mastery": {
+          "dmg": -11.9,
+          "ehp": 0
+        }
+      },
+      "Archmage": {},
+      "Mana Remnants": {},
+      "Orb of Storms": {
+        "Dialla's Desire": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Rapid Casting II": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Elemental Focus": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Deliberation": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Inexorable Critical I": {
+          "dmg": 0,
+          "ehp": 0
+        }
+      }
+    },
+    "skills": {
+      "Elemental Storm": {
+        "share": null,
+        "role": "utility",
+        "group": "Elemental Storm"
+      },
+      "Spark": {
+        "share": 63,
+        "role": "main damage",
+        "group": "Spark"
+      },
+      "Archmage": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "Archmage"
+      },
+      "Mana Remnants": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "Mana Remnants"
+      },
+      "Orb of Storms": {
+        "share": 37,
+        "role": "secondary damage",
+        "group": "Orb of Storms"
+      }
+    },
+    "groups": {
+      "Elemental Storm": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Spark": {
+        "dmg": null,
+        "ehp": null
+      },
+      "Archmage": {
+        "dmg": -44.9,
+        "ehp": 0
+      },
+      "Mana Remnants": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Orb of Storms": {
+        "dmg": 0,
+        "ehp": 0
+      }
+    },
+    "nodes": {
+      "Eldritch Battery (keystone)": {
+        "dmg": -28.4,
+        "ehp": -2.6,
+        "mana": false,
+        "partial": false
+      },
+      "Arcane Intensity": {
+        "dmg": -8.8,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Critical Overload": {
+        "dmg": -4.1,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Pure Power": {
+        "dmg": -7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Overzealous": {
+        "dmg": -7.4,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Critical Exploit": {
+        "dmg": -8,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Controlling Magic": {
+        "dmg": -9.9,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "All Natural": {
+        "dmg": -10.8,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Breaking Point": {
+        "dmg": -7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Raw Mana": {
+        "dmg": -3.5,
+        "ehp": -4.2,
+        "mana": false,
+        "partial": false
+      },
+      "Practiced Signs": {
+        "dmg": -6.2,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "Raw Power": {
+        "dmg": -3,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "Alternating Current": {
+        "dmg": -7.1,
+        "ehp": -0.2,
+        "mana": false,
+        "partial": false
+      },
+      "Careful Assassin": {
+        "dmg": -8.2,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "Stormcharged": {
+        "dmg": -2.7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Turn the Clock Forward": {
+        "dmg": -2.7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Mental Alacrity": {
+        "dmg": -3.9,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "Lightning Quick": {
+        "dmg": -7.6,
+        "ehp": -0.2,
+        "mana": false,
+        "partial": false
+      },
+      "Power Conduction": {
+        "dmg": -3.5,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Turn the Clock Back": {
+        "dmg": -2.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Brain Storm": {
+        "dmg": -4.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Electric Amplification": {
+        "dmg": -2.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Mind Over Matter (keystone)": {
+        "dmg": 0,
+        "ehp": -36.6,
+        "mana": false,
+        "partial": false
+      },
+      "Elemental Equilibrium": {
+        "dmg": 0,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      }
+    },
+    "ascendancy": {
+      "Constant Gale": {
+        "dmg": -5.1,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Multiplying Squalls": {
+        "dmg": -1.6,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Storm's Recollection": {
+        "dmg": 0,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Tempest Caller": {
+        "dmg": -3.2,
+        "ehp": 0,
+        "feeds": false
+      }
+    },
+    "failed": []
+  }
 }

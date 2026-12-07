@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T04:05:32.595Z",
+  "generated_at": "2026-12-07T04:23:04.362Z",
   "build": {
     "name": "escalera-1",
     "file": "builds/escalera-1.xml",
@@ -1257,5 +1257,777 @@
       ],
       "flags": []
     }
-  ]
+  ],
+  "aporte": {
+    "against": {
+      "skill": "Sunder",
+      "part": "Wave",
+      "dps": 157034,
+      "ehp": 36510
+    },
+    "measured_in_ms": 48365,
+    "lines": {
+      "Weapon 1": [
+        {
+          "text": "16% increased Attack Speed",
+          "dmg": -13.9,
+          "ehp": 0
+        },
+        {
+          "text": "Crushes Enemies on Hit",
+          "dmg": -12.1,
+          "ehp": 0
+        },
+        {
+          "text": "179% increased Physical Damage",
+          "dmg": -47.1,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 55 to 94 Physical Damage",
+          "dmg": -29.9,
+          "ehp": 0
+        },
+        {
+          "text": "79% increased Physical Damage",
+          "dmg": -20.8,
+          "ehp": 0
+        },
+        {
+          "text": "+200 to Accuracy Rating",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+5 to Level of all Melee Skills",
+          "dmg": -30.9,
+          "ehp": 0
+        },
+        {
+          "text": "+5% to Critical Hit Chance",
+          "dmg": -5.7,
+          "ehp": 0
+        },
+        {
+          "text": "10% increased Spirit Reservation Efficiency",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Helmet": [
+        {
+          "text": "Runic Ward: 305",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "20% reduced Attribute Requirements",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -3.3
+        },
+        {
+          "text": "42% increased Evasion and Energy Shield",
+          "dmg": 0,
+          "ehp": -3.1
+        },
+        {
+          "text": "+49 to maximum Life",
+          "dmg": 0,
+          "ehp": -0.9
+        },
+        {
+          "text": "+94 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -3.9
+        },
+        {
+          "text": "+29 to maximum Energy Shield",
+          "dmg": 0,
+          "ehp": -0.9
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -8.3
+        },
+        {
+          "text": "+17% to Fire and Chaos Resistances",
+          "dmg": 0,
+          "ehp": -2
+        }
+      ],
+      "Body Armour": [
+        {
+          "text": "League: Dawn of the Hunt",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "Variant: Pre 0.5.0",
+          "dmg": 0,
+          "ehp": -3
+        },
+        {
+          "text": "Variant: Current",
+          "dmg": 0,
+          "ehp": -3
+        },
+        {
+          "text": "Selected Variant: 2",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "100% increased Armour and Energy Shield",
+          "dmg": 0,
+          "ehp": -5
+        },
+        {
+          "text": "+75 to Spirit",
+          "dmg": 0,
+          "ehp": -3
+        },
+        {
+          "text": "+10 to Strength",
+          "dmg": 0,
+          "ehp": -0.4
+        },
+        {
+          "text": "+15 to Intelligence",
+          "dmg": 0,
+          "ehp": -0.4
+        },
+        {
+          "text": "25% reduced Totem Life",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+1 to maximum number of Summoned Totems",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "Inflicts a random Curse on you when your Totems die, ignoring Curse limit",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Gloves": [
+        {
+          "text": "Runic Ward: 169",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "60% increased Armour and Evasion",
+          "dmg": 0,
+          "ehp": -4.1
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.8
+        },
+        {
+          "text": "42% increased Armour and Evasion",
+          "dmg": 0,
+          "ehp": -2.8
+        },
+        {
+          "text": "+49 to maximum Life",
+          "dmg": 0,
+          "ehp": -0.9
+        },
+        {
+          "text": "+85 to Armour",
+          "dmg": 0,
+          "ehp": -4
+        },
+        {
+          "text": "+78 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -5.1
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+17% to Lightning and Chaos Resistances",
+          "dmg": 0,
+          "ehp": -2
+        },
+        {
+          "text": "+43% of Armour also applies to Elemental Damage",
+          "dmg": 0,
+          "ehp": -10.6
+        }
+      ],
+      "Boots": [
+        {
+          "text": "Runic Ward: 228",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "20% reduced Attribute Requirements",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "35% increased Movement Speed",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.8
+        },
+        {
+          "text": "100% increased Armour and Evasion",
+          "dmg": 0,
+          "ehp": -4.1
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -16.1
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -8.3
+        },
+        {
+          "text": "60% increased effect of Socketed Augment Items",
+          "dmg": 0,
+          "ehp": -2.6
+        }
+      ],
+      "Amulet": [
+        {
+          "text": "+2% to all Maximum Elemental Resistances",
+          "dmg": 0,
+          "ehp": -3.2
+        },
+        {
+          "text": "Allocates Supportive Ancestors",
+          "dmg": -9.3,
+          "ehp": 0
+        },
+        {
+          "text": "+40 to maximum Life",
+          "dmg": 0,
+          "ehp": -0.8
+        },
+        {
+          "text": "+50 to Spirit",
+          "dmg": 0,
+          "ehp": -2.4
+        },
+        {
+          "text": "30% increased Global Armour, Evasion and Energy Shield",
+          "dmg": 0,
+          "ehp": -7.1
+        },
+        {
+          "text": "8% increased maximum Life",
+          "dmg": 0,
+          "ehp": -4.5
+        },
+        {
+          "text": "+18% to all Elemental Resistances",
+          "dmg": 0,
+          "ehp": -2.9
+        },
+        {
+          "text": "+33 to Strength",
+          "dmg": 0,
+          "ehp": -1.3
+        }
+      ],
+      "Ring 1": [
+        {
+          "text": "+50 to Strength",
+          "dmg": 0,
+          "ehp": -1.9
+        },
+        {
+          "text": "6% increased maximum Life",
+          "dmg": 0,
+          "ehp": -3.4
+        },
+        {
+          "text": "+233 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -5.1
+        },
+        {
+          "text": "+119 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.3
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "dmg": 0,
+          "ehp": -2.6
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "dmg": 0,
+          "ehp": -5.4
+        },
+        {
+          "text": "+33 to Strength",
+          "dmg": 0,
+          "ehp": -1.3
+        },
+        {
+          "text": "+15 to Strength and Intelligence",
+          "dmg": 0,
+          "ehp": -1.1
+        }
+      ],
+      "Ring 2": [
+        {
+          "text": "+50 to Strength",
+          "dmg": 0,
+          "ehp": -1.9
+        },
+        {
+          "text": "+16% to Cold and Lightning Resistances",
+          "dmg": 0,
+          "ehp": -1.8
+        },
+        {
+          "text": "+119 to maximum Life",
+          "dmg": 0,
+          "ehp": -2.3
+        },
+        {
+          "text": "+233 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -5.1
+        },
+        {
+          "text": "+16% to all Elemental Resistances",
+          "dmg": 0,
+          "ehp": -1.8
+        },
+        {
+          "text": "+33 to Strength",
+          "dmg": 0,
+          "ehp": -1.3
+        }
+      ],
+      "Belt": [
+        {
+          "text": "60% increased Armour",
+          "dmg": 0,
+          "ehp": -5.4
+        },
+        {
+          "text": "+180 to Armour",
+          "dmg": 0,
+          "ehp": -4
+        },
+        {
+          "text": "Has 3 Charm Slot",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "dmg": 0,
+          "ehp": -11.5
+        },
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -3.3
+        },
+        {
+          "text": "+351 to Armour",
+          "dmg": 0,
+          "ehp": -6.8
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -16.1
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+36 to Strength",
+          "dmg": 0,
+          "ehp": -1.4
+        }
+      ]
+    },
+    "runes": {
+      "Weapon 1": [
+        {
+          "dmg": -8.8,
+          "ehp": 0
+        },
+        {
+          "dmg": -7.1,
+          "ehp": 0
+        },
+        {
+          "dmg": -7.2,
+          "ehp": 0
+        },
+        {
+          "dmg": -5.2,
+          "ehp": 0
+        }
+      ],
+      "Helmet": [
+        {
+          "dmg": 0,
+          "ehp": -3.4
+        },
+        {
+          "dmg": 0,
+          "ehp": -0.4
+        },
+        {
+          "dmg": 0,
+          "ehp": -0.4
+        }
+      ],
+      "Body Armour": [
+        {
+          "dmg": 0,
+          "ehp": -9.4
+        },
+        {
+          "dmg": 0,
+          "ehp": -4.5
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.8
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.8
+        }
+      ],
+      "Gloves": [
+        {
+          "dmg": 0,
+          "ehp": -1.4
+        },
+        {
+          "dmg": 0,
+          "ehp": -1.4
+        },
+        {
+          "dmg": 0,
+          "ehp": -1.4
+        }
+      ],
+      "Boots": [
+        {
+          "dmg": 0,
+          "ehp": -2.3
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.3
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.3
+        }
+      ]
+    },
+    "slots": {
+      "Charm 1": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Charm 2": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Charm 3": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Flask 1": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Flask 2": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Jewel 7960": {
+        "dmg": -7.8,
+        "ehp": 0
+      },
+      "Jewel 26196": {
+        "dmg": -6,
+        "ehp": -0.9
+      }
+    },
+    "supports": {
+      "Mace Strike": {},
+      "Ancestral Spirits": {},
+      "Ancestral Warrior Totem": {
+        "Lifetap": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Concentrated Area": {
+          "dmg": -23,
+          "ehp": 0
+        },
+        "Heavy Swing": {
+          "dmg": -15.7,
+          "ehp": 0
+        },
+        "Urgent Totems III": {
+          "dmg": -11.5,
+          "ehp": 0
+        },
+        "Rage III": {
+          "dmg": -9,
+          "ehp": 0
+        }
+      },
+      "Armour Breaker": {
+        "Armour Break II": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Mana Leech": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Exploit Weakness": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Uul-Netol's Embrace": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Concentrated Area": {
+          "dmg": 0,
+          "ehp": 0
+        }
+      }
+    },
+    "skills": {
+      "Mace Strike": {
+        "share": 17,
+        "role": "secondary damage",
+        "group": "Mace Strike"
+      },
+      "Ancestral Spirits": {
+        "share": null,
+        "role": "utility",
+        "group": "Ancestral Spirits"
+      },
+      "Sunder": {
+        "share": 63,
+        "role": "main damage",
+        "group": "Ancestral Warrior Totem"
+      },
+      "Ancestral Warrior Totem": {
+        "share": null,
+        "role": "main damage",
+        "group": "Ancestral Warrior Totem"
+      },
+      "Armour Breaker": {
+        "share": 20,
+        "role": "secondary damage",
+        "group": "Armour Breaker"
+      }
+    },
+    "groups": {
+      "Mace Strike": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Ancestral Spirits": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Ancestral Warrior Totem": {
+        "dmg": null,
+        "ehp": null
+      },
+      "Armour Breaker": {
+        "dmg": 0,
+        "ehp": 0
+      }
+    },
+    "nodes": {
+      "Ancestral Unity": {
+        "dmg": -9.6,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Carved Earth": {
+        "dmg": -14.9,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Ancestral Conduits": {
+        "dmg": -14.4,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Relentless Vindicator": {
+        "dmg": -3.2,
+        "ehp": -0.3,
+        "mana": false,
+        "partial": false
+      },
+      "Nimble Strength": {
+        "dmg": -9.1,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Brutal": {
+        "dmg": -8.1,
+        "ehp": -0.4,
+        "mana": false,
+        "partial": false
+      },
+      "Smash": {
+        "dmg": -5.3,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Singular Purpose": {
+        "dmg": -11.9,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Cruel Methods": {
+        "dmg": -7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Beef": {
+        "dmg": -20.1,
+        "ehp": -9.3,
+        "mana": false,
+        "partial": false
+      },
+      "Hard to Kill": {
+        "dmg": 0,
+        "ehp": -11.9,
+        "mana": false,
+        "partial": false
+      },
+      "Battle-hardened": {
+        "dmg": 0,
+        "ehp": -11.7,
+        "mana": false,
+        "partial": false
+      },
+      "Relentless": {
+        "dmg": 0,
+        "ehp": -1.9,
+        "mana": false,
+        "partial": false
+      },
+      "Backup Plan": {
+        "dmg": 0,
+        "ehp": -7.9,
+        "mana": false,
+        "partial": false
+      },
+      "Feel no Pain": {
+        "dmg": 0,
+        "ehp": -8.9,
+        "mana": false,
+        "partial": false
+      },
+      "Mass Rejuvenation": {
+        "dmg": 0,
+        "ehp": -0.2,
+        "mana": false,
+        "partial": false
+      },
+      "Devoted Protector": {
+        "dmg": 0,
+        "ehp": -5,
+        "mana": false,
+        "partial": false
+      },
+      "Efficient Casting": {
+        "dmg": 0,
+        "ehp": -1.8,
+        "mana": false,
+        "partial": false
+      },
+      "Heatproof": {
+        "dmg": 0,
+        "ehp": -7.1,
+        "mana": false,
+        "partial": false
+      },
+      "Sanguimantic Rituals": {
+        "dmg": 0,
+        "ehp": -0.2,
+        "mana": false,
+        "partial": false
+      }
+    },
+    "ascendancy": {
+      "Answered Call": {
+        "dmg": 0,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Anvil's Weight": {
+        "dmg": -1.7,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Imploding Impacts": {
+        "dmg": -1.7,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Wooden Wall": {
+        "dmg": 0,
+        "ehp": 0,
+        "feeds": false
+      }
+    },
+    "failed": []
+  }
 }

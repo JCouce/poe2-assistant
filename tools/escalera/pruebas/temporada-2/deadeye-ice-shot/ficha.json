@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T04:06:38.412Z",
+  "generated_at": "2026-12-07T04:28:58.024Z",
   "build": {
     "name": "escalera-4",
     "file": "builds/escalera-4.xml",
@@ -1474,5 +1474,737 @@
       ],
       "flags": []
     }
-  ]
+  ],
+  "aporte": {
+    "against": {
+      "skill": "Ice Shot",
+      "part": "Shards",
+      "dps": 7179018,
+      "ehp": 56815
+    },
+    "measured_in_ms": 66245,
+    "lines": {
+      "Weapon 1": [
+        {
+          "text": "Bow Attacks fire an additional Arrow",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "50% reduced Projectile Range",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "179% increased Physical Damage",
+          "dmg": -46.3,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 39 to 66 Physical Damage",
+          "dmg": -26.8,
+          "ehp": 0
+        },
+        {
+          "text": "Gain 20% of Damage as Extra Cold Damage",
+          "dmg": -10.1,
+          "ehp": 0
+        },
+        {
+          "text": "+4 to Level of all Projectile Skills",
+          "dmg": -22.7,
+          "ehp": 0
+        },
+        {
+          "text": "+5% to Critical Hit Chance",
+          "dmg": -40.3,
+          "ehp": 0
+        },
+        {
+          "text": "+25% to Critical Damage Bonus",
+          "dmg": -17.7,
+          "ehp": 0
+        }
+      ],
+      "Weapon 2": [
+        {
+          "text": "30% increased Critical Hit Chance for Attacks",
+          "dmg": -10.2,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "dmg": -6.3,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "dmg": -7.6,
+          "ehp": 0
+        },
+        {
+          "text": "59% increased Damage with Bow Skills",
+          "dmg": -13,
+          "ehp": 0
+        },
+        {
+          "text": "+1 to Level of all Projectile Skills",
+          "dmg": -6.2,
+          "ehp": 0
+        },
+        {
+          "text": "38% increased Critical Hit Chance for Attacks",
+          "dmg": -12.9,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Critical Damage Bonus for Attack Damage",
+          "dmg": -8.4,
+          "ehp": 0
+        }
+      ],
+      "Helmet": [
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -4.5
+        },
+        {
+          "text": "+192 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -10.8
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -14.8
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "dmg": -7.1,
+          "ehp": 0
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "dmg": 0,
+          "ehp": -7.6
+        },
+        {
+          "text": "Enemies you Mark take 8% increased Damage",
+          "dmg": -6.8,
+          "ehp": 0
+        }
+      ],
+      "Body Armour": [
+        {
+          "text": "Variant: Current",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "Selected Variant: 1",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "40% increased Elemental Ailment Threshold",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "150% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -26.3
+        },
+        {
+          "text": "Gain 20% of Damage as Extra Cold Damage",
+          "dmg": -10.1,
+          "ehp": 0
+        },
+        {
+          "text": "+40 to Dexterity",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "25% increased Freeze Duration on Enemies",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Gloves": [
+        {
+          "text": "40% increased Projectile Damage",
+          "dmg": -5.4,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "dmg": -4.7,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -3.9
+        },
+        {
+          "text": "+2 to Level of all Projectile Skills",
+          "dmg": -12.1,
+          "ehp": 0
+        },
+        {
+          "text": "16% increased Attack Speed",
+          "dmg": -8.4,
+          "ehp": 0
+        },
+        {
+          "text": "Leech 8.9% of Physical Attack Damage as Mana",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Boots": [
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -3.9
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -6
+        },
+        {
+          "text": "35% increased Movement Speed",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "dmg": 0,
+          "ehp": -7.6
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        }
+      ],
+      "Amulet": [
+        {
+          "text": "Allocates Zarokh's Gift",
+          "dmg": -11,
+          "ehp": 0
+        },
+        {
+          "text": "+15 to Dexterity",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+50 to Spirit",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+189 to maximum Mana",
+          "dmg": 0,
+          "ehp": -5.3
+        },
+        {
+          "text": "8% increased maximum Mana",
+          "dmg": 0,
+          "ehp": -2.7
+        },
+        {
+          "text": "+3 to Level of all Projectile Skills",
+          "dmg": -17.7,
+          "ehp": 0
+        },
+        {
+          "text": "38% increased Critical Hit Chance",
+          "dmg": -7.9,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Critical Damage Bonus",
+          "dmg": -5.2,
+          "ehp": 0
+        }
+      ],
+      "Ring 1": [
+        {
+          "text": "+10% to all Elemental Resistances",
+          "dmg": 0,
+          "ehp": -4
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "dmg": -4.7,
+          "ehp": 0
+        },
+        {
+          "text": "30% increased Cold Damage",
+          "dmg": -3.3,
+          "ehp": 0
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "dmg": 0,
+          "ehp": -5
+        },
+        {
+          "text": "6% increased Skill Speed",
+          "dmg": -3.1,
+          "ehp": 0
+        },
+        {
+          "text": "Leech 6.9% of Physical Attack Damage as Mana",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        }
+      ],
+      "Ring 2": [
+        {
+          "text": "+10% to all Elemental Resistances",
+          "dmg": 0,
+          "ehp": -4
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "dmg": -4.7,
+          "ehp": 0
+        },
+        {
+          "text": "30% increased Cold Damage",
+          "dmg": -3.3,
+          "ehp": 0
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "dmg": 0,
+          "ehp": -5
+        },
+        {
+          "text": "6% increased Skill Speed",
+          "dmg": -3.1,
+          "ehp": 0
+        },
+        {
+          "text": "Leech 6.9% of Physical Attack Damage as Mana",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        }
+      ],
+      "Belt": [
+        {
+          "text": "25% increased Stun Threshold",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -4.5
+        },
+        {
+          "text": "+124 to maximum Mana",
+          "dmg": 0,
+          "ehp": -3.5
+        },
+        {
+          "text": "+89 to maximum Energy Shield",
+          "dmg": 0,
+          "ehp": -0.8
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -15.1
+        },
+        {
+          "text": "69% increased Mana Regeneration Rate",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ]
+    },
+    "runes": {
+      "Weapon 1": [
+        {
+          "dmg": -6.6,
+          "ehp": 0
+        },
+        {
+          "dmg": -6.8,
+          "ehp": 0
+        }
+      ],
+      "Helmet": [
+        {
+          "dmg": 0,
+          "ehp": -2
+        },
+        {
+          "dmg": 0,
+          "ehp": -6.6
+        },
+        {
+          "dmg": 0,
+          "ehp": -2
+        }
+      ],
+      "Body Armour": [
+        {
+          "dmg": 0,
+          "ehp": -2
+        },
+        {
+          "dmg": 0,
+          "ehp": -6.6
+        },
+        {
+          "dmg": 0,
+          "ehp": -10.7
+        },
+        {
+          "dmg": 0,
+          "ehp": -6.6
+        }
+      ],
+      "Gloves": [
+        {
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "dmg": 0,
+          "ehp": -2
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.4
+        }
+      ],
+      "Boots": [
+        {
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "dmg": 0,
+          "ehp": -2
+        },
+        {
+          "dmg": 0,
+          "ehp": -2.4
+        }
+      ]
+    },
+    "slots": {
+      "Flask 1": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Flask 2": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Jewel 7960": {
+        "dmg": -15.7,
+        "ehp": -30
+      },
+      "Jewel 11184": {
+        "dmg": -11,
+        "ehp": 0
+      },
+      "Jewel 21984": {
+        "dmg": -17.7,
+        "ehp": 0
+      },
+      "Jewel 26196": {
+        "dmg": 0,
+        "ehp": -33.3
+      },
+      "Jewel 32763": {
+        "dmg": -9.9,
+        "ehp": 0
+      },
+      "Jewel 46882": {
+        "dmg": -9.9,
+        "ehp": 0
+      },
+      "Jewel 55190": {
+        "dmg": -9.9,
+        "ehp": 0
+      },
+      "Jewel 60735": {
+        "dmg": -11,
+        "ehp": 0
+      },
+      "Jewel 61419": {
+        "dmg": -11,
+        "ehp": 0
+      },
+      "Jewel 61834": {
+        "dmg": -19.9,
+        "ehp": 0
+      }
+    },
+    "supports": {
+      "Bow Shot": {},
+      "Called Shots": {},
+      "Ice Shot": {
+        "Garukhan's Resolve": {
+          "dmg": -44.3,
+          "ehp": 0
+        },
+        "Rakiata's Flow": {
+          "dmg": -56.7,
+          "ehp": 0
+        },
+        "Elemental Armament II": {
+          "dmg": -19.9,
+          "ehp": 0
+        },
+        "Oisin's Oath": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Elemental Focus": {
+          "dmg": -19.5,
+          "ehp": 0
+        }
+      },
+      "Herald of Ice": {},
+      "Elemental Conflux": {},
+      "Wind Dancer": {},
+      "War Banner": {}
+    },
+    "skills": {
+      "Bow Shot": {
+        "share": 9,
+        "role": "utility, marginal damage",
+        "group": "Bow Shot"
+      },
+      "Bloodhound's Mark → Blood Explosion": {
+        "share": 1,
+        "role": "trigger (meta skill), marginal damage",
+        "group": "Called Shots"
+      },
+      "Called Shots": {
+        "share": null,
+        "role": "trigger (meta skill), marginal damage",
+        "group": "Called Shots"
+      },
+      "Ice Shot": {
+        "share": 87,
+        "role": "main damage",
+        "group": "Ice Shot"
+      },
+      "Herald of Ice": {
+        "share": null,
+        "role": "herald",
+        "group": "Herald of Ice"
+      },
+      "Elemental Conflux": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "Elemental Conflux"
+      },
+      "Gale Force": {
+        "share": 2,
+        "role": "persistent buff, marginal damage",
+        "group": "Wind Dancer"
+      },
+      "Wind Dancer": {
+        "share": null,
+        "role": "persistent buff, marginal damage",
+        "group": "Wind Dancer"
+      },
+      "War Banner": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "War Banner"
+      }
+    },
+    "groups": {
+      "Bow Shot": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Called Shots": {
+        "dmg": -15.3,
+        "ehp": -10.3
+      },
+      "Ice Shot": {
+        "dmg": null,
+        "ehp": null
+      },
+      "Herald of Ice": {
+        "dmg": -7.6,
+        "ehp": 0
+      },
+      "Elemental Conflux": {
+        "dmg": -18.7,
+        "ehp": 0
+      },
+      "Wind Dancer": {
+        "dmg": 0,
+        "ehp": -19.9
+      },
+      "War Banner": {
+        "dmg": -20,
+        "ehp": 0
+      }
+    },
+    "nodes": {
+      "Endless Blizzard": {
+        "dmg": -6.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Honed Instincts": {
+        "dmg": -5.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Struck Through": {
+        "dmg": -9.9,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Stand and Deliver": {
+        "dmg": -12.3,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Heartstopping": {
+        "dmg": -15.6,
+        "ehp": -0.6,
+        "mana": false,
+        "partial": false
+      },
+      "Master Fletching": {
+        "dmg": -11,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Cooked": {
+        "dmg": -14,
+        "ehp": 6.2,
+        "mana": false,
+        "partial": false
+      },
+      "True Strike": {
+        "dmg": -6.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Glaciation": {
+        "dmg": -3,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Acceleration": {
+        "dmg": -8.4,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Throatseeker": {
+        "dmg": -8.3,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Heartbreaking": {
+        "dmg": -5.3,
+        "ehp": -0.5,
+        "mana": false,
+        "partial": false
+      },
+      "For the Jugular": {
+        "dmg": -5.3,
+        "ehp": -0.6,
+        "mana": false,
+        "partial": false
+      },
+      "Coming Calamity": {
+        "dmg": -7.6,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Feathered Fletching": {
+        "dmg": -5.1,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Wrapped Quiver": {
+        "dmg": -11,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Beastial Skin": {
+        "dmg": 0,
+        "ehp": -19.4,
+        "mana": false,
+        "partial": false
+      }
+    },
+    "ascendancy": {
+      "Called Shots": {
+        "dmg": -15.3,
+        "ehp": -10.3,
+        "feeds": false
+      },
+      "Endless Munitions": {
+        "dmg": -1.4,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Gathering Winds": {
+        "dmg": -2.1,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Projectile Proximity Specialisation": {
+        "dmg": -18.9,
+        "ehp": 0,
+        "feeds": false
+      }
+    },
+    "failed": []
+  }
 }

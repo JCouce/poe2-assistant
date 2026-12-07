@@ -9,6 +9,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseSummary, parseItem } from './ficha-parse.mjs';
+import { chooseTarget, measureCalls, assemble } from './ficha-medir.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DELIVERY_RE = /^reto-(\d+)-ronda-(\d+)\.json$/;
@@ -47,7 +48,7 @@ export function specNodes(xmlText) {
   };
 }
 
-export async function buildFicha(caseDir, { build } = {}) {
+export async function buildFicha(caseDir, { build, measure = true } = {}) {
   const chosen = build ? { name: build, delivery: null } : chooseBuild(caseDir);
   if (!chosen) throw new Error(`sin builds/*.xml en ${caseDir}`);
   const xml = path.join(caseDir, 'builds', `${chosen.name}.xml`);
@@ -67,7 +68,7 @@ export async function buildFicha(caseDir, { build } = {}) {
   });
   const { items_line, ...rest } = summary;
   rest.tree = { ...rest.tree, ...specNodes(fs.readFileSync(xml, 'utf8')) };
-  return {
+  const ficha = {
     version: 1,
     generated_at: new Date().toISOString(),
     build: {
@@ -80,6 +81,17 @@ export async function buildFicha(caseDir, { build } = {}) {
     ...rest,
     items,
   };
+  if (measure) {
+    const delivery = chosen.delivery ? readJson(path.join(caseDir, chosen.delivery)) : null;
+    const target = chooseTarget(ficha, delivery);
+    if (target) {
+      const t0 = Date.now();
+      const res = await runTools(buildsDir, measureCalls(ficha, target));
+      ficha.aporte = assemble({ target, texts: res.map((r) => (r.error ? '' : r.text)), ms: Date.now() - t0 });
+      ficha.aporte.failed = res.filter((r) => r.error).map((r) => `${r.name}: ${r.text.slice(0, 200)}`);
+    }
+  }
+  return ficha;
 }
 
 /** Case folders under root: any folder whose builds/ holds at least one .xml. */
@@ -140,18 +152,22 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   const args = process.argv.slice(2);
   const bi = args.indexOf('--build');
   const build = bi >= 0 ? args.splice(bi, 2)[1] : undefined;
+  const ni = args.indexOf('--sin-medir');
+  const measure = ni < 0;
+  if (ni >= 0) args.splice(ni, 1);
   const ai = args.indexOf('--all');
   const cases = ai >= 0 ? findCases(args.splice(ai, 2)[1]) : args.map((a) => path.resolve(a));
   if (!cases.length) {
-    console.error('uso: node build-ficha.mjs <caso> [<caso>...] [--build <nombre>]\n     node build-ficha.mjs --all <carpeta de pruebas>');
+    console.error('uso: node build-ficha.mjs <caso> [<caso>...] [--build <nombre>] [--sin-medir]\n     node build-ficha.mjs --all <carpeta de pruebas>');
     process.exit(2);
   }
   let failed = 0;
   for (const c of cases) {
     try {
-      const ficha = await buildFicha(c, { build });
+      const t0 = Date.now();
+      const ficha = await buildFicha(c, { build, measure });
       fs.writeFileSync(path.join(c, 'ficha.json'), JSON.stringify(ficha, null, 2) + '\n');
-      console.log(`ok  ${path.relative(process.cwd(), c) || c}  ${ficha.build.name}: ${ficha.items.length} objetos, ${ficha.gems.length} grupos de gemas`);
+      console.log(`ok  ${path.relative(process.cwd(), c) || c}  ${ficha.build.name}: ${ficha.items.length} objetos, ${ficha.gems.length} grupos de gemas${ficha.aporte ? `, medida contra ${ficha.aporte.against.skill}${ficha.aporte.against.part ? ` (${ficha.aporte.against.part})` : ''} en ${Math.round(ficha.aporte.measured_in_ms / 1000)} s${ficha.aporte.failed.length ? `, ${ficha.aporte.failed.length} medidas fallidas` : ''}` : ''}; total ${Math.round((Date.now() - t0) / 1000)} s`);
     } catch (e) {
       failed++;
       console.error(`ERR ${c}: ${e.message}`);

@@ -30,9 +30,9 @@ function frame(points, padRatio = 0.08, minSize = 2500) {
 
 /**
  * One drawing. opts: { pos, byId, allocated: Set<id>, filter: (node) => bool, needsFor: (node) => 'a b'|null,
- *   hueFor: (needId) => css color, label: string, pan: bool }
+ *   hueFor: (needId) => css color, apFor: (node) => key|null (light modes), label: string, pan: bool }
  */
-export function drawTree({ pos, byId, allocated, filter, needsFor, hueFor, label, pan = true }) {
+export function drawTree({ pos, byId, allocated, filter, needsFor, hueFor, apFor = () => null, label, pan = true }) {
   const nodes = [...byId.values()].filter(filter);
   const inBuild = nodes.filter((n) => allocated.has(n.id));
   const home = frame(inBuild.length ? inBuild : nodes);
@@ -61,7 +61,7 @@ export function drawTree({ pos, byId, allocated, filter, needsFor, hueFor, label
     const r = R[n.kind] ?? R.normal;
     const needs = needsFor(n);
     const big = n.kind === 'notable' || n.kind === 'keystone' || n.kind === 'jewel';
-    const g = s('g', { class: `t-node t-${n.kind}${needs ? ' t-role' : ''}`, 'data-needs': needs },
+    const g = s('g', { class: `t-node t-${n.kind}${needs ? ' t-role' : ''}`, 'data-needs': needs, 'data-ap': apFor(n), 'data-node': n.id },
       s('title', {}, n.name ?? ''),
       n.kind === 'jewel' ? s('rect', { x: n.x - r, y: n.y - r, width: 2 * r, height: 2 * r, transform: `rotate(45 ${n.x} ${n.y})` })
         : s('circle', { cx: n.x, cy: n.y, r }),
@@ -123,8 +123,19 @@ export function drawTree({ pos, byId, allocated, filter, needsFor, hueFor, label
   // Font size needs the drawn width: once in the page and on resize.
   new ResizeObserver(() => apply()).observe(svg);
 
+  const focusNode = (id) => {
+    const n = byId.get(id);
+    if (!n) return false;
+    const w = Math.min(home.w, 4000), hh = (w * home.h) / home.w;
+    vb = { x: n.x - w / 2, y: n.y - hh / 2, w, h: hh };
+    apply();
+    const g = lit.querySelector(`[data-node="${id}"]`);
+    if (g) { g.setAttribute('data-flash', ''); setTimeout(() => g.removeAttribute('data-flash'), 1800); }
+    return true;
+  };
   return {
     svg,
+    focusNode,
     reset: () => { vb = { ...home }; apply(); },
     zoomIn: () => zoom(1 / 1.4),
     zoomOut: () => zoom(1.4),

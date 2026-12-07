@@ -233,3 +233,112 @@ test('spec nodes: the active spec of the XML', () => {
   assert.deepEqual(specNodes(xml), { node_ids: [7, 8, 9], tree_version: '0_5' });
   assert.deepEqual(specNodes('<PathOfBuilding2/>'), { node_ids: [], tree_version: null });
 });
+
+// ---------- what each thing gives: light levels, the "Nada" rule, the engine's tables ----------
+import { level, isNothing, tip, gives } from './js/ficha-aporte.js';
+import { parseInventory, parseRoles, parseTreeAllocated, parseMeasure, measureVariants, chooseTarget } from './ficha-medir.mjs';
+
+test('light levels grow with what the thing gives, per mode', () => {
+  assert.equal(level({ dmg: -39.3, ehp: 0 }, 'dano'), 4);
+  assert.equal(level({ dmg: -11.7, ehp: 0 }, 'dano'), 3);
+  assert.equal(level({ dmg: -1.1, ehp: 0 }, 'dano'), 2);
+  assert.equal(level({ dmg: -0.6, ehp: 0 }, 'dano'), 1);
+  assert.equal(level({ dmg: 1.0, ehp: 0 }, 'dano'), 0); // costs damage: no light
+  assert.equal(level({ dmg: -11.7, ehp: 0 }, 'aguante'), 0);
+  assert.equal(level({ dmg: 0, ehp: -16.2 }, 'aguante'), 4);
+  assert.equal(level({ share: 22, dmg: 0, ehp: 0 }, 'dano'), 0); // a share of PoB's damage is not a loss
+  assert.equal(level({ main: true }, 'dano'), 4);
+  assert.equal(level({}, 'dano'), 0); // not measured: never lit
+  assert.equal(gives({ dmg: -5 }, 'nada'), 0);
+});
+
+test('"Nada" is only what measures zero and is there for nothing', () => {
+  assert.equal(isNothing({ dmg: 0, ehp: 0, role: [] }), true);
+  assert.equal(isNothing({ dmg: 0, ehp: 0, role: ['mana'] }), false); // it holds a need up
+  assert.equal(isNothing({ dmg: 0, ehp: 0, holds: 'mana' }), false);
+  assert.equal(isNothing({ dmg: 0, ehp: 0, holds: 'feeds' }), false);
+  assert.equal(isNothing({ dmg: -0.6, ehp: 0 }), false);
+  assert.equal(isNothing({ role: [] }), false); // not measured is not "nothing"
+  assert.equal(level({ dmg: 0, ehp: 0, role: ['mana'] }, 'nada'), 0);
+});
+
+test('tooltips say the number plainly, and what holds a need up', () => {
+  assert.equal(tip({ dmg: -22, ehp: 0 }), 'Sin esto, −22 % de daño.');
+  assert.equal(tip({ dmg: 0, ehp: 0, role: ['mana'] }, (id) => id === 'mana' ? 'Maná' : id), 'No sube el número: está para Maná.');
+  assert.equal(tip({ dmg: 1, ehp: 0, role: ['limite'] }, () => 'Límite venenos'), 'Sin esto, +1 % de daño: le quita daño. Está para Límite venenos.');
+  assert.equal(tip({}), 'Sin medir: Path of Building no lo separa.');
+  assert.match(tip({ dmg: 0, ehp: 0, holds: 'mana' }), /sostiene el maná/);
+});
+
+const INV = `#### Weapon 1 — Bow piece, Gemini Bow
+| Line | Damage without it | EHP without it | Max hit without it | Reading |
+|---|---|---|---|---|
+| Adds 39 to 66 Physical Damage | -39.3% | +0.0% | +0.0% | damage |
+| +45% to Lightning Resistance | +0.0% | +0.0% | +0.0% | no effect in PoB |
+
+### Lines with no effect in PoB
+- Weapon 1: +45% to Lightning Resistance`;
+const ROLES = `#### Poisonburst Arrow — main damage (67% of all damage PoB computes)
+| Support | Colour | This skill without it | Build damage without it | EHP without it | Reading |
+|---|---|---|---|---|---|
+| Escalating Poison | green | +1.0% | +1.0% | +0.0% | costs damage |
+#### Wind Dancer → Gale Force — secondary damage (11% of all damage PoB computes)
+| Support | Colour | This skill without it | Build damage without it | EHP without it | Reading |
+|---|---|---|---|---|---|
+| Precision II | green | -4.2% | -4.5% | +0.0% | damage |
+#### War Banner → War Banner — persistent buff
+No supports.`;
+const TREE = `### Allocated notables and keystones: what each is worth
+| Node | Points freed | Damage without | EHP without | Max hit without | per point | Node alone, damage | PoB | What it says |
+|---|---|---|---|---|---|---|---|---|
+| Escalating Toxins | 3 | -21.1% | +0.0% | +0.0% | -7.04% | -17.0% | [PoB: calc] | 10% increased Poison Duration |
+| Crippling Toxins | 6 | -13.0% | -0.5% | -0.4% | -2.16% | -6.5% | [PoB: partial] | 25% chance to Maim |
+| Conservative Casting | 4 | +0.0% | -0.2% | -0.2% | +0.00% | +0.0% | [PoB: calc] | **holds up the mana: without it…** · 20% increased Mana Regeneration Rate |
+
+#### Worth nothing to damage, EHP or max hit (in PoB)
+- **Manifold Method** [37742], 1 points: 50% increased amount of Mana Leeched
+
+Config conditions held up only by passives (taking those out is measured with the condition off): conditionEnemyHasOpenWeakness (Predatory Instinct); conditionOpenWeaknessEnemyPresence (Predatory Instinct).
+### Proposed swaps`;
+const MEASURE = `Baseline "escalera-1": hit + damage over time of Poisonburst Arrow [Poison Burst] 1,715,645 DPS · life 3,694 · EHP 43,160 · max phys hit 6,030
+
+| Variant | Damage | EHP | Max phys hit | Life | Armour | Spirit | Res |
+|---|---|---|---|---|---|---|---|
+| asc::Predatory Instinct | -42.2% | 43,160 (+0.0%) | 6,030 (+0.0%) | 3,694 | 0 | 100 | 75/80/75/75 |
+| group::Wind Dancer | -4.5% | 36,151 (-16.2%) | 6,030 (+0.0%) | 3,694 | 0 | 100 | 75/80/75/75 |
+
+Warnings:
+- asc::Predatory Instinct: tree: also removed 3 node(s) left hanging: 35187; also turns off enemy has Open Weakness: their only source
+`;
+
+test('engine tables: inventory, roles, allocated nodes, variants', () => {
+  assert.deepEqual(parseInventory(INV), { 'Weapon 1': [{ text: 'Adds 39 to 66 Physical Damage', dmg: -39.3, ehp: 0 }, { text: '+45% to Lightning Resistance', dmg: 0, ehp: 0 }] });
+  const r = parseRoles(ROLES);
+  assert.equal(r.skills['Poisonburst Arrow'].share, 67);
+  assert.equal(r.skills['Gale Force'].group, 'Wind Dancer');
+  assert.deepEqual(r.supports['Wind Dancer']['Precision II'], { dmg: -4.5, ehp: 0 });
+  assert.deepEqual(r.supports['War Banner'], {});
+  const t = parseTreeAllocated(TREE);
+  assert.deepEqual(t.nodes['Escalating Toxins'], { dmg: -21.1, ehp: 0, mana: false, partial: false });
+  assert.equal(t.nodes['Crippling Toxins'].partial, true);
+  assert.equal(t.nodes['Conservative Casting'].mana, true);
+  assert.deepEqual(t.nodes['Manifold Method'], { dmg: 0, ehp: 0, mana: false, partial: false });
+  assert.deepEqual(t.feeds, ['Predatory Instinct']);
+  const m = parseMeasure(MEASURE);
+  assert.deepEqual(m['group::Wind Dancer'], { dmg: -4.5, ehp: -16.2 });
+  assert.equal(m['asc::Predatory Instinct'].feeds, true);
+});
+
+test('variants and target: every rune alone, worn jewels/flasks, ascendancy, groups; the hardest-hitting skill', () => {
+  const ficha = {
+    items: [{ slot: 'Weapon 1', group: 'equip', runes: ['A', 'B'] }, { slot: 'Flask 1', group: 'flask', runes: [] }],
+    tree: { ascendancy: ['Predatory Instinct'] },
+    gems: [{ active: [{ name: 'Wind Dancer' }], empty: false }, { active: [], empty: true }],
+    damage: [{ skill: 'Bow Shot', dps: 10 }, { skill: 'Poisonburst Arrow', part: 'Poison Burst', dps: 99 }],
+  };
+  const v = measureVariants(ficha).map((x) => [x.label, JSON.stringify(x.ops[0])]);
+  assert.deepEqual(v.map((x) => x[0]), ['rune::Weapon 1::0', 'rune::Weapon 1::1', 'slot::Flask 1', 'asc::Predatory Instinct', 'group::Wind Dancer']);
+  assert.match(v[0][1], /"runes":\["B"\]/);
+  assert.deepEqual(chooseTarget(ficha, null), { skill: 'Poisonburst Arrow', part: 'Poison Burst' });
+  assert.deepEqual(chooseTarget(ficha, { validated: { measured: { skills: [{ skill: 'Sunder', part: 'Wave', total: 5 }] } } }), { skill: 'Sunder', part: 'Wave' });
+});

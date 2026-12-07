@@ -16,8 +16,15 @@
       <label for="case-select">Caso</label>
       <select id="case-select"><option>Cargando…</option></select>
     </nav>
+    <div class="top__modes" role="group" aria-label="Luz: qué da cada cosa" aria-describedby="mode-note">
+      <span class="top__label" aria-hidden="true">Luz</span>
+      <button type="button" data-mode-btn="dano" aria-pressed="false">Daño</button>
+      <button type="button" data-mode-btn="aguante" aria-pressed="false">Aguante</button>
+      <button type="button" data-mode-btn="nada" aria-pressed="false">Nada</button>
+      <span id="mode-note" class="visually-hidden"></span>
+    </div>
     <div class="top__view" role="group" aria-label="Detalle de las tarjetas">
-      <button type="button" id="lines-btn" aria-pressed="true">Líneas de los objetos</button>
+      <button type="button" id="lines-btn" aria-pressed="true" title="Enseñar u ocultar las líneas de los objetos">Líneas</button>
     </div>
   </header>
 

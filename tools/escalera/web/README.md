@@ -224,6 +224,17 @@ cd tools/escalera/web && ./serve.sh            # luego http://127.0.0.1:4747/fic
   ~200 KB). Se genera con `node tools/escalera/web/build-tree-pos.mjs [0_5]` desde los datos de PoB de `pob2-mcp`. Los
   nodos de la build salen del spec activo del XML (`ficha.json` → `tree.node_ids`). La ascendencia va en un recuadro
   aparte. Dibujo en `js/ficha-arbol.js`.
+- **Luz (Daño, Aguante, Nada)**: `build-ficha.mjs` mide con el motor qué pierde la build sin cada cosa
+  (`ficha-medir.mjs` → `ficha.json` → `aporte`), contra la skill que más pega en la entrega y el EHP: líneas de objetos
+  con `pob_sources inventory`, soportes y peso de cada skill con `pob_sources roles`, notables y keystones cogidos con
+  `pob_tree`, y con `pob_measure` cada runa, cada nodo de ascendencia (con lo que cuelga), joyas, frascos, charms y
+  cada grupo de gemas. Unos 35-65 s por build; `--sin-medir` lo salta. Sin medir: las líneas sueltas de las runas, los
+  nodos pequeños y lo de la base. La regla de Nada y los niveles de brillo están en `js/ficha-aporte.js`: lo que tiene
+  papel en el planteamiento, sostiene el maná o una condición del daño nunca sale como Nada.
+- **Enlaces**: ↗ abre la página de la cosa en poe2db en otra pestaña (solo el nombre en la URL; la página no hace
+  ninguna petición allí). Dentro: "Lo pone" lleva a la pieza, gema o nodo; la banda "Para" lleva a su necesidad; un nodo
+  de la lista centra el dibujo. Todo deja ancla en la URL (`#pieza-gloves`, `#necesidad-mana`, `#nodo-…`).
+- Iconos de pieza: pictogramas propios en `js/ficha-iconos.js` (SVG de trazo, color de la rareza).
 - Enlace a un caso: `ficha.html?caso=<i>/<ruta>` (p. ej. `?caso=0/capas-3/veneno`).
 - Tests: `node --test tools/escalera/web/ficha.test.mjs`.
 

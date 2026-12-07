@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generated_at": "2026-12-07T04:06:25.219Z",
+  "generated_at": "2026-12-07T04:27:52.747Z",
   "build": {
     "name": "escalera-4",
     "file": "builds/escalera-4.xml",
@@ -1079,5 +1079,669 @@
       ],
       "flags": []
     }
-  ]
+  ],
+  "aporte": {
+    "against": {
+      "skill": "Blood Hunt",
+      "part": "Explosion",
+      "dps": 7218655,
+      "ehp": 35827
+    },
+    "measured_in_ms": 52093,
+    "lines": {
+      "Weapon 1": [
+        {
+          "text": "175% increased Physical Damage",
+          "dmg": -36.7,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 33 to 55 Physical Damage",
+          "dmg": -31.4,
+          "ehp": 0
+        },
+        {
+          "text": "77% increased Physical Damage",
+          "dmg": -16.2,
+          "ehp": 0
+        },
+        {
+          "text": "+190 to Accuracy Rating",
+          "dmg": -8,
+          "ehp": 0
+        },
+        {
+          "text": "+4 to Level of all Melee Skills",
+          "dmg": -31.7,
+          "ehp": 0
+        },
+        {
+          "text": "+4.8% to Critical Hit Chance",
+          "dmg": -18.4,
+          "ehp": 0
+        },
+        {
+          "text": "Leeches 8.5% of Physical Damage as Mana",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Weapon 2": [
+        {
+          "text": "+189 to maximum Life",
+          "dmg": 0,
+          "ehp": -6.7
+        },
+        {
+          "text": "110% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -4.1
+        },
+        {
+          "text": "30% increased Block chance",
+          "dmg": 0,
+          "ehp": -5.3
+        },
+        {
+          "text": "+2% to all Maximum Elemental Resistances",
+          "dmg": 0,
+          "ehp": -3.1
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        }
+      ],
+      "Helmet": [
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -6.2
+        },
+        {
+          "text": "42% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -3.6
+        },
+        {
+          "text": "+49 to maximum Life",
+          "dmg": 0,
+          "ehp": -1.7
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -6.4
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "dmg": -7.7,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "dmg": 0,
+          "ehp": 0
+        }
+      ],
+      "Body Armour": [
+        {
+          "text": "+214 to maximum Life",
+          "dmg": 0,
+          "ehp": -7.6
+        },
+        {
+          "text": "110% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -17.5
+        },
+        {
+          "text": "+300 to Evasion Rating",
+          "dmg": 0,
+          "ehp": -14.7
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        },
+        {
+          "text": "Gain Deflection Rating equal to 26% of Evasion Rating",
+          "dmg": 0,
+          "ehp": -9
+        }
+      ],
+      "Gloves": [
+        {
+          "text": "+1 to Level of all Melee Skills",
+          "dmg": -9.1,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -5.3
+        },
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "dmg": -4.3,
+          "ehp": 0
+        },
+        {
+          "text": "42% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -0.5
+        },
+        {
+          "text": "+49 to maximum Life",
+          "dmg": 0,
+          "ehp": -1.7
+        },
+        {
+          "text": "+2 to Level of all Melee Skills",
+          "dmg": -17.4,
+          "ehp": 0
+        },
+        {
+          "text": "34% increased Critical Damage Bonus",
+          "dmg": -6.7,
+          "ehp": 0
+        },
+        {
+          "text": "16% increased Attack Speed",
+          "dmg": -5,
+          "ehp": 0
+        }
+      ],
+      "Boots": [
+        {
+          "text": "35% increased Movement Speed",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+149 to maximum Life",
+          "dmg": 0,
+          "ehp": -5.3
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -4.1
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "dmg": 0,
+          "ehp": -8.1
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        }
+      ],
+      "Amulet": [
+        {
+          "text": "Allocates Building Toxins",
+          "dmg": -16.2,
+          "ehp": 0
+        },
+        {
+          "text": "+1 to Level of all Skills",
+          "dmg": -9.1,
+          "ehp": 0
+        },
+        {
+          "text": "50% increased Evasion Rating",
+          "dmg": 0,
+          "ehp": -15.1
+        },
+        {
+          "text": "+189 to maximum Mana",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "8% increased maximum Life",
+          "dmg": 0,
+          "ehp": -7.1
+        },
+        {
+          "text": "+3 to Level of all Melee Skills",
+          "dmg": -24.9,
+          "ehp": 0
+        },
+        {
+          "text": "38% increased Critical Hit Chance",
+          "dmg": -8.7,
+          "ehp": 0
+        },
+        {
+          "text": "39% increased Critical Damage Bonus",
+          "dmg": -7.7,
+          "ehp": 0
+        }
+      ],
+      "Ring 1": [
+        {
+          "text": "30% increased Damage",
+          "dmg": -5.1,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "dmg": -4.3,
+          "ehp": 0
+        },
+        {
+          "text": "+119 to maximum Life",
+          "dmg": 0,
+          "ehp": -4.2
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+13 to all Attributes",
+          "dmg": -0.8,
+          "ehp": -0.9
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        }
+      ],
+      "Ring 2": [
+        {
+          "text": "30% increased Damage",
+          "dmg": -5.1,
+          "ehp": 0
+        },
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "dmg": -4.3,
+          "ehp": 0
+        },
+        {
+          "text": "+119 to maximum Life",
+          "dmg": 0,
+          "ehp": -4.2
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+13 to all Attributes",
+          "dmg": -0.8,
+          "ehp": -0.9
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+33 to Strength",
+          "dmg": 0,
+          "ehp": -2.3
+        }
+      ],
+      "Belt": [
+        {
+          "text": "+174 to maximum Life",
+          "dmg": 0,
+          "ehp": -6.2
+        },
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "dmg": 0,
+          "ehp": -15
+        },
+        {
+          "text": "+351 to Armour",
+          "dmg": 0,
+          "ehp": -1.6
+        },
+        {
+          "text": "+36 to Strength",
+          "dmg": 0,
+          "ehp": -2.6
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "dmg": 0,
+          "ehp": 0
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "dmg": 0,
+          "ehp": -16.7
+        }
+      ]
+    },
+    "runes": {
+      "Weapon 1": [
+        {
+          "dmg": -6.5,
+          "ehp": 0
+        },
+        {
+          "dmg": -8.6,
+          "ehp": 0
+        },
+        {
+          "dmg": -9.1,
+          "ehp": 0
+        }
+      ]
+    },
+    "slots": {
+      "Jewel 46882": {
+        "dmg": -20.6,
+        "ehp": 0
+      },
+      "Jewel 61419": {
+        "dmg": -24.9,
+        "ehp": 0
+      }
+    },
+    "supports": {
+      "Spear Throw": {},
+      "Spear Stab": {},
+      "Rake": {
+        "Brutality III": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Heavy Swing": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Concentrated Area": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Inexorable Critical I": {
+          "dmg": 0,
+          "ehp": 0
+        },
+        "Heft": {
+          "dmg": 0,
+          "ehp": 0
+        }
+      },
+      "Blood Hunt": {
+        "Poison III": {
+          "dmg": -25.1,
+          "ehp": 0
+        },
+        "Heavy Swing": {
+          "dmg": -21.6,
+          "ehp": 0
+        },
+        "Concentrated Area": {
+          "dmg": -23.1,
+          "ehp": 0
+        },
+        "Bleed IV": {
+          "dmg": -23.3,
+          "ehp": 0
+        },
+        "Garukhan's Resolve": {
+          "dmg": -32.1,
+          "ehp": 0
+        }
+      },
+      "Wind Dancer": {},
+      "Defiance Banner": {},
+      "War Banner": {
+        "Daresso's Passion": {
+          "dmg": 0,
+          "ehp": 0
+        }
+      }
+    },
+    "skills": {
+      "Spear Throw": {
+        "share": 3,
+        "role": "utility, marginal damage",
+        "group": "Spear Throw"
+      },
+      "Spear Stab": {
+        "share": 5,
+        "role": "utility, marginal damage",
+        "group": "Spear Stab"
+      },
+      "Rake": {
+        "share": 8,
+        "role": "utility, marginal damage",
+        "group": "Rake"
+      },
+      "Blood Hunt": {
+        "share": 80,
+        "role": "main damage",
+        "group": "Blood Hunt"
+      },
+      "Gale Force": {
+        "share": 4,
+        "role": "persistent buff, marginal damage",
+        "group": "Wind Dancer"
+      },
+      "Wind Dancer": {
+        "share": null,
+        "role": "persistent buff, marginal damage",
+        "group": "Wind Dancer"
+      },
+      "Defiance Banner": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "Defiance Banner"
+      },
+      "War Banner": {
+        "share": null,
+        "role": "persistent buff",
+        "group": "War Banner"
+      }
+    },
+    "groups": {
+      "Spear Throw": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Spear Stab": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Rake": {
+        "dmg": -34.2,
+        "ehp": 0
+      },
+      "Blood Hunt": {
+        "dmg": null,
+        "ehp": null
+      },
+      "Wind Dancer": {
+        "dmg": 0,
+        "ehp": 0
+      },
+      "Defiance Banner": {
+        "dmg": 0,
+        "ehp": -17.5
+      },
+      "War Banner": {
+        "dmg": -22.3,
+        "ehp": 0
+      }
+    },
+    "nodes": {
+      "Cooked": {
+        "dmg": -20.9,
+        "ehp": 7.8,
+        "mana": false,
+        "partial": false
+      },
+      "Crippling Toxins": {
+        "dmg": -5.2,
+        "ehp": 0,
+        "mana": false,
+        "partial": true
+      },
+      "Stacking Toxins": {
+        "dmg": -14.3,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Roll and Strike": {
+        "dmg": -8,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Javelin": {
+        "dmg": -11.9,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Lasting Toxins": {
+        "dmg": -3.6,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Critical Exploit": {
+        "dmg": -10.6,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Giantslayer": {
+        "dmg": -9.8,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Low Tolerance": {
+        "dmg": -15.6,
+        "ehp": -0.3,
+        "mana": false,
+        "partial": false
+      },
+      "Moment of Truth": {
+        "dmg": -9,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Precise Point": {
+        "dmg": -5.7,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Blinding Strike": {
+        "dmg": -7.5,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Concussive Attack": {
+        "dmg": -9.4,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Wasting": {
+        "dmg": -10.9,
+        "ehp": -0.3,
+        "mana": false,
+        "partial": false
+      },
+      "Prolonged Assault": {
+        "dmg": -5.5,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      },
+      "Escape Velocity": {
+        "dmg": 0,
+        "ehp": -14.7,
+        "mana": false,
+        "partial": false
+      },
+      "Blur": {
+        "dmg": 0,
+        "ehp": -6.4,
+        "mana": false,
+        "partial": false
+      },
+      "Enduring Deflection": {
+        "dmg": 0,
+        "ehp": -15.3,
+        "mana": false,
+        "partial": false
+      },
+      "Crimson Assault": {
+        "dmg": 0,
+        "ehp": 0,
+        "mana": false,
+        "partial": false
+      }
+    },
+    "ascendancy": {
+      "Critical Strike": {
+        "dmg": -27.3,
+        "ehp": 0,
+        "feeds": false
+      },
+      "In for the Kill": {
+        "dmg": -14.8,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Penetrate": {
+        "dmg": -13.9,
+        "ehp": 0,
+        "feeds": false
+      },
+      "Predatory Instinct": {
+        "dmg": -44.5,
+        "ehp": 0,
+        "feeds": true
+      }
+    },
+    "failed": []
+  }
 }
