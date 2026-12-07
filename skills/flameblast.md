@@ -36,7 +36,7 @@ Estudiada el 2026-12-04, datos `[0.5]`.
 | 10 | 230.345 | 27.590 | 2.408.481 |
 
 - Cooldown efectivo: 8,35 s. Vida 2.629, EHP 21.595, golpe máximo físico 4.476, resistencias 75/75/75/66.
-- Para comparar: el Legionario de Javier da 269.127 de Corrupted Blood mantenido, con EHP 36.709. En el papel, esta receta pega nueve veces más y aguanta un 40% menos.
+- Para comparar: una build de gritos de prueba da 269.127 de Corrupted Blood mantenido, con EHP 36.709. En el papel, esta receta pega nueve veces más y aguanta un 40% menos.
 - Sin críticos: lo quita Controlled Destruction. De los multiplicadores de un golpe, esta receta no usa ni la velocidad ni el crítico.
 
 ## Lo que PoB no ve

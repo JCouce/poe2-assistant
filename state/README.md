@@ -4,7 +4,7 @@ Lo que cambia entre sesiones: el estado de Javier, no el del juego. El juego va 
 
 ## Personajes (`personajes/<nombre>.md`)
 
-Una ficha por personaje. El archivo se llama `<ascendencia>-<skill principal>-<liga>.md`, en minúsculas y con guiones: `stormweaver-spark-forbidden-rites.md`, `gemling-legionnaire-fortifying-cry-forbidden-rites.md`. La skill principal es la que define la build (la que Javier diría si le preguntan "qué juegas"), no necesariamente la que más pega en PoB. Los verbos PLANIFICAR, ESCALAR y TASAR la leen antes de empezar y la actualizan al cerrar.
+Una ficha por personaje. El archivo se llama `<ascendencia>-<skill principal>-<liga>.md`, en minúsculas y con guiones: por ejemplo `titan-sunder-conquerors-of-wraeclast.md`. La skill principal es la que define la build (la que Javier diría si le preguntan "qué juegas"), no necesariamente la que más pega en PoB. Los verbos PLANIFICAR, ESCALAR y TASAR la leen antes de empezar y la actualizan al cerrar.
 
 Secciones, siempre en este orden:
 
@@ -17,6 +17,10 @@ Secciones, siempre en este orden:
 7. **Siguiente**: mejoras medidas y pendientes, de más a menos rentables.
 8. **Pendiente en el juego**: lo que PoB no puede contestar y hay que mirar jugando.
 9. **Historial**: una línea por cambio, la más reciente arriba: `fecha · cambio · efecto medido`.
+
+## Archivados (`archivados/`)
+
+Personajes cerrados por Javier. No se leen ni se citan; ver el centro, sección 8. Los de Forbidden Rites se archivaron el 2026-12-07.
 
 ## Cuándo se actualiza
 

@@ -34,7 +34,7 @@ Estudiada el 2026-12-04, datos `[0.5]`.
 | 51.635 | 2,9 | 100%, ×5,08 | 149.743 y 130.632 | 292.380 |
 
 - Vida 1.627, ES 5.694, EHP 13.524, golpe máximo físico 7.468, resistencias 74/75/68/15.
-- Para comparar: Legionario 269.127 y EHP 36.709. Flameblast (receta) 2,4 millones de ignite y EHP 21.595.
+- Para comparar: una build de gritos de prueba, 269.127 y EHP 36.709. Flameblast (receta) 2,4 millones de ignite y EHP 21.595.
 
 ## Lo que PoB no ve
 - **Qué parte mide**: lanzas o explosión. Cambiar la parte en la gema no movió el número; no sé cuál de las dos son esos 51.635 ni si la otra se suma. Lo primero que hay que resolver.

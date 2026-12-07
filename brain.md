@@ -24,7 +24,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - **Recuperar**: lo que rellena el colchón. Regeneración, leech, recoup, frascos, vida al bloquear.
 - **Dos números, no uno**: el **EHP** de PoB junta colchón, mitigación y evitar; el **golpe máximo** solo colchón y mitigación. Un cajón de evitar muy lleno sube el EHP y deja igual el golpe que te mata de una. Recuperar no entra en ninguno de los dos. PoB sí calcula regeneración neta, recoup y leech, pero aparte: no los suma al EHP ni al golpe máximo.
 - **Cómo se lee qué cajón está vacío**: igual que en daño, con una sonda por cajón (`pob_sources`, sitio `probes`). Lo que más sube por unidad es lo que falta. Una sonda que da 0 dice que el cajón está al tope (resistencias capadas) o que hay otro tope por encima (bloqueo máximo).
-- **Dato** `[0.5]`, Legionario (`javier4`): +100 de vida, +5,2% de EHP y +4,0% de golpe máximo; +1.000 de armadura o de evasión (Iron Reflexes), +13,3% y +4,7%; +10% a resistencias elementales o de caos, 0 (capadas); +1% a las máximas, +1,6%; 10% de bloqueo aumentado, 0, pero +3% al bloqueo máximo, +1,1% (está en su tope). Fuente: *medido (`pob_sources probes`)*.
+- **Dato** `[0.5]`, medido en un personaje de prueba de armadura con bloqueo: +100 de vida, +5,2% de EHP y +4,0% de golpe máximo; +1.000 de armadura o de evasión (Iron Reflexes), +13,3% y +4,7%; +10% a resistencias elementales o de caos, 0 (capadas); +1% a las máximas, +1,6%; 10% de bloqueo aumentado, 0, pero +3% al bloqueo máximo, +1,1% (está en su tope). Fuente: *medido (`pob_sources probes`)*.
 - **Qué entrada de abajo es de qué cajón**: colchón → "Los colchones que no dependen del golpe…", "El maná como colchón". Mitigación → "La armadura rinde menos…", "X% of Armour also applies…", "Resistencias por encima del tope", "Your Maximum Resistances…", "Iron Reflexes…". Evitar → "Evitar golpes baja el daño medio…".
 
 ### La armadura rinde menos contra golpes grandes
@@ -70,7 +70,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ### Virtuous Barrier: cada skill engarzada sube el tope de motas
 - **Principio**: la barrera del Gemling (Essence of Virtue) acumula motas de cada atributo, y el máximo de motas de un atributo crece con el número de skills que llevas que piden ese atributo. Quitar una skill, aunque no la uses, baja la defensa; engarzar una de relleno la sube.
 - **Dato** `[0.5]`: máximo de motas de cada atributo = 3 + una por cada skill que pide ese atributo, y **dos si la skill pide solo ese atributo**. Cada mota de Fuerza da 2% de vida máxima; cada mota de Destreza, 5% de armadura, evasión y energy shield; cada mota de Inteligencia, 5% de regeneración de vida y de maná. Gana una mota al azar por segundo y pierde una al azar cuando te pegan.
-- **Dato** `[0.5]`, Legionario: una skill solo de Fuerza son +2 motas, +4% de vida aumentada: ~+2,5% de vida y ~+2,3% de EHP. Por eso quitar un Corrupting Cry II bajaba la vida (PoB cuenta la skill que concede el soporte como una skill de Fuerza) y por eso al quitar Hammer of the Gods y Leap Slam bajó otra vez.
+- **Dato** `[0.5]`, personaje de prueba: una skill solo de Fuerza son +2 motas, +4% de vida aumentada: ~+2,5% de vida y ~+2,3% de EHP. Por eso quitar un Corrupting Cry II bajaba la vida (PoB cuenta la skill que concede el soporte como una skill de Fuerza) y por eso al quitar Hammer of the Gods y Leap Slam bajó otra vez.
 - PoB calcula con el máximo de motas siempre; en el juego suben y bajan, así que la vida real va por debajo (2.817 en el juego frente a 2.896 en PoB con 14 motas en ese momento).
 - **Por verificar**: si el juego cuenta también las skills que conceden los soportes (Corrupted Cry, Twisted Pact) como hace PoB.
 - Fuente: *código de PoB (`CalcSetup.lua`, `virtuousMoteSkillCount`; `act_*.lua`, Virtuous Barrier) + medido*.
@@ -92,7 +92,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ### Hay únicos que valen por su nombre y únicos que hay que leer línea a línea
 - **Principio**: la mayoría de los únicos traen siempre las mismas líneas y entre dos ejemplares solo cambia la tirada de cada una: ahí el nombre basta y lo que se mira es la tirada. Otros cambian de líneas de un ejemplar a otro (los Legacies del Mageblood siempre; la Loreweave a veces; la skill de un Prism of Belief; la semilla de un Timeless Jewel): dos con el mismo nombre pueden servir a builds opuestas. En estos se lee cada línea y se dice qué cajón llena, y para ver quién lo juega se filtra por esas líneas, no por el nombre. Lo primero ante un único impuesto es saber de cuál de los dos tipos es. Fuente del matiz: *Javier, 2026-12-04*; no hay lista cerrada de los del segundo tipo.
 - **Dato** `[0.5]`, Mageblood: lleva cuatro Legacies de catorce. Amethyst +45% de caos; Bismuth +45% a elementales; Ruby, Sapphire y Topaz +60% a su elemento y +5% a su máxima; Basalt 150% de armadura aumentada; Granite +2.000 de armadura; Stibnite 150% de evasión aumentada; Jade +2.000 de evasión; Sulphur 60% de daño aumentado; Diamond 75% de probabilidad de crítico aumentada; Silver 30% de velocidad de skill, de grito y de tótem; Quicksilver 30% de movimiento; Gold 45% de rareza. Repetir un Legacy sube el efecto de todos (línea "per duplicate"). Fuente: *código de PoB (`CalcPerform.lua`, tabla `legacies`)*.
-- **Dato** `[0.5]`, poe.ninja, nivel 90+ (2026-12-04): 45.517 personajes con Mageblood; los Legacies más llevados son Bismuth 54%, Quicksilver 53%, Gold 43%, Silver 37% y Diamond 35%. El de Javier (Ruby, Amethyst, Basalt, Sulphur; corrupto) es de los raros: Basalt 10%, Ruby 3%. Con Basalt y Sulphur a la vez hay 388: Gemling Legionnaire 41%, Titan 11%, Oracle 7%, Infernalist 6%, Shaman 6%.
+- **Dato** `[0.5]`, poe.ninja, nivel 90+ (2026-12-04): 45.517 personajes con Mageblood; los Legacies más llevados son Bismuth 54%, Quicksilver 53%, Gold 43%, Silver 37% y Diamond 35%. Basalt y Ruby son de los raros: 10% y 3%. Con Basalt y Sulphur a la vez hay 388: Gemling Legionnaire 41%, Titan 11%, Oracle 7%, Infernalist 6%, Shaman 6%.
 - **Lectura**: Basalt solo rinde si la mitigación es armadura (o evasión pasada por Iron Reflexes); Sulphur va al cajón de increased, así que rinde más cuanto más vacío esté. Ese cinturón elige la defensa, no la skill.
 - **Por verificar**: si los Legacies de un Mageblood corrupto se pueden cambiar.
 
@@ -116,7 +116,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - **Enemigo**: lo que cambia cuánto recibe el objetivo (daño recibido aumentado, maldiciones, exposición, armadura rota, resistencias). Multiplica aparte del increased propio.
   - **Ritmo**: cuántas veces por segundo se aplica (velocidad, cooldown, duración, acumulaciones mantenidas, crítico). PoB lo ve en golpes y casi nunca en DoTs con tope.
 - **Consecuencia**: la pregunta útil no es "qué stat le gusta a la build", sino **qué cajón tiene vacío**. Llenar un cajón vacío rinde mucho; seguir llenando uno lleno, casi nada. El verbo [ESCALAR](harness/verbos/escalar.md) mide cómo de lleno está cada uno con una sonda (`pob_sources`, sitio `probes`). La defensa funciona igual, con sus propios cajones: [La defensa son cuatro cajones](#la-defensa-son-cuatro-cajones).
-- **Dato** `[0.5]`, Legionario de gritos: con ~437% de increased, 72% de físico del árbol dieron +13,4%; un soporte con 35% more en un hueco que no daba nada, +35%; +1 nivel de gema, +16,4%; 6% de daño recibido por el enemigo, +5,5%. Fuente: *medido*.
+- **Dato** `[0.5]`, personaje de prueba con ~437% de increased, 72% de físico del árbol dieron +13,4%; un soporte con 35% more en un hueco que no daba nada, +35%; +1 nivel de gema, +16,4%; 6% de daño recibido por el enemigo, +5,5%. Fuente: *medido*.
 - **Golpe o DoT**: los cajones se llenan distinto según cuál sea; ver la entrada siguiente.
 - **Qué entrada de abajo es de qué cajón**: base → "Niveles de gema", "Corrupciones que dan niveles o daño". Increased → "Qué nodos del árbol le llegan…", "Gemling…". More → "Qué soportes llegan…", "Rage como multiplicador…", "Menos acumulaciones…". Ritmo → "Cómo escala un DoT con tope…".
 
@@ -137,9 +137,9 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
   - PoB ve el ritmo de un golpe (daño × golpes por segundo × crítico) y no el de un DoT con tope, que da por mantenido. En un DoT, el número de PoB es un techo y la verdad la dice el kill time.
   - El DoT deja moverse mientras hace daño; el golpe obliga a seguir pegando. Ninguno es mejor: son dos formas de pagar el daño.
 - **Dónde suele estar lo "oculto"** de una build, sea de lo que sea: en las etiquetas (qué le llega a qué), en las condiciones que PoB trae apagadas y en lo que PoB no modela. Las tres listas se pueden hacer por build; lo que quede va a "Pendiente en el juego" de la ficha.
-- **Dato** `[0.5]`, Legionario (DoT propio con tope de 10): velocidad de grito, cooldown y duración, 0% en PoB; "Empowered Attacks" 0; Vulnerability no le hace nada; +1 nivel, +16,4%. Fuente: *medido*; ver "Cómo escala un DoT con tope…" y "Las etiquetas deciden…".
+- **Dato** `[0.5]`, personaje de prueba con un DoT propio con tope de 10: velocidad de grito, cooldown y duración, 0% en PoB; "Empowered Attacks" 0; Vulnerability no le hace nada; +1 nivel, +16,4%. Fuente: *medido*; ver "Cómo escala un DoT con tope…" y "Las etiquetas deciden…".
 - **Por verificar**: que la armadura del enemigo reduzca los golpes físicos y no el DoT (dicho de memoria). Falta el contraste medido con una build de golpe: no hemos tenido ninguna.
-- Fuente: *síntesis de las medidas del Legionario + reglas generales del juego, 2026-12-04*.
+- Fuente: *síntesis de medidas en personajes de prueba + reglas generales del juego, 2026-12-04*.
 
 ### Qué hace interesante a una skill (borrador)
 - **Principio**: una skill merece estudio cuando tiene algo que se pueda explotar, no cuando pega mucho de base. Lo que hemos visto hasta ahora:
@@ -153,17 +153,17 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Cada skill engarzada tiene un papel, y no siempre es el daño
 - **Principio**: en una build casi nunca hacen daño todas las skills. Las demás dan un recurso, defienden, mueven o solo están para que algo las cuente. Los soportes de una skill tienen que servir a su papel; soportes de daño en una skill que no hace daño son huecos perdidos. No hay lista cerrada de papeles: una build puede inventarse uno.
-- **Dato** `[0.5]`, Legionario: Seismic e Infernal llevaban Brutality, Swift Affliction y Corrupting Cry para un Corrupted Blood que era el 15-25% del de Fortifying y compartía su tope. Reconvertidos a baterías de Rage (Raging Cry, Echoing Cry, Enraged Warcry) sostienen el 35% more de Rageforged. Fuente: *medido + visto en el juego por Javier, 2026-12-03*.
+- **Dato** `[0.5]`, personaje de prueba de gritos: Seismic e Infernal llevaban Brutality, Swift Affliction y Corrupting Cry para un Corrupted Blood que era el 15-25% del de Fortifying y compartía su tope. Reconvertidos a baterías de Rage (Raging Cry, Echoing Cry, Enraged Warcry) sostienen el 35% more de Rageforged. Fuente: *medido + visto en el juego por Javier, 2026-12-03*.
 
 ### Lo que cuenta cosas hace valioso lo que no se usa
 - **Principio**: hay mecánicas que no miran lo que haces sino lo que llevas: cuántas skills tienes engarzadas, de qué color son tus soportes, cuántos objetos corruptos vistes, cuántos gritos distintos has usado. Con una de esas en la build, una gema que nunca pulsas o un soporte que no hace nada pueden valer más que una mejora cara.
-- **Dato** `[0.5]`: Virtuous Barrier (+2 motas por skill de un solo atributo), Gem Enthusiast (umbral de 10 soportes por color), Gem Studded (color más numeroso), Integrated Efficiency (soportes rojos conectados), Deafening Cries (gritos recientes). En el Legionario, tres skills de relleno con soportes verdes y azules dieron +5% de EHP, 5% de maná y 5% de velocidad de movimiento. Fuente: *medido, `javier6`*.
+- **Dato** `[0.5]`: Virtuous Barrier (+2 motas por skill de un solo atributo), Gem Enthusiast (umbral de 10 soportes por color), Gem Studded (color más numeroso), Integrated Efficiency (soportes rojos conectados), Deafening Cries (gritos recientes). En un personaje de prueba, tres skills de relleno con soportes verdes y azules dieron +5% de EHP, 5% de maná y 5% de velocidad de movimiento. Fuente: *medido*.
 - **Cómo se detectan**: `pob_sources counters` busca en nodos, objetos y skills de la build las frases "per", "for each", "if you have at least" y "the number of".
 
 ### La skill más popular de una clase puede no ser la que hace el daño
 - **Principio**: que casi todo el mundo lleve una skill no dice para qué la lleva. Puede ser la que dispara a otra, la que aplica un ailment o la que genera un recurso. Copiar la skill sin copiar su papel da una build que usa la herramienta correcta para el trabajo equivocado. Lo contrario también vale: que PoB diga que una skill es la que más pega no la convierte en la mejor base.
 - **Dato** `[0.5]`, Stormweaver en poe.ninja (Forbidden Rites, 4.279 personajes, 2026-12-03): Spark lo lleva el 88%, pero entre ellos el 92% lleva Comet, el 87% Frost Bomb y el 85% Cast on Critical. Spark es el que genera los críticos; el daño lo pone Comet. Skills de espíritu: Mana Remnants 96%, Siphon Elements 88%; Archmage solo el 38%. Ascendencia: Storm's Recollection 89%, Refracted Infusion 79%.
-- El Stormweaver de Javier pide el daño a Spark y a Orb of Storms, dispara Arc con Cast on Critical, no lleva Comet, Frost Bomb, Mana Remnants ni Siphon Elements, y su ascendencia es Shaper of Winter, Constant Gale, Heavy Snows y Force of Will. Fuente: *poe.ninja + `pob_sources roles`*.
+- Un personaje de prueba sin esas piezas pide el daño a Spark y a Orb of Storms, dispara Arc con Cast on Critical, no lleva Comet, Frost Bomb, Mana Remnants ni Siphon Elements, y su ascendencia es Shaper of Winter, Constant Gale, Heavy Snows y Force of Will. Fuente: *poe.ninja + `pob_sources roles`*.
 
 ### Las etiquetas deciden qué le llega a una skill
 - **Principio**: a una skill solo le llega un modificador si coincide con sus tipos: tipo de daño (físico, fuego…), forma (ataque, hechizo, grito, DoT, área, proyectil, melee) y origen (usada por ti, disparada, de minion). Antes de buscar fuentes hay que leer las etiquetas de la skill **que hace el daño**, que puede no ser la que pulsas.
@@ -188,7 +188,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 | Únicos | Lo que no da un raro: niveles en huecos raros, more, reglas | El hueco entero y sus defensas |
 
 - **Dato** `[0.5]`: dónde sale cada mod concreto cambia con el parche; se consulta con `pob_sources` (un sitio por llamada), que lee los datos de PoB (`ModItem.lua`, `ModCorrupted.lua`, `ModRunes.lua`, `sup_*.lua`, `tree.json`), en vez de apuntarlo aquí. Fuente: *método de la sesión del 2026-12-03*.
-- **Dato** `[0.5]`: una etiqueta inesperada abre fuentes. Fortifying Cry es **Nova** además de grito, así que Jiquani's Soul Core of Rippling (+1 a gemas Nova) le da otro nivel: +16,3% en `javier4` en un engarce del arma que daba 0. Fuente: *medido (`pob_sources sockets`) + datos de PoB (`Gems.lua`)*; el juego deja llevar dos Jiquani's distintos (*visto en el juego por Javier, 2026-12-03*).
+- **Dato** `[0.5]`: una etiqueta inesperada abre fuentes. Fortifying Cry es **Nova** además de grito, así que Jiquani's Soul Core of Rippling (+1 a gemas Nova) le da otro nivel: +16,3% en un personaje de prueba, en un engarce del arma que daba 0. Fuente: *medido (`pob_sources sockets`) + datos de PoB (`Gems.lua`)*; el juego deja llevar dos Jiquani's distintos (*visto en el juego por Javier, 2026-12-03*).
 
 ### Corrupted Blood (Corrupting Cry, Paquate's Pact)
 - **Principio**: daño en el tiempo por acumulaciones con tope; los modificadores de daño de warcry le aplican.
@@ -202,7 +202,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Gritos: un solo grito hace el daño y los demás le sirven
 - **Principio**: en una build de Corrupted Blood por gritos, el daño lo pone el grito con más daño por acumulación; los otros gritos no suman acumulaciones útiles una vez que ese mantiene el tope. Su trabajo es otro: dar el recurso que gasta el principal (Rage), contar como "grito reciente", limpiar o controlar. Antes de ponerle un soporte a un grito hay que decir cuál es su papel.
-- **Dato** `[0.5]`, `javier4` con Rage (PoB):
+- **Dato** `[0.5]`, personaje de prueba con Rage (PoB):
 
   | Grito | Cooldown | Acumulaciones por uso | Duración | Daño de una acumulación |
   |---|---|---|---|---|
@@ -220,7 +220,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Cómo escala un DoT con tope de acumulaciones (Twisted Pact)
 - **Principio**: en un DoT con tope de acumulaciones, el multiplicador grande ya lo da el tope (cada acumulación después de la primera suma un 100% "more"). Lo que queda por escalar es el daño base, que sale del nivel de gema. Los "% increased" llegan diluidos. La velocidad, el cooldown, la duración y el área no suben el número de PoB, porque PoB da el tope por mantenido. Lo que hacen es *mantenerlo* en el juego, y eso solo lo mide el kill time real.
-- **Dato** `[0.5]`, Legionario nivel 90 (149k), cada mod medido solo en un anillo vacío:
+- **Dato** `[0.5]`, personaje de prueba de nivel 90 (149k), cada mod medido solo en un anillo vacío:
   - +1 a gemas de grito o +1 a skills melee: +16,4%. Fortifying Cry cuenta como melee; Seismic e Infernal no.
   - 30% de daño de gritos o 30% de daño físico: +5,6%. 25% de daño en el tiempo: +4,7%. 15% de daño genérico: +2,8%.
   - Velocidad de grito, cooldown, duración, área y power de los gritos: 0% en PoB.
@@ -233,7 +233,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Qué soportes llegan a una skill disparada por otro soporte
 - **Principio**: una skill que dispara un soporte (Twisted Pact, Corrupted Cry) solo recibe los soportes cuyos tipos acepta ella, no los del grito que la dispara. Los que dicen "skills que uses tú" no le llegan; los que dicen "uses o dispares" sí.
-- **Dato** `[0.5]`, Twisted Pact en `javier3`:
+- **Dato** `[0.5]`, Twisted Pact en un personaje de prueba:
   - Suman: Swift Affliction II (quitarlo, −23,1%), Brutality III (−23,1%), Physical Mastery (−14%), Dialla's Desire (+16,4%) y **Rageforged II (+35% con 10 de Rage)**.
   - Miden 0: Echoing Cry, Zerphi's Infamy, Atalui's Bloodletting, Deliberation, Concentrated Area, Acrimony, Hourglass, Heft, Deep Cuts, Uruk's Smelting, Compressed Duration. Swift Affliction III da menos que el II (solo vale para duraciones de 1 s o menos).
   - Fuente: *medido (`pob_measure`)*.
@@ -249,7 +249,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Qué nodos del árbol le llegan a un DoT de gritos
 - **Principio**: le llegan el daño genérico, el físico y el de gritos. No le llegan el daño de ataque, el cuerpo a cuerpo, el de "Empowered Attacks", el de área ni nada condicionado a golpear ("with Hits", "while Leeching").
-- **Dato** `[0.5]`, `javier3`, cada notable con su camino: Constricting +11,4% (6 puntos), Bringer of Order +11,2% (7), Jack of all Trades +10,6% (4), Hidden Barb o Swift Flight +8,2% (4; los dos juntos, 6 puntos y +13,4%). Miden 0: Fast Metabolism, Dynamism, Power of the Storm, Warding Fetish, Spike Pit, Pile On, Tides of Change, Protraction. Fuente: *medido*.
+- **Dato** `[0.5]`, personaje de prueba, cada notable con su camino: Constricting +11,4% (6 puntos), Bringer of Order +11,2% (7), Jack of all Trades +10,6% (4), Hidden Barb o Swift Flight +8,2% (4; los dos juntos, 6 puntos y +13,4%). Miden 0: Fast Metabolism, Dynamism, Power of the Storm, Warding Fetish, Spike Pit, Pile On, Tides of Change, Protraction. Fuente: *medido*.
 - **Dato** `[0.5]`: Jack of all Trades (2% de daño por cada 5 del atributo más bajo) rinde mucho con Astramentis; como anoint, +9,5%. Fuente: *medido*.
 - **Dato** `[0.5]`: PoB trae apagado "¿has usado un grito hace poco?". Con Deafening Cries, cada grito reciente son +1,5% (tres gritos, +4,5%). El número de referencia de la ficha no lo incluye. Fuente: *medido*.
 
@@ -259,7 +259,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Gemling: los soportes rojos cuentan dos veces
 - **Principio**: el Gemling tiene nodos que dependen del color de los soportes engarzados. Cambiar un soporte por otro de distinto color puede quitar vida o daño aunque el soporte nuevo sea mejor.
-- **Dato** `[0.5]`: Gem Enthusiast da 5% de vida con al menos 10 soportes rojos; el Legionario lleva 18, así que hay margen. (Antes ponía que quitar un Corrupting Cry II lo rompía y que Raging Cry no era rojo: las dos cosas eran falsas; ver "Gritos: un solo grito hace el daño…".) Integrated Efficiency da 20% de daño por soporte rojo conectado a la skill. Fuente: *medido + datos del árbol de PoB*.
+- **Dato** `[0.5]`: Gem Enthusiast da 5% de vida con al menos 10 soportes rojos; el personaje de prueba llevaba 18, así que había margen. (Antes ponía que quitar un Corrupting Cry II lo rompía y que Raging Cry no era rojo: las dos cosas eran falsas; ver "Gritos: un solo grito hace el daño…".) Integrated Efficiency da 20% de daño por soporte rojo conectado a la skill. Fuente: *medido + datos del árbol de PoB*.
 
 ### Corrupciones que dan niveles o daño
 - **Dato** `[0.5]`: amuleto, +1 a todas las skills; guantes, +1 a skills melee; anillo, 20-30% de daño. Las versiones mejoradas doblan (+2, +2, 40-60%). Tope de sufijo de melee: +2 en guantes, +3 en amuleto, +5 en arma de dos manos. Daño de gritos como prefijo Berserking: hasta 50-75%. Fuente: *código de PoB (`ModCorrupted.lua`, `ModItemExclusive.lua`, `ModItem.lua`)*.
@@ -277,13 +277,13 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ### La arquitectura pone el techo; el equipo decide dónde quedas dentro
 - **Principio**: cómo se defiende y cómo hace daño una build (qué hace de vida, cuántas capas tiene, qué multiplica) fija un rango de resultados. Mejorar el equipo te mueve dentro de ese rango; no te saca de él. Si un personaje bien equipado sigue flojo, hay que mirar primero si está en la mediana de los que juegan su misma arquitectura: si lo está, el problema no es el equipo.
 - **Capas que multiplican contra un número que suma**: una defensa hecha de colchón × mitigación × evitar crece mucho con poco en cada capa. Una defensa que es un solo número (todo el daño a un colchón, sin mitigar ni evitar) solo crece sumando a ese número.
-- **Dato** `[0.5]`, poe.ninja, Stormweaver con Spark y Comet de nivel 90-94 (2026-12-03): los que van con Chaos Inoculation y energy shield rondan 22.000 de EHP entre los mejores; los 360 que van con Archmage y maná tienen 7.000 / 9.600 / 13.000 (cuartiles). El Stormweaver de Javier, con todas las piezas buenas, tenía 8.499: la mediana de su arquitectura.
-- **Dato** `[0.5]`: Legionario y Stormweaver de Javier tienen un colchón parecido (3.054 de vida frente a 3.593 de maná) y EHP de 36.709 frente a 8.499. La diferencia son las capas: armadura, 56% de bloqueo con suerte y avoid en uno; ninguna en el otro (golpe máximo físico igual al maná).
+- **Dato** `[0.5]`, poe.ninja, Stormweaver con Spark y Comet de nivel 90-94 (2026-12-03): los que van con Chaos Inoculation y energy shield rondan 22.000 de EHP entre los mejores; los 360 que van con Archmage y maná tienen 7.000 / 9.600 / 13.000 (cuartiles). Un personaje de prueba de esa arquitectura, con todas las piezas buenas, tenía 8.499: la mediana.
+- **Dato** `[0.5]`: dos personajes de prueba, uno de armadura y bloqueo y otro de maná, tienen un colchón parecido (3.054 de vida frente a 3.593 de maná) y EHP de 36.709 frente a 8.499. La diferencia son las capas: armadura, 56% de bloqueo con suerte y avoid en uno; ninguna en el otro (golpe máximo físico igual al maná).
 - **Cómo se comprueba antes de invertir**: en poe.ninja, filtrar por la ascendencia, la skill y lo que define la arquitectura (keystones, skill de espíritu) al nivel objetivo, y leer los cuartiles de EHP, no el mejor personaje. Fuente: *método de la sesión del 2026-12-03*.
 
 ### Una versión de presupuesto que cambia la pieza que hace el daño es otra build
 - **Principio**: abaratar una build cambiando piezas de apoyo la deja más floja. Cambiar la pieza sobre la que gira (la skill que hace el daño, el disparador, el único que habilita) la convierte en otra cosa, con otro techo, aunque conserve el nombre y el resto del equipo.
-- **Dato** `[0.5]`: el Stormweaver de Javier salió de una versión barata que ponía Arc donde el meta pone Comet. En el meta Spark solo genera críticos y el daño es de Comet; sin Comet, el daño se le pidió a Spark y a Orb of Storms. Con el mismo equipo, Comet a 19 en ese hueco es +53% del daño medido. Fuente: *medido + poe.ninja*.
+- **Dato** `[0.5]`: un personaje de prueba salió de una versión barata que ponía Arc donde el meta pone Comet. En el meta Spark solo genera críticos y el daño es de Comet; sin Comet, el daño se le pidió a Spark y a Orb of Storms. Con el mismo equipo, Comet a 19 en ese hueco es +53% del daño medido. Fuente: *medido + poe.ninja*.
 
 ### Mínimos orientativos para mapas altos (provisional)
 - **Principio**: no hay un número oficial. Lo que sí hay es con qué llega la gente a nivel alto y cuánto pegan los enemigos. Sirve para situar un personaje ("está en el 10% más frágil"), no para aprobar o suspender una build: hay builds que viven con poco EHP porque matan antes o no se dejan tocar.
@@ -298,12 +298,12 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
   - Mediana ~24.000; cuartil bajo ~14.000.
   - Lectura: por debajo de 10.000 es el grupo más frágil; 15.000-20.000, lo mínimo habitual; 25.000, la media; 35.000 o más, cómodo.
-  - El EHP de poe.ninja y el de PoB salen parecidos: `kjhdg` da 28.000 en poe.ninja y 29.196 en PoB. Es un solo punto de calibración.
-  - Legionario de Javier: 36.709 (por encima del 60%). Stormweaver: 8.499 (entre el 10% y el 14% más bajo).
+  - El EHP de poe.ninja y el de PoB salen parecidos: un personaje importado da 28.000 en poe.ninja y 29.196 en PoB. Es un solo punto de calibración.
+  - Dos personajes de prueba para situar la tabla: 36.709 queda por encima del 60%; 8.499, entre el 10% y el 14% más bajo.
 - **Golpes de referencia** `[0.5]`, nivel de zona 82, lo que PoB usa para el EHP: un boss normal pega ~480 por tipo de daño y golpe; un pinnacle, ~965 con 3% de penetración elemental (un uber, 8%); un enemigo normal, ~120. Los golpes de habilidad de un boss son varias veces eso. El "golpe máximo" de PoB se compara con esto, no con el EHP. Fuente: *código de PoB (`Data.lua`, `ConfigOptions.lua`, tablas de `Misc.lua`)*.
 - **Daño**: sin dato de población (poe.ninja no calcula bien el daño). Referencias propias:
   - Un monstruo normal de zona 80 tiene ~31.000 de vida base. Fuente: *`Misc.lua`*.
-  - Legionario con 149.000-165.000 de PoB (daño en el tiempo mantenido): Arbiter of Ash en 1:15.
+  - Con 149.000-165.000 de PoB (daño en el tiempo mantenido): Arbiter of Ash en 1:15.
   - Hipótesis a calibrar: unos 100.000 de PoB para limpiar mapas de tier alto con soltura y 250.000 o más para bosses pinnacle sin sufrir. Se corrige apuntando, en cada personaje, el daño de PoB junto a cómo se siente en T16 y cuánto tarda en caer un boss (el *damage check* de la ficha).
   - Ojo al comparar builds: un DoT mantenido, un golpe por uso y una suma de varias skills no son la misma unidad.
 
@@ -323,7 +323,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 ## Herramientas (lo que hay que saber de ellas)
 
 ### pobb.in exporta las armas en el set II
-- **Dato** `[0.5]`: el export pone el set de armas I del juego en las ranuras "Swap" de PoB (set II) y el set II del juego en "Weapon 1/2", sin elegir ninguno. PoB calcula entonces con el set secundario: 0% de bloqueo en el Legionario, y en el Stormweaver un bastón en vez de la varita y el foco. `pob_import` y las tools de medir activan el set II siempre que haya arma en "Weapon 1 Swap" y el export no fije set. No hay que preguntar qué arma lleva. Fuente: *medido en tres importaciones (Legionario dos veces, Stormweaver)*; es una inferencia del patrón, no está documentado por pobb.in.
+- **Dato** `[0.5]`: el export pone el set de armas I del juego en las ranuras "Swap" de PoB (set II) y el set II del juego en "Weapon 1/2", sin elegir ninguno. PoB calcula entonces con el set secundario: 0% de bloqueo en un personaje con escudo, y en otro un bastón en vez de la varita y el foco. `pob_import` y las tools de medir activan el set II siempre que haya arma en "Weapon 1 Swap" y el export no fije set. No hay que preguntar qué arma lleva. Fuente: *medido en tres importaciones*; es una inferencia del patrón, no está documentado por pobb.in.
 - **Dato**: una skill concedida por un arma del set inactivo sigue saliendo en la primera carga; las tools cargan dos veces.
 
 ### Cambiar el árbol con `set_tree` borra los atributos elegidos
@@ -334,11 +334,11 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 
 ### Qué es "el daño de la build" cuando hay varias skills
 - **Principio**: una build que rota varias skills no se describe con una. Medir solo la que más pega en PoB lleva a optimizar una pieza.
-- **Dato**: `pob_sources` y `pob_measure` miden la skill más fuerte, salvo que otra haga al menos la mitad; entonces suman todas. En el Stormweaver: Orb of Storms 42.900 + Spark 26.500 + Arc 15.900. Con `skill` se fuerza una, o `all`. La suma es un índice para comparar variantes, no un DPS real: las skills no se lanzan todas a la vez. Fuente: *regla de la tool, 2026-12-03*.
+- **Dato**: `pob_sources` y `pob_measure` miden la skill más fuerte, salvo que otra haga al menos la mitad; entonces suman todas. Ejemplo: Orb of Storms 42.900 + Spark 26.500 + Arc 15.900. Con `skill` se fuerza una, o `all`. La suma es un índice para comparar variantes, no un DPS real: las skills no se lanzan todas a la vez. Fuente: *regla de la tool, 2026-12-03*.
 
 ### Un soporte condicional que PoB da por apagado parece inútil
 - **Principio**: muchos soportes y nodos solo actúan con una condición (maná por encima de un umbral, Rage, enemigo maldito). PoB los trae apagados, así que miden 0 y parecen huecos muertos. Antes de quitarlos hay que saber si la condición se cumple jugando; si no se cumple casi nunca, sí son huecos muertos.
-- **Dato** `[0.5]`, Stormweaver: Zenith II (más daño por encima del 90% de maná) está en las tres skills de daño. Sin la condición, 0; con "siempre a maná lleno", el daño medido pasa de 85.400 a 111.300 (+30%). En esa build el maná es también la vida, así que la condición no está garantizada. Fuente: *medido (`pob_sources roles` con y sin `conditionFullMana`)*.
+- **Dato** `[0.5]`, personaje de prueba: Zenith II (más daño por encima del 90% de maná) está en las tres skills de daño. Sin la condición, 0; con "siempre a maná lleno", el daño medido pasa de 85.400 a 111.300 (+30%). En esa build el maná es también la vida, así que la condición no está garantizada. Fuente: *medido (`pob_sources roles` con y sin `conditionFullMana`)*.
 
 ### `pob_sources`: cuánto tarda y qué no ve
 - **Dato**: cada variante es una carga de la build (~0,5 s). `probes` 20 s, `affixes` y `sockets` 20-60 s por hueco, `anoint` ~2,5 min, `tree` y `supports` ~3 min. Con `filter` se acorta. Lleva `config` para medir con la config de combate (Rage, gritos recientes). Lo condicional sin su condición en `config` sale a 0. Fuente: *medido, 2026-12-03*.
@@ -352,7 +352,7 @@ Compendio de las mecánicas de PoE2 que hemos ido explorando. No pretende cubrir
 - **Principio**: PoB no entiende el juego: lee cada texto y lo compara con patrones escritos a mano por sus autores. Lo que no casa con ninguno se ignora en silencio. Un "0%" al medir puede ser que no sirve o que PoB no lo lee; `pob_lookup` y `pob_search` lo marcan.
 - **Principio**: en PoB una carga (Power, Frenzy, Endurance) no hace nada por sí sola. Solo alimenta lo que dice "por carga" y lo que las consume, y solo cuenta si se activa en la config. **Ninguna fuente de cargas se calcula** ("25% de ganar una Power Charge al crítico", "ganas Power en vez de Frenzy", "los tótems no necesitan Endurance Charges"). Por eso se mide con las cargas al máximo y cuántas entran por segundo se razona aparte.
 - **Dato** `[0.5]`, PoB del 2026-12-01: 579 de 6.058 líneas del árbol no las reconoce. Afecta a 221 de 984 notables, 74 de 404 nodos de ascendencia y 10 de 33 keystones. Fuente: *medido en el motor*.
-- **Dato** `[0.5]`: PoB cuenta un punto de pasiva de menos del que se puede tener: hay una misión extra del final del juego que da un punto y PoB no la trae. Un personaje real importado con "N+1 usados de N disponibles" está bien; no se le quita ningún nodo. Fuente: *en el juego* (Javier, 2026-12-06, su Legionario de nivel 93: 117 puntos, PoB decía 116).
+- **Dato** `[0.5]`: PoB cuenta un punto de pasiva de menos del que se puede tener: hay una misión extra del final del juego que da un punto y PoB no la trae. Un personaje real importado con "N+1 usados de N disponibles" está bien; no se le quita ningún nodo. Fuente: *en el juego* (Javier, 2026-12-06: 117 puntos a nivel 93, PoB decía 116).
 - **Principio**: no todo número de PoB es del juego. El golpe de un jefe es la tabla de daño de monstruo del juego por un multiplicador puesto por los autores de PoB, y sus archivos de jefes son de PoE1: no trae ningún jefe de PoE2.
 - **Dato** `[0.5]`: constantes que PoB lee de los datos del juego: resistencia máxima 75 (tope 90); bloqueo 50 (tope 90); evasión, tope 95; sangrado 15% del golpe por segundo durante 5 s; ignite 20% durante 4 s; poison 20% durante 2 s; Shock base 20%; 3 cargas máximas; Rage máximo 30. Fuente: *código de PoB (`Data/Misc.lua`)*.
 

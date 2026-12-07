@@ -28,8 +28,8 @@ Todas las skills del juego, con su papel probable (principal o complemento), est
 | [Flameblast](flameblast.md) | Estudiada (2026-12-04) | `ref-flameblast-gemling` | Etapas al canalizar; el daño es el ignite de una sola explosión |
 | [Ancestral Warrior Totem](ancestral-warrior-totem.md) | Estudiada (2026-12-04) | `ref-ancestral-warrior-totem-shaman`, `-gemling`, `-gemling-bond`, `-gemling-fujikk` y `-gemling-colic` | Un tótem da por ti los slams de maza; escala con tu Rage |
 | [Eye of Winter](eye-of-winter.md) | A medias (2026-12-04): PoB no la mide | Planner de Maxroll | Un ojo que no golpea y suelta esquirlas; cooldown de 10 s |
-| Fortifying Cry (Twisted Pact) | Jugada por Javier, **sin ficha** | `javier6` | Aún en el brain ("Gritos…", "Corrupted Blood") y en la ficha del Legionario; por volcar |
-| Spark | Jugada por Javier | `javier-otro` (receta floja: sin Comet) | Por escribir |
+| Fortifying Cry (Twisted Pact) | **Sin ficha**; de 0.5 | - | Lo que hay está en el brain ("Gritos…", "Corrupted Blood") |
+| Spark | Sin ficha | - | Por escribir |
 | [Grim Pillars](grim-pillars.md) | Estudiada (2026-12-04) | `ref-grim-pillars-oracle-totems` | Cuesta Runic Ward y un tótem la lanza sin pagarlo; las lanzas se rompen y explotan |
 | [Rake](rake.md) | Para el planteamiento, sin receta (2026-12-05) | - (`dis-rake-amazon-crimson` y `-apron` son diseños, no recetas) | Sangrado con 100% more de magnitud; hasta 100% more por distancia; Blood Hunt consume ese sangrado |
 | Twister, Lightning Arrow, Storm Wave, Tempest Flurry | Conocidas por Javier, sin PoB | - | Por escribir |

@@ -31,8 +31,8 @@ Estudiada a medias el 2026-12-04, datos `[0.5]`. **Sin receta medida**: PoB no c
 - Casi todo: cuántas esquirlas suelta, cuántas pegan al mismo enemigo y cuánto dura el vuelo.
 - Hace falta un vídeo o jugarla para saber cuánto pega de verdad.
 
-## Con el Gemling de Javier
-- Se puede llevar (la mitad de los que la juegan son Gemling), pero su arquitectura es la de maná y Archmage: la misma que dejó al Stormweaver en 8.499 de EHP. No aprovecha el Basalt de su Mageblood.
+## Con un Gemling de armadura
+- Se puede llevar (la mitad de los que la juegan son Gemling), pero su arquitectura es la de maná y Archmage: la misma que dejó a un personaje de prueba en 8.499 de EHP. No aprovecha un Mageblood con Basalt.
 - Como principal pide un equipo fuera de 40-60 div.
 
 ## Fuentes
