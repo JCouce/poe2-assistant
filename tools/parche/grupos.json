@@ -1,0 +1,7 @@
+{
+  "totems": {
+    "terminos": ["totem", "ballista"],
+    "tags": ["Totem"],
+    "tipos": ["SummonsTotem", "SummonsAttackTotem", "UsedByTotem", "TotemsAreBallistae"]
+  }
+}
