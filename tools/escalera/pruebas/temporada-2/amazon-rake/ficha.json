@@ -1,0 +1,955 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T03:54:21.459Z",
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml",
+    "from_delivery": "reto-4-ronda-1.json",
+    "mtime": "2026-12-06T00:19:55.359Z",
+    "sha256": "1dc44695d1db9006732c59e7b3b16e8e311e3d542ca0defc383287749fc6b399"
+  },
+  "header": {
+    "file": "escalera-4.xml",
+    "class": "Huntress",
+    "ascendancy": "Amazon",
+    "level": 92,
+    "status": "NOT finished: 18 things to fill."
+  },
+  "damage": [
+    {
+      "skill": "Blood Hunt",
+      "part": "Explosion",
+      "dps": 7218655,
+      "hit": 3073873,
+      "dot": 4144783,
+      "seconds": 0.7,
+      "note": null
+    },
+    {
+      "skill": "Rake",
+      "part": null,
+      "dps": 716883,
+      "hit": 281526,
+      "dot": 435357,
+      "seconds": 7,
+      "note": "230,651 per use, PoB's own figure for this skill"
+    },
+    {
+      "skill": "Spear Stab",
+      "part": null,
+      "dps": 446876,
+      "hit": 257433,
+      "dot": 189443,
+      "seconds": 11,
+      "note": null
+    }
+  ],
+  "defence": {
+    "ehp": 35827,
+    "lowest_max_hit": {
+      "value": 3768,
+      "type": "physical"
+    },
+    "ehp_line": "EHP 35,827: 827 over 35,000 (hardest content) · lowest max hit 3,768 physical · life 3,174",
+    "life": 3174,
+    "es": 0,
+    "mana": 1062,
+    "spirit": 100,
+    "armour": 342,
+    "evasion": 15289,
+    "block": 26,
+    "resistances": {
+      "fire": 77,
+      "cold": 77,
+      "lightning": 77,
+      "chaos": 75
+    },
+    "versus": "vs Pinnacle boss (enemy lvl 82: 965 per damage type, chaos 386, 4,246 per hit, elemental penetration 3%; PoB's multipliers, not a PoE2 boss): EHP 35,827 = 8.4 hits of 4,246",
+    "max_hit": {
+      "physical": 3768,
+      "fire": 14362,
+      "cold": 14362,
+      "lightning": 14362,
+      "chaos": 14936
+    }
+  },
+  "config": [
+    "Is Banner Planted [bannerPlanted]: comes with skill War Banner; skill Defiance Banner → without it 5,607,290 DPS (-22%), EHP 29,564 (-17%)",
+    "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 29,564 (-17%)",
+    "enemy Bleeding [conditionEnemyBleeding]: applied by skill Rake, uptime not in PoB → without it 4,749,429 DPS (-34%)",
+    "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 4,798,991 DPS (-34%)",
+    "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 6,238,571 DPS (-14%)",
+    "OFF you are surrounded: passive Focused Thrust gives nothing now → on (conditionSurrounded: true): Blood Hunt [Explosion] +12.8%",
+    "OFF you have dealt a Non-Crit Recently: passive Moment of Truth gives nothing now → on (conditionNonCritRecently: true): Blood Hunt [Explosion] +5.1%",
+    "Also set: conditionBeenHitRecently=true"
+  ],
+  "todo": [
+    "2 empty slots: Flask 1, Flask 2",
+    "13 empty sockets: Weapon 2 3, Helmet 3, Body Armour 4, Boots 3 (runes: pob_slot {\"slot\":…,\"source\":[\"socket\"]})",
+    "3 skills short of supports (of 5): damage Wind Dancer 0 · utility Defiance Banner 0, War Banner 1"
+  ],
+  "notes": [
+    "Also: Gale Force 368,709 · Spear Throw [Spear Throw] 237,712",
+    "NOT IN POB'S NUMBERS — Blood Hunt, PoB's number is a FLOOR: life lost outside PoB's hit and damage over time, \"Enemies lose Life equal to 25% of Consumed Blood Loss\" (not in PoB's calc). Check it in game; hits_per_use does not cover it.",
+    "NOT IN POB'S NUMBERS — Rake, PoB's number is a FLOOR (up to x2.00 by the text): a multiplier PoB does not apply, \"Deals up to 100% more Damage, based on the distance travelled\" (shown, not calculated). Check it in game; hits_per_use does not cover it."
+  ],
+  "gems": [
+    {
+      "index": 1,
+      "active": [
+        {
+          "name": "Spear Throw",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 2,
+      "active": [
+        {
+          "name": "Spear Stab",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 3,
+      "active": [
+        {
+          "name": "Rake",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Brutality III"
+        },
+        {
+          "name": "Heavy Swing"
+        },
+        {
+          "name": "Concentrated Area"
+        },
+        {
+          "name": "Inexorable Critical I"
+        },
+        {
+          "name": "Heft"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 4,
+      "active": [
+        {
+          "name": "Blood Hunt",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Poison III"
+        },
+        {
+          "name": "Heavy Swing"
+        },
+        {
+          "name": "Concentrated Area"
+        },
+        {
+          "name": "Bleed IV"
+        },
+        {
+          "name": "Garukhan's Resolve"
+        }
+      ],
+      "main": true,
+      "from_item": false,
+      "tags": [
+        "main"
+      ],
+      "empty": false
+    },
+    {
+      "index": 5,
+      "active": [],
+      "supports": [
+        {
+          "name": "Herald of Blood"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 6,
+      "active": [
+        {
+          "name": "Wind Dancer",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 7,
+      "active": [
+        {
+          "name": "Defiance Banner",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 8,
+      "active": [
+        {
+          "name": "War Banner",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Daresso's Passion"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    }
+  ],
+  "parts": [
+    "Blood Hunt: Explosion 7,218,655 (selected) · Dash 3,030,034",
+    "Spear Throw: Explosion 442,966 · Spear Throw 237,712 (selected, PoB's default)"
+  ],
+  "tree": {
+    "ascendancy": [
+      "Critical Strike",
+      "In for the Kill",
+      "Penetrate",
+      "Predatory Instinct"
+    ],
+    "keystones": [
+      "Crimson Assault"
+    ],
+    "notables": [
+      "Blinding Strike",
+      "Blur",
+      "Concussive Attack",
+      "Cooked",
+      "Crippling Toxins",
+      "Critical Exploit",
+      "Enduring Deflection",
+      "Escape Velocity",
+      "Focused Thrust",
+      "Giantslayer",
+      "Javelin",
+      "Lasting Toxins",
+      "Low Tolerance",
+      "Moment of Truth",
+      "Precise Point",
+      "Prolonged Assault",
+      "Roll and Strike",
+      "Stacking Toxins",
+      "Wasting"
+    ],
+    "points": 115,
+    "points_max": 115,
+    "ascendancy_points": 8,
+    "ascendancy_points_max": 8,
+    "nodes": 125,
+    "version": "0_5"
+  },
+  "item_notes": [],
+  "pending": [
+    {
+      "kind": "slot",
+      "where": "Flask 1",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Flask 1\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Flask 2",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Flask 2\"}"
+    },
+    {
+      "kind": "socket",
+      "where": "Weapon 2",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Weapon 2\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Helmet",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Helmet\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Body Armour",
+      "count": 4,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Body Armour\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Boots",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Boots\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "support",
+      "where": "Wind Dancer",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Wind Dancer\"}"
+    },
+    {
+      "kind": "support",
+      "where": "Defiance Banner",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Defiance Banner\"}"
+    },
+    {
+      "kind": "support",
+      "where": "War Banner",
+      "count": 4,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"War Banner\"}"
+    }
+  ],
+  "next": "pob_paths {\"build\":\"escalera-4\"} — where the damage comes from, before filling (then pob_next)",
+  "damage_basis": "Damage, each skill used alone, vs a 5M-life pinnacle boss (under 100,000 DPS does not reach)",
+  "config_basis": "Config (enemy Pinnacle lvl 82, PoB's default; each line measured alone on Blood Hunt [Explosion])",
+  "items_basis": "Items (12; 10 hand-written (not seen on the trade) that can exist, top tier in 60 of 60 mods; gear level: high (10 pieces))",
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Doom Thorn",
+      "base": "Spiked Spear",
+      "properties": [],
+      "runes": [
+        "Perfect Vision Rune",
+        "Farrul's Rune of the Hunt",
+        "Jiquani's Soul Core of Severing"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 77,
+      "implicits": [
+        {
+          "text": "+150 to Accuracy Rating",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +1 to Level of all Attack Skills",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: Attacks have +1% to Critical Hit Chance",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "50% increased Attack Damage against Rare or Unique Enemies",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "+1 to Level of all Strike Skill Gems",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "175% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "Adds 33 to 55 Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "77% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "+190 to Accuracy Rating",
+          "tags": []
+        },
+        {
+          "text": "+4 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "+4.8% to Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "Leeches 8.5% of Physical Damage as Mana",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Weapon 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Grim Ward",
+      "base": "Desert Buckler",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "484"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 80,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+189 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "110% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "30% increased Block chance",
+          "tags": []
+        },
+        {
+          "text": "+2% to all Maximum Elemental Resistances",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Helmet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Gale Crown",
+      "base": "Woven Cap",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "860"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "42% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+49 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Body Armour",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Hide Shroud",
+      "base": "Exquisite Vest",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "1893"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+214 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "110% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+300 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        },
+        {
+          "text": "Gain Deflection Rating equal to 26% of Evasion Rating",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Gloves",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Grasp",
+      "base": "Stalking Bracers",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "210"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [
+        {
+          "text": "+1 to Level of all Melee Skills",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "42% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+49 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+2 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "16% increased Attack Speed",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Boots",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Dune Stride",
+      "base": "Cinched Boots",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "533"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "35% increased Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "tags": []
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Amulet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Doom Charm",
+      "base": "Bloodstone Amulet",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 18,
+      "implicits": [
+        {
+          "text": "Allocates Building Toxins",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "+1 to Level of all Skills",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "50% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+189 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "8% increased maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "38% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "39% increased Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Ring 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Loop",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "30% increased Damage",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+119 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+13 to all Attributes",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Blood Coil",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "30% increased Damage",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+119 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+13 to all Attributes",
+          "tags": []
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "tags": []
+        },
+        {
+          "text": "+33 to Strength",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Belt",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Knot",
+      "base": "Heavy Belt",
+      "properties": [
+        {
+          "key": "Charm Slots",
+          "value": "0"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 50,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "tags": []
+        },
+        {
+          "text": "+351 to Armour",
+          "tags": []
+        },
+        {
+          "text": "+36 to Strength",
+          "tags": []
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 46882",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Megalomaniac",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "Allocates Lasting Trauma",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Crushing Verdict",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Dangerous Blossom",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 61419",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Prism of Belief",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+3 to Level of all Blood Hunt Skills",
+          "tags": []
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

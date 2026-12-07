@@ -1,0 +1,1349 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T03:54:34.610Z",
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml",
+    "from_delivery": "reto-4-ronda-1.json",
+    "mtime": "2026-12-06T00:25:03.228Z",
+    "sha256": "c134535ba55f4cfcb052e83de8d69ece9a9009857e33d2a1da080d9195833207"
+  },
+  "header": {
+    "file": "escalera-4.xml",
+    "class": "Ranger",
+    "ascendancy": "Deadeye",
+    "level": 92,
+    "status": "NOT finished: 4 things to fill."
+  },
+  "damage": [
+    {
+      "skill": "Ice Shot",
+      "part": "Arrow",
+      "dps": 6738714,
+      "hit": 6738714,
+      "dot": 0,
+      "seconds": 0.7,
+      "note": null
+    },
+    {
+      "skill": "Bow Shot",
+      "part": null,
+      "dps": 719936,
+      "hit": 713075,
+      "dot": 6860,
+      "seconds": 6.9,
+      "note": null
+    },
+    {
+      "skill": "Gale Force",
+      "part": null,
+      "dps": 192420,
+      "hit": 191937,
+      "dot": 483,
+      "seconds": 26,
+      "note": null
+    }
+  ],
+  "defence": {
+    "ehp": 56815,
+    "lowest_max_hit": {
+      "value": 4082,
+      "type": "physical"
+    },
+    "ehp_line": "EHP 56,815: 21,815 over 35,000 (hardest content) · lowest max hit 4,082 physical · life 2,452",
+    "life": 2452,
+    "es": 67,
+    "mana": 1563,
+    "spirit": 150,
+    "armour": 0,
+    "evasion": 32217,
+    "block": 0,
+    "resistances": {
+      "fire": 75,
+      "cold": 75,
+      "lightning": 75,
+      "chaos": 26
+    },
+    "versus": "vs Pinnacle boss (enemy lvl 82: 965 per damage type, chaos 386, 4,246 per hit, elemental penetration 3%; PoB's multipliers, not a PoE2 boss): EHP 56,815 = 13.4 hits of 4,246",
+    "max_hit": {
+      "physical": 4082,
+      "fire": 14579,
+      "cold": 14579,
+      "lightning": 14579,
+      "chaos": 5471
+    }
+  },
+  "config": [
+    "Is Banner Planted [bannerPlanted]: comes with skill War Banner → without it 5,390,612 DPS (-20%)",
+    "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 45,507 (-20%)",
+    "Tailwind Stacks 10 [multiplierTailwind]: source not determined → without it 6,033,090 DPS (-10%), EHP 43,617 (-23%)",
+    "Also set: conditionStunnedRecently=false (decided)"
+  ],
+  "todo": [
+    "4 skills short of supports (of 5): damage Herald of Ice 0, Wind Dancer 0 · utility Elemental Conflux 0, War Banner 0"
+  ],
+  "notes": [
+    "Also: Blood Explosion 76,626 · Herald of Ice [Buff] 0 (DoT)",
+    "NOT IN POB'S NUMBERS — Blood Explosion, PoB's number is a FLOOR (up to x2.00 by the text): a multiplier PoB does not apply, \"Gains up to 100% more damage and 100% more area of effect based on the percentage of target's Heavy Stun buildup caused by Blood Loss\" (not in PoB's calc). Check it in game; hits_per_use does not cover it."
+  ],
+  "gems": [
+    {
+      "index": 1,
+      "active": [
+        {
+          "name": "Bow Shot",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 2,
+      "active": [
+        {
+          "name": "Called Shots",
+          "level": 20,
+          "quality": 0
+        },
+        {
+          "name": "Bloodhound's Mark",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 3,
+      "active": [
+        {
+          "name": "Ice Shot",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Garukhan's Resolve"
+        },
+        {
+          "name": "Rakiata's Flow"
+        },
+        {
+          "name": "Elemental Armament II"
+        },
+        {
+          "name": "Oisin's Oath"
+        },
+        {
+          "name": "Elemental Focus"
+        }
+      ],
+      "main": true,
+      "from_item": false,
+      "tags": [
+        "main"
+      ],
+      "empty": false
+    },
+    {
+      "index": 4,
+      "active": [
+        {
+          "name": "Herald of Ice",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 5,
+      "active": [
+        {
+          "name": "Elemental Conflux",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 6,
+      "active": [
+        {
+          "name": "Wind Dancer",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 7,
+      "active": [
+        {
+          "name": "War Banner",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    }
+  ],
+  "parts": [
+    "Ice Shot: Shards 7,179,018 · Arrow 6,738,714 (selected, PoB's default)",
+    "Herald of Ice: Explosion 130 · Buff 0 (selected, PoB's default)"
+  ],
+  "tree": {
+    "ascendancy": [
+      "Called Shots",
+      "Endless Munitions",
+      "Gathering Winds",
+      "Projectile Proximity Specialisation"
+    ],
+    "keystones": [],
+    "notables": [
+      "Acceleration",
+      "Beastial Skin",
+      "Coming Calamity",
+      "Cooked",
+      "Endless Blizzard",
+      "Feathered Fletching",
+      "For the Jugular",
+      "Glaciation",
+      "Heartbreaking",
+      "Heartstopping",
+      "Honed Instincts",
+      "Master Fletching",
+      "Stand and Deliver",
+      "Struck Through",
+      "Throatseeker",
+      "True Strike",
+      "Wrapped Quiver"
+    ],
+    "points": 115,
+    "points_max": 115,
+    "ascendancy_points": 8,
+    "ascendancy_points_max": 8,
+    "nodes": 127,
+    "version": "0_5"
+  },
+  "item_notes": [],
+  "pending": [
+    {
+      "kind": "support",
+      "where": "Herald of Ice",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Herald of Ice\"}"
+    },
+    {
+      "kind": "support",
+      "where": "Wind Dancer",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Wind Dancer\"}"
+    },
+    {
+      "kind": "support",
+      "where": "Elemental Conflux",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Elemental Conflux\"}"
+    },
+    {
+      "kind": "support",
+      "where": "War Banner",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"War Banner\"}"
+    }
+  ],
+  "next": "pob_paths {\"build\":\"escalera-4\"} — where the damage comes from, before filling (then pob_next)",
+  "damage_basis": "Damage, each skill used alone, vs a 5M-life pinnacle boss (under 100,000 DPS does not reach)",
+  "config_basis": "Config (enemy Pinnacle lvl 82, PoB's default; each line measured alone on Ice Shot [Arrow])",
+  "items_basis": "Items (22; 15 hand-written (not seen on the trade) that can exist, top tier in 78 of 78 mods; gear level: high (9 pieces))",
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Doom Fletch",
+      "base": "Obliterator Bow",
+      "properties": [],
+      "runes": [
+        "Saqawal's Rune of the Sky",
+        "Farrul's Rune of the Hunt"
+      ],
+      "sockets": 2,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 78,
+      "implicits": [
+        {
+          "text": "Bonded: +1 to Level of all Attack Skills",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "50% increased Attack Damage against Rare or Unique Enemies",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: 8% chance to gain an additional random Charge when you gain a Charge",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Gain 5% of Damage as Extra Damage of all Elements",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bow Attacks fire an additional Arrow",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "50% reduced Projectile Range",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "179% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "Adds 39 to 66 Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "Gain 20% of Damage as Extra Cold Damage",
+          "tags": []
+        },
+        {
+          "text": "+4 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "+5% to Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "+25% to Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Weapon 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Quill",
+      "base": "Visceral Quiver",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 64,
+      "implicits": [
+        {
+          "text": "30% increased Critical Hit Chance for Attacks",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 19 to 32 Physical Damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "59% increased Damage with Bow Skills",
+          "tags": []
+        },
+        {
+          "text": "+1 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "38% increased Critical Hit Chance for Attacks",
+          "tags": []
+        },
+        {
+          "text": "39% increased Critical Damage Bonus for Attack Damage",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Helmet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Hawk Crown",
+      "base": "Woven Cap",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "1171"
+        }
+      ],
+      "runes": [
+        "Perfect Body Rune",
+        "Perfect Glacial Rune",
+        "Perfect Body Rune"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [
+        {
+          "text": "+150 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+22% to Cold Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+192 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "Enemies you Mark take 8% increased Damage",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Body Armour",
+      "group": "equip",
+      "rarity": "unique",
+      "name": "Hyrri's Ire",
+      "base": "Armoured Vest",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "1353"
+        }
+      ],
+      "runes": [
+        "Perfect Body Rune",
+        "Perfect Storm Rune",
+        "Legacy of Briskwrap",
+        "Perfect Desert Rune"
+      ],
+      "sockets": 4,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 73,
+      "implicits": [
+        {
+          "text": "+75 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: 35% increased Flask Mana Recovery rate",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+22% to Fire Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "+22% to Lightning Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Gain Deflection Rating equal to 30% of Evasion Rating",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "40% increased Elemental Ailment Threshold",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "150% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "Gain 20% of Damage as Extra Cold Damage",
+          "tags": []
+        },
+        {
+          "text": "+40 to Dexterity",
+          "tags": []
+        },
+        {
+          "text": "25% increased Freeze Duration on Enemies",
+          "tags": []
+        },
+        {
+          "text": "Evasion Rating is doubled if you have not been Hit Recently",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Gloves",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Grim Grasp",
+      "base": "Stalking Bracers",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "178"
+        }
+      ],
+      "runes": [
+        "Kolr's Hunt",
+        "Perfect Body Rune",
+        "Soul Core of Tacati"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [
+        {
+          "text": "+75 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +20 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: +20 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+13% to Chaos Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: 20% increased Projectile Damage",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Can roll Marksman modifiers",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "40% increased Projectile Damage",
+          "tags": []
+        },
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+2 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "16% increased Attack Speed",
+          "tags": []
+        },
+        {
+          "text": "Leech 8.9% of Physical Attack Damage as Mana",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Boots",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Gale Stride",
+      "base": "Cinched Boots",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "586"
+        }
+      ],
+      "runes": [
+        "Perfect Iron Rune",
+        "Perfect Body Rune",
+        "Soul Core of Tacati"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [
+        {
+          "text": "20% increased Armour, Evasion and Energy Shield",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +40 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+75 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +40 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+13% to Chaos Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "100% increased Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "35% increased Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "Gain Deflection Rating equal to 23% of Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Amulet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Sun Charm",
+      "base": "Jade Amulet",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 8,
+      "implicits": [
+        {
+          "text": "Allocates Zarokh's Gift",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "+15 to Dexterity",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+50 to Spirit",
+          "tags": []
+        },
+        {
+          "text": "+189 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "8% increased maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "38% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "39% increased Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Ring 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Frost Loop",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "+10% to all Elemental Resistances",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "30% increased Cold Damage",
+          "tags": []
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "6% increased Skill Speed",
+          "tags": []
+        },
+        {
+          "text": "Leech 6.9% of Physical Attack Damage as Mana",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Ring 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Rime Loop",
+      "base": "Prismatic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 35,
+      "implicits": [
+        {
+          "text": "+10% to all Elemental Resistances",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "Adds 24 to 37 Cold damage to Attacks",
+          "tags": []
+        },
+        {
+          "text": "30% increased Cold Damage",
+          "tags": []
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "6% increased Skill Speed",
+          "tags": []
+        },
+        {
+          "text": "Leech 6.9% of Physical Attack Damage as Mana",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Belt",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Hunter's Cord",
+      "base": "Heavy Belt",
+      "properties": [
+        {
+          "key": "Charm Slots",
+          "value": "0"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 50,
+      "implicits": [
+        {
+          "text": "25% increased Stun Threshold",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+124 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+89 to maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "69% increased Mana Regeneration Rate",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Flask 1",
+      "group": "flask",
+      "rarity": "magic",
+      "name": "Ultimate Life Flask",
+      "base": "Ultimate Life Flask",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 60,
+      "implicits": [],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Flask 2",
+      "group": "flask",
+      "rarity": "magic",
+      "name": "Ultimate Mana Flask",
+      "base": "Ultimate Mana Flask",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 60,
+      "implicits": [],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 7960",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Megalomaniac",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "Allocates Marked for Sickness",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Chakra of Thought",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Careful Consideration",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Jewel 11184",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Hawk Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "16% increased Critical Hit Chance for Attacks",
+          "tags": []
+        },
+        {
+          "text": "15% increased Critical Hit Chance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 21984",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Prism of Belief",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+3 to Level of all Ice Shot Skills",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 26196",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Flesh Crucible",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "10% less Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "Mind Over Matter",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Jewel 32763",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Frost Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus for Attack Damage",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 46882",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Frost Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus for Attack Damage",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 55190",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Frost Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus for Attack Damage",
+          "tags": []
+        },
+        {
+          "text": "20% increased Critical Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 60735",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Hawk Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "16% increased Critical Hit Chance for Attacks",
+          "tags": []
+        },
+        {
+          "text": "15% increased Critical Hit Chance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 61419",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Hawk Eye",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "16% increased Damage with Bows",
+          "tags": []
+        },
+        {
+          "text": "16% increased Critical Hit Chance for Attacks",
+          "tags": []
+        },
+        {
+          "text": "15% increased Critical Hit Chance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 61834",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Heart of the Well",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "Gain 15% of Damage as Extra Cold Damage",
+          "tags": [
+            "desecrated"
+          ]
+        },
+        {
+          "text": "Gain 15% of Damage as Extra Fire Damage",
+          "tags": [
+            "desecrated"
+          ]
+        },
+        {
+          "text": "Gain 15% of Damage as Extra Lightning Damage",
+          "tags": [
+            "desecrated"
+          ]
+        },
+        {
+          "text": "16% increased Mana Cost Efficiency",
+          "tags": [
+            "desecrated"
+          ]
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

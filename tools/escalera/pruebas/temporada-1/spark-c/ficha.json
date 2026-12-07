@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T03:54:10.895Z",
+  "build": {
+    "name": "escalera-4",
+    "file": "builds/escalera-4.xml",
+    "from_delivery": "reto-4-ronda-1.json",
+    "mtime": "2026-12-05T22:16:31.882Z",
+    "sha256": "d5050df7d67c474a603a0144b4c74e963a93932d019505f4db0b4bd912261e24"
+  },
+  "header": {
+    "file": "escalera-4.xml",
+    "class": "Sorceress",
+    "ascendancy": "Stormweaver",
+    "level": 92,
+    "status": "NOT finished: 18 things to fill."
+  },
+  "damage": [
+    {
+      "skill": "Spark",
+      "part": "Base",
+      "dps": 1987889,
+      "hit": 1987889,
+      "dot": 0,
+      "seconds": 2.5,
+      "note": null
+    },
+    {
+      "skill": "Orb of Storms",
+      "part": null,
+      "dps": 1143930,
+      "hit": 1143930,
+      "dot": 0,
+      "seconds": 4.4,
+      "note": null
+    },
+    {
+      "skill": "Elemental Storm",
+      "part": "Lightning",
+      "dps": 71926,
+      "hit": 71926,
+      "dot": 0,
+      "seconds": 70,
+      "note": "does not reach"
+    }
+  ],
+  "defence": {
+    "ehp": 10663,
+    "lowest_max_hit": {
+      "value": 5323,
+      "type": "physical"
+    },
+    "ehp_line": "EHP 10,663: 24,337 short of 35,000 (hardest content) · lowest max hit 5,323 physical · life 2,192",
+    "life": 2192,
+    "es": 0,
+    "mana": 3131,
+    "spirit": 150,
+    "armour": 0,
+    "evasion": 5,
+    "block": 0,
+    "resistances": {
+      "fire": 75,
+      "cold": 75,
+      "lightning": 75,
+      "chaos": 17
+    },
+    "versus": "vs Pinnacle boss (enemy lvl 82: 965 per damage type, chaos 386, 4,246 per hit, elemental penetration 3%; PoB's multipliers, not a PoE2 boss): EHP 10,663 = 2.5 hits of 4,246",
+    "max_hit": {
+      "physical": 5323,
+      "fire": 19011,
+      "cold": 19011,
+      "lightning": 19011,
+      "chaos": 6413
+    }
+  },
+  "config": [
+    "enemy Shocked [conditionEnemyShocked]: applied by Spark [Base] (27.8% chance per hit, PoB); passive Shock Chance → without it 1,409,850 DPS (-29%)"
+  ],
+  "todo": [
+    "2 empty slots: Flask 1, Flask 2",
+    "14 empty sockets: Weapon 2 3, Helmet 3, Body Armour 4, Gloves 1, Boots 3 (runes: pob_slot {\"slot\":…,\"source\":[\"socket\"]})",
+    "1 skill short of supports (of 5): utility Archmage 0",
+    "Spirit free: 29 of 150 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)"
+  ],
+  "notes": [
+    "WARNING: Cold Infusion has nothing feeding it: no skill of the build leaves a Cold Infusion (Orb of Storms leaves Lightning). Spark [Cold-Infused] (5,128,568) never happens in this build.",
+    "NOT IN POB'S NUMBERS — Spark, PoB's number is a FLOOR: one use can hit the same target again, the gem says \"Projectiles fired at the same time can Hit the same target no more than once every 0.66 seconds\" (not in PoB's calc): up to 4 hits per use by the gem's own text (one at release, then one every 0.66 s of its 2.01 s duration); PoB counts 1. Declare it in pob_rotation with hits_per_use on its steps, or count its hits on one target in game.",
+    "NOT IN POB'S NUMBERS — Orb of Storms, PoB's number is a FLOOR: one use keeps hitting on its own, the gem says \"Fires a bolt every 4 seconds, and when you cast a Spell near the Orb\" (not in PoB's calc): up to 6 hits per use by the gem's own text (\"Orb expires after firing 6 bolts\"); PoB does not count the repeats. Declare it in pob_rotation with hits_per_use on its steps, or count its hits on one target in game.",
+    "LEVEL CAP — Spark is at level 40, the highest PoB has data for: +1 more measures 0 (PoB's data cap, not necessarily the game's: whether the game goes further is a test for the game). Its levels: gem 20 · Storm Fork (Weapon 1) +7 · Storm Knot (Amulet) +6 · Storm Talon (Gloves) +2 · Storm Ward (Weapon 2) +2 · Lightning Mastery +1 · Storm Coil (Ring 2) +1 · Storm Loop (Ring 1) +1."
+  ],
+  "gems": [
+    {
+      "index": 1,
+      "active": [
+        {
+          "name": "Elemental Storm",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 2,
+      "active": [
+        {
+          "name": "Spark",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Rakiata's Flow"
+        },
+        {
+          "name": "Considered Casting"
+        },
+        {
+          "name": "Deliberation"
+        },
+        {
+          "name": "Inexorable Critical I"
+        },
+        {
+          "name": "Lightning Mastery"
+        }
+      ],
+      "main": true,
+      "from_item": false,
+      "tags": [
+        "main"
+      ],
+      "empty": false
+    },
+    {
+      "index": 3,
+      "active": [
+        {
+          "name": "Archmage",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 4,
+      "active": [
+        {
+          "name": "Mana Remnants",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    },
+    {
+      "index": 5,
+      "active": [
+        {
+          "name": "Orb of Storms",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Dialla's Desire"
+        },
+        {
+          "name": "Rapid Casting II"
+        },
+        {
+          "name": "Elemental Focus"
+        },
+        {
+          "name": "Deliberation"
+        },
+        {
+          "name": "Inexorable Critical I"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    }
+  ],
+  "parts": [
+    "Spark: Cold-Infused 5,128,568 · Base 1,987,889 (selected, PoB's default)",
+    "Elemental Storm: Lightning 71,926 · Fire 71,154 · Cold 54,313 · Elemental Storm 0 (selected, PoB's default)"
+  ],
+  "tree": {
+    "ascendancy": [
+      "Constant Gale",
+      "Multiplying Squalls",
+      "Storm's Recollection",
+      "Tempest Caller"
+    ],
+    "keystones": [
+      "Eldritch Battery",
+      "Elemental Equilibrium",
+      "Mind Over Matter"
+    ],
+    "notables": [
+      "All Natural",
+      "Alternating Current",
+      "Arcane Intensity",
+      "Brain Storm",
+      "Breaking Point",
+      "Careful Assassin",
+      "Controlling Magic",
+      "Critical Exploit",
+      "Critical Overload",
+      "Electric Amplification",
+      "Lightning Quick",
+      "Mental Alacrity",
+      "Overzealous",
+      "Power Conduction",
+      "Practiced Signs",
+      "Pure Power",
+      "Raw Mana",
+      "Raw Power",
+      "Stormcharged",
+      "Turn the Clock Back",
+      "Turn the Clock Forward"
+    ],
+    "points": 115,
+    "points_max": 115,
+    "ascendancy_points": 8,
+    "ascendancy_points_max": 8,
+    "nodes": 125,
+    "version": "0_5"
+  },
+  "item_notes": [
+    "Not counted as to fill (they feed what PoB does not calculate: a gain there measures nothing): Mana Remnants supports, Mana Remnants level and quality."
+  ],
+  "pending": [
+    {
+      "kind": "slot",
+      "where": "Flask 1",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Flask 1\"}"
+    },
+    {
+      "kind": "slot",
+      "where": "Flask 2",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Flask 2\"}"
+    },
+    {
+      "kind": "socket",
+      "where": "Weapon 2",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Weapon 2\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Helmet",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Helmet\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Body Armour",
+      "count": 4,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Body Armour\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Gloves",
+      "count": 1,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Gloves\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "socket",
+      "where": "Boots",
+      "count": 3,
+      "fill": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Boots\",\"source\":[\"socket\"]}"
+    },
+    {
+      "kind": "support",
+      "where": "Archmage",
+      "count": 5,
+      "fill": "pob_supports {\"build\":\"escalera-4\",\"skill\":\"Archmage\"}"
+    },
+    {
+      "kind": "spirit",
+      "where": "Spirit",
+      "count": 29,
+      "fill": "pob_next {\"build\":\"escalera-4\"}"
+    }
+  ],
+  "next": "pob_slot {\"build\":\"escalera-4\",\"slot\":\"Weapon 2\",\"source\":[\"socket\"]} — the best rune or soul core for its 3 empty sockets, measured (11 more in other pieces: pob_read lists them)",
+  "damage_basis": "Damage, each skill used alone, vs a 5M-life pinnacle boss (under 100,000 DPS does not reach)",
+  "config_basis": "Config (enemy Pinnacle lvl 82, PoB's default; each line measured alone on Spark [Base])",
+  "items_basis": "Items (12; 10 hand-written (not seen on the trade) that can exist, top tier in 61 of 61 mods; gear level: high (10 pieces))",
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Fork",
+      "base": "Galvanic Wand",
+      "properties": [],
+      "runes": [
+        "Hedgewitch Assandra's Rune of Wisdom",
+        "Perfect Storm Rune",
+        "Perfect Storm Rune"
+      ],
+      "sockets": 3,
+      "quality": 0,
+      "item_level": 82,
+      "level_req": 50,
+      "implicits": [
+        {
+          "text": "Gain 24% of Damage as Extra Lightning Damage",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "+1 to Level of all Spell Skills",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: Archon recovery period expires 30% faster",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: 60% increased Magnitude of Shock you inflict",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+1 to Level of all Lightning Spell Skills",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "119% increased Spell Damage",
+          "tags": []
+        },
+        {
+          "text": "119% increased Lightning Damage",
+          "tags": []
+        },
+        {
+          "text": "Gain 30% of Damage as Extra Lightning Damage",
+          "tags": []
+        },
+        {
+          "text": "+5 to Level of all Lightning Spell Skills",
+          "tags": []
+        },
+        {
+          "text": "39% increased Critical Spell Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "35% increased Cast Speed",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Weapon 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Ward",
+      "base": "Tasalian Focus",
+      "properties": [
+        {
+          "key": "Energy Shield",
+          "value": "109"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 80,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "89% increased Spell Damage",
+          "tags": []
+        },
+        {
+          "text": "89% increased Lightning Damage",
+          "tags": []
+        },
+        {
+          "text": "+164 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+2 to Level of all Spell Skills",
+          "tags": []
+        },
+        {
+          "text": "59% increased Critical Hit Chance for Spells",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Spell Damage Bonus",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Helmet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Crown",
+      "base": "Magus Tiara",
+      "properties": [
+        {
+          "key": "Energy Shield",
+          "value": "473"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "100% increased Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+73 to maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "42% increased Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+49 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "+36 to Intelligence",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Body Armour",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Shroud",
+      "base": "Vile Robe",
+      "properties": [
+        {
+          "key": "Energy Shield",
+          "value": "673"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "110% increased Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+96 to maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+214 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+33 to Intelligence",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "20% of Damage is taken from Mana before Life",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Gloves",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Talon",
+      "base": "Adorned Gloves",
+      "properties": [
+        {
+          "key": "Energy Shield",
+          "value": "108"
+        }
+      ],
+      "runes": [
+        "Kolr's Hunt",
+        "Serle's Triumph"
+      ],
+      "sockets": 2,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [
+        {
+          "text": "+1 Suffix Modifier allowed",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: 20% increased Projectile Damage",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Can roll Marksman modifiers",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "40% increased Projectile Damage",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "100% increased Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+2 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "34% increased Critical Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Boots",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Step",
+      "base": "Bound Sandals",
+      "properties": [
+        {
+          "key": "Energy Shield",
+          "value": "154"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 65,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "35% increased Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+60 to maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        },
+        {
+          "text": "+15 to Strength and Dexterity",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Amulet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Knot",
+      "base": "Lapis Amulet",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 8,
+      "implicits": [
+        {
+          "text": "Allocates Cooked",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+50 to Spirit",
+          "tags": []
+        },
+        {
+          "text": "50% increased maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Spell Skills",
+          "tags": []
+        },
+        {
+          "text": "+3 to Level of all Projectile Skills",
+          "tags": []
+        },
+        {
+          "text": "28% increased Cast Speed",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Ring 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Loop",
+      "base": "Tenebrous Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "30% increased Damage",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "39% increased Spell Damage",
+          "tags": []
+        },
+        {
+          "text": "+1 to Level of all Spell Skills",
+          "tags": []
+        },
+        {
+          "text": "24% increased Cast Speed",
+          "tags": []
+        },
+        {
+          "text": "29% increased Critical Spell Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "25% increased Critical Hit Chance for Spells",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Coil",
+      "base": "Tenebrous Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "30% increased Damage",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "39% increased Spell Damage",
+          "tags": []
+        },
+        {
+          "text": "+1 to Level of all Spell Skills",
+          "tags": []
+        },
+        {
+          "text": "24% increased Cast Speed",
+          "tags": []
+        },
+        {
+          "text": "29% increased Critical Spell Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "25% increased Critical Hit Chance for Spells",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Belt",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Storm Cord",
+      "base": "Heavy Belt",
+      "properties": [
+        {
+          "key": "Charm Slots",
+          "value": "0"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 82,
+      "level_req": 50,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+124 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+17% to Lightning and Chaos Resistances",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 7960",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Heart of the Well",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "Gain 15% of Damage as Extra Lightning Damage",
+          "tags": []
+        },
+        {
+          "text": "25% chance for Lightning Damage with Hits to be Lucky",
+          "tags": []
+        },
+        {
+          "text": "12% increased Critical Spell Damage Bonus",
+          "tags": []
+        },
+        {
+          "text": "8% increased Critical Hit Chance for Spells",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 21984",
+      "group": "jewel",
+      "rarity": "unique",
+      "name": "Megalomaniac",
+      "base": "Diamond",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": null,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "Allocates Stand and Deliver",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Throatseeker",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Barbaric Strength",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [],
+      "flags": []
+    }
+  ]
+}
