@@ -165,3 +165,53 @@ kbd { font-family: var(--mono); font-size: 0.85em; border: 1px solid var(--hair)
 /* de qué pasos sale una deducción */
 .hilos path.arco { stroke: var(--muted); stroke-dasharray: 4 3; }
 .hilos path.arco.on { stroke: var(--r-rare); stroke-dasharray: none; }
+
+/* ---------- la build de una idea: motor y aplicador ---------- */
+.build { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0.6rem 2rem; margin: 0; max-inline-size: 110ch; }
+.build > div { border-inline-start: 3px solid var(--ink); padding-inline-start: 0.7rem; display: grid; gap: 0.15rem; align-content: start; }
+.build dt { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+.build dd { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.5rem; }
+.build dd strong { font-size: 1.15rem; }
+.build__p { flex-basis: 100%; font-size: 0.9rem; }
+
+.pill--para { color: var(--ink); border-color: var(--ink); font-weight: 650; }
+
+/* ---------- la cuenta de una idea que se escala ---------- */
+.cuenta-idea { display: grid; gap: 0.6rem; padding: 0.8rem 1rem; border: 1px solid var(--ink); border-radius: 2px; }
+.cuenta-idea__f { font-size: clamp(1.1rem, 0.9rem + 0.9vw, 1.5rem); font-weight: 650; line-height: 1.25; }
+.cuenta-idea__t { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0.6rem 1.5rem; }
+.cuenta-idea__t li { display: grid; gap: 0.1rem; border-inline-start: 3px solid var(--r-rare); padding-inline-start: 0.6rem; font-size: 0.88rem; }
+.cuenta-idea__t li strong { font-size: 0.95rem; }
+.cuenta-idea__r { font-size: 0.9rem; max-inline-size: 100ch; }
+.cuenta-idea .dudas li::before { content: "·"; color: var(--muted); }
+
+/* ---------- plantilla de la idea: títulos con aire y lo secundario plegado ---------- */
+.idea { gap: 2.25rem; padding-block-start: 2.5rem; }
+.idea__h { gap: 1rem; }
+.idea__t { margin-block: 0.25rem 0.1rem; }
+.idea__que { font-size: 1.2rem; line-height: 1.4; max-inline-size: 70ch; }
+.idea__ef { color: var(--muted); }
+.build { gap: 1rem 3rem; margin-block-start: 0.5rem; }
+.build__d { flex-basis: 100%; }
+.build__d > summary, .carta details > summary, details.more > summary { cursor: pointer; font-size: 0.8rem; color: var(--muted); padding-block: 0.25rem; }
+.build__d p { font-size: 0.9rem; max-inline-size: 60ch; }
+.plano { gap: 0 4rem; padding-block-start: 2rem; }
+.zona { gap: 0.9rem; }
+.zona__t { font-size: 1rem; letter-spacing: 0.1em; margin-block-end: 0.9rem; }
+.zona__t--sub { font-size: 0.8rem; margin-block: 1.6rem 0.2rem; }
+.carta { gap: 0.35rem; padding: 0.7rem 0.85rem; }
+.carta__ap { font-size: 0.95rem; }
+.pasos { gap: 1.1rem; }
+.paso { padding: 0.7rem 0.85rem; gap: 0.4rem 0.6rem; }
+.paso:not(:last-child)::after { inset-block-end: -1.15rem; block-size: 1.1rem; }
+.fin { gap: 1.1rem; }
+.bajo { gap: 1.5rem 3rem; }
+.block__t { margin-block-end: 0.6rem; }
+@media (width < 72em) { .plano { gap: 2.5rem 0; } }
+.idea__ef.efecto--buff strong { color: var(--ok); } .idea__ef.efecto--nerf strong { color: var(--no); } .idea__ef.efecto--mixto strong { color: var(--r-rare); }
+
+/* ---------- la carta del motor, línea a línea ---------- */
+.motor-lineas { display: grid; gap: 0.3rem; margin-block-start: 0.5rem; }
+.motor-lineas li { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr) auto; gap: 0.6rem; font-size: 0.88rem; padding-block: 0.2rem; border-bottom: 1px solid var(--hair); }
+.idea__linea { font-size: 0.95rem; max-inline-size: 85ch; color: var(--muted); }
+.idea__linea q { color: var(--ink); }

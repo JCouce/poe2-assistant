@@ -277,3 +277,9 @@ main[data-lines="head"][data-mode] .card .sec :is(.ln, .rune):not([data-luz]) { 
 @supports selector(:has(*)) {
   main[data-lines="head"][data-mode] .card .sec:not(:has([data-luz])) { display: none; }
 }
+
+/* ---------- las tres páginas: Escalera, Fichas, Ideas ---------- */
+.sitio { display: flex; gap: 0.25rem; margin-inline-end: auto; }
+.sitio a { display: inline-flex; align-items: center; min-block-size: 2.25rem; padding: 0.2rem 0.8rem; color: var(--muted); text-decoration: none; border: 1px solid transparent; border-radius: 2px; font-weight: 600; }
+.sitio a:hover { color: var(--ink); border-color: var(--hair); }
+.sitio a[aria-current="page"] { color: var(--ink); border-color: var(--ink); }

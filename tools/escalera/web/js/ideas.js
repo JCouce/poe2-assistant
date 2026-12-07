@@ -32,6 +32,9 @@ const EFECTOS = [['buff', 'Buffs'], ['nerf', 'Nerfs'], ['mixto', 'Mixtas']];
 // Las entregas viejas traían `signo`; se lee como efecto.
 const efecto = (v) => v.efecto ?? { abre: 'buff', cierra: 'nerf', cambia: 'mixto' }[v.signo] ?? 'mixto';
 const efectoIdea = (idea) => efecto(idea.versiones[0]);
+const PREGUNTA = { ratio: 'la base', golpes: 'cuántas veces pega', 'otro-efecto': 'qué más hace', conversion: 'cadena de conversión', freno: 'freno' };
+const lineaMotor = (v) => g.carta_motor?.lineas?.find((l) => l.id === v.linea) ?? null;
+const termino = (v) => g.cuenta?.terminos?.find((t) => t.id === v.termino) ?? null;
 const SENTIDO = { 'a favor': 'favor', 'en contra': 'contra', neutro: 'neutro' };
 let fEfecto = '';
 
@@ -100,8 +103,9 @@ function tarjetaCarta(c, aporta, i, sentido) {
       s && s !== 'neutro' ? h('span', { class: `pill sentido--${s}` }, sentido) : null,
       c.contenido !== 'completo' ? h('span', { class: 'pill warn' }, c.contenido === 'solo-nombre' ? 'sin texto' : 'solo recuento') : null),
     h('p', { class: 'carta__ap' }, aporta),
-    c.cambios.map((x) => h('p', { class: 'linea' }, h('span', { class: 'linea__n' }, `L${x.linea}`), h('span', {}, conWas(x.texto)))),
-    c.pob_antes ? h('details', {}, h('summary', {}, 'Cómo era antes'), h('p', { class: 'carta__antes' }, c.pob_antes.desc)) : null);
+    h('details', {}, h('summary', {}, `Lo que dice el parche · ${c.cambios.map((x) => `L${x.linea}`).join(', ')}`),
+      c.cambios.map((x) => h('p', { class: 'linea' }, h('span', { class: 'linea__n' }, `L${x.linea}`), h('span', {}, conWas(x.texto)))),
+      c.pob_antes ? h('p', { class: 'carta__antes' }, h('strong', {}, 'Antes: '), c.pob_antes.desc) : null));
 }
 
 function tarjetaPrevia(p, quien, i) {
@@ -109,7 +113,7 @@ function tarjetaPrevia(p, quien, i) {
   return h('article', { class: 'carta carta--previa', id: `previa-${i}`, data: { llamada: sinEspacios(p.llamada ?? '') } },
     h('div', { class: 'carta__h' }, h('span', { class: 'carta__n' }, p.nombre), h('span', { class: 'carta__tipo' }, 'ya existía')),
     h('p', { class: 'carta__ap' }, p.aporta),
-    h('div', { class: 'apoyos' }, calls.map((txt) => h('button', { type: 'button', class: 'apoyo apoyo--tool', on: { click: () => mostrarFuente({ t: 'tool', txt, quien }) } }, txt))));
+    calls.length ? h('details', {}, h('summary', {}, 'Cómo se encontró'), h('div', { class: 'apoyos' }, calls.map((txt) => h('button', { type: 'button', class: 'apoyo apoyo--tool', on: { click: () => mostrarFuente({ t: 'tool', txt, quien }) } }, txt)))) : null);
 }
 
 function plano(idea) {
@@ -120,11 +124,10 @@ function plano(idea) {
   const ver = verDe(idea);
 
   const zCartas = h('section', { class: 'zona zona--cartas', 'aria-labelledby': 'z1' },
-    h('h3', { class: 'zona__t', id: 'z1' }, h('span', { class: 'zona__n' }, '1'), `Lo que cambia en el parche · ${cartas.length}`),
-    h('p', { class: 'zona__ay' }, 'Los cambios del parche de los que sale la idea, cada uno con lo que pone.'),
+    h('h3', { class: 'zona__t', id: 'z1' }, h('span', { class: 'zona__n' }, '1'), `Lo que cambia · ${cartas.length}`),
     cartas.map((k, i) => tarjetaCarta(k.carta, k.aporta, i, k.sentido)),
     cartasFuera.map((k) => h('article', { class: 'carta' }, h('div', { class: 'carta__h' }, h('span', { class: 'carta__n' }, k.id), h('span', { class: 'pill warn' }, 'fuera de su lista')), h('p', { class: 'carta__ap' }, k.aporta))),
-    previas.length ? h('h3', { class: 'zona__t zona__t--sub' }, `Y lo que ya existía en el juego · ${previas.length}`) : null,
+    previas.length ? h('h3', { class: 'zona__t zona__t--sub' }, `Lo que ya existía · ${previas.length}`) : null,
     previas.map((p, i) => tarjetaPrevia(p, v.quien, i)));
 
   const pasos = v.pasos.map((p, i) => {
@@ -149,7 +152,6 @@ function plano(idea) {
   });
   const zPasos = h('section', { class: 'zona zona--pasos', 'aria-labelledby': 'z2' },
     h('h3', { class: 'zona__t', id: 'z2' }, h('span', { class: 'zona__n' }, '2'), `Cómo se llega · ${v.pasos.length} pasos`),
-    h('p', { class: 'zona__ay' }, 'Se lee de arriba abajo: cada paso se apoya en los de encima. Con borde entero, un hecho con su fuente; con borde a rayas, una deducción. El último es la conclusión.'),
     h('ol', { class: 'pasos' }, pasos));
 
   const motivo = h('input', { type: 'text', id: 'motivo', value: ver?.motivo ?? '', maxlength: '500', placeholder: 'Por qué (opcional)' });
@@ -158,7 +160,7 @@ function plano(idea) {
   motivo.addEventListener('change', () => guardar(verDe(idea)?.veredicto ?? null));
   const otras = idea.versiones.length > 1;
   const zFin = h('section', { class: 'zona zona--fin fin', 'aria-labelledby': 'z3' },
-    h('h3', { class: 'zona__t', id: 'z3' }, h('span', { class: 'zona__n' }, '3'), 'Qué falta saber y qué decides'),
+    h('h3', { class: 'zona__t', id: 'z3' }, h('span', { class: 'zona__n' }, '3'), 'Qué decides'),
     v.depende_de
       ? h('div', { class: 'depende' }, h('p', { class: 'depende__t' }, 'Se cae si esto es falso'), h('p', {}, v.depende_de))
       : h('div', { class: 'depende depende--no' }, h('p', { class: 'depende__t' }, 'No cuelga de ninguna duda'), h('p', {}, 'Quien la escribió no encontró nada sin comprobar que la tumbe entera.')),
@@ -166,8 +168,8 @@ function plano(idea) {
       h('div', { class: 'veredicto__b', role: 'group', 'aria-label': 'Veredicto' },
         VEREDICTOS.map(([val, txt, tecla]) => h('button', { type: 'button', data: { v: val }, 'aria-pressed': String(ver?.veredicto === val), 'aria-keyshortcuts': tecla, on: { click: () => guardar(ver?.veredicto === val ? null : val) } }, txt))),
       h('label', { for: 'motivo' }, 'Motivo'), motivo, okMsg),
-    v.sin_comprobar?.length ? h('div', {}, h('h4', { class: 'zona__t zona__t--sub' }, `Otras dudas · ${v.sin_comprobar.length}`), h('ul', { class: 'dudas' }, v.sin_comprobar.map((d) => h('li', {}, d)))) : null,
-    v.como_se_comprueba ? h('div', {}, h('h4', { class: 'zona__t zona__t--sub' }, 'Cómo se comprueba'), h('p', { class: 'comprueba' }, v.como_se_comprueba)) : null,
+    v.sin_comprobar?.length ? h('details', { class: 'more' }, h('summary', {}, `Otras dudas · ${v.sin_comprobar.length}`), h('ul', { class: 'dudas' }, v.sin_comprobar.map((d) => h('li', {}, d)))) : null,
+    v.como_se_comprueba ? h('details', { class: 'more' }, h('summary', {}, 'Cómo se comprueba'), h('p', { class: 'comprueba' }, v.como_se_comprueba)) : null,
     otras ? h('div', { class: 'redaccion', role: 'group', 'aria-label': 'Redacción' }, 'Redacción de',
       idea.versiones.map((x, i) => h('button', { type: 'button', 'aria-pressed': String(x === v), on: { click: () => { redaccion.set(idea.key, i); pintar(); } } }, `${x.quien.toUpperCase()} (${x.id})`))) : null);
 
@@ -270,34 +272,80 @@ function cabecera(idea) {
       h('button', { type: 'button', on: { click: () => ir(idx + 1) }, 'aria-keyshortcuts': 'ArrowRight' }, 'Siguiente →'),
       h('a', { href: '#todas' }, 'Volver a la lista')),
     h('p', { class: 'idea__n' }, `Idea ${idx + 1} de ${lista.length}`,
+      v.para ? h('span', { class: 'pill pill--para' }, `para ${v.para}`) : null,
+      termino(v) ? h('span', { class: 'pill pill--para' }, `mueve: ${termino(v).nombre}`) : null,
+      v.pregunta ? h('span', { class: 'pill' }, PREGUNTA[v.pregunta] ?? v.pregunta) : null,
+      v.vuelta === 2 ? h('span', { class: 'pill' }, `segunda vuelta${v.abre_por ? `: la abre ${v.abre_por}` : ''}`) : null,
       h('span', { class: `pill efecto--${efecto(v)}` }, efecto(v)),
-      h('span', { class: 'pill' }, idea.versiones.length > 1 ? `la vieron ${idea.versiones.map((x) => x.quien.toUpperCase()).join(' y ')}` : `solo la vio ${v.quien.toUpperCase()}`),
+      g.participantes.length > 1 ? h('span', { class: 'pill' }, idea.versiones.length > 1 ? `la vieron ${idea.versiones.map((x) => x.quien.toUpperCase()).join(' y ')}` : `solo la vio ${v.quien.toUpperCase()}`) : null,
       ver ? h('span', { class: `pill v-${ver}` }, ver) : h('span', { class: 'pill muted' }, 'sin mirar')),
     h('h2', { class: 'idea__t', id: 'idea', tabindex: '-1' }, v.titulo),
     h('p', { class: 'idea__que' }, v.que),
+    v.motor || v.aplicador ? h('dl', { class: 'build' },
+      v.motor ? h('div', {}, h('dt', {}, 'Motor'), h('dd', {}, h('strong', {}, v.motor.nombre), v.motor.ritmo ? h('span', { class: 'pill' }, v.motor.ritmo.split(/[:,(]/)[0].trim()) : null, v.motor.por_que ? h('details', { class: 'build__d' }, h('summary', {}, 'Por qué'), h('p', {}, v.motor.por_que, v.motor.ritmo?.includes(':') ? ` Ritmo: ${v.motor.ritmo}.` : '')) : null)) : null,
+      v.aplicador ? h('div', {}, h('dt', {}, 'Aplicador'), h('dd', {}, h('strong', {}, v.aplicador.nombre), v.aplicador.como || v.aplicador.cuesta ? h('details', { class: 'build__d' }, h('summary', {}, 'Cómo y qué cuesta'), h('p', {}, v.aplicador.como ?? ''), v.aplicador.cuesta ? h('p', { class: 'muted' }, `Cuesta: ${v.aplicador.cuesta}`) : null) : null)) : null) : null,
+    lineaMotor(v) ? h('p', { class: 'idea__linea' }, h('strong', {}, `Sale de esta línea de ${g.carta_motor.nombre}: `), h('q', {}, lineaMotor(v).texto)) : null,
     v.efecto_por ? h('p', { class: `idea__ef efecto--${efecto(v)}` }, h('strong', {}, `${efecto(v)[0].toUpperCase()}${efecto(v).slice(1)}: `), h('span', {}, v.efecto_por)) : null);
 }
 
 function indice() {
   return h('section', { class: 'indice', 'aria-labelledby': 'todas' },
     h('h1', { class: 'pag__t', id: 'todas' }, 'Todas las ideas'),
-    h('p', { class: 'pag__ay' }, `Lo que ${g.participantes.length} agentes han sacado del parche sobre ${g.nombre}. Pincha una para ver de dónde sale y decidir si te interesa.`),
+    g.palanca
+      ? h('p', { class: 'pag__ay' }, h('strong', {}, `Palanca: ${g.palanca.nombre}. `), g.palanca.que, ' Cada idea es una build que la aprovecha: pincha una para ver de dónde sale y decidir si te interesa.')
+      : h('p', { class: 'pag__ay' }, `Lo que ${g.participantes.length} agentes han sacado del parche sobre ${g.nombre}. Pincha una para ver de dónde sale y decidir si te interesa.`),
     cuentas(),
+    cuentaIdea(),
+    cartaMotor(),
     h('div', { class: 'filtro', role: 'group', 'aria-label': 'Filtrar por efecto' },
       [['', 'Todas'], ...EFECTOS].map(([val, txt]) => h('button', { type: 'button', class: val ? `efecto--${val}` : '', 'aria-pressed': String(fEfecto === val), on: { click: () => { fEfecto = val; idx = 0; pintar(); } } },
         `${txt} · ${val ? g.ideas.filter((i) => efectoIdea(i) === val).length : g.ideas.length}`))),
     h('div', { class: 'scroll-x' }, h('table', { class: 'tabla' },
-      h('thead', {}, h('tr', {}, ['Nº', 'Idea', 'Qué se puede hacer', 'Efecto', 'Se cae si es falso…', 'Tu veredicto'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('thead', {}, h('tr', {}, ['Nº', 'Idea', 'Motor', 'Qué se puede hacer', 'Efecto', 'Se cae si es falso…', 'Tu veredicto'].map((t) => h('th', { scope: 'col' }, t)))),
       h('tbody', {}, lista.map((idea, i) => {
         const v = idea.versiones[0], ver = verDe(idea);
         return h('tr', { 'aria-current': String(i === idx) },
           h('td', { class: 'num' }, String(i + 1)),
           h('th', { scope: 'row' }, h('button', { type: 'button', class: 'lnk', on: { click: () => { ir(i); $('#idea')?.focus(); $('.idea')?.scrollIntoView(); } } }, v.titulo)),
+          h('td', {}, v.para ? h('strong', {}, `${v.para}: `) : null, termino(v) ? h('strong', {}, `${termino(v).id} · ${PREGUNTA[v.pregunta] ?? ''}: `) : null, v.motor?.nombre ?? '—', v.motor?.ritmo ? h('span', { class: 'muted' }, ` · ${v.motor.ritmo.split(/[,:(]/)[0].trim()}`) : null),
           h('td', { class: 'dep' }, v.que),
           h('td', { class: `efecto--${efecto(v)}` }, efecto(v)),
           h('td', { class: 'dep' }, v.depende_de ?? 'Nada: no cuelga de ninguna duda'),
           h('td', { class: ver?.veredicto ? `v-${ver.veredicto}` : 'muted' }, ver?.veredicto ?? 'sin mirar', ver?.motivo ? h('span', { class: 'muted' }, ` · ${ver.motivo}`) : null));
       })))));
+}
+
+function cuentaIdea() {
+  const c = g.cuenta;
+  if (!c) return null;
+  const n = (id) => g.ideas.filter((i) => i.versiones[0].termino === id).length;
+  return h('section', { class: 'cuenta-idea', 'aria-labelledby': 'cta' },
+    h('h2', { class: 'zona__t', id: 'cta' }, 'La cuenta de la idea'),
+    h('p', { class: 'cuenta-idea__f' }, c.formula),
+    h('ol', { class: 'cuenta-idea__t' }, (c.terminos ?? []).map((t) => h('li', {}, h('strong', {}, `${t.id} · ${t.nombre}`), h('span', {}, `Hoy: ${t.hoy}`), h('span', { class: 'muted' }, `${t.de_donde} · ${n(t.id)} ${n(t.id) === 1 ? 'pieza lo mueve' : 'piezas lo mueven'}`)))),
+    c.referencia ? h('p', { class: 'cuenta-idea__r' }, h('strong', {}, `Frente a ${c.referencia.skill}: `), c.referencia.ratio) : null,
+    g.sin_respuesta?.length ? h('p', { class: 'cuenta-idea__r warn' }, h('strong', {}, 'Sin respuesta: '), g.sin_respuesta.map((x) => `${PREGUNTA[x.pregunta] ?? x.pregunta} (${x.por_que})`).join(' · ')) : null,
+    g.generico?.length ? h('details', { class: 'more' }, h('summary', {}, `Fuera por genérico · ${g.generico.length}`), h('ul', { class: 'dudas' }, g.generico.map((x) => h('li', {}, h('strong', {}, x.nombre), `: ${x.da}. ${x.por_que_fuera ?? ''}`)))) : null);
+}
+
+function cartaMotor() {
+  const c = g.carta_motor;
+  if (!c) return null;
+  const n = (id) => g.ideas.filter((i) => i.versiones[0].linea === id).length;
+  return h('details', { class: 'more cuenta-idea', open: true }, h('summary', {}, `La carta de ${c.nombre}, línea a línea · ${c.lineas.length} líneas, ${c.lineas.filter((l) => n(l.id)).length} con piezas`),
+    h('ol', { class: 'motor-lineas' }, c.lineas.map((l) => h('li', { class: n(l.id) ? '' : 'muted' }, h('span', { class: 'mono' }, l.id), h('span', {}, l.texto), h('strong', {}, n(l.id) ? `${n(l.id)} ${n(l.id) === 1 ? 'pieza' : 'piezas'}` : 'nada')))));
+}
+
+function buscado() {
+  const todo = g.participantes.flatMap((q) => (g.buscado?.[q] ?? []).map((b) => ({ ...b, quien: q })));
+  if (!todo.length) return null;
+  return h('details', { class: 'more block' }, h('summary', {}, `Qué se buscó en Path of Building antes de escribir las ideas · ${todo.length} búsquedas`),
+    h('div', { class: 'scroll-x' }, h('table', { class: 'tabla' },
+      h('thead', {}, h('tr', {}, ['Para', 'Búsqueda', 'Qué salió', 'Se queda con', 'Descarta'].map((t) => h('th', { scope: 'col' }, t)))),
+      h('tbody', {}, todo.map((b) => h('tr', {},
+        h('td', {}, b.para), h('td', {}, h('button', { type: 'button', class: 'apoyo apoyo--tool', on: { click: () => { mostrarFuente({ t: 'tool', txt: b.llamada, quien: b.quien }); $('.fuente')?.scrollIntoView({ block: 'nearest' }); } } }, b.llamada)),
+        h('td', { class: 'dep' }, b.salio ?? ''), h('td', {}, (b.me_quedo ?? []).join(', ')),
+        h('td', { class: 'dep' }, (b.descarto ?? []).map((d) => h('p', {}, h('strong', {}, (d.nombres ?? []).join(', ')), `: ${d.por_que}`)))))))));
 }
 
 function libro() {
@@ -326,7 +374,7 @@ function pintar() {
   view.replaceChildren(indice(),
     idea ? h('section', { class: 'idea', 'aria-labelledby': 'idea' }, cabecera(idea), plano(idea), numeros(idea))
       : h('section', { class: 'empty' }, h('h2', {}, 'Ninguna idea con ese filtro'), h('p', {}, 'Cambia el filtro de efecto o el de veredicto.')),
-    libro());
+    buscado(), libro());
   mostrarFuente(null);
   requestAnimationFrame(hilos);
 }
@@ -382,7 +430,7 @@ $('#grupo-select').addEventListener('change', (e) => elegirGrupo(e.target.value)
 try {
   data = await (await fetch('/data/ideas.json')).json();
   const sel = $('#grupo-select');
-  sel.replaceChildren(...data.grupos.map((x) => h('option', { value: x.id }, `${x.nombre} · ${x.id} · ${x.ideas.length} ideas`)));
+  sel.replaceChildren(...data.grupos.map((x) => h('option', { value: x.id }, x.palanca ? `Palanca: ${x.palanca.nombre} · ${x.ideas.length} ideas` : x.id.startsWith('motor-') ? `Motor: ${x.carta_motor?.nombre ?? x.nombre} · ${x.ideas.length} piezas` : x.id.startsWith('escala-') ? `Escalar la idea: ${x.nombre} · ${x.ideas.length} piezas` : x.id.startsWith('semilla-') ? `Semilla: ${x.nombre} · ${x.ideas.length} piezas` : `Prueba: ${x.nombre} (${x.id}) · ${x.ideas.length} ideas`)));
   if (data.grupos.length) elegirGrupo(data.grupos[0].id);
   else view.replaceChildren(h('section', { class: 'empty' }, h('h1', {}, 'Todavía no hay ideas'), h('p', {}, 'No hay ninguna entrega con razonamiento en la carpeta de investigación.')));
 } catch (err) {

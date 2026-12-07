@@ -46,12 +46,18 @@ function grupo(dir) {
     const estados = Object.fromEntries(ps.map((q) => { const x = ent[q].cartas.find((k) => k.id === c.id); return [q, x ? { estado: x.estado, detalle: x.detalle ?? null } : null]; }));
     return { id: c.id, estados, desacuerdo: new Set(Object.values(estados).map((e) => e?.estado)).size > 1 };
   });
-  return { id: path.basename(dir), nombre: fc.replace(/^cartas-|\.jsonl$/g, ''), participantes: ps, cartas, ideas, libro, llamadas };
+  const buscado = Object.fromEntries(ps.map((q) => [q, ent[q].buscado ?? []]));
+  return { id: path.basename(dir), nombre: fc.replace(/^cartas-|\.jsonl$/g, ''), participantes: ps, cartas, ideas, libro, llamadas, buscado, cuenta: ent[ps[0]].cuenta ?? null, carta_motor: ent[ps[0]].carta_motor ?? null, generico: ent[ps[0]].generico ?? [], sin_respuesta: ent[ps[0]].sin_respuesta ?? [] };
 }
 
 export function buildIdeas(base) {
-  const grupos = fs.readdirSync(base).filter((d) => fs.statSync(path.join(base, d)).isDirectory()).sort().reverse()
+  // las palancas primero; las pruebas del método, detrás
+  const orden = (d) => (d.startsWith('motor-') ? `0${d}` : d.startsWith('escala-') ? `0y${d}` : d.startsWith('semilla-') ? `0z${d}` : d.startsWith('palanca-') ? `1${d}` : `2${d}`);
+  const grupos = fs.readdirSync(base).filter((d) => fs.statSync(path.join(base, d)).isDirectory()).sort((a, b) => orden(a).localeCompare(orden(b)))
     .map((d) => grupo(path.join(base, d))).filter(Boolean);
+  const fp = path.join(base, 'palancas.jsonl');
+  const palancas = fs.existsSync(fp) ? jl(fp) : [];
+  for (const g of grupos) g.palanca = palancas.find((p) => `palanca-${p.id}` === g.id) ?? null;
   const fn = fs.readdirSync(base).find((f) => /^notas-.+\.txt$/.test(f));
   const lineas = fn ? fs.readFileSync(path.join(base, fn), 'utf8').split('\n') : [];
   const usadas = new Set();
