@@ -10,6 +10,48 @@ Propuesta para Javier: qué se dijo en los vídeos oficiales de ExileCon 2026 qu
 
 ---
 
+## Cierre con las notas del parche (2026-12-07)
+
+Notas: https://poe2db.tw/us/Version_1.0.0 (traducción de las notas chinas; los nombres nuevos pueden cambiar). Primera pasada de PARCHE. Lo confirmado y corregido **no** se ha pasado a `brain.md`: lo que tocaría está en [`parche-1.0.0.md`](parche-1.0.0.md), sin aplicar. La segunda pasada toca a las dos semanas de liga, para lo que solo se ve jugando.
+
+**Confirmadas**
+- C-34 y X-01 · Corrupted Blood: vale la versión del Q&A. Cantidad de hasta la mitad de la vida máxima; cada punto de vida perdida por daño quita uno y se pierde otro; se limpia recuperando vida de sobra. Corrupting Cry pone 21-1.033.
+- C-07, C-08, C-09, C-10 · liga Conquerors of Wraeclast: tres facciones, más de 70 puntos de interés, más de 100 castillos, commanders que corren mapas.
+- C-11 · reforging: cambia mods por otros aleatorios fractured.
+- C-19 · Acts 5 y 6 (24 áreas, 18 jefes, más de 20 raros). Los Interludes desaparecen.
+- C-21 · más de 200 bases nuevas (40 espadas, 20 dagas, 20 trampas, 120 de otros tipos). C-23 · Oro's Sacrifice. C-24 · seis charms.
+- C-25 · árbol rehecho, con reset gratis: 140 nodos de Duelist, 166 de Shadow, 37 de tótems, 35 y 23 de frascos, 12 de Decay.
+- C-28, C-29 · soportes: se quitan penalizaciones (Gambleshot, Morgana's Tempest, Withering Touch, Splinter Totem, Fortress II) y diez soportes con efecto disparado valen para ataque y hechizo.
+- C-30 · Elemental Penetration único; Brutality I y II dan físico extra con 50% less de elemental y ya no anulan el caos. De Chain las notas no dicen nada.
+- C-32 · ailments más difíciles de aplicar (fuera Poison I-III, Bleed I-IV y la probabilidad en árbol y joyas) y más fuertes. Sangrado sobre monstruos, 8 s.
+- C-41 · trampas como tipo de arma. C-43 · los ancestros cuentan como daño tuyo, con 50% less. C-66 · banners: uno de cada tipo, 100 de Glory.
+- C-69 · mazas sin penalización de velocidad (tiempo fijo añadido); Sunder en movimiento; Molten Forge existe.
+- C-70 · recarga en segundo plano; las granadas gastan un uso de cooldown cada una.
+- C-71, C-72 · Infernalist (Demon Magus, dos Hellhounds más, Infernal Pact) y Blood Mage (Domination, Exsanguinate, Blood Vessel).
+- C-74 · Death Recap.
+- Nombres: Conquerors of Wraeclast, Knight, Assassin, Infiltrator, Twilight Order, Whispers of the Damned, Intimidate, Soul Extraction, Haemorrhage, Rending Dash, Cyclone, Eclipse, Ethereal Knives, Blade Vortex. La segunda ascendencia del Duelist es Master-at-Arms.
+
+**Corregidas**
+- C-36 · Impale: se dijo "muchos más stacks"; el máximo baja a 20 (eran 60). Es más fácil de poner y explota en envenenados.
+- C-22 · Headhunter: además de la corrupción propia, baja a +10-20 de fuerza y destreza.
+- C-73 · Acolyte: gana un compañero (Flamekeeper) y Way of the Dreamer. La keystone nueva es Embrace the Night (Nightguard), no "Darkness".
+- C-79 · el cliente de Mac sale con la 1.0. C-80 · FSR sube a 4.1.
+- C-13 · del Atlas solo viene que el jefe pinnacle de cada mecánica da 3 puntos (eran 6). Las cifras del árbol (X-03) siguen abiertas.
+- C-20 · unos 60 únicos nuevos y unos 45 cambiados, no 110 con skill propia.
+
+**No vienen en las notas** (abiertas hasta PoB 1.0 o jugar): C-12 (blood vials), C-15, C-16, C-17 (Trial of Chaos), C-26 (60 jewel sockets; las notas solo dicen que las joyas de radio pierden un 30%), C-31, C-33 y C-83 (Decay y necrotic poisons: solo salen los nodos y Decaying Hex), C-35, C-37 a C-40, C-42, C-44 (Darkness y Rage), C-45 a C-49, C-52 a C-65, C-67, C-75, X-04.
+
+**Lo que traen las notas y no estaba en ninguna clave**
+- Los tótems pagan con tu recurso y usan tus cooldowns y cargas.
+- La probabilidad de crítico sale del árbol y de las joyas; desaparece Pinpoint Critical.
+- El máximo de cargas del árbol baja.
+- Corrupted Blood también sobre el jugador.
+- Armas a dos manos a ×1,3; velocidad de casteo más baja; daño de hechizos y elemental más alto en joyería.
+- Advanced Thaumaturgy del Gemling cambia en unas 60 skills.
+- Del Gemling no se dice nada fuera de eso.
+
+---
+
 ## Las diez que más cambian cómo empezar
 
 1. **C-34** · Corrupted Blood deja de ser un DoT por acumulaciones y pasa a ser doble daño recibido. Cómo funciona exactamente está sin resolver (X-01). El pilar del Legionario queda en el aire. [clave 1.0] · A · QA [00:20:01], KNb [01:00:17]
