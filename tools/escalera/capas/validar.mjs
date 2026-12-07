@@ -59,7 +59,8 @@ export function nodeBlocks(out, nombre) {
     let j = i + 1;
     while (j < lines.length && !/^\*\*/.test(lines[j])) j++;
     const text = lines.slice(i, j).join("\n");
-    blocks.push({ text, id: text.match(/Node ID: (\d+)/)?.[1] ?? null, ascendancy: /\n\s*Ascendancy:/.test(text), notable: /\[(NOTABLE|KEYSTONE)\]/.test(m[2]) });
+    const nodeIds = text.match(/Node IDs?: ([\d, ]+)/)?.[1].match(/\d+/g) ?? [null];
+    for (const id of nodeIds) blocks.push({ text, id, ascendancy: /\n\s*Ascendancy:/.test(text), notable: /\[(NOTABLE|KEYSTONE)\]/.test(m[2]) });
   }
   return blocks;
 }
