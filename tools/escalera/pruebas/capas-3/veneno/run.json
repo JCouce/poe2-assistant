@@ -1,0 +1,12 @@
+{
+  "brief": "Build de Poison (no Pathfinder), nivel 90, que saque todo el daño de veneno que pueda, sin parar contra un jefe y que aguante mapas altos (prueba de capas, paso 3)",
+  "started": "2026-12-07",
+  "ended": null,
+  "status": "running",
+  "season": 2,
+  "last": {
+    "challenge": 1,
+    "round": 1,
+    "validated_at": "2026-12-07T03:20:41.150Z"
+  }
+}

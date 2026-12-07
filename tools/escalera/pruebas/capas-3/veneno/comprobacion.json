@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "build": "veneno-2",
+  "necesidades": [
+    {
+      "id": "limite-venenos",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_breakdown", { "build": "veneno-2", "skill": "Poisonburst Arrow", "part": "Poison Burst" }], "dice": "up at once: 5.00 of max 5" },
+      "nota": "Límite 5: 1 de base + Escalating Poison, Building Toxins, Snakebite e Idol of Thruldana. Snakebite va escrito con sus mods (por nombre corto el MCP lo deja sin líneas). Quitar Snakebite: -16.4% del Poison (pob_measure)."
+    },
+    {
+      "id": "aplicaciones",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_breakdown", { "build": "veneno-2", "skill": "Poisonburst Arrow", "part": "Poison Burst" }], "dice": "duration 5.28s x 1.95 hits/s = 10.32, capped at 5" },
+      "nota": "Duración 5.28 s (tree +125%: Lasting Toxins y Escalating Toxins; Uromoti's +20% en botas) y 1.95 ataques/s con In for the Kill: 10.32 aplicaciones en una duración, el doble del límite. Escalating Toxins pide multiplierPoisonAppliedRecently, puesto a 10 (su tope) a mano: PoB dice 'source not determined'. Cuenta: en 4 s salen 1.95 x 4 = 7.8 ráfagas, más el Poison del golpe de la flecha (parte Arrow, 100% de chance), así que 10 se mantiene atacando sin parar. Con 5 en vez de 10 el Poison baja solo un -5.4% y el límite sigue lleno. In for the Kill depende de la misma Open Weakness que Predatory Instinct (sin ella -11%)."
+    },
+    {
+      "id": "arco",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_read", { "build": "veneno-2" }], "dice": "Weapon 1: Plague Song, Gemini Bow" },
+      "nota": "Gemini Bow raro de mods medios (120% phys, 16-28 añadido, 15% velocidad, +30 Dex) con Idol of Thruldana engarzado. Requisito de Dex cumplido (sin Problems)."
+    },
+    {
+      "id": "debilidad-abierta",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_read", { "build": "veneno-2" }], "dice": "applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB" },
+      "nota": "PoB aplica el 50% more con conditionEnemyHasOpenWeakness=true (sin ella -36%) y el 40% de Skill Speed de In for the Kill con conditionOpenWeaknessEnemyPresence=true (sin ella -11%). Cómo se abre la debilidad y cuánto dura en un jefe PoB no lo comprueba ('Reveal Weaknesses' es [PoB: no]): se prueba en el juego."
+    },
+    {
+      "id": "mana",
+      "cubierta": true,
+      "visto": { "llamada": ["pob_rotation", { "build": "veneno-2", "boss_life": 5000000, "sequence": [{ "skill": "Poisonburst Arrow", "part": "Poison Burst" }] }], "dice": "Mana: sustainable (spends 87.9/s, gets back 94.9/s" },
+      "nota": "Con los anillos al 6.9% (el mejor valor del mismo mod) se sostiene. Con 6% en los dos no: gasta 87.9/s y recupera 85.3/s, el pozo dura 162 s y luego ataca el 86.6% del tiempo (pob_rotation de la versión anterior). Con In for the Kill se ataca más deprisa y el gasto sube. El leech PoB lo saca del golpe de la parte Poison Burst, que en el juego no golpea; el golpe de la flecha es el mismo (hit 314 por uso en las dos partes), sin comprobar en el juego."
+    }
+  ],
+  "sin_parar": {
+    "valor": true,
+    "visto": { "llamada": ["pob_rotation", { "build": "veneno-2", "boss_life": 5000000, "sequence": [{ "skill": "Poisonburst Arrow", "part": "Poison Burst" }] }], "dice": "Mana: sustainable" }
+  },
+  "secuencia": [{ "skill": "Poisonburst Arrow", "part": "Poison Burst" }],
+  "numeros": { "dps": 2927, "segundos_real": 1708, "ehp": 3789, "vida": 1885 },
+  "veredicto": "pasa",
+  "motivo": "Con la duración alargada (5.28 s) y In for the Kill (1.95 ataques/s) se aplican 10.32 venenos por duración y el límite de 5 queda lleno (5.00 of max 5); el maná se sostiene con los anillos de leech al 6.9%. Quedan sin comprobar en PoB el uptime de la Open Weakness y los 10 venenos 'Recently' (puestos a mano, con su cuenta). 2,927 DPS y EHP 3,789 son de equipo mínimo con 83 puntos sin gastar: eso es escalar."
+}

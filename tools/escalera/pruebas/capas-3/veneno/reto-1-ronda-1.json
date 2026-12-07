@@ -1,0 +1,435 @@
+{
+  "schema_version": 4,
+  "run_id": "veneno",
+  "brief": "Build de Poison (no Pathfinder), nivel 90, que saque todo el daño de veneno que pueda, sin parar contra un jefe y que aguante mapas altos (prueba de capas, paso 3)",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-07",
+  "character": {
+    "role": "constructor",
+    "name": "Somnia",
+    "gender": "f",
+    "epithet": "la Buen Diente",
+    "archetype": "capitana de una mesnada de seis",
+    "origin": "Viene del delta de Marjalverde, tierra de mosquitos y juramentos.",
+    "personality": "Supersticiosa, seca de palabra y incapaz de admitir un error a la primera",
+    "virtue": "tenacidad",
+    "flaw": "terquedad",
+    "motto": "Hoy forja, mañana gesta.",
+    "speech": "exagera las cifras de su pasado, nunca las de hoy",
+    "portrait": {
+      "seed": 937263066,
+      "palette": "índigo y cera: #2b2d5c #c9a227 #f2ead3"
+    },
+    "motivation": "Sube porque no sabe hacer otra cosa y lo sabe; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+  },
+  "herald": "Somnia la Buen Diente, capitana de una mesnada de seis, tensa el Gemini Bow ante la bestia de 5 M: 1.715.645 de veneno por segundo, 2,9 s. En mis tiempos tardaba menos, mas hoy lo digo como es.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Poisonburst Arrow",
+        "part": "Poison Burst"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Flecha tras flecha, que el veneno no se enfríe nunca.",
+      "plain": "Poisonburst Arrow sin parar sobre el jefe; la ráfaga de veneno es lo que cuenta (parte Poison Burst)."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Poisonburst Arrow",
+            "part": "Poison Burst",
+            "times": 3
+          },
+          {
+            "skill": "Bow Shot"
+          }
+        ],
+        "dps": 1502114,
+        "seconds_real": 3.3,
+        "why_not": "Meter un Bow Shot (sin coste de maná) cada tres flechas no hace falta: el maná ya se sostiene (gasta 202,7/s, recupera 224,1/s) y el ciclo baja a 1.502.114 DPS, 3,3 s frente a 2,9 s."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Poisonburst Arrow",
+            "part": "Arrow"
+          }
+        ],
+        "dps": 1051114,
+        "seconds_real": 4.8,
+        "why_not": "La parte Arrow sola da 1.051.114 DPS y 4,8 s; la parte que manda en el juego es la ráfaga de veneno (Poison Burst), 2,9 s."
+      }
+    ],
+    "assumptions": []
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 1715645,
+      "dps_sustained": 1715645,
+      "seconds_pob": 2.9,
+      "grade_pob": "outstanding",
+      "seconds_real": 2.9,
+      "grade_real": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Poisonburst Arrow",
+        "part": "Poison Burst",
+        "hit_dps": 228319,
+        "dot_dps": 1487326
+      },
+      {
+        "skill": "Bow Shot",
+        "part": null,
+        "hit_dps": 173006,
+        "dot_dps": 395790
+      },
+      {
+        "skill": "Gale Force",
+        "part": null,
+        "hit_dps": 83990,
+        "dot_dps": 194364
+      }
+    ],
+    "defence": {
+      "ehp": 43160,
+      "life": 3694,
+      "lowest_max_hit": {
+        "value": 6030,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 80,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": true,
+      "lasts_seconds": null,
+      "spent_per_s": 202.7,
+      "back_per_s": 224.1
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "support",
+        "where": "Wind Dancer",
+        "reason": "Wind Dancer está por su defensa (Evasion por etapa); a sus otros 4 soportes no les queda nada que dar al ciclo ni al EHP. Atziri's Communion se probó y se quitó: reserva vida y baja el EHP.",
+        "measured": "pob_supports {\"skill\":\"Wind Dancer\"}: Precision II +4,7% (puesto); Direstrike II solo con Low Life; Atziri's Communion EHP 43.160 → 34.363 (-20,4%); el resto +0,0%"
+      },
+      {
+        "kind": "support",
+        "where": "War Banner",
+        "reason": "War Banner solo da con el banner plantado (Glory de 200 por golpes), que la config deja apagado; sus soportes no mueven nada.",
+        "measured": "pob_supports {\"skill\":\"War Banner\"}: mejor juego de 5 = +0,0% sobre el ciclo"
+      },
+      {
+        "kind": "spirit",
+        "where": "Spirit",
+        "reason": "Quedan 23 de Spirit; lo único que cabe es Skeletal Cleric (20), que pide Int 157 y no da nada.",
+        "measured": "pob_next {\"build\":\"escalera-1\"}: Free Spirit 23, 1 de 1 skills que caben medida: Skeletal Cleric dmg +0,0%, EHP +0,0%"
+      },
+      {
+        "kind": "anoint",
+        "where": "Amulet",
+        "reason": "El amuleto es corrupto con +2 to Level of all Skills como encantamiento; ungirlo pide uno sin corromper, y el mejor ungido (Lasting Trauma) solo iguala al corrupto.",
+        "measured": "pob_measure equip Amulet: ungido Lasting Trauma sin corromper +0,0% (3,6 s); corrupto + ungido +10,6% pero no se da por posible"
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Wind Dancer Stacks 3 [windDancerStacks]",
+      "comes_from": "Wind Dancer gana una etapa cada 1,12 s y las pierde al recibir un golpe: 3 es el máximo entre golpes. Sin ellas el EHP sigue en 36.151.",
+      "impact": "without it EHP 36,151 (-16%)"
+    },
+    {
+      "option": "Poisons applied Recently 10 [multiplierPoisonAppliedRecently]",
+      "comes_from": "Poisonburst Arrow atacando sin parar: 2,47 usos/s (pob_breakdown) dan unos 9,9 venenos en 4 s, más el veneno del golpe de la flecha; 10 es el tope de Escalating Toxins. PoB no le encuentra fuente.",
+      "impact": "without it 1,424,720 DPS (-17%)"
+    },
+    {
+      "option": "enemy Poisoned [conditionEnemyPoisoned]",
+      "comes_from": "Poisonburst Arrow [Poison Burst] (100% chance per hit, PoB); passive Poison Chance; item Snakebite, Spined Bracers (Gloves); support Escalating Poison",
+      "impact": "without it 1,648,360 DPS (-4%)"
+    },
+    {
+      "option": "enemy has Open Weakness [conditionEnemyHasOpenWeakness]",
+      "comes_from": "Predatory Instinct revela debilidades en raros y únicos ([PoB: no]); cuánto tiempo está abierta en un jefe no lo comprueba PoB: se prueba en el juego.",
+      "impact": "without it 1,143,116 DPS (-33%)"
+    },
+    {
+      "option": "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]",
+      "comes_from": "Predatory Instinct revela debilidades en raros y únicos ([PoB: no]); cuánto tiempo está abierta en un jefe no lo comprueba PoB: se prueba en el juego.",
+      "impact": "without it 1,527,787 DPS (-11%)"
+    }
+  ],
+  "not_calculated": [],
+  "ideas": [
+    {
+      "idea": "Plantar War Banner (y Defiance Banner) con la Glory de los golpes",
+      "source": "pob_next {\"build\":\"escalera-1\"}",
+      "promised": "+29,6% de daño y +14,5% de EHP con el banner plantado",
+      "measured": "pob_read: bannerPlanted on → +28,1% de daño, +20,0% de EHP (con los dos); Spirit no da para los dos más Wind Dancer y Precision II",
+      "kept": false,
+      "affects": [
+        "spirit",
+        "config",
+        "gem:War Banner"
+      ]
+    },
+    {
+      "idea": "Low Tolerance (60% increased Magnitude of Poison contra objetivos no envenenados)",
+      "source": "pob_tree / pob_next",
+      "promised": "+18-33% de daño según el momento",
+      "measured": "pob_tree: +19,5% con conditionEnemyPoisoned=true; con 6 venenos siempre puestos el jefe nunca está sin envenenar, así que no se coge",
+      "kept": false,
+      "affects": [
+        "tree:Low Tolerance"
+      ]
+    },
+    {
+      "idea": "Stand and Deliver y mods 'within 2m'",
+      "source": "pob_tree",
+      "promised": "+10-28% de daño",
+      "measured": "pob_tree: +14,8% (3 puntos); pide estar a 2 m del jefe con un arco, no se coge; el carcaj se monta sin el prefijo 'within 2m' (-7,4% medido por pob_piece)",
+      "kept": false,
+      "affects": [
+        "tree:Stand and Deliver",
+        "Weapon 2"
+      ]
+    },
+    {
+      "idea": "Penetrate en la ascendencia en vez de Stalking Panther",
+      "source": "search_tree_nodes {\"ascendancy\":\"Amazon\"}",
+      "promised": "Más daño físico del golpe con la precisión del arco",
+      "measured": "pob_measure: Panther en vez de Penetrate -8,4% de daño, EHP 27.116 → 43.160 (+59,2%); se queda Panther para pasar de 35.000",
+      "kept": false,
+      "affects": [
+        "tree:Penetrate",
+        "tree:Stalking Panther"
+      ]
+    },
+    {
+      "idea": "Megalomaniac con Low Tolerance + Lasting Trauma + Stand and Deliver",
+      "source": "pob_slot {\"slot\":\"Jewel\",\"socket\":32763}",
+      "promised": "+43,0% de daño",
+      "measured": "pob_slot: +43,0%, pero dos de sus tres notables son los que no aplican en el jefe (arriba); se pone un Emerald raro (+13,1%)",
+      "kept": false,
+      "affects": [
+        "Jewel 32763"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_tree",
+      "what_happened": "Low Tolerance ('on targets that are not Poisoned') mide +19,5% (también en pob_next y pob_sources anoint) aunque la config tenga conditionEnemyPoisoned=true y el ciclo deje 6 venenos siempre puestos.",
+      "workaround": "No se coge; se apunta como idea descartada."
+    },
+    {
+      "tool": "pob_piece",
+      "what_happened": "Con slot Weapon 1 y target de ciclo da error 'the build with Weapon 1 empty could not be measured: no numbers' (la skill pide arco).",
+      "workaround": "keep_worn_base: true y target dot Poison: así sí da la pieza."
+    }
+  ],
+  "changes_since_previous": [
+    "Primera entrega del paso 3, sobre veneno-2 del paso 2 (2.927 DPS, EHP 3.789): soportes, árbol entero (113 puntos), ascendencia (Critical Strike y Stalking Panther), equipo completo por pob_piece, joyas, frascos, charm, Wind Dancer y War Banner."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "La debilidad del jefe la doy por abierta y eso no lo jura nadie.",
+      "plain": "Sin Open Weakness el daño baja un 33% (y otro 11% sin In for the Kill); su uptime en un jefe no lo calcula PoB. Los 10 'Poisons applied Recently' también son a mano (-17% sin ellos). El maná se sostiene (202,7/s gasta, 224,1/s vuelve) gracias a Conservative Casting."
+    },
+    "next": {
+      "voice": "Probarlo en el campo antes de subir otro peldaño.",
+      "plain": "Comprobar en el juego el uptime de Open Weakness en un jefe; para el reto 2, medir los banners plantados y Penetrate si sobra EHP."
+    }
+  },
+  "relevos": [],
+  "validated": {
+    "at": "2026-12-07T03:20:41.150Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "75f023b72e5320be3a8bee64e0772303f694e389fa5e971a72ef79ecd060c731",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Poisonburst Arrow\",\"part\":\"Poison Burst\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Poisonburst Arrow\",\"part\":\"Poison Burst\",\"times\":3},{\"skill\":\"Bow Shot\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Poisonburst Arrow\",\"part\":\"Arrow\"}],\"boss_life\":5000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 1715645,
+        "dps_sustained": 1715645,
+        "seconds_pob": 2.9,
+        "grade_pob": "outstanding",
+        "seconds_real": 2.9,
+        "grade_real": "outstanding",
+        "limited_by": null,
+        "dps_nonstop_ailments": null,
+        "seconds": 2.9,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 2.9 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 43160,
+        "life": 3694,
+        "lowest_max_hit": {
+          "value": 6030,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 80,
+          "lightning": 75,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": true,
+        "lasts_seconds": null,
+        "spent_per_s": 202.7,
+        "back_per_s": 224.1,
+        "damage_per_mana": 8462,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; mana taken by hits (Mind Over Matter) and the life flask; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 4
+      },
+      "skills": [
+        {
+          "skill": "Poisonburst Arrow",
+          "part": "Poison Burst",
+          "total": 1715645,
+          "hit": 228319,
+          "dot": 1487326,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Bow Shot",
+          "part": null,
+          "total": 568795,
+          "hit": 173006,
+          "dot": 395790,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 278354,
+          "hit": 83990,
+          "dot": 194364,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Poisonburst Arrow",
+              "part": "Poison Burst",
+              "times": 3
+            },
+            {
+              "skill": "Bow Shot"
+            }
+          ],
+          "dps": 1502114,
+          "dps_sustained": 1502114,
+          "seconds_pob": 3.3,
+          "seconds_real": 3.3,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Poisonburst Arrow",
+              "part": "Arrow"
+            }
+          ],
+          "dps": 1051114,
+          "dps_sustained": 1051114,
+          "seconds_pob": 4.8,
+          "seconds_real": 4.8,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "2 skills short of supports (of 5): damage Wind Dancer 1 · utility War Banner 0",
+        "Spirit free: 23 of 100 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "Amulet Amulet piece, Bloodstone Amulet not anointed (1 enchant line, none allocating a notable): {enchant}Allocates <notable> in its text"
+      ],
+      "pending": [
+        {
+          "kind": "support",
+          "where": "Wind Dancer",
+          "count": 4,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Wind Dancer\"}"
+        },
+        {
+          "kind": "support",
+          "where": "War Banner",
+          "count": 5,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"War Banner\"}"
+        },
+        {
+          "kind": "spirit",
+          "where": "Spirit",
+          "count": 23,
+          "fill": "pob_next {\"build\":\"escalera-1\"}"
+        },
+        {
+          "kind": "anoint",
+          "where": "Amulet",
+          "count": 1,
+          "fill": "pob_slot {\"build\":\"escalera-1\",\"slot\":\"Amulet\"}"
+        }
+      ],
+      "config": [
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 36,151 (-16%)",
+        "Poisons applied Recently 10 [multiplierPoisonAppliedRecently]: source not determined → without it 1,424,720 DPS (-17%)",
+        "enemy Poisoned [conditionEnemyPoisoned]: applied by Poisonburst Arrow [Poison Burst] (100% chance per hit, PoB); passive Poison Chance; item Snakebite, Spined Bracers (Gloves); support Escalating Poison → without it 1,648,360 DPS (-4%)",
+        "enemy has Open Weakness [conditionEnemyHasOpenWeakness]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 1,143,116 DPS (-33%)",
+        "Enemy Open Weakness Presence [conditionOpenWeaknessEnemyPresence]: applied by ascendancy Predatory Instinct (Reveal Weaknesses against Rare an…), uptime not in PoB → without it 1,527,787 DPS (-11%)",
+        "OFF Is Banner Planted: skill War Banner gives nothing now → on (bannerPlanted: true): Poisonburst Arrow [Poison Burst] +28.1%",
+        "OFF Is enemy Armour Broken: support Uul-Netol's Embrace on Poisonburst Arrow gives nothing now → on (conditionEnemyArmourBroken: true): Poisonburst Arrow [Poison Burst] +2.3%"
+      ],
+      "not_calculated": []
+    }
+  }
+}

@@ -1,0 +1,823 @@
+{
+  "version": 1,
+  "skill": "Poisonburst Arrow",
+  "idea": "Amazon con arco que lanza Poisonburst Arrow sin parar: hasta 5 Poison a la vez en el jefe, llenos alargando la duración del veneno y atacando más deprisa, con 50% more de Predatory Instinct contra Open Weakness.",
+  "necesidades": [
+    {
+      "id": "limite-venenos",
+      "que": "Que en el jefe cuenten varios Poison a la vez: atacar más rápido solo sube el daño de veneno si el objetivo admite más venenos tuyos simultáneos. Sin +N cuenta uno.",
+      "cantidad": "Objetivo de 5 venenos a la vez (1 de base + 4 fuentes de +1)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Poisonburst Arrow",
+        "linea": "Does not Hit, but Poisons enemies as though Hitting them"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "poisons at the same time",
+            "limit": 40
+          }
+        ],
+        [
+          "search_tree_nodes",
+          {
+            "query": "poison"
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Escalating Poison",
+              "linea": "Targets can be affected by +1 Poisons from Supported Skills at the same time"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+1 en la propia skill; cuesta 20% less Poison Duration."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Building Toxins",
+              "linea": "Targets can be affected by +1 of your Poisons at the same time"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+1 del árbol; cuesta 25% reduced Poison Duration. También existe como anoint."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Snakebite",
+              "linea": "Targets can be affected by +1 of your Poisons at the same time"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+1 en guantes, con chance to Poison y Chaos Resistance."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Idol of Thruldana",
+              "linea": "Targets can be affected by +1 of your Poisons at the same time"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+1 en un engarce del arco (limit 1); cuesta 25% reduced Poison Duration."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Stacking Toxins",
+              "linea": "Targets can be affected by +1 of your Poisons at the same time"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Otro +1, pero con 20% reduced Magnitude of Poison; si compensa lo mide el paso 3."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Overwhelming Toxicity",
+            "Poison Effect"
+          ],
+          "por_que": "Son de Pathfinder, ascendencia prohibida por el reto."
+        },
+        {
+          "nombres": [
+            "Splinter of Lorrata"
+          ],
+          "por_que": "Es una lanza (Hardwood Spear) y solo vale para venenos de esa arma; Poisonburst Arrow pide arco."
+        },
+        {
+          "nombres": [
+            "PoisonStackCount"
+          ],
+          "por_que": "Mod de único mutado que PoB no sitúa en ninguna pieza."
+        },
+        {
+          "nombres": [
+            "Toxic Tolerance",
+            "The Ancient Serpent",
+            "Tolerant Equipment"
+          ],
+          "por_que": "Defienden del veneno que recibes; no tocan el límite de los tuyos."
+        }
+      ]
+    },
+    {
+      "id": "aplicaciones",
+      "que": "Aplicar venenos a más ritmo del que caducan para tener el límite lleno: venenos en pie = ráfagas por segundo × duración del Poison. PoB cuenta una ráfaga por ataque (no por flecha), así que lo que cuenta es velocidad de ataque y duración.",
+      "cantidad": "5 en pie: hoy 1,37 ataques/s × 2,40 s = 3,29 (paso 2). Hace falta duración ≥ 3,65 s a 1,37/s, o 2,08 aplicaciones/s a 2,40 s",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Poisonburst Arrow",
+        "linea": "Poison duration is 3 seconds"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "increased poison duration",
+            "kinds": [
+              "notable"
+            ],
+            "limit": 20
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "poison duration",
+            "kinds": [
+              "support",
+              "rune",
+              "unique"
+            ],
+            "limit": 20
+          }
+        ],
+        [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Lasting Toxins",
+              "linea": "40% increased Poison Duration"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Paso 2: sin él, -50% de Poison. Además 10% increased Skill Effect Duration, que también alarga este veneno."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Escalating Toxins",
+              "linea": "10% increased Poison Duration for each Poison you have inflicted Recently, up to a maximum of 100%"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Atacando sin parar llega a +100%: la duración pasa de 2,40 s a unos 4,8 s y con 1,37/s quedan unos 6,6 aplicados, por encima de 5 (cuenta a mano)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Uromoti's Soul Core of Attenuation",
+              "linea": "20% increased Poison Duration"
+            }
+          ],
+          "elegido": true,
+          "por_que": "+20% de duración desde un engarce de las botas (limit 1), sin quitar nada del arco."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "In for the Kill",
+              "linea": "40% increased Skill Speed while an enemy with an Open Weakness is in your Presence"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Más ataques por segundo con la misma condición que Predatory Instinct; sube las ráfagas que cuenta PoB."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Rapid Attacks I",
+              "linea": "Supported Skills have 15% increased Attack Speed"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Más ataques, pero ocupa un soporte; solo si con duración no se llega."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Preservation",
+              "linea": "25% increased Skill Effect Duration"
+            }
+          ],
+          "elegido": false,
+          "por_que": "La duración de Poisonburst Arrow sigue la Skill Effect Duration; alternativa si falta duración."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "nodo",
+              "nombre": "Protraction",
+              "linea": "20% increased Skill Effect Duration"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Igual que Preservation, más 15% de duración de ailments."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Countess Seske's Rune of Archery",
+              "linea": "Bow Attacks fire an additional Arrow"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Paso 2: +0,0%, PoB da una ráfaga por ataque y no por flecha. Que cada flecha suelte su ráfaga sobre el jefe está sin comprobar (se prueba en el juego)."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Death's Harp",
+              "linea": "+(250-330)% Surpassing chance to fire an additional Arrow"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Mismo problema que la runa: PoB no cuenta las flechas extra como ráfagas."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Pierce the Heart",
+            "AdditionalArrowPierce"
+          ],
+          "por_que": "Pierce no da más impactos sobre un jefe solo."
+        },
+        {
+          "nombres": [
+            "Toxic Sludge"
+          ],
+          "por_que": "Pide enemigo Slowed, que contra un jefe no está siempre."
+        },
+        {
+          "nombres": [
+            "Quick Fingers"
+          ],
+          "por_que": "Flecha extra: PoB no la cuenta como ráfaga (paso 2)."
+        },
+        {
+          "nombres": [
+            "Murkshaft"
+          ],
+          "por_que": "Su duración vale, pero es un carcaj de único con poca cosa más; Uromoti's da lo mismo sin ocupar hueco."
+        },
+        {
+          "nombres": [
+            "Cadence"
+          ],
+          "por_que": "PoB no lo calcula y vuelve la skill inutilizable si se usa demasiado."
+        },
+        {
+          "nombres": [
+            "Streamlined Rounds",
+            "Urgent Totems III",
+            "Heavy Swing",
+            "Tectonic Slams"
+          ],
+          "por_que": "Son de ballesta, tótems o cuerpo a cuerpo, o bajan la velocidad."
+        }
+      ]
+    },
+    {
+      "id": "arco",
+      "que": "Poisonburst Arrow solo se usa con un arco.",
+      "cantidad": "1 arco en la mano",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Poisonburst Arrow",
+        "linea": "Requires: Bow · Dex 157 at gem level 20"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "bow",
+            "kinds": [
+              "base"
+            ],
+            "limit": 30
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "base",
+              "nombre": "Gemini Bow",
+              "linea": "+50% Surpassing chance to fire an additional Arrow"
+            }
+          ],
+          "elegido": true,
+          "por_que": "El físico más alto de su familia (39-72), que es de lo que sale el Poison. La flecha del implícito no cuenta en PoB (paso 2)."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Artillery Bow"
+          ],
+          "por_que": "50% reduced Projectile Range."
+        },
+        {
+          "nombres": [
+            "Guardian Bow"
+          ],
+          "por_que": "Su implícito es Chain, que no da más ráfagas sobre un jefe."
+        }
+      ]
+    },
+    {
+      "id": "debilidad-abierta",
+      "que": "Para el 50% more de Predatory Instinct, el jefe tiene que tener una Open Weakness. El nodo revela debilidades en raros y únicos; cómo se abren y cuánto tiempo están abiertas no viene en los datos.",
+      "cantidad": "1 Open Weakness en el jefe durante toda la pelea",
+      "lo_dice": {
+        "tipo": "ascendencia",
+        "nombre": "Predatory Instinct",
+        "linea": "50% more damage against enemies with an Open Weakness"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "weakness",
+            "limit": 40
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "ascendencia",
+              "nombre": "Predatory Instinct",
+              "linea": "Reveal Weaknesses against Rare and Unique enemies"
+            }
+          ],
+          "elegido": true,
+          "por_que": "La única fuente que encuentran las tools; PoB no la calcula ([PoB: no])."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Bullseye",
+            "Howling Beast",
+            "Sandstorm Visage",
+            "Malice",
+            "Reap",
+            "Silverthorne",
+            "Effigy of Cruelty",
+            "Kelari's Deception",
+            "Kelari's Judgment",
+            "Kelari, the Tainted Sands"
+          ],
+          "por_que": "Dan Critical Weakness, que es otra mecánica; no abren una Open Weakness."
+        },
+        {
+          "nombres": [
+            "UniqueRevealWeakness",
+            "UniqueSoulEaterAgainstOpenWeakness",
+            "UniqueRecoupLifeAgainstOpenWeakness"
+          ],
+          "por_que": "Mods de único que PoB no sitúa en ninguna pieza."
+        },
+        {
+          "nombres": [
+            "Elemental Weakness",
+            "Exploit Weakness",
+            "Cursecarver",
+            "Prism of Belief"
+          ],
+          "por_que": "Solo coinciden por el nombre (maldición, Broken Armour); no tienen que ver con Open Weakness."
+        }
+      ]
+    },
+    {
+      "id": "mana",
+      "que": "Pagar el maná de Poisonburst Arrow atacando sin parar. La ráfaga no golpea, así que el leech sale del golpe de la flecha.",
+      "cantidad": "38 de maná por ataque, unos 2-2,5 ataques por segundo (80-95/s)",
+      "lo_dice": {
+        "tipo": "gema",
+        "nombre": "Poisonburst Arrow",
+        "linea": "Cost: 38 Mana"
+      },
+      "buscado": [
+        [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ],
+        [
+          "pob_search",
+          {
+            "text": "gain mana per enemy hit attacks",
+            "limit": 20
+          }
+        ]
+      ],
+      "proveedores": [
+        {
+          "citas": [
+            {
+              "tipo": "mod",
+              "nombre": "Ring",
+              "linea": "Leech #% of Physical Attack Damage as Mana"
+            }
+          ],
+          "elegido": true,
+          "por_que": "Leech del golpe físico de la flecha sin gastar soporte; en los dos anillos."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "soporte",
+              "nombre": "Mana Leech",
+              "linea": "Leech 8% of Physical Attack Damage from Supported Skills as Mana"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Ocupa un soporte de la skill principal; solo si los anillos no bastan."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "unico",
+              "nombre": "Thief's Torment",
+              "linea": "Gain 15 Mana per Enemy Hit with Attacks"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Maná por golpe; quita un anillo raro."
+        },
+        {
+          "citas": [
+            {
+              "tipo": "runa",
+              "nombre": "Greater Mind Rune",
+              "linea": "Leeches 4% of Physical Damage as Mana"
+            }
+          ],
+          "elegido": false,
+          "por_que": "Ocupa un engarce del arco, que ya llevan Idol y la runa de flecha."
+        }
+      ],
+      "descartados": [
+        {
+          "nombres": [
+            "Mana Drain",
+            "Font of Mana",
+            "Font of Power",
+            "Mark of Siphoning",
+            "Mark of Siphoning II",
+            "Grip of Kulemak",
+            "Crone Knife",
+            "Slivertongue"
+          ],
+          "por_que": "Piden otra skill, tótems, marca, Abyssal Wasting u otra arma (cetro, daga, Zealot Bow de único) que la build no lleva."
+        },
+        {
+          "nombres": [
+            "Oisin's Oath"
+          ],
+          "por_que": "Pasa el leech a daño elemental; la build pega físico."
+        }
+      ]
+    }
+  ],
+  "busquedas_sin_necesidad": [
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "poison",
+          "kinds": [
+            "gem"
+          ],
+          "limit": 40
+        }
+      ],
+      "por_que": "Exploratoria: elegir la skill de veneno (sale Poisonburst Arrow)."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "poison",
+          "kinds": [
+            "ascendancy",
+            "special",
+            "unique"
+          ],
+          "limit": 40
+        }
+      ],
+      "por_que": "Exploratoria: qué ascendencias y únicos tocan el veneno; solo Pathfinder, prohibida."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "magnitude ailments",
+          "kinds": [
+            "ascendancy"
+          ],
+          "limit": 20
+        }
+      ],
+      "por_que": "Exploratoria: ascendencias de ailments; nada."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "ailment",
+          "kinds": [
+            "ascendancy"
+          ],
+          "limit": 30
+        }
+      ],
+      "por_que": "Exploratoria: ascendencias de ailments; nada para veneno."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "damage over time",
+          "kinds": [
+            "ascendancy"
+          ],
+          "limit": 30
+        }
+      ],
+      "por_que": "Exploratoria: nada en ascendencias."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "chaos damage",
+          "kinds": [
+            "ascendancy"
+          ],
+          "limit": 30
+        }
+      ],
+      "por_que": "Exploratoria: ascendencias de caos (Acolyte of Chayula); no se elige."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Ritualist"
+        }
+      ],
+      "por_que": "Elegir ascendencia: nada de veneno."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Deadeye"
+        }
+      ],
+      "por_que": "Elegir ascendencia: alternativa de arco (Endless Munitions), sin multiplicador de daño; no se elige."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Witchhunter"
+        }
+      ],
+      "por_que": "Elegir ascendencia: No Mercy no lo calcula PoB; no se elige."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Gemling Legionnaire"
+        }
+      ],
+      "por_que": "Elegir ascendencia: alternativa (+2 niveles a gemas de Dex, Integrated Efficiency); no se elige."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Tactician"
+        }
+      ],
+      "por_que": "Elegir ascendencia: nada de veneno."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Lich"
+        }
+      ],
+      "por_que": "Elegir ascendencia: es de hechizos."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Blood Mage"
+        }
+      ],
+      "por_que": "Elegir ascendencia: es de sangrado y hechizos."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Acolyte of Chayula"
+        }
+      ],
+      "por_que": "Elegir ascendencia: caos y Darkness; no se elige."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "spear",
+          "kinds": [
+            "skill"
+          ],
+          "limit": 40
+        }
+      ],
+      "por_que": "Exploratoria: skills de lanza para Splinter of Lorrata; descartado por su daño base bajo."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "magnitude of poison",
+          "limit": 60
+        }
+      ],
+      "por_que": "Escalar: fuentes de magnitud de veneno (Deadly Poison, Leeching Toxins, Soul Core of Tacati…) para el paso 3."
+    },
+    {
+      "llamada": [
+        "pob_search",
+        {
+          "text": "poison faster",
+          "limit": 20
+        }
+      ],
+      "por_que": "Escalar: Tacati's Ire, que pide Rage; para el paso 3."
+    },
+    {
+      "llamada": [
+        "search_tree_nodes",
+        {
+          "ascendancy": "Amazon"
+        }
+      ],
+      "por_que": "Elegir ascendencia: Predatory Instinct (50% more) decide por Amazon."
+    }
+  ],
+  "piezas": [
+    {
+      "tipo": "soporte",
+      "nombre": "Escalating Poison",
+      "para": [
+        "limite-venenos"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Building Toxins",
+      "para": [
+        "limite-venenos"
+      ]
+    },
+    {
+      "tipo": "unico",
+      "nombre": "Snakebite",
+      "para": [
+        "limite-venenos"
+      ]
+    },
+    {
+      "tipo": "runa",
+      "nombre": "Idol of Thruldana",
+      "para": [
+        "limite-venenos"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Lasting Toxins",
+      "para": [
+        "aplicaciones"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "Predatory Instinct",
+      "para": [
+        "debilidad-abierta"
+      ]
+    },
+    {
+      "tipo": "mod",
+      "nombre": "Ring",
+      "linea": "Leech #% of Physical Attack Damage as Mana",
+      "para": [
+        "mana"
+      ]
+    },
+    {
+      "tipo": "base",
+      "nombre": "Gemini Bow",
+      "para": [
+        "arco"
+      ]
+    },
+    {
+      "tipo": "nodo",
+      "nombre": "Escalating Toxins",
+      "para": [
+        "aplicaciones"
+      ]
+    },
+    {
+      "tipo": "runa",
+      "nombre": "Uromoti's Soul Core of Attenuation",
+      "para": [
+        "aplicaciones"
+      ]
+    },
+    {
+      "tipo": "ascendencia",
+      "nombre": "In for the Kill",
+      "para": [
+        "aplicaciones"
+      ]
+    }
+  ],
+  "abierto": [
+    "Snakebite solo cuenta escrito con sus mods: por nombre corto el MCP lo deja sin líneas (paso 2).",
+    "Escalating Toxins depende de 'Poison you have inflicted Recently': que PoB lo ponga al tope (+100%) atacando sin parar hay que leerlo en la config del paso 2. Sin él, Uromoti's y Lasting dejan 2,40 × (1,2/1,0) ≈ 2,9 s, que no llega a 3,65.",
+    "In for the Kill pide la misma Open Weakness que Predatory Instinct: si no está abierta, se pierden los dos.",
+    "Open Weakness: cómo se abre y cuánto dura no sale en los datos (pob_search {\"text\":\"weakness\"}); el uptime se prueba en el juego.",
+    "Una ráfaga por flecha (runa de Seske, implícito de Gemini Bow) está sin comprobar: PoB no la cuenta. Se prueba en el juego contando venenos en el jefe con y sin la runa.",
+    "Maná: coste real 45 por uso y un margen de +3,2/s (paso 2). Más velocidad de ataque sube el gasto y el leech a la vez; el saldo lo vuelve a mirar el paso 2. El leech PoB lo saca de la parte Poison Burst, que en el juego no golpea (el golpe de la flecha es igual, sin comprobar).",
+    "Dex 157 de Poisonburst Arrow y 163 de Gemini Bow: se pagan con nodos de atributo.",
+    "Defensa para mapas altos (EHP 4210 hoy): es de la capa 2."
+  ]
+}

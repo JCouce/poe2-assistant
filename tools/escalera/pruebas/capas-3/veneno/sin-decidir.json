@@ -1,0 +1,665 @@
+{
+  "huella": "c8c585d4409f95e86c92232f88c2fcfd430a1bd8950a28787de3a903e7b49a6a",
+  "necesidades": {
+    "limite-venenos": [
+      {
+        "tipo": "notable",
+        "nombre": "Coated Knife",
+        "linea": "Critical Hits with Daggers have a 25% chance to Poison the Enemy",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "query": "poison"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "First Sting",
+        "linea": "30% chance to Poison on Hit against Enemies that are not Poisoned / 80% increased Magnitude of Poison you inflict on targets that are not Poisoned",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "query": "poison"
+          }
+        ]
+      }
+    ],
+    "aplicaciones": [
+      {
+        "tipo": "rune",
+        "nombre": "Ancient Rune of Splinters",
+        "linea": "+50% Surpassing chance to fire an additional Arrow",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "base",
+        "nombre": "Dualstring Bow",
+        "linea": "+50% Surpassing chance to fire an additional Arrow",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "AdditionalArrowChanceCanExceed100%",
+        "linea": "+(25-200)% Surpassing chance to fire an additional Arrow",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "AdditionalArrows",
+        "linea": "Bow Attacks fire an additional Arrow",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "AdditionalArrows",
+        "linea": "Bow Attacks fire 2 additional Arrows",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "additional arrow",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Blessing of the Moon",
+        "linea": "8% increased Skill Effect Duration per Enemy you've Frozen in the last 8 seconds, up to 40%",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Bond of the Viper",
+        "linea": "16% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Chronomancy",
+        "linea": "20% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Disciplined Training",
+        "linea": "10% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Endlessly Soaring",
+        "linea": "Shapeshift Skills have 30% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Everlasting Bloom",
+        "linea": "30% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Grounded in the Earth",
+        "linea": "16% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Harsh Winter",
+        "linea": "16% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Lasting Incantations",
+        "linea": "15% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Lingering Horror",
+        "linea": "15% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Multitasking",
+        "linea": "15% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Prolonged Assault",
+        "linea": "16% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Targeted Strike",
+        "linea": "8% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Tides of Change",
+        "linea": "25% increased Skill Effect Duration",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "increased skill effect duration",
+            "kinds": [
+              "notable",
+              "support"
+            ],
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Crescendo II",
+        "linea": "Attacks with Supported Skills that are not Final Strikes have 15% more Attack Speed",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Living Lightning II",
+        "linea": "Minions from this skill have 1% increased Attack Speed / per 10 of your Dexterity",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Medved's Felling",
+        "linea": "Supported Skills have 5% increased Attack Speed per 5 Rage",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Rage III",
+        "linea": "Supported Skills have signficantly higher Attack speed while you or supported minion are not at maximum Rage.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Multishot",
+        "linea": "Also lowers Attack and Cast speed of supported skills, as well as lessening their damage.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Ratha's Assault",
+        "linea": "Supported Skills have 10% increased Attack Speed",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Rigwald's Ferocity",
+        "linea": "Supports Attack skills, granting them Attack Speed at the cost of Damage or Damage at the cost of Attack Speed depending on Weapon Set they are used in.",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "support",
+        "nombre": "Tecrod's Revenge",
+        "linea": "Minions from Supported Skills gain 40% increased Attack and Cast Speed when their Life is reduced to 0",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "attack speed",
+            "kinds": [
+              "support"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "unique",
+        "nombre": "Yriel's Fostering",
+        "linea": "(40-60)% reduced Poison Duration on you",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "poison duration",
+            "kinds": [
+              "support",
+              "rune",
+              "unique"
+            ],
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Azmeri Brew",
+        "linea": "Life Flasks also recover Mana / Mana Flasks also recover Life",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Critical Strike",
+        "linea": "Chance to Hit with Attacks can exceed 100% / Gain additional Critical Hit Chance equal to 25% of excess chance to Hit with Attacks",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Elemental Surge",
+        "linea": "When you Consume a Charge, Trigger Elemental Surge to gain 3 Lightning Surges / Grants Skill: Elemental Surge",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Mystic Harvest",
+        "linea": "Life Leech recovers based on your Elemental damage as well as Physical damage",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Penetrate",
+        "linea": "Attacks using your Weapons have Added Physical Damage equal to 25% of the Accuracy Rating on the Weapon",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Stalking Panther",
+        "linea": "Evasion Rating from Equipped Helmet, Gloves and Boots is doubled / Evasion Rating from Equipped Body Armour is halved",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Surging Avatar",
+        "linea": "When you Consume a Charge, Trigger Elemental Surge to gain 2 Fire Surges / When you Consume a Charge, Trigger Elemental Surge to gain 2 Cold Surges / Gain 1 fewer Lightning Surge from Triggering Elemental Surge",
+        "busqueda": [
+          "search_tree_nodes",
+          {
+            "ascendancy": "Amazon"
+          }
+        ]
+      }
+    ],
+    "arco": [],
+    "debilidad-abierta": [],
+    "mana": [
+      {
+        "tipo": "notable",
+        "nombre": "Immortal Thirst",
+        "linea": "25% increased amount of Mana Leeched",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Manifold Method",
+        "linea": "50% increased amount of Mana Leeched",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Siphon",
+        "linea": "25% increased amount of Mana Leeched",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "notable",
+        "nombre": "Suffusion",
+        "linea": "30% increased amount of Mana Leeched",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "rune",
+        "nombre": "Lesser Mind Rune",
+        "linea": "Leeches 2% of Physical Damage as Mana",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "rune",
+        "nombre": "Mind Rune",
+        "linea": "Leeches 3% of Physical Damage as Mana",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "rune",
+        "nombre": "Perfect Mind Rune",
+        "linea": "Leeches 5% of Physical Damage as Mana",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "ManaLeechAmount",
+        "linea": "(12-20)% increased amount of Mana Leeched",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "ManaLeechLocalPermyriad",
+        "linea": "Leeches (4-8.9)% of Physical Damage as Mana",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "mana leech",
+            "limit": 30
+          }
+        ]
+      },
+      {
+        "tipo": "rune",
+        "nombre": "Rune of Accumulation",
+        "linea": "Gain 1 Mana per Enemy Hit with Attacks",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "gain mana per enemy hit attacks",
+            "limit": 20
+          }
+        ]
+      },
+      {
+        "tipo": "mod",
+        "nombre": "ManaGainOnHitCursedEnemy",
+        "linea": "Gain (1-10) Mana per Cursed Enemy Hit with Attacks",
+        "busqueda": [
+          "pob_search",
+          {
+            "text": "gain mana per enemy hit attacks",
+            "limit": 20
+          }
+        ]
+      }
+    ]
+  }
+}

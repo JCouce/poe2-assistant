@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Somnia",
+  "gender": "f",
+  "epithet": "la Buen Diente",
+  "archetype": "capitana de una mesnada de seis",
+  "origin": "Viene del delta de Marjalverde, tierra de mosquitos y juramentos.",
+  "personality": "Supersticiosa, seca de palabra y incapaz de admitir un error a la primera",
+  "virtue": "tenacidad",
+  "flaw": "terquedad",
+  "motto": "Hoy forja, mañana gesta.",
+  "speech": "exagera las cifras de su pasado, nunca las de hoy",
+  "portrait": {
+    "seed": 937263066,
+    "palette": "índigo y cera: #2b2d5c #c9a227 #f2ead3"
+  },
+  "motivation": "Sube porque no sabe hacer otra cosa y lo sabe; quiere demostrar que sabe escuchar un consejo, aunque le cueste."
+}
