@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ficha de build</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317181c'/%3E%3Crect x='7' y='6' width='8' height='12' fill='none' stroke='%23e6c35c' stroke-width='2'/%3E%3Crect x='17' y='6' width='8' height='8' fill='none' stroke='%23e08a4a' stroke-width='2'/%3E%3Crect x='17' y='16' width='8' height='10' fill='none' stroke='%237fa8ff' stroke-width='2'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="ficha.css">
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="top">
+    <p class="top__brand"><a href="./">La escalera</a> <span aria-hidden="true">/</span> Ficha de build</p>
+    <nav class="top__pick" aria-label="Casos">
+      <label for="case-select">Caso</label>
+      <select id="case-select"><option>Cargando…</option></select>
+    </nav>
+    <div class="top__view" role="group" aria-label="Detalle de las tarjetas">
+      <button type="button" id="lines-btn" aria-pressed="true">Líneas de los objetos</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <p id="status" class="status" role="status"></p>
+    <div id="view">
+      <noscript>
+        <section class="empty"><h1>Esta página necesita JavaScript</h1>
+          <p>Lee los JSON de cada caso y los dibuja en el navegador. Actívalo y <a href="ficha.html">vuelve a cargar</a>.</p></section>
+      </noscript>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p id="foot-info"></p>
+    <p>Los objetos, gemas y árbol salen de <code>ficha.json</code> (generado con el motor de PoB). Los números, de la entrega validada. El «para qué», del planteamiento: si una pieza no aparece allí, no lleva papel.</p>
+  </footer>
+  <script type="module" src="js/ficha.js"></script>
+</body>
+</html>

@@ -193,6 +193,33 @@ Texto para el encargo del constructor: *«Mientras trabajas, añade una línea a
 cosa que pruebes, midas, descartes, cambies o te atasque, con el formato del README de `tools/escalera/web`. Una
 frase en llano con su número y, si quieres, la misma con tu voz.»*
 
+## Ficha de build (`ficha.html`)
+
+Otra vista, con el mismo servidor: la build de un caso como ficha de personaje (equipo en un muñeco, gemas, árbol en
+corto, números y supuestos) con lo propio de este proyecto, **para qué está cada pieza**, sacado del planteamiento.
+Vale para cualquier caso de las carpetas servidas que tenga `builds/*.xml`.
+
+```sh
+node tools/escalera/web/build-ficha.mjs tools/escalera/pruebas/capas-3/veneno    # escribe <caso>/ficha.json
+node tools/escalera/web/build-ficha.mjs --all tools/escalera/pruebas             # todos los casos con build
+cd tools/escalera/web && ./serve.sh            # luego http://127.0.0.1:4747/ficha.html
+./serve.sh --lan                               # lo mismo desde el móvil: http://<ip>:4747/ficha.html
+```
+
+- `build-ficha.mjs` llama al motor (`pob_read` de la build y de cada hueco, con `runTools` de `../pob.mjs`, sin tocar
+  `registro*.jsonl`) y deja `ficha.json` al lado del caso. La build es la de la última entrega
+  (`reto-<n>-ronda-<k>.json` → `build.name`); si no hay, la `escalera-*.xml` más reciente; `--build <nombre>` la fuerza.
+  El parseo del texto de `pob_read` está en `ficha-parse.mjs`.
+- La página lee `data/fichas.json` (lista de casos, de `listCases()` en `build-ficha.mjs`) y, de cada caso, lo que
+  tenga: `ficha.json`, `planteamiento.json`, `comprobacion.json`, `sin-decidir.json` y la última entrega. Si falta algo,
+  enseña lo demás y dice qué falta (y el comando para generar la ficha). Si el XML cambió después de generar la ficha,
+  lo avisa.
+- El cruce del planteamiento con la build está en `js/ficha-papel.js`: cada pieza de `piezas[]` se busca por su tipo
+  (único, base, runa, mod con su línea, gema/soporte, nodo o unción, ascendencia). Lo que no aparece en la build se
+  lista como ausente; una pieza que el planteamiento no nombra no lleva papel.
+- Enlace a un caso: `ficha.html?caso=<i>/<ruta>` (p. ej. `?caso=0/capas-3/veneno`).
+- Tests: `node --test tools/escalera/web/ficha.test.mjs`.
+
 ## Archivos
 
 | Archivo | Qué hace |

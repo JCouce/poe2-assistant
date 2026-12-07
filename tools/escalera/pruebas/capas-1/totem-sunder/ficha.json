@@ -1,0 +1,1135 @@
+{
+  "version": 1,
+  "generated_at": "2026-12-07T03:33:02.377Z",
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml",
+    "from_delivery": "reto-1-ronda-1.json",
+    "mtime": "2026-12-07T02:08:11.556Z",
+    "sha256": "136f5aca899df9f6c6802fc8adbc29ca874297f71e4c406b372243b81bc1f99f"
+  },
+  "header": {
+    "file": "escalera-1.xml",
+    "class": "Warrior",
+    "ascendancy": "Warbringer",
+    "level": 90,
+    "status": "NOT finished: 1 thing to fill."
+  },
+  "damage": [
+    {
+      "skill": "Sunder",
+      "part": "Wave",
+      "dps": 157034,
+      "hit": 157034,
+      "dot": 0,
+      "seconds": 32,
+      "note": "206,276 per use, PoB's own figure for this skill"
+    },
+    {
+      "skill": "Armour Breaker",
+      "part": null,
+      "dps": 48807,
+      "hit": 48807,
+      "dot": 0,
+      "seconds": 102,
+      "note": "does not reach"
+    },
+    {
+      "skill": "Mace Strike",
+      "part": null,
+      "dps": 41901,
+      "hit": 41901,
+      "dot": 0,
+      "seconds": 119,
+      "note": "does not reach"
+    }
+  ],
+  "defence": {
+    "ehp": 36510,
+    "lowest_max_hit": {
+      "value": 8005,
+      "type": "physical"
+    },
+    "ehp_line": "EHP 36,510: 1,510 over 35,000 (hardest content) · lowest max hit 8,005 physical · life 5,308",
+    "life": 5308,
+    "es": 267,
+    "mana": 833,
+    "spirit": 225,
+    "armour": 7610,
+    "evasion": 2943,
+    "block": 0,
+    "resistances": {
+      "fire": 78,
+      "cold": 77,
+      "lightning": 77,
+      "chaos": 75
+    },
+    "versus": "vs Pinnacle boss (enemy lvl 82: 965 per damage type, chaos 386, 4,246 per hit, elemental penetration 3%; PoB's multipliers, not a PoE2 boss): EHP 36,510 = 8.6 hits of 4,246",
+    "max_hit": {
+      "physical": 8005,
+      "fire": 30115,
+      "cold": 28553,
+      "lightning": 28553,
+      "chaos": 28710
+    }
+  },
+  "config": [
+    "Is enemy Armour Broken [conditionEnemyArmourBroken]: applied by support Armour Break II; support Uul-Netol's Embrace; ascendancy Anvil's Weight; skill Armour Breaker, uptime not in PoB → without it 125,028 DPS (-20%)",
+    "OFF enemy Heavy Stunned: passive Smash gives nothing now → on (conditionEnemyHeavyStunned: true): Sunder [Wave] +7.1%",
+    "Also set: TotemsSummoned=3"
+  ],
+  "todo": [
+    "Spirit free: 21 of 225 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)"
+  ],
+  "notes": [
+    "TOTEMS — Ancestral Warrior Totem: PoB counts 3 for \"per summoned totem\" modifiers (config TotemsSummoned). Ancestral Bond: 68 Spirit per totem; with 225 Spirit, once the other reservations are paid, 3 fit.",
+    "NOT IN POB'S NUMBERS — Sunder, PoB's number may be off either way: damage PoB does not calculate, \"Inflicts Sundered Armour on hitting Fully Armour Broken targets, causing 20% additional increased Physical damage taken\" (not in PoB's calc). Check it in game; hits_per_use does not cover it."
+  ],
+  "gems": [
+    {
+      "index": 1,
+      "active": [
+        {
+          "name": "Mace Strike",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 2,
+      "active": [
+        {
+          "name": "Ancestral Spirits",
+          "level": 20,
+          "quality": 0
+        }
+      ],
+      "supports": [],
+      "main": false,
+      "from_item": true,
+      "tags": [
+        "from an item"
+      ],
+      "empty": false
+    },
+    {
+      "index": 3,
+      "active": [
+        {
+          "name": "Ancestral Warrior Totem",
+          "level": 20,
+          "quality": 20
+        },
+        {
+          "name": "Sunder",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Lifetap"
+        },
+        {
+          "name": "Concentrated Area"
+        },
+        {
+          "name": "Heavy Swing"
+        },
+        {
+          "name": "Urgent Totems III"
+        },
+        {
+          "name": "Rage III"
+        }
+      ],
+      "main": true,
+      "from_item": false,
+      "tags": [
+        "main"
+      ],
+      "empty": false
+    },
+    {
+      "index": 4,
+      "active": [
+        {
+          "name": "Armour Breaker",
+          "level": 20,
+          "quality": 20
+        }
+      ],
+      "supports": [
+        {
+          "name": "Armour Break II"
+        },
+        {
+          "name": "Mana Leech"
+        },
+        {
+          "name": "Exploit Weakness"
+        },
+        {
+          "name": "Uul-Netol's Embrace"
+        },
+        {
+          "name": "Concentrated Area"
+        }
+      ],
+      "main": false,
+      "from_item": false,
+      "tags": [],
+      "empty": false
+    }
+  ],
+  "parts": [
+    "Sunder: Wave 157,034 (selected, PoB's default) · Shockwave 44,170"
+  ],
+  "tree": {
+    "ascendancy": [
+      "Answered Call",
+      "Anvil's Weight",
+      "Imploding Impacts",
+      "Wooden Wall"
+    ],
+    "keystones": [
+      "Ancestral Bond"
+    ],
+    "notables": [
+      "Ancestral Conduits",
+      "Ancestral Mending",
+      "Ancestral Unity",
+      "Backup Plan",
+      "Battle-hardened",
+      "Beef",
+      "Brutal",
+      "Carved Earth",
+      "Cruel Methods",
+      "Devoted Protector",
+      "Efficient Casting",
+      "Feel no Pain",
+      "Hard to Kill",
+      "Heatproof",
+      "Mass Rejuvenation",
+      "Nimble Strength",
+      "Relentless",
+      "Relentless Vindicator",
+      "Sanguimantic Rituals",
+      "Singular Purpose",
+      "Smash"
+    ],
+    "points": 113,
+    "points_max": 113,
+    "ascendancy_points": 8,
+    "ascendancy_points_max": 8,
+    "nodes": 123,
+    "version": "0_5"
+  },
+  "item_notes": [
+    "Boots Boots piece, Runeforged Blacksteel Sabatons: 60% increased effect of socketed augments (PoB calculates it from the rune names)"
+  ],
+  "pending": [
+    {
+      "kind": "spirit",
+      "where": "Spirit",
+      "count": 21,
+      "fill": "pob_next {\"build\":\"escalera-1\"}"
+    }
+  ],
+  "next": "pob_next {\"build\":\"escalera-1\"} — the largest gains left, measured",
+  "damage_basis": "Damage, each skill used alone, vs a 5M-life pinnacle boss (under 100,000 DPS does not reach)",
+  "config_basis": "Config (enemy Pinnacle lvl 82, PoB's default; each line measured alone on Sunder [Wave])",
+  "items_basis": "Items (16; 12 hand-written (not seen on the trade) that can exist, top tier in 57 of 57 mods; gear level: high (8 pieces))",
+  "items": [
+    {
+      "slot": "Weapon 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Two Hand Mace piece",
+      "base": "Runeforged Forge Maul",
+      "properties": [],
+      "runes": [
+        "Farrul's Rune of the Hunt",
+        "Jiquani's Soul Core of Quaking",
+        "Fenumus' Rune of Agony",
+        "Perfect Iron Rune"
+      ],
+      "sockets": 4,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 50,
+      "implicits": [
+        {
+          "text": "20% increased Physical Damage",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +1 to Level of all Attack Skills",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: Gain 8% of Damage as Extra Physical Damage",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Gain 13% of Damage as Extra Chaos Damage",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "50% increased Attack Damage against Rare or Unique Enemies",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: 20% increased effect of Fully Broken Armour",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "+1 to Level of all Slam Skill Gems",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "16% increased Attack Speed",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Crushes Enemies on Hit",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "179% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "Adds 55 to 94 Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "79% increased Physical Damage",
+          "tags": []
+        },
+        {
+          "text": "+200 to Accuracy Rating",
+          "tags": []
+        },
+        {
+          "text": "+5 to Level of all Melee Skills",
+          "tags": []
+        },
+        {
+          "text": "+5% to Critical Hit Chance",
+          "tags": []
+        },
+        {
+          "text": "10% increased Spirit Reservation Efficiency",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Helmet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Helmet piece",
+      "base": "Runeforged Grinning Mask",
+      "properties": [
+        {
+          "key": "Evasion",
+          "value": "293"
+        },
+        {
+          "key": "Energy Shield",
+          "value": "90"
+        },
+        {
+          "key": "Runic Ward",
+          "value": "305"
+        }
+      ],
+      "runes": [
+        "Legacy of Greymake",
+        "Soul Core of Tacati",
+        "Soul Core of Tacati"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 80,
+      "implicits": [
+        {
+          "text": "+26% to Chaos Resistance",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "+50 to all Attributes",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +1 Maximum Life per Level",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "20% reduced Attribute Requirements",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "42% increased Evasion and Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+49 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+94 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+29 to maximum Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        },
+        {
+          "text": "+17% to Fire and Chaos Resistances",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Body Armour",
+      "group": "equip",
+      "rarity": "unique",
+      "name": "Soul Mantle",
+      "base": "Sacrificial Mantle",
+      "properties": [
+        {
+          "key": "Armour",
+          "value": "384"
+        },
+        {
+          "key": "Energy Shield",
+          "value": "115"
+        }
+      ],
+      "runes": [
+        "Amanamu's Gaze",
+        "Atziri's Soul Core of Vitality",
+        "Soul Core of Jiquani",
+        "Warding Rune of Heart"
+      ],
+      "sockets": 4,
+      "quality": 20,
+      "item_level": null,
+      "level_req": 60,
+      "implicits": [
+        {
+          "text": "5% increased maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Gain 5% of maximum Life as Extra maximum Runic Ward",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "1% increased Maximum Life for each Corrupted Item Equipped",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "+2 to Armour per 1 Spirit",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: 1% more Runic Ward Regeneration rate per 2% of maximum Runic Ward lost from Hits Recently, up to 100% more",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Corrupting will always result in change",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "100% increased Armour and Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "+75 to Spirit",
+          "tags": []
+        },
+        {
+          "text": "+10 to Strength",
+          "tags": []
+        },
+        {
+          "text": "+15 to Intelligence",
+          "tags": []
+        },
+        {
+          "text": "+1 to maximum number of Summoned Totems",
+          "tags": []
+        },
+        {
+          "text": "Inflicts a random Curse on you when your Totems die, ignoring Curse limit",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Gloves",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Gloves piece",
+      "base": "Runeforged Blacksteel Gauntlets",
+      "properties": [
+        {
+          "key": "Armour",
+          "value": "293"
+        },
+        {
+          "key": "Evasion",
+          "value": "269"
+        },
+        {
+          "key": "Runic Ward",
+          "value": "169"
+        }
+      ],
+      "runes": [
+        "Perfect Body Rune",
+        "Perfect Body Rune",
+        "Perfect Body Rune"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 80,
+      "implicits": [
+        {
+          "text": "+225 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: +60 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "60% increased Armour and Evasion",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "42% increased Armour and Evasion",
+          "tags": []
+        },
+        {
+          "text": "+49 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+85 to Armour",
+          "tags": []
+        },
+        {
+          "text": "+78 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+17% to Lightning and Chaos Resistances",
+          "tags": []
+        },
+        {
+          "text": "+43% of Armour also applies to Elemental Damage",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Boots",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Boots piece",
+      "base": "Runeforged Blacksteel Sabatons",
+      "properties": [
+        {
+          "key": "Armour",
+          "value": "154"
+        },
+        {
+          "key": "Evasion",
+          "value": "142"
+        },
+        {
+          "key": "Runic Ward",
+          "value": "228"
+        }
+      ],
+      "runes": [
+        "Perfect Body Rune",
+        "Perfect Body Rune",
+        "Perfect Body Rune"
+      ],
+      "sockets": 3,
+      "quality": 20,
+      "item_level": 82,
+      "level_req": 80,
+      "implicits": [
+        {
+          "text": "+360 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune"
+          ]
+        },
+        {
+          "text": "Bonded: +96 to maximum Life",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "Bonded: +96 to maximum Mana",
+          "tags": [
+            "enchant",
+            "rune",
+            "bonded"
+          ]
+        },
+        {
+          "text": "20% reduced Attribute Requirements",
+          "tags": [
+            "enchant"
+          ]
+        }
+      ],
+      "explicits": [
+        {
+          "text": "35% increased Movement Speed",
+          "tags": []
+        },
+        {
+          "text": "+149 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "100% increased Armour and Evasion",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Lightning Resistance",
+          "tags": []
+        },
+        {
+          "text": "60% increased effect of Socketed Augment Items",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Amulet",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Amulet piece",
+      "base": "Bloodstone Amulet",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": 80,
+      "level_req": 18,
+      "implicits": [
+        {
+          "text": "+2% to all Maximum Elemental Resistances",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "Allocates Supportive Ancestors",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "+40 to maximum Life",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+50 to Spirit",
+          "tags": []
+        },
+        {
+          "text": "30% increased Global Armour, Evasion and Energy Shield",
+          "tags": []
+        },
+        {
+          "text": "8% increased maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+18% to all Elemental Resistances",
+          "tags": []
+        },
+        {
+          "text": "+33 to Strength",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Ring 1",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Ring piece",
+      "base": "Vitalic Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": 81,
+      "level_req": 40,
+      "implicits": [
+        {
+          "text": "+50 to Strength",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "6% increased maximum Life",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+233 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+119 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+179 to maximum Mana",
+          "tags": []
+        },
+        {
+          "text": "+27% to Chaos Resistance",
+          "tags": []
+        },
+        {
+          "text": "+33 to Strength",
+          "tags": []
+        },
+        {
+          "text": "+15 to Strength and Intelligence",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Ring 2",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Ring piece",
+      "base": "Two-Stone Ring",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": 74,
+      "level_req": 0,
+      "implicits": [
+        {
+          "text": "+50 to Strength",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "+16% to Cold and Lightning Resistances",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "+119 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+233 to Evasion Rating",
+          "tags": []
+        },
+        {
+          "text": "+16% to all Elemental Resistances",
+          "tags": []
+        },
+        {
+          "text": "+33 to Strength",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Belt",
+      "group": "equip",
+      "rarity": "rare",
+      "name": "Belt piece",
+      "base": "Plate Belt",
+      "properties": [
+        {
+          "key": "Charm Slots",
+          "value": "3"
+        }
+      ],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": 82,
+      "level_req": 24,
+      "implicits": [
+        {
+          "text": "60% increased Armour",
+          "tags": [
+            "enchant"
+          ]
+        },
+        {
+          "text": "+180 to Armour",
+          "tags": []
+        },
+        {
+          "text": "Has 3 Charm Slot",
+          "tags": []
+        }
+      ],
+      "explicits": [
+        {
+          "text": "15% of Damage is taken from Mana before Life",
+          "tags": []
+        },
+        {
+          "text": "+174 to maximum Life",
+          "tags": []
+        },
+        {
+          "text": "+351 to Armour",
+          "tags": []
+        },
+        {
+          "text": "+45% to Cold Resistance",
+          "tags": []
+        },
+        {
+          "text": "+45% to Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "+36 to Strength",
+          "tags": []
+        }
+      ],
+      "flags": [
+        "corrupted"
+      ]
+    },
+    {
+      "slot": "Charm 1",
+      "group": "charm",
+      "rarity": "normal",
+      "name": "Thawing Charm",
+      "base": "Thawing Charm",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": null,
+      "level_req": 12,
+      "implicits": [],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Charm 2",
+      "group": "charm",
+      "rarity": "normal",
+      "name": "Stone Charm",
+      "base": "Stone Charm",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": null,
+      "level_req": 8,
+      "implicits": [],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Charm 3",
+      "group": "charm",
+      "rarity": "normal",
+      "name": "Staunching Charm",
+      "base": "Staunching Charm",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 0,
+      "item_level": null,
+      "level_req": 18,
+      "implicits": [],
+      "explicits": [],
+      "flags": []
+    },
+    {
+      "slot": "Flask 1",
+      "group": "flask",
+      "rarity": "magic",
+      "name": "Ultimate Life Flask of the Plentiful",
+      "base": "Ultimate Life Flask of the Plentiful",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 83,
+      "level_req": 60,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "80% increased Amount Recovered",
+          "tags": []
+        },
+        {
+          "text": "Gains 0.25 Charges per Second",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Flask 2",
+      "group": "flask",
+      "rarity": "magic",
+      "name": "Ultimate Mana Flask of the Plentiful",
+      "base": "Ultimate Mana Flask of the Plentiful",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": 20,
+      "item_level": 83,
+      "level_req": 60,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "80% increased Amount Recovered",
+          "tags": []
+        },
+        {
+          "text": "Gains 0.25 Charges per Second",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 7960",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Best",
+      "base": "Emerald",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "15% increased Damage with Hits against Rare and Unique Enemies",
+          "tags": []
+        },
+        {
+          "text": "10% increased Attack Damage",
+          "tags": []
+        },
+        {
+          "text": "15% increased Critical Damage Bonus for Attack Damage",
+          "tags": []
+        },
+        {
+          "text": "11% increased Critical Hit Chance for Attacks",
+          "tags": []
+        }
+      ],
+      "flags": []
+    },
+    {
+      "slot": "Jewel 26196",
+      "group": "jewel",
+      "rarity": "rare",
+      "name": "Second",
+      "base": "Ruby",
+      "properties": [],
+      "runes": [],
+      "sockets": null,
+      "quality": null,
+      "item_level": 84,
+      "level_req": 0,
+      "implicits": [],
+      "explicits": [
+        {
+          "text": "20% increased Damage against Enemies with Fully Broken Armour",
+          "tags": []
+        },
+        {
+          "text": "14% increased Totem Damage",
+          "tags": []
+        },
+        {
+          "text": "+1% to Maximum Fire Resistance",
+          "tags": []
+        },
+        {
+          "text": "2% increased Strength",
+          "tags": []
+        }
+      ],
+      "flags": []
+    }
+  ]
+}

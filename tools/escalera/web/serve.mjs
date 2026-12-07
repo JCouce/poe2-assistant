@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildIndex } from './build-index.mjs';
+import { listCases } from './build-ficha.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
@@ -51,6 +52,7 @@ const server = http.createServer(async (req, res) => {
   const p = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
   try {
     if (p === '/data/index.json') return send(res, 200, JSON.stringify(await buildIndex(dirs)), TYPES['.json']);
+    if (p === '/data/fichas.json') return send(res, 200, JSON.stringify({ cases: listCases(dirs) }), TYPES['.json']);
     const m = /^\/data\/(\d+)(\/.+)$/.exec(p);
     if (m) return dirs[m[1]] ? serveFile(res, dirs[m[1]], m[2]) : send(res, 404, 'No encontrado');
     if (/\.(xml|mjs|sh|md)$/.test(p)) return send(res, 404, 'No encontrado');
