@@ -111,6 +111,7 @@
       const cab = el('div', 'detalle__cab'); cab.append(el('h2', '', `${t.id} · ${t.titulo}`), el('span', 'estado', NOMBRE[t.estado] ?? t.estado));
       const partes = [cab, el('p', 'breve', t.que)];
       if (t.depende?.length) partes.push(el('p', 'meta', `Va después de ${t.depende.join(', ')}.`));
+      if (t.cierre) partes.push(seccion('Cómo se cerró', el('p', '', t.cierre)));
       if (t.problemas?.length) partes.push(seccion('Problemas', lista(t.problemas), 'problemas'));
       if (t.por_que) partes.push(seccion('Por qué lo hacemos', el('p', '', t.por_que)));
       if (t.aporta) partes.push(seccion('Qué nos aporta', el('p', '', t.aporta)));

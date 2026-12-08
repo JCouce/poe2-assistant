@@ -11,7 +11,7 @@ Quiero que rellenes `catalogo/objetos.md` con la lista de únicos habilitadores 
 **Qué es un habilitador y qué no.** Lo es si hace alguna de estas cosas:
 - cambia qué cuenta como qué (un hueco que cuenta como otro, un atributo que hace de otro, un tipo de daño que pasa a ser otro);
 - quita un requisito o un coste (cargas, maná, espíritu, cooldown);
-- da algo que ese hueco no puede dar de ninguna otra forma (mira `investigacion/herramientas/huecos.md` para saber qué da cada hueco normalmente);
+- da algo que ese hueco no puede dar de ninguna otra forma;
 - genera un recurso solo (cargas, Rage, etapas);
 - concede una skill, o niveles a una skill concreta;
 - multiplica el efecto de otra cosa (engarces, frascos, charms, un tipo de mod).
@@ -28,7 +28,7 @@ No lo es si solo trae números mejores de lo que ya da un raro.
 4. **Escribir la lista** en `catalogo/objetos.md`, respetando la forma que ya tiene el archivo (agrupado por mecanismo, cada objeto con su prueba). Por cada objeto, una entrada corta:
    - nombre y hueco;
    - **qué regla cambia**, en una frase y en llano;
-   - para qué tipo de build sirve (los tipos están en `investigacion/herramientas/escalado.md`);
+   - para qué tipo de build sirve;
    - si PoB lo calcula o no (la marca que dan `pob_lookup` y `pob_search`); si no lo calcula, se dice, porque al medirlo saldrá 0 sin ser inútil;
    - uso en poe.ninja y fecha; precio orientativo de `ninja_uniques` y fecha, marcado como orientativo.
 5. **Arriba del archivo**, una línea con la fecha, de dónde salen los datos y cómo se regenera (este prompt).

@@ -37,7 +37,7 @@ Decidir sobre qué se construye una build nueva, de forma que Javier pueda decir
 - **Lo que las tools marcan como no calculado por PoB no se da por pequeño**: se cuenta a mano con los números de `pob_lookup` y se dice qué da por supuesto, o se dice cómo se prueba en el juego.
 
 **Capa 2, cajones**
-- **De qué tipo es la build según cómo escala** (`investigacion/herramientas/escalado.md`): de qué cajones vive y cuáles no le afectan. Un ailment hereda todo lo que sube el golpe del que sale.
+- **De qué tipo es la build según cómo escala**: de qué cajones vive y cuáles no le afectan. Un ailment hereda todo lo que sube el golpe del que sale.
 - La tabla de cajones sale de `pob_breakdown` sobre el PoB de la capa 1: daño por skill, y defensa con `what: "defence"` (de qué está hecho el EHP y su punto débil).
 - Lo que ninguna tool propone sola y hay que evaluar, medido: **una marca o maldición sobre el jefe**, **cada parte de cada skill** (la que PoB enseña por defecto no es necesariamente la que mata) y **el crítico entero** (un golpe mayor es un ailment mayor; un nodo suelto mide casi nada, se compara el paquete contra no llevarlo).
 - Antes de descartar algo por su condición ("pide matar") se lee la gema entera: puede dar además un buff.

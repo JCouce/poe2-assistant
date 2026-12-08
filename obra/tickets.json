@@ -7,7 +7,7 @@
       "titulo": "Guardar y limpiar",
       "depende": [],
       "que": "Guardar una foto de todo lo que hay hoy y borrar después lo que hemos generado nosotros. Las fuentes crudas se quedan.",
-      "estado": "en-curso",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "Lo generado hasta ahora (ideas, cartas, palancas) está hecho sobre un borrador con errores y con referencias por número de línea. Migrarlo costaba más que rehacerlo, y no es lo que queremos aprender.",
       "aporta": "Empezamos sobre un repo limpio, donde solo hay fuentes y herramientas. Y todo lo borrado se puede recuperar desde la etiqueta.",
@@ -22,7 +22,8 @@
         "La etiqueta `antes-de-la-obra` existe y contiene el árbol de hoy.",
         "El manifiesto lista cada fuente con su hash; las transcripciones entran en git o el manifiesto dice dónde está su copia.",
         "La web carga sus cuatro páginas sin error en consola."
-      ]
+      ],
+      "cierre": "Etiqueta `antes-de-la-obra` en el commit 7a16b2f. Manifiesto con 20 fuentes. Borrados los grupos 1 y 2 de `obra/borrado-B0.md` (144 archivos); el grupo 3, las pruebas de la escalera, se queda. Las cuatro páginas cargan sin errores."
     },
     {
       "id": "B1",

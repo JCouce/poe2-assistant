@@ -19,17 +19,8 @@ Una ficha no habla del personaje de Javier: eso va en `state/` y en la capa 4 de
 
 Cómo se hace una ficha: verbo [ESTUDIAR](../harness/verbos/estudiar.md).
 
-Todas las skills del juego, con su papel probable (principal o complemento), están en [`catalogo.md`](catalogo.md), que se genera con `tools/skills/catalogo.py`. Las miradas por encima, con el veredicto de Javier, en [`vistas.md`](vistas.md).
+La lista de todas las skills del juego se genera con `tools/skills/catalogo.py`.
 
 ## Índice
 
-| Skill | Estado | Receta | Qué la hace interesante |
-|---|---|---|---|
-| [Flameblast](flameblast.md) | Estudiada (2026-12-04) | `ref-flameblast-gemling` | Etapas al canalizar; el daño es el ignite de una sola explosión |
-| [Ancestral Warrior Totem](ancestral-warrior-totem.md) | Estudiada (2026-12-04) | `ref-ancestral-warrior-totem-shaman`, `-gemling`, `-gemling-bond`, `-gemling-fujikk` y `-gemling-colic` | Un tótem da por ti los slams de maza; escala con tu Rage |
-| [Eye of Winter](eye-of-winter.md) | A medias (2026-12-04): PoB no la mide | Planner de Maxroll | Un ojo que no golpea y suelta esquirlas; cooldown de 10 s |
-| Fortifying Cry (Twisted Pact) | **Sin ficha**; de 0.5 | - | Lo que hay está en el brain ("Gritos…", "Corrupted Blood") |
-| Spark | Sin ficha | - | Por escribir |
-| [Grim Pillars](grim-pillars.md) | Estudiada (2026-12-04) | `ref-grim-pillars-oracle-totems` | Cuesta Runic Ward y un tótem la lanza sin pagarlo; las lanzas se rompen y explotan |
-| [Rake](rake.md) | Para el planteamiento, sin receta (2026-12-05) | - (`dis-rake-amazon-crimson` y `-apron` son diseños, no recetas) | Sangrado con 100% more de magnitud; hasta 100% more por distancia; Blood Hunt consume ese sangrado |
-| Twister, Lightning Arrow, Storm Wave, Tempest Flurry | Conocidas por Javier, sin PoB | - | Por escribir |
+Vacío desde el 2026-12-08. Las fichas anteriores están en la etiqueta `antes-de-la-obra`.

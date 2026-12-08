@@ -1,0 +1,104 @@
+{
+  "fuentes": [
+    {
+      "ruta": "investigacion/1.0/2026-11-18-ignite-flammability-mecanica.txt",
+      "sha256": "cbdebb3ce8e820b38f6a1174763ee483255d0e8f21193ec734ba4c38ac61e3d1",
+      "bytes": 12084
+    },
+    {
+      "ruta": "investigacion/1.0/notas-1.0.0-oficial.txt",
+      "sha256": "ea847ba38efbd9b81ff6108b17093e83b7fad10cc4aa92439c34ab618c293d92",
+      "bytes": 224164
+    },
+    {
+      "ruta": "investigacion/1.0/notas-1.0.0-poe2db.txt",
+      "sha256": "d2c9ad2202c48b9e858638f8868b2a96158d746a1dcd123473f83cc4fd2b9ce2",
+      "bytes": 117675
+    },
+    {
+      "ruta": "transcripts/1l_XWh5Weac.md",
+      "sha256": "4203af28f07726a04ec912f90754aecf8f6cfbde1a6b4519794bfb3477246a4f",
+      "bytes": 65959
+    },
+    {
+      "ruta": "transcripts/2UNC9EkMWHY.md",
+      "sha256": "d8112daae706db155004abef84e3e601a09b0e7dda33bac813fdecea4573c991",
+      "bytes": 56077
+    },
+    {
+      "ruta": "transcripts/7ZTpdZCnfVE.md",
+      "sha256": "f6e27e2a4f395f7e01100b333884b2eb02bf7609b4432d56f7149cedcb7d81d9",
+      "bytes": 22850
+    },
+    {
+      "ruta": "transcripts/8bxlHscVJLk.md",
+      "sha256": "244fa99d002347f7eafb7e44ae3d77d3e34c0b27c0b2819bd64d87e082e3c091",
+      "bytes": 1251
+    },
+    {
+      "ruta": "transcripts/8dGMXubPfAo.md",
+      "sha256": "4d0ad4dc63d230302ebc92d5ca66bbaf070ad837aa67613122505bbe74a6a959",
+      "bytes": 11975
+    },
+    {
+      "ruta": "transcripts/DIvu2oVc7jY.md",
+      "sha256": "6c8de538bdfc72c2e2a34f32e8cdfaca77c555e0ecf2b2fcbb851d35cd8292f8",
+      "bytes": 1485
+    },
+    {
+      "ruta": "transcripts/H6QoOBp_-CI.md",
+      "sha256": "4ca86bd495d405ea5f2d205d70d47941cd788be36ec60ae1ea453e98b115a663",
+      "bytes": 10589
+    },
+    {
+      "ruta": "transcripts/IcQD8IF8Kcw.md",
+      "sha256": "9d1727d0e7a274507f34bc54e98f6940ad24e8b8c3fd75b1d8156b5efd8977e6",
+      "bytes": 2169
+    },
+    {
+      "ruta": "transcripts/Qxn7p2Hdqy0.md",
+      "sha256": "0ff00be565ffb70f3e6d75c8aadd9f318f567f822a49a5e309040f89aec8ee58",
+      "bytes": 55620
+    },
+    {
+      "ruta": "transcripts/Sb_-Mz3Rdm4.md",
+      "sha256": "986216f7715e4ce0346dd11e5f3f08322d6379b0f54b6c981155f3346c58f165",
+      "bytes": 9079
+    },
+    {
+      "ruta": "transcripts/XdfmZydfO0Y.md",
+      "sha256": "ff3d77fad0b48941491ceac2a20e89920650f96e3a3070cd6a3b424205ab4be5",
+      "bytes": 4630
+    },
+    {
+      "ruta": "transcripts/e9-IgmB8glc.md",
+      "sha256": "8c23f300e240219846e4e11d9515fbfe9c30cef88dfd3b3fe17660fea2b79406",
+      "bytes": 90460
+    },
+    {
+      "ruta": "transcripts/mqC-WetT0Yo.md",
+      "sha256": "c03d0525efbf4b325f124b294117f01669d35aa1b8fa9cbcdb1d53bfc827f966",
+      "bytes": 1408
+    },
+    {
+      "ruta": "transcripts/qM0KGPl22bU.md",
+      "sha256": "4f0eae3a1c03136fc65a8baec82fe1b835db32e0107f8f8115f7bbaf53a4e343",
+      "bytes": 12798
+    },
+    {
+      "ruta": "transcripts/tLlr-_fNndA.md",
+      "sha256": "8eb345b9fbe17822856dc30ec6b10526b3403aee28c7888822bedfdf991ebf6c",
+      "bytes": 21930
+    },
+    {
+      "ruta": "transcripts/vDQhdt__3qI.md",
+      "sha256": "e561e4843b3710e8f15ed5cd05570c6d46160f5facb6c60045c63244f76bde83",
+      "bytes": 32103
+    },
+    {
+      "ruta": "transcripts/yul3Bt_irNY.md",
+      "sha256": "049e492a4d0f1f06c18ab8e302506255c2a8389171cff9bdebe29bf66c50ed21",
+      "bytes": 108948
+    }
+  ]
+}
