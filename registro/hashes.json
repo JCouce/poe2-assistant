@@ -45,6 +45,10 @@
    "sha256": "6c8de538bdfc72c2e2a34f32e8cdfaca77c555e0ecf2b2fcbb851d35cd8292f8",
    "bytes": 1485
   },
+  "transcripts/Dz3ZlcxhvNE.md": {
+   "sha256": "b81884dfbb34515d310b5a54d4900a5f9c593e839b88376217ecc042456ab4c8",
+   "bytes": 32382
+  },
   "transcripts/H6QoOBp_-CI.md": {
    "sha256": "4ca86bd495d405ea5f2d205d70d47941cd788be36ec60ae1ea453e98b115a663",
    "bytes": 10589
@@ -52,6 +56,10 @@
   "transcripts/IcQD8IF8Kcw.md": {
    "sha256": "9d1727d0e7a274507f34bc54e98f6940ad24e8b8c3fd75b1d8156b5efd8977e6",
    "bytes": 2169
+  },
+  "transcripts/JrQw3-AT6fY.md": {
+   "sha256": "3b0f424fe05de47edc52e4d245139d3c6e7de6b0a60ffd7b0d0d8d87e32343df",
+   "bytes": 35331
   },
   "transcripts/Qxn7p2Hdqy0.md": {
    "sha256": "0ff00be565ffb70f3e6d75c8aadd9f318f567f822a49a5e309040f89aec8ee58",
@@ -64,6 +72,10 @@
   "transcripts/XdfmZydfO0Y.md": {
    "sha256": "ff3d77fad0b48941491ceac2a20e89920650f96e3a3070cd6a3b424205ab4be5",
    "bytes": 4630
+  },
+  "transcripts/aNI6DmvGS58.md": {
+   "sha256": "32c1e9a17a97cc07a004625941344ceafa21db923fae1ad668820185c26832fd",
+   "bytes": 24036
   },
   "transcripts/e9-IgmB8glc.md": {
    "sha256": "8c23f300e240219846e4e11d9515fbfe9c30cef88dfd3b3fe17660fea2b79406",
