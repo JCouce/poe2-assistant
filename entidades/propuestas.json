@@ -1,0 +1,4 @@
+{
+  "nota": "Propuestas de entidad pendientes de que las decida el dueño del repo. No están en la tabla. Se sacan mirando `tools/info/entidades.py candidatos`; lo que ganaría cada una lo calcula `tools/info/entidades.py propuestas`. Aceptar una es pasarla a 'nuevas' del curado y lanzar proponer; rechazarla, pasarla a 'rechazadas'. Las 38 del 8 de diciembre de 2026 ya están decididas: 34 aceptadas y 4 rechazadas.",
+  "propuestas": []
+}

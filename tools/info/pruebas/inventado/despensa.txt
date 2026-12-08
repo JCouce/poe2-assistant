@@ -1,0 +1,14 @@
+grupo: Postres
+ingrediente: Pan
+ingrediente: Pimentón
+ingrediente: Sal
+receta: Arroz con leche
+receta: Flan
+receta: Flan de huevo
+receta: Lentejas con verdura
+receta: Sopa de ajo
+tecnica: Remover
+utensilio: Cazo
+utensilio: Cazo de Cobre
+utensilio: Fuente de Barro
+utensilio: Olla Exprés

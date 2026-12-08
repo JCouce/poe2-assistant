@@ -157,7 +157,7 @@ class FuentesReales(unittest.TestCase):
         return self.por_clave[tramo.padre]
 
     def test_la_cuenta_cierra_en_todas(self):
-        self.assertEqual(len(self.lecturas), 20)
+        self.assertEqual(len(self.lecturas), 22)  # 20 de B1, y la lista de nombres de PoB y el glosario (B2)
         for f, l in self.lecturas:
             self.assertEqual(len(l.tramos), l.unidades, f["ruta"])
             self.assertEqual(l.problemas, [], f["ruta"])

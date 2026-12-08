@@ -1,0 +1,16 @@
+{
+  "nota": "Testigos del repo inventado.",
+  "testigos": [
+    {"tipo": "misma", "alias": ["Sopa de ajo", "Sopa castellana"]},
+    {"tipo": "misma", "alias": ["Puré naranja", "Crema de calabaza"]},
+    {"tipo": "menciones", "texto": "La Cazoleta no es de cobre.", "no": ["Cazo", "Cazo de Cobre"]},
+    {"tipo": "menciones", "texto": "Receta: Flan de huevo.", "directas": ["Flan de huevo"], "no": ["Flan"]},
+    {"tipo": "menciones", "contiene": "El Cazo de Cobre, la Olla Exprés y la Fuente de Barro", "directas": ["Cazo de Cobre", "Olla Exprés", "Fuente de Barro"], "cuantas_directas": {"utensilio": 3}, "no": ["Cazo"]},
+    {"tipo": "menciones", "texto": "Receta: Arroz con leche.", "directas": ["Arroz con leche"], "heredadas": ["Postres"]},
+    {"tipo": "menciones", "texto": "Ahora lleva el doble de leche.", "cuantos": 2, "heredan_distinto": "receta"},
+    {"tipo": "menciones", "texto": "Añadir el pan del día anterior y el pimentón.", "no": ["Pan", "Pimentón"]},
+    {"tipo": "menciones", "texto": "Remover sin parar durante cuarenta minutos.", "no": ["Remover"]},
+    {"tipo": "menciones", "texto": "Remover: Siempre con cuchara de palo.", "directas": ["Remover"]},
+    {"tipo": "menciones", "texto": "Sal al gusto.", "directas": ["Sal"]}
+  ]
+}

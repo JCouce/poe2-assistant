@@ -1,13 +1,107 @@
 {
   "recetario": {
     "unidad": "linea",
-    "conectores": ["a", "con", "de", "del", "el", "en", "la", "las", "los", "y"],
+    "conectores": [
+      "a",
+      "con",
+      "de",
+      "del",
+      "el",
+      "en",
+      "la",
+      "las",
+      "los",
+      "y"
+    ],
     "formas": [
-      {"papel": "ficha", "molde": "Receta: <nombre>."},
-      {"papel": "titulo", "forma": "titular"}
+      {
+        "papel": "ficha",
+        "molde": "Receta: <nombre>."
+      },
+      {
+        "papel": "titulo",
+        "forma": "titular"
+      }
+    ],
+    "nombres": [
+      {
+        "molde": "Receta: <nombre>",
+        "clase": "Receta"
+      },
+      {
+        "molde": "<nombre>",
+        "casa": "entera",
+        "papel": "titulo"
+      }
     ]
   },
   "charla": {
     "unidad": "parrafo"
+  },
+  "novedades": {
+    "unidad": "linea",
+    "conectores": [
+      "a",
+      "con",
+      "de",
+      "del",
+      "el",
+      "en",
+      "la",
+      "las",
+      "los",
+      "y"
+    ],
+    "formas": [
+      {
+        "papel": "ficha",
+        "molde": "Receta: <nombre>."
+      },
+      {
+        "papel": "linea",
+        "molde": "Receta nueva: <nombre>"
+      },
+      {
+        "papel": "titulo",
+        "forma": "titular"
+      }
+    ],
+    "nombres": [
+      {
+        "molde": "Receta nueva: <nombre>",
+        "clase": "Receta"
+      },
+      {
+        "molde": "Receta: <nombre>",
+        "clase": "Receta"
+      },
+      {
+        "molde": "<nombre>: ",
+        "clase_del": "titulo"
+      },
+      {
+        "molde": "<nombre>",
+        "casa": "entera",
+        "papel": "titulo"
+      }
+    ],
+    "renombres": [
+      {
+        "molde": "Receta nueva: <nuevo>. (antes <viejo>)"
+      },
+      {
+        "molde": "<viejo>: Ahora se llama <nuevo>"
+      }
+    ]
+  },
+  "despensa": {
+    "unidad": "linea",
+    "nombres": [
+      {
+        "molde": "<clase>: <nombre>",
+        "casa": "entera"
+      }
+    ],
+    "menciona": false
   }
 }

@@ -1,0 +1,21 @@
+{
+  "nota": "Curado del repo inventado: mismas claves que el de verdad.",
+  "clases": {
+    "grupo": "grupo", "ingrediente": "ingrediente", "receta": "receta", "tecnica": "tecnica",
+    "utensilio": "utensilio", "Receta": "receta", "Utensilios de la Casa": "utensilio", "Técnicas de la Casa": "tecnica"
+  },
+  "sufijos": {"utensilio": [" Grande"]},
+  "solo_en_nombre": ["tecnica"],
+  "en_prosa_gana": ["ingrediente"],
+  "nuevas": [
+    {"tipo": "ingrediente", "alias": ["Pimentón", "Pimentón de la Vera"]}
+  ],
+  "no": [],
+  "rechazadas": [
+    {"tipo": "ingrediente", "alias": ["Leche"], "motivo": "Demasiado corriente."}
+  ],
+  "no_en_lector": [
+    {"lector": "charla", "tipo": "ingrediente", "nombre": "Sal", "motivo": "En la charla Sal es el nombre de un vecino."}
+  ],
+  "renombres_sin_aplicar": []
+}

@@ -1,0 +1,4723 @@
+base: Aberrant Sledge
+base: Absent Amulet
+base: Abyssal Cuirass
+base: Abyssal Flail
+base: Abyssal Signet
+base: Acrid Wand
+base: Adherent Bow
+base: Adherent Cuffs
+base: Adherent Leggings
+base: Adherent's Raiment
+base: Adorned Gloves
+base: Adorned Wraps
+base: Aegis Buckler
+base: Aegis Quarterstaff
+base: Aged Cuffs
+base: Aged Tower Shield
+base: Akoyan Club
+base: Akoyan Spear
+base: Alloy Crossbow
+base: Alpha Talisman
+base: Altar Robe
+base: Amber Amulet
+base: Amethyst Charm
+base: Amethyst Ring
+base: Ancestor Tower Shield
+base: Ancestral Mail
+base: Ancestral Tiara
+base: Anchorite Garb
+base: Ancient Buckler
+base: Ancient Cuffs
+base: Ancient Gauntlets
+base: Ancient Greatblade
+base: Ancient Leggings
+base: Ancient Mail
+base: Ancient Mitts
+base: Ancient Visor
+base: Anima Quarterstaff
+base: Antidote Charm
+base: Antler Focus
+base: Anvil Maul
+base: Apostle Leggings
+base: Arcane Dirk
+base: Arcane Raiment
+base: Arced Claw
+base: Arced Longsword
+base: Arched Greataxe
+base: Archon Crown
+base: Arcing Quarterstaff
+base: Armoured Cap
+base: Armoured Claw
+base: Armoured Vest
+base: Aromatic Sceptre
+base: Array Buckler
+base: Arrayed Focus
+base: Artillery Bow
+base: Ascetic Garb
+base: Ashbark Talisman
+base: Ashen Staff
+base: Assassin Garb
+base: Attuned Focus
+base: Attuned Wand
+base: Aureate Targe
+base: Austere Garb
+base: Avian Mask
+base: Avian Robe
+base: Avian Targe
+base: Avian Tiara
+base: Azure Amulet
+base: Bandage Wraps
+base: Bandit Hatchet
+base: Bandit Mace
+base: Bandit Mask
+base: Bangled Sandals
+base: Barbarian Plate
+base: Barbarous Quarterstaff
+base: Barbed Bracers
+base: Barbed Spear
+base: Baroque Gloves
+base: Baroque Targe
+base: Barricade Tower Shield
+base: Barrier Quarterstaff
+base: Bastion Sabatons
+base: Battle Axe
+base: Battle Pick
+base: Beaded Circlet
+base: Bearded Axe
+base: Bearskin Mantle
+base: Biostatic Ring
+base: Blackfire Crossbow
+base: Blacksmith Maul
+base: Blacksteel Crest Shield
+base: Blacksteel Gauntlets
+base: Blacksteel Sabatons
+base: Blacksteel Tower Shield
+base: Bladed Quarterstaff
+base: Bladed Shoes
+base: Bladed Trap
+base: Bladeguard Buckler
+base: Blazon Crest Shield
+base: Bleak Crossbow
+base: Blessed Claymore
+base: Bloodletting Dagger
+base: Bloodstone Amulet
+base: Blunt Quiver
+base: Boarding Hatchet
+base: Bold Sabatons
+base: Bolstered Mitts
+base: Bolting Quarterstaff
+base: Bombard Crossbow
+base: Bone Raiment
+base: Bone Wand
+base: Bound Boots
+base: Bound Bracers
+base: Bound Cuffs
+base: Bound Leggings
+base: Bound Sandals
+base: Braced Sabatons
+base: Braced Tower Shield
+base: Braided Cuffs
+base: Branched Spear
+base: Breach Ring
+base: Brigand Mace
+base: Brigand Mask
+base: Brimmed Helm
+base: Broad Greatsword
+base: Broad Spear
+base: Broadhead Quiver
+base: Broadsword
+base: Bronze Greaves
+base: Buckled Wraps
+base: Bulwark Greaves
+base: Bulwark Tower Shield
+base: Burnished Gauntlets
+base: Cabalist Helm
+base: Calescent Hammer
+base: Calm Leg
+base: Cambric Wraps
+base: Cannonade Crossbow
+base: Captain Gauntlets
+base: Carved Greaves
+base: Carved Targe
+base: Carving Hatchet
+base: Cassis Helm
+base: Caster Arm
+base: Cavalry Boots
+base: Cavalry Bow
+base: Ceremonial Halberd
+base: Ceremonial Robe
+base: Chain Flail
+base: Chain Mail
+base: Chain Tiara
+base: Chain Vestments
+base: Champion Cuirass
+base: Champion Helm
+base: Changeling Talisman
+base: Charmed Shoes
+base: Charred Shortsword
+base: Chieftain Cuirass
+base: Chiming Staff
+base: Chiseled Targe
+base: Cinched Boots
+base: Cinderbark Talisman
+base: Cinquedea
+base: Clamping Trap
+base: Clandestine Jacket
+base: Clasped Sceptre
+base: Clay Trap
+base: Cleansing Charm
+base: Cleric Vestments
+base: Cloaked Mail
+base: Closed Helm
+base: Coiled Buckler
+base: Coiled Trap
+base: Colossal Life Flask
+base: Colossal Mana Flask
+base: Colosseum Plate
+base: Combat Arm
+base: Commander Gauntlets
+base: Commander Greathelm
+base: Commander Sword
+base: Commanding Arm
+base: Composite Bow
+base: Condemned Talisman
+base: Conjurer Mantle
+base: Conqueror Plate
+base: Construct Crossbow
+base: Construct Hammer
+base: Corona Amulet
+base: Corroded Greathelm
+base: Corroded Longsword
+base: Corsair Cap
+base: Corsair Coat
+base: Corsair Vest
+base: Corvus Mantle
+base: Coursing Spear
+base: Covered Sabatons
+base: Covert Hood
+base: Cowled Helm
+base: Crackling Quarterstaff
+base: Crescent Axe
+base: Crescent Quarterstaff
+base: Crescent Targe
+base: Crimson Amulet
+base: Critical Wand
+base: Crone Knife
+base: Crossblade Spear
+base: Crown Mace
+base: Crucible Tower Shield
+base: Crude Bow
+base: Crude Claw
+base: Cruel Talisman
+base: Crumbling Maul
+base: Cryptic Crown
+base: Cryptic Helm
+base: Cryptic Leggings
+base: Crystal Focus
+base: Cultist Bow
+base: Cultist Crown
+base: Cultist Focus
+base: Cultist Gauntlets
+base: Cultist Greathammer
+base: Cultist Tower Shield
+base: Cumbrous Crossbow
+base: Cursespeaker's Robe
+base: Cutlass
+base: Daggerfoot Shoes
+base: Dark Blade
+base: Dark Staff
+base: Dart Trap
+base: Dastard Armour
+base: Death Mail
+base: Death Mantle
+base: Death Mask
+base: Decorated Helm
+base: Decrepifying Arm
+base: Dedalian Crossbow
+base: Deerstalker Hood
+base: Defiant Tower Shield
+base: Deflective Arm
+base: Deified Crest Shield
+base: Dekharan Crest Shield
+base: Descry Crest Shield
+base: Desert Buckler
+base: Desert Cap
+base: Desert Circlet
+base: Desolate Crossbow
+base: Detailed Mitts
+base: Devotional Sceptre
+base: Devouring Sceptre
+base: Devout Garb
+base: Diamond
+base: Disintegrating Maul
+base: Distorted Amulet
+base: Divine Crown
+base: Domed Helm
+base: Double Belt
+base: Double Limb Bow
+base: Doubled Gauntlets
+base: Dousing Charm
+base: Dragonscale Boots
+base: Drakeskin Boots
+base: Dread Hatchet
+base: Dreaming Quarterstaff
+base: Druidic Circlet
+base: Druidic Crown
+base: Druidic Focus
+base: Dualstring Bow
+base: Dueling Wand
+base: Dull Hatchet
+base: Dunerunner Sandals
+base: Dusk Amulet
+base: Dusk Ring
+base: Dyad Crossbow
+base: Edged Buckler
+base: Edged Claw
+base: Effigial Tower Shield
+base: Elaborate Sandals
+base: Elegant Crossbow
+base: Elegant Focus
+base: Elegant Glaive
+base: Elegant Greathelm
+base: Elegant Greaves
+base: Elegant Mitts
+base: Elegant Plate
+base: Elegant Slippers
+base: Elegant Wraps
+base: Elementalist Robe
+base: Elite Greathelm
+base: Embellished Gloves
+base: Ember Greataxe
+base: Emblem Crest Shield
+base: Embossed Boots
+base: Embroidered Boots
+base: Embroidered Gloves
+base: Emerald
+base: Emerald Ring
+base: Empyreal Crest Shield
+base: Energy Blade One Handed
+base: Energy Blade Two Handed
+base: Engraved Bracers
+base: Engraved Crest Shield
+base: Engraved Crossbow
+base: Engraved Focus
+base: Engraved Helm
+base: Engraved Knife
+base: Enlightened Robe
+base: Esoteric Crossbow
+base: Ethereal Blade
+base: Evangelist Garb
+base: Evasive Leg
+base: Execratus Hammer
+base: Executioner Greataxe
+base: Explorer Armour
+base: Exquisite Vest
+base: Extended Cleaver
+base: Face Mask
+base: Faithful Leggings
+base: Falchion
+base: Falconer's Jacket
+base: Familial Talisman
+base: Fanatic Bow
+base: Fanatic Greathammer
+base: Fang Talisman
+base: Faridun Mask
+base: Feathered Mitts
+base: Feathered Raiment
+base: Feathered Robe
+base: Feathered Sandals
+base: Feathered Targe
+base: Feathered Tiara
+base: Felled Greatclub
+base: Felt Cap
+base: Fierce Greathelm
+base: Fine Belt
+base: Fine Bracers
+base: Fire Quiver
+base: Firm Bracers
+base: Fishing Rod
+base: Fists of Stone
+base: Flanged Greatblade
+base: Flanged Mace
+base: Flared Boots
+base: Flared Mace
+base: Flax Sandals
+base: Flexed Crossbow
+base: Flexile Sabatons
+base: Flowing Raiment
+base: Flying Spear
+base: Forest Crown
+base: Forge Maul
+base: Forked Claw
+base: Forked Spear
+base: Forking Belt
+base: Fortified Hammer
+base: Fortress Sabatons
+base: Fortress Tower Shield
+base: Frayed Shoes
+base: Freebooter Cap
+base: Frenzied Talisman
+base: Frigid Wand
+base: Full Plate
+base: Fungal Talisman
+base: Fur Plate
+base: Fur-lined Targe
+base: Furtive Wraps
+base: Fury Cleaver
+base: Fury Talisman
+base: Gallant Helm
+base: Galvanic Wand
+base: Gargantuan Life Flask
+base: Gargantuan Mana Flask
+base: Garment
+base: Gauze Wraps
+base: Gelid Staff
+base: Gemini Bow
+base: Gemini Crossbow
+base: Giant Life Flask
+base: Giant Mana Flask
+base: Giant Maul
+base: Gilded Vestments
+base: Gilt Leggings
+base: Glacial Fortress
+base: Gladiator Armour
+base: Gladiatorial Helm
+base: Glass Shank
+base: Gleaming Cuffs
+base: Gloam Amulet
+base: Gloam Ring
+base: Glorious Plate
+base: Glowering Crest Shield
+base: Gold Amulet
+base: Gold Circlet
+base: Gold Gloves
+base: Gold Ring
+base: Goldcast Cuffs
+base: Golden Blade
+base: Golden Caligae
+base: Golden Charm
+base: Golden Flame
+base: Golden Hoop
+base: Golden Mail
+base: Golden Mantle
+base: Golden Obi
+base: Golden Targe
+base: Golden Visage
+base: Golden Wreath
+base: Goldwork Sabatons
+base: Goldworked Tower Shield
+base: Goliath Greathelm
+base: Gothic Quarterstaff
+base: Graceful Quarterstaff
+base: Grand Bracers
+base: Grand Cuisses
+base: Grand Life Flask
+base: Grand Mana Flask
+base: Grand Manchettes
+base: Grand Mitts
+base: Grand Regalia
+base: Grand Spear
+base: Grand Targe
+base: Grand Visage
+base: Grasping Mail
+base: Grasping Ring
+base: Great Flail
+base: Greatbow
+base: Greater Life Flask
+base: Greater Mana Flask
+base: Greatmace
+base: Grim Gloves
+base: Grinning Mask
+base: Grounding Charm
+base: Guarded Flail
+base: Guarded Helm
+base: Guardian Bow
+base: Guardian Greathelm
+base: Guardian Quarterstaff
+base: Guardian Spear
+base: Guarding Arm
+base: Gutspike Buckler
+base: Hallowed Crown
+base: Hallowed Focus
+base: Hallowed Sceptre
+base: Hardened Bracers
+base: Hardleather Coat
+base: Hardwood Spear
+base: Hardwood Targe
+base: Hatungo Garb
+base: Havoc Raiment
+base: Hawker's Jacket
+base: Heartcarver Mantle
+base: Heartwood Shortbow
+base: Heavy Belt
+base: Heavy Bow
+base: Heavy Crown
+base: Heavy Greathammer
+base: Heavy Plate
+base: Hefty Quarterstaff
+base: Heirloom Cuffs
+base: Helix Spear
+base: Heraldric Tower Shield
+base: Hermit Garb
+base: Heroic Armour
+base: Hewn Mask
+base: Hexer's Robe
+base: Holy Flail
+base: Homeguard Greathelm
+base: Hooded Mask
+base: Hook Axe
+base: Hooked Claw
+base: Horned Crown
+base: Howling Talisman
+base: Hunter Hood
+base: Hunting Bracers
+base: Hunting Coat
+base: Hunting Shoes
+base: Hunting Spear
+base: Icicle Flail
+base: Icicle Staff
+base: Imperial Greathelm
+base: Imperial Robe
+base: Incense Trap
+base: Inquisitor Crown
+base: Intricate Crest Shield
+base: Intricate Gloves
+base: Intricate Trap
+base: Invoking Belt
+base: Iron Buckler
+base: Iron Crown
+base: Iron Cuirass
+base: Iron Flail
+base: Iron Greatsword
+base: Iron Greaves
+base: Iron Ring
+base: Ironclad Vestments
+base: Ironhead Spear
+base: Ironmail Gauntlets
+base: Ironwood Greathammer
+base: Ironwood Shortbow
+base: Ironwood Targe
+base: Itinerant Jacket
+base: Jade Amulet
+base: Jade Club
+base: Jade Talisman
+base: Jade Tiara
+base: Jagged Greataxe
+base: Jagged Spear
+base: Jewelled Gloves
+base: Jingling Buckler
+base: Jingling Crest Shield
+base: Jingling Focus
+base: Juggernaut Plate
+base: Jungle Tiara
+base: Kalguuran Cuffs
+base: Kalguuran Forgehammer
+base: Kamasan Tiara
+base: Keen Greatsword
+base: Keth Raiment
+base: Keyblade
+base: Kinetic Ring
+base: Knight Armour
+base: Knightly Mitts
+base: Kris Knife
+base: Lace Hood
+base: Laced Boots
+base: Laced Sandals
+base: Lamellar Mail
+base: Lament Amulet
+base: Laminate Buckler
+base: Lapis Amulet
+base: Lattice Sandals
+base: Lavish Crown
+base: Layered Gauntlets
+base: Layered Vest
+base: Lazuli Ring
+base: Lead Trap
+base: Leaden Greathammer
+base: Leather Buckler
+base: Leather Vest
+base: Leatherbound Hood
+base: Leatherplate Boots
+base: Lesser Life Flask
+base: Lesser Mana Flask
+base: Leyline Focus
+base: Light Halberd
+base: Linen Belt
+base: Linen Wraps
+base: Lionheart Greaves
+base: Lizardscale Boots
+base: Lizardscale Coat
+base: Long Belt
+base: Long Quarterstaff
+base: Lumbering Talisman
+base: Lumen Mace
+base: Lunar Amulet
+base: Lunar Quarterstaff
+base: Lupine Sceptre
+base: Luxurious Robe
+base: Luxurious Slippers
+base: Magus Focus
+base: Magus Tiara
+base: Mail Belt
+base: Mail Breaker
+base: Mail Coat
+base: Mail Sabatons
+base: Mail Vestments
+base: Mailed Crown
+base: Maji Talisman
+base: Makeshift Crossbow
+base: Mammoth Targe
+base: Mantled Mail
+base: Marabout Garb
+base: Maraketh Cuirass
+base: Marauding Mace
+base: Marching Mace
+base: Martyr Crown
+base: Masked Greathelm
+base: Massive Greathammer
+base: Massive Mitts
+base: Massive Spear
+base: Medallion Trap
+base: Medium Life Flask
+base: Medium Mana Flask
+base: Mercenary Greathelm
+base: Mercenary Targe
+base: Messer
+base: Metalworked Tower Shield
+base: Militant Bow
+base: Mnemonic Ring
+base: Molten Hammer
+base: Monastic Garb
+base: Monument Greataxe
+base: Monument Greaves
+base: Moon Dagger
+base: Morning Star
+base: Mosaic Targe
+base: Moulded Mitts
+base: Mystic Raiment
+base: Narrow Hood
+base: Nettle Talisman
+base: Noble Circlet
+base: Noble Greathelm
+base: Noble Sabatons
+base: Noble Tower Shield
+base: Oak Buckler
+base: Oak Greathammer
+base: Oak Mask
+base: Obliterator Bow
+base: Obsidian Dagger
+base: Obsidian Greatsword
+base: Occultist Mantle
+base: Ochre Sceptre
+base: Offering Wand
+base: Oiled Jacket
+base: Omen Crest Shield
+base: Omen Sceptre
+base: Ominous Gloves
+base: Oneiric Ring
+base: Opulent Gloves
+base: Orichalcum Spear
+base: Ornate Belt
+base: Ornate Buckler
+base: Ornate Cuffs
+base: Ornate Gauntlets
+base: Ornate Greaves
+base: Ornate Mitts
+base: Ornate Plate
+base: Ornate Ringmail
+base: Padded Leggings
+base: Painted Buckler
+base: Painted Crest Shield
+base: Painted Crossbow
+base: Painted Tower Shield
+base: Paragon Greathelm
+base: Paralysing Staff
+base: Pariah Mask
+base: Parrying Dagger
+base: Patchwork Vest
+base: Pathfinder Coat
+base: Pauascale Gloves
+base: Pearl Buckler
+base: Pearl Ring
+base: Pearlescent Amulet
+base: Pelage Targe
+base: Pelt Leggings
+base: Pelt Mantle
+base: Penetrating Quiver
+base: Penumbra Amulet
+base: Penumbra Ring
+base: Perching Staff
+base: Permafrost Staff
+base: Phalanx Tower Shield
+base: Pict Claw
+base: Piercing Claw
+base: Piercing Crossbow
+base: Pilgrim Vestments
+base: Pious Leggings
+base: Pious Sceptre
+base: Plate Belt
+base: Plate Gauntlets
+base: Plated Buckler
+base: Plated Claw
+base: Plated Greaves
+base: Plated Mace
+base: Plated Mitts
+base: Plated Raiment
+base: Plated Vestments
+base: Plumed Focus
+base: Pointed Maul
+base: Polished Bracers
+base: Polished Targe
+base: Portent Amulet
+base: Precise Greathammer
+base: Primal Markings
+base: Primal Talisman
+base: Primed Quiver
+base: Primordial Wand
+base: Prismatic Ring
+base: Profane Cleaver
+base: Pronged Spear
+base: Protector Bow
+base: Pyrophyte Staff
+base: Quartered Crest Shield
+base: Quickslip Shoes
+base: Quilted Vest
+base: Rabid Talisman
+base: Raider Plate
+base: Rambler Jacket
+base: Rampart Tower Shield
+base: Rattling Sceptre
+base: Ravenous Staff
+base: Rawhide Belt
+base: Rawhide Boots
+base: Razor Quarterstaff
+base: Razorglass Claw
+base: Reaching Quarterstaff
+base: Reaping Staff
+base: Reaver Glaive
+base: Recurve Bow
+base: Reefsteel Greaves
+base: Refined Bracers
+base: Refined Breach Ring
+base: Refined Trap
+base: Reflecting Staff
+base: Regalia Longsword
+base: Rending Halberd
+base: Rending Staff
+base: Restorative Leg
+base: Revered Vestments
+base: Rhoahide Coat
+base: Rider Bow
+base: Ridged Buckler
+base: Riding Coat
+base: Righteous Cuffs
+base: Ring
+base: Ring Flail
+base: Ring Mail
+base: Ringed Buckler
+base: Ringmail Gauntlets
+base: Rippled Greatsword
+base: River Raiment
+base: Riveted Mitts
+base: Roaring Staff
+base: Roaring Talisman
+base: Robust Crossbow
+base: Rogue Armour
+base: Rope Cuffs
+base: Rotted Hood
+base: Rough Greaves
+base: Royal Tower Shield
+base: Ruby
+base: Ruby Charm
+base: Ruby Ring
+base: Rugged Cuirass
+base: Ruination Maul
+base: Runed Focus
+base: Runefather's Grasping Mail
+base: Runeforged Abyssal Cuirass
+base: Runeforged Adherent Cuffs
+base: Runeforged Adherent's Raiment
+base: Runeforged Adorned Gloves
+base: Runeforged Adorned Wraps
+base: Runeforged Aegis Buckler
+base: Runeforged Aged Cuffs
+base: Runeforged Altar Robe
+base: Runeforged Ancestor Tower Shield
+base: Runeforged Ancestral Mail
+base: Runeforged Ancestral Tiara
+base: Runeforged Anchorite Garb
+base: Runeforged Ancient Buckler
+base: Runeforged Ancient Cuffs
+base: Runeforged Ancient Mitts
+base: Runeforged Antler Focus
+base: Runeforged Apostle Leggings
+base: Runeforged Arcane Raiment
+base: Runeforged Archon Crown
+base: Runeforged Armoured Cap
+base: Runeforged Armoured Vest
+base: Runeforged Array Buckler
+base: Runeforged Arrayed Focus
+base: Runeforged Ascetic Garb
+base: Runeforged Assassin Garb
+base: Runeforged Attuned Focus
+base: Runeforged Aureate Targe
+base: Runeforged Austere Garb
+base: Runeforged Avian Mask
+base: Runeforged Avian Targe
+base: Runeforged Barbed Bracers
+base: Runeforged Barbed Spear
+base: Runeforged Baroque Gloves
+base: Runeforged Baroque Targe
+base: Runeforged Barricade Tower Shield
+base: Runeforged Bastion Sabatons
+base: Runeforged Beaded Circlet
+base: Runeforged Blacksteel Crest Shield
+base: Runeforged Blacksteel Gauntlets
+base: Runeforged Blacksteel Sabatons
+base: Runeforged Blacksteel Tower Shield
+base: Runeforged Bladed Shoes
+base: Runeforged Bladeguard Buckler
+base: Runeforged Blazon Crest Shield
+base: Runeforged Bold Sabatons
+base: Runeforged Bolstered Mitts
+base: Runeforged Bombard Crossbow
+base: Runeforged Bone Raiment
+base: Runeforged Bound Bracers
+base: Runeforged Bound Cuffs
+base: Runeforged Bound Sandals
+base: Runeforged Braced Sabatons
+base: Runeforged Braced Tower Shield
+base: Runeforged Brigand Mask
+base: Runeforged Brimmed Helm
+base: Runeforged Bronze Greaves
+base: Runeforged Buckled Wraps
+base: Runeforged Bulwark Greaves
+base: Runeforged Bulwark Tower Shield
+base: Runeforged Burnished Gauntlets
+base: Runeforged Cabalist Helm
+base: Runeforged Carved Greaves
+base: Runeforged Carved Targe
+base: Runeforged Cavalry Boots
+base: Runeforged Ceremonial Robe
+base: Runeforged Chain Mail
+base: Runeforged Chain Tiara
+base: Runeforged Champion Cuirass
+base: Runeforged Champion Helm
+base: Runeforged Changeling Talisman
+base: Runeforged Charmed Shoes
+base: Runeforged Chieftain Cuirass
+base: Runeforged Chiseled Targe
+base: Runeforged Cinched Boots
+base: Runeforged Clandestine Jacket
+base: Runeforged Cleric Vestments
+base: Runeforged Cloaked Mail
+base: Runeforged Closed Helm
+base: Runeforged Colosseum Plate
+base: Runeforged Commander Gauntlets
+base: Runeforged Commander Greathelm
+base: Runeforged Composite Bow
+base: Runeforged Conjurer Mantle
+base: Runeforged Conqueror Plate
+base: Runeforged Corsair Cap
+base: Runeforged Corsair Coat
+base: Runeforged Corsair Vest
+base: Runeforged Corvus Mantle
+base: Runeforged Covered Sabatons
+base: Runeforged Covert Hood
+base: Runeforged Cowled Helm
+base: Runeforged Crescent Targe
+base: Runeforged Crucible Tower Shield
+base: Runeforged Crude Bow
+base: Runeforged Crumbling Maul
+base: Runeforged Cryptic Crown
+base: Runeforged Cryptic Helm
+base: Runeforged Cryptic Leggings
+base: Runeforged Crystal Focus
+base: Runeforged Cultist Crown
+base: Runeforged Cultist Focus
+base: Runeforged Cultist Gauntlets
+base: Runeforged Cultist Greathammer
+base: Runeforged Daggerfoot Shoes
+base: Runeforged Dastard Armour
+base: Runeforged Death Mail
+base: Runeforged Death Mantle
+base: Runeforged Death Mask
+base: Runeforged Decorated Helm
+base: Runeforged Deerstalker Hood
+base: Runeforged Defiant Tower Shield
+base: Runeforged Deified Crest Shield
+base: Runeforged Dekharan Crest Shield
+base: Runeforged Desert Buckler
+base: Runeforged Desert Cap
+base: Runeforged Detailed Mitts
+base: Runeforged Devout Garb
+base: Runeforged Divine Crown
+base: Runeforged Doubled Gauntlets
+base: Runeforged Dragonscale Boots
+base: Runeforged Drakeskin Boots
+base: Runeforged Druidic Crown
+base: Runeforged Druidic Focus
+base: Runeforged Dualstring Bow
+base: Runeforged Dunerunner Sandals
+base: Runeforged Dyad Crossbow
+base: Runeforged Edged Buckler
+base: Runeforged Effigial Tower Shield
+base: Runeforged Elaborate Sandals
+base: Runeforged Elegant Focus
+base: Runeforged Elegant Greathelm
+base: Runeforged Elegant Greaves
+base: Runeforged Elegant Plate
+base: Runeforged Elegant Slippers
+base: Runeforged Elegant Wraps
+base: Runeforged Elementalist Robe
+base: Runeforged Elite Greathelm
+base: Runeforged Emblem Crest Shield
+base: Runeforged Embossed Boots
+base: Runeforged Embroidered Boots
+base: Runeforged Embroidered Gloves
+base: Runeforged Empyreal Crest Shield
+base: Runeforged Engraved Bracers
+base: Runeforged Engraved Focus
+base: Runeforged Enlightened Robe
+base: Runeforged Explorer Armour
+base: Runeforged Exquisite Vest
+base: Runeforged Face Mask
+base: Runeforged Faithful Leggings
+base: Runeforged Falconer's Jacket
+base: Runeforged Familial Talisman
+base: Runeforged Faridun Mask
+base: Runeforged Feathered Mitts
+base: Runeforged Feathered Raiment
+base: Runeforged Feathered Robe
+base: Runeforged Feathered Sandals
+base: Runeforged Feathered Targe
+base: Runeforged Feathered Tiara
+base: Runeforged Felled Greatclub
+base: Runeforged Felt Cap
+base: Runeforged Fierce Greathelm
+base: Runeforged Fine Bracers
+base: Runeforged Firm Bracers
+base: Runeforged Fists of Stone
+base: Runeforged Flared Boots
+base: Runeforged Flax Sandals
+base: Runeforged Flexile Sabatons
+base: Runeforged Flowing Raiment
+base: Runeforged Forge Maul
+base: Runeforged Forked Spear
+base: Runeforged Fortress Sabatons
+base: Runeforged Fortress Tower Shield
+base: Runeforged Frayed Shoes
+base: Runeforged Freebooter Cap
+base: Runeforged Full Plate
+base: Runeforged Fur Plate
+base: Runeforged Furtive Wraps
+base: Runeforged Gallant Helm
+base: Runeforged Garment
+base: Runeforged Gauze Wraps
+base: Runeforged Gilded Vestments
+base: Runeforged Gilt Leggings
+base: Runeforged Gladiator Armour
+base: Runeforged Gladiatorial Helm
+base: Runeforged Gleaming Cuffs
+base: Runeforged Glorious Plate
+base: Runeforged Glowering Crest Shield
+base: Runeforged Gold Circlet
+base: Runeforged Gold Gloves
+base: Runeforged Goldcast Cuffs
+base: Runeforged Golden Mail
+base: Runeforged Golden Targe
+base: Runeforged Goldworked Tower Shield
+base: Runeforged Goliath Greathelm
+base: Runeforged Grand Bracers
+base: Runeforged Grand Cuisses
+base: Runeforged Grand Manchettes
+base: Runeforged Grand Mitts
+base: Runeforged Grand Regalia
+base: Runeforged Grand Targe
+base: Runeforged Grand Visage
+base: Runeforged Grasping Mail
+base: Runeforged Grim Gloves
+base: Runeforged Grinning Mask
+base: Runeforged Guarded Helm
+base: Runeforged Guardian Greathelm
+base: Runeforged Gutspike Buckler
+base: Runeforged Hallowed Crown
+base: Runeforged Hallowed Focus
+base: Runeforged Hardened Bracers
+base: Runeforged Hardleather Coat
+base: Runeforged Hardwood Spear
+base: Runeforged Hardwood Targe
+base: Runeforged Hatungo Garb
+base: Runeforged Havoc Raiment
+base: Runeforged Hawker's Jacket
+base: Runeforged Heartcarver Mantle
+base: Runeforged Heavy Crown
+base: Runeforged Heavy Plate
+base: Runeforged Heraldric Tower Shield
+base: Runeforged Hermit Garb
+base: Runeforged Heroic Armour
+base: Runeforged Hewn Mask
+base: Runeforged Hexer's Robe
+base: Runeforged Hooded Mask
+base: Runeforged Horned Crown
+base: Runeforged Hunter Hood
+base: Runeforged Hunting Shoes
+base: Runeforged Hunting Spear
+base: Runeforged Imperial Greathelm
+base: Runeforged Imperial Robe
+base: Runeforged Inquisitor Crown
+base: Runeforged Intricate Crest Shield
+base: Runeforged Intricate Gloves
+base: Runeforged Iron Buckler
+base: Runeforged Iron Crown
+base: Runeforged Iron Cuirass
+base: Runeforged Iron Greaves
+base: Runeforged Ironclad Vestments
+base: Runeforged Ironhead Spear
+base: Runeforged Itinerant Jacket
+base: Runeforged Jade Tiara
+base: Runeforged Jewelled Gloves
+base: Runeforged Jingling Buckler
+base: Runeforged Jingling Crest Shield
+base: Runeforged Juggernaut Plate
+base: Runeforged Jungle Tiara
+base: Runeforged Kalguuran Cuffs
+base: Runeforged Kalguuran Forgehammer
+base: Runeforged Kamasan Tiara
+base: Runeforged Keth Raiment
+base: Runeforged Knight Armour
+base: Runeforged Knightly Mitts
+base: Runeforged Lace Hood
+base: Runeforged Laced Boots
+base: Runeforged Lamellar Mail
+base: Runeforged Laminate Buckler
+base: Runeforged Lattice Sandals
+base: Runeforged Lavish Crown
+base: Runeforged Layered Gauntlets
+base: Runeforged Layered Vest
+base: Runeforged Leaden Greathammer
+base: Runeforged Leather Buckler
+base: Runeforged Leather Vest
+base: Runeforged Leatherbound Hood
+base: Runeforged Leatherplate Boots
+base: Runeforged Leyline Focus
+base: Runeforged Linen Wraps
+base: Runeforged Lizardscale Boots
+base: Runeforged Lizardscale Coat
+base: Runeforged Luxurious Slippers
+base: Runeforged Magus Focus
+base: Runeforged Magus Tiara
+base: Runeforged Mail Coat
+base: Runeforged Mail Sabatons
+base: Runeforged Mail Vestments
+base: Runeforged Makeshift Crossbow
+base: Runeforged Mammoth Targe
+base: Runeforged Mantled Mail
+base: Runeforged Marabout Garb
+base: Runeforged Maraketh Cuirass
+base: Runeforged Marching Mace
+base: Runeforged Martyr Crown
+base: Runeforged Masked Greathelm
+base: Runeforged Massive Mitts
+base: Runeforged Monastic Garb
+base: Runeforged Monument Greaves
+base: Runeforged Morning Star
+base: Runeforged Mosaic Targe
+base: Runeforged Moulded Mitts
+base: Runeforged Mystic Raiment
+base: Runeforged Nettle Talisman
+base: Runeforged Noble Circlet
+base: Runeforged Noble Greathelm
+base: Runeforged Noble Sabatons
+base: Runeforged Noble Tower Shield
+base: Runeforged Oak Greathammer
+base: Runeforged Occultist Mantle
+base: Runeforged Omen Crest Shield
+base: Runeforged Opulent Gloves
+base: Runeforged Ornate Buckler
+base: Runeforged Ornate Cuffs
+base: Runeforged Ornate Gauntlets
+base: Runeforged Ornate Greaves
+base: Runeforged Ornate Mitts
+base: Runeforged Ornate Plate
+base: Runeforged Padded Leggings
+base: Runeforged Painted Tower Shield
+base: Runeforged Paragon Greathelm
+base: Runeforged Pariah Mask
+base: Runeforged Pathfinder Coat
+base: Runeforged Pauascale Gloves
+base: Runeforged Pearl Buckler
+base: Runeforged Pelage Targe
+base: Runeforged Pelt Leggings
+base: Runeforged Pelt Mantle
+base: Runeforged Phalanx Tower Shield
+base: Runeforged Pilgrim Vestments
+base: Runeforged Pious Leggings
+base: Runeforged Plate Gauntlets
+base: Runeforged Plated Buckler
+base: Runeforged Plated Raiment
+base: Runeforged Plated Vestments
+base: Runeforged Plumed Focus
+base: Runeforged Pointed Maul
+base: Runeforged Polished Bracers
+base: Runeforged Polished Targe
+base: Runeforged Primal Markings
+base: Runeforged Quartered Crest Shield
+base: Runeforged Quickslip Shoes
+base: Runeforged Quilted Vest
+base: Runeforged Raider Plate
+base: Runeforged Rambler Jacket
+base: Runeforged Rampart Tower Shield
+base: Runeforged Rawhide Boots
+base: Runeforged Recurve Bow
+base: Runeforged Reefsteel Greaves
+base: Runeforged Refined Bracers
+base: Runeforged Revered Vestments
+base: Runeforged Rhoahide Coat
+base: Runeforged Ridged Buckler
+base: Runeforged Righteous Cuffs
+base: Runeforged Ringed Buckler
+base: Runeforged Ringmail Gauntlets
+base: Runeforged River Raiment
+base: Runeforged Riveted Mitts
+base: Runeforged Rogue Armour
+base: Runeforged Rope Cuffs
+base: Runeforged Rough Greaves
+base: Runeforged Royal Tower Shield
+base: Runeforged Runed Focus
+base: Runeforged Runner Vest
+base: Runeforged Rusted Cuirass
+base: Runeforged Rusted Greathelm
+base: Runeforged Sacramental Robe
+base: Runeforged Sacred Focus
+base: Runeforged Sacrificial Mantle
+base: Runeforged Sacrificial Regalia
+base: Runeforged Saintly Crown
+base: Runeforged Sandsworn Sandals
+base: Runeforged Sandsworn Tiara
+base: Runeforged Scale Mail
+base: Runeforged Scalper's Jacket
+base: Runeforged Scoundrel Jacket
+base: Runeforged Scout's Vest
+base: Runeforged Seastorm Mantle
+base: Runeforged Sectarian Crest Shield
+base: Runeforged Sectioned Bracers
+base: Runeforged Secured Leggings
+base: Runeforged Secured Wraps
+base: Runeforged Seer Crest Shield
+base: Runeforged Sekhema Sandals
+base: Runeforged Sekheman Crest Shield
+base: Runeforged Sentinel Greathelm
+base: Runeforged Serpentscale Boots
+base: Runeforged Serpentscale Coat
+base: Runeforged Shabby Hood
+base: Runeforged Shaded Mask
+base: Runeforged Shaman Mantle
+base: Runeforged Shamanistic Leggings
+base: Runeforged Shielded Helm
+base: Runeforged Shortbow
+base: Runeforged Shrouded Mail
+base: Runeforged Shrouded Vest
+base: Runeforged Sigil Crest Shield
+base: Runeforged Signet Cuffs
+base: Runeforged Silk Robe
+base: Runeforged Silk Slippers
+base: Runeforged Sirenscale Gloves
+base: Runeforged Skycrown Tiara
+base: Runeforged Slayer Armour
+base: Runeforged Sleek Jacket
+base: Runeforged Slim Mace
+base: Runeforged Slipstrike Vest
+base: Runeforged Smuggler Coat
+base: Runeforged Soaring Mask
+base: Runeforged Soaring Targe
+base: Runeforged Soldier Cuirass
+base: Runeforged Soldier Greathelm
+base: Runeforged Solid Mask
+base: Runeforged Sombre Gloves
+base: Runeforged Sorcerous Tiara
+base: Runeforged Spiked Bracers
+base: Runeforged Spiked Buckler
+base: Runeforged Spiked Club
+base: Runeforged Spikeward Buckler
+base: Runeforged Spined Bracers
+base: Runeforged Spiral Wraps
+base: Runeforged Spired Greathelm
+base: Runeforged Spiritbone Crown
+base: Runeforged Splintered Tower Shield
+base: Runeforged Stacked Sabatons
+base: Runeforged Stalking Bracers
+base: Runeforged Steel Plate
+base: Runeforged Steelmail Gauntlets
+base: Runeforged Steelpoint Shoes
+base: Runeforged Steeltoe Boots
+base: Runeforged Stitched Gloves
+base: Runeforged Stocky Mitts
+base: Runeforged Stoic Crest Shield
+base: Runeforged Stone Cuirass
+base: Runeforged Stone Greaves
+base: Runeforged Stone Targe
+base: Runeforged Stone Tower Shield
+base: Runeforged Stratified Targe
+base: Runeforged Straw Sandals
+base: Runeforged Strider Vest
+base: Runeforged Studded Boots
+base: Runeforged Studded Greatclub
+base: Runeforged Studded Sandals
+base: Runeforged Studded Targe
+base: Runeforged Studded Vest
+base: Runeforged Sturdy Crossbow
+base: Runeforged Suede Bracers
+base: Runeforged Swathed Cap
+base: Runeforged Swiftstalker Coat
+base: Runeforged Tasalian Focus
+base: Runeforged Tasalian Greaves
+base: Runeforged Tattered Robe
+base: Runeforged Tawhoan Tower Shield
+base: Runeforged Tempered Mitts
+base: Runeforged Temple Maul
+base: Runeforged Tense Crossbow
+base: Runeforged Thane Mail
+base: Runeforged Threaded Shoes
+base: Runeforged Tideseer Mantle
+base: Runeforged Titan Mitts
+base: Runeforged Tonal Focus
+base: Runeforged Torment Jacket
+base: Runeforged Torn Gloves
+base: Runeforged Totemic Greaves
+base: Runeforged Tournament Mail
+base: Runeforged Trailblazer Armour
+base: Runeforged Trapper Hood
+base: Runeforged Treerunner Shoes
+base: Runeforged Tribal Mask
+base: Runeforged Trimmed Greaves
+base: Runeforged Twig Circlet
+base: Runeforged Twig Focus
+base: Runeforged Twilight Tiara
+base: Runeforged Utility Wraps
+base: Runeforged Utzaal Cuirass
+base: Runeforged Vaal Crest Shield
+base: Runeforged Vaal Cuirass
+base: Runeforged Vaal Gloves
+base: Runeforged Vaal Greaves
+base: Runeforged Vaal Mitts
+base: Runeforged Vaal Tower Shield
+base: Runeforged Vaal Wraps
+base: Runeforged Vagabond Armour
+base: Runeforged Veiled Mask
+base: Runeforged Velour Shoes
+base: Runeforged Velvet Cap
+base: Runeforged Venerated Mantle
+base: Runeforged Vermeil Circlet
+base: Runeforged Veteran Sabatons
+base: Runeforged Vicious Talisman
+base: Runeforged Vile Robe
+base: Runeforged Viper Cap
+base: Runeforged Visored Helm
+base: Runeforged Voodoo Focus
+base: Runeforged Votive Raiment
+base: Runeforged Wanderer Shoes
+base: Runeforged War Spear
+base: Runeforged War Wraps
+base: Runeforged Warded Helm
+base: Runeforged Warden Bow
+base: Runeforged Warlock Leggings
+base: Runeforged Warlord Cuirass
+base: Runeforged Warmonger Greathelm
+base: Runeforged Warpick
+base: Runeforged Warrior Greathelm
+base: Runeforged Waxed Jacket
+base: Runeforged Wayfarer Jacket
+base: Runeforged Wayward Crest Shield
+base: Runeforged Weaver Leggings
+base: Runeforged Whorl Focus
+base: Runeforged Wicker Tiara
+base: Runeforged Winged Spear
+base: Runeforged Wolfskin Mantle
+base: Runeforged Wooden Buckler
+base: Runeforged Wooden Club
+base: Runeforged Woven Cap
+base: Runeforged Woven Focus
+base: Runeforged Wrapped Cap
+base: Runeforged Wrapped Greathelm
+base: Runeforged Wrapped Sandals
+base: Runeforged Wyrmscale Coat
+base: Runeforged Zealot Bow
+base: Runeforged Zealot Gauntlets
+base: Runeforged Zenith Vestments
+base: Runemastered Aberrant Sledge
+base: Runemastered Aged Cuffs
+base: Runemastered Altar Robe
+base: Runemastered Ancestral Mail
+base: Runemastered Anchorite Garb
+base: Runemastered Ancient Leggings
+base: Runemastered Ancient Mail
+base: Runemastered Ancient Visor
+base: Runemastered Antler Focus
+base: Runemastered Armoured Cap
+base: Runemastered Armoured Vest
+base: Runemastered Array Buckler
+base: Runemastered Assassin Garb
+base: Runemastered Barricade Tower Shield
+base: Runemastered Beaded Circlet
+base: Runemastered Blacksteel Tower Shield
+base: Runemastered Blazon Crest Shield
+base: Runemastered Bolstered Mitts
+base: Runemastered Bone Raiment
+base: Runemastered Braced Sabatons
+base: Runemastered Braced Tower Shield
+base: Runemastered Brimmed Helm
+base: Runemastered Bronze Greaves
+base: Runemastered Burnished Gauntlets
+base: Runemastered Chain Mail
+base: Runemastered Chain Tiara
+base: Runemastered Cinched Boots
+base: Runemastered Cleric Vestments
+base: Runemastered Cloaked Mail
+base: Runemastered Corsair Cap
+base: Runemastered Corvus Mantle
+base: Runemastered Covered Sabatons
+base: Runemastered Covert Hood
+base: Runemastered Cowled Helm
+base: Runemastered Crescent Targe
+base: Runemastered Crucible Tower Shield
+base: Runemastered Crystal Focus
+base: Runemastered Cultist Crown
+base: Runemastered Death Mask
+base: Runemastered Decorated Helm
+base: Runemastered Doubled Gauntlets
+base: Runemastered Dyad Crossbow
+base: Runemastered Effigial Tower Shield
+base: Runemastered Elementalist Robe
+base: Runemastered Elite Greathelm
+base: Runemastered Emblem Crest Shield
+base: Runemastered Embossed Boots
+base: Runemastered Embroidered Gloves
+base: Runemastered Engraved Focus
+base: Runemastered Enlightened Robe
+base: Runemastered Explorer Armour
+base: Runemastered Exquisite Vest
+base: Runemastered Face Mask
+base: Runemastered Familial Talisman
+base: Runemastered Feathered Robe
+base: Runemastered Feathered Sandals
+base: Runemastered Feathered Tiara
+base: Runemastered Felled Greatclub
+base: Runemastered Felt Cap
+base: Runemastered Fierce Greathelm
+base: Runemastered Fine Bracers
+base: Runemastered Firm Bracers
+base: Runemastered Full Plate
+base: Runemastered Furtive Wraps
+base: Runemastered Garment
+base: Runemastered Gauze Wraps
+base: Runemastered Gilded Vestments
+base: Runemastered Glacial Fortress
+base: Runemastered Gold Circlet
+base: Runemastered Goldcast Cuffs
+base: Runemastered Grand Cuisses
+base: Runemastered Grand Manchettes
+base: Runemastered Grand Regalia
+base: Runemastered Grand Visage
+base: Runemastered Grasping Mail
+base: Runemastered Guarded Helm
+base: Runemastered Hardwood Targe
+base: Runemastered Havoc Raiment
+base: Runemastered Heavy Belt
+base: Runemastered Heavy Crown
+base: Runemastered Heraldric Tower Shield
+base: Runemastered Hermit Garb
+base: Runemastered Heroic Armour
+base: Runemastered Hewn Mask
+base: Runemastered Hexer's Robe
+base: Runemastered Hooded Mask
+base: Runemastered Horned Crown
+base: Runemastered Hunter Hood
+base: Runemastered Hunting Shoes
+base: Runemastered Intricate Crest Shield
+base: Runemastered Intricate Gloves
+base: Runemastered Iron Buckler
+base: Runemastered Iron Crown
+base: Runemastered Iron Cuirass
+base: Runemastered Iron Greaves
+base: Runemastered Ironclad Vestments
+base: Runemastered Ironhead Spear
+base: Runemastered Jade Tiara
+base: Runemastered Jewelled Gloves
+base: Runemastered Jingling Crest Shield
+base: Runemastered Keth Raiment
+base: Runemastered Knight Armour
+base: Runemastered Laced Boots
+base: Runemastered Lattice Sandals
+base: Runemastered Layered Gauntlets
+base: Runemastered Leather Buckler
+base: Runemastered Leather Vest
+base: Runemastered Leatherbound Hood
+base: Runemastered Linen Wraps
+base: Runemastered Lizardscale Boots
+base: Runemastered Magus Tiara
+base: Runemastered Mail Sabatons
+base: Runemastered Mail Vestments
+base: Runemastered Marabout Garb
+base: Runemastered Maraketh Cuirass
+base: Runemastered Martyr Crown
+base: Runemastered Moulded Mitts
+base: Runemastered Nettle Talisman
+base: Runemastered Oak Greathammer
+base: Runemastered Omen Crest Shield
+base: Runemastered Ornate Buckler
+base: Runemastered Ornate Ringmail
+base: Runemastered Painted Tower Shield
+base: Runemastered Pathfinder Coat
+base: Runemastered Pauascale Gloves
+base: Runemastered Pilgrim Vestments
+base: Runemastered Plate Gauntlets
+base: Runemastered Plated Buckler
+base: Runemastered Plated Raiment
+base: Runemastered Plumed Focus
+base: Runemastered Primal Markings
+base: Runemastered Quilted Vest
+base: Runemastered Raider Plate
+base: Runemastered Rampart Tower Shield
+base: Runemastered Revered Vestments
+base: Runemastered Rhoahide Coat
+base: Runemastered Ridged Buckler
+base: Runemastered Ringmail Gauntlets
+base: Runemastered Riveted Mitts
+base: Runemastered Rogue Armour
+base: Runemastered Rope Cuffs
+base: Runemastered Rough Greaves
+base: Runemastered Runic Fork
+base: Runemastered Rusted Cuirass
+base: Runemastered Rusted Greathelm
+base: Runemastered Sacrificial Mantle
+base: Runemastered Sacrificial Regalia
+base: Runemastered Scale Mail
+base: Runemastered Scalper's Jacket
+base: Runemastered Scout's Vest
+base: Runemastered Sectioned Bracers
+base: Runemastered Secured Leggings
+base: Runemastered Serpentscale Coat
+base: Runemastered Shabby Hood
+base: Runemastered Shaman Mantle
+base: Runemastered Shielded Helm
+base: Runemastered Shrouded Vest
+base: Runemastered Sigil Crest Shield
+base: Runemastered Silk Robe
+base: Runemastered Silk Slippers
+base: Runemastered Smuggler Coat
+base: Runemastered Soldier Greathelm
+base: Runemastered Solid Mask
+base: Runemastered Sombre Gloves
+base: Runemastered Spiked Buckler
+base: Runemastered Spined Bracers
+base: Runemastered Spiral Wraps
+base: Runemastered Spired Greathelm
+base: Runemastered Spiritbone Crown
+base: Runemastered Splintered Tower Shield
+base: Runemastered Stacked Sabatons
+base: Runemastered Steel Plate
+base: Runemastered Steeltoe Boots
+base: Runemastered Stitched Gloves
+base: Runemastered Stocky Mitts
+base: Runemastered Stone Greaves
+base: Runemastered Straw Sandals
+base: Runemastered Strider Vest
+base: Runemastered Studded Greatclub
+base: Runemastered Studded Vest
+base: Runemastered Suede Bracers
+base: Runemastered Tattered Robe
+base: Runemastered Tempered Mitts
+base: Runemastered Tenebrous Crown
+base: Runemastered Tense Crossbow
+base: Runemastered Threaded Shoes
+base: Runemastered Tideseer Mantle
+base: Runemastered Titan Mitts
+base: Runemastered Tonal Focus
+base: Runemastered Torment Club
+base: Runemastered Torn Gloves
+base: Runemastered Tribal Mask
+base: Runemastered Trimmed Greaves
+base: Runemastered Twig Circlet
+base: Runemastered Twig Focus
+base: Runemastered Twilight Tiara
+base: Runemastered Utility Wraps
+base: Runemastered Vaal Cuirass
+base: Runemastered Vaal Tower Shield
+base: Runemastered Vagabond Armour
+base: Runemastered Veiled Mask
+base: Runemastered Velour Shoes
+base: Runemastered Velvet Cap
+base: Runemastered Venerable Defender
+base: Runemastered Veridical Chain
+base: Runemastered Verisium Cuffs
+base: Runemastered Vermeil Circlet
+base: Runemastered Viper Cap
+base: Runemastered Visored Helm
+base: Runemastered Voodoo Focus
+base: Runemastered Votive Raiment
+base: Runemastered Warding Quarterstaff
+base: Runemastered Warrior Greathelm
+base: Runemastered Waxed Jacket
+base: Runemastered Wayfarer Jacket
+base: Runemastered Wicker Tiara
+base: Runemastered Wooden Buckler
+base: Runemastered Wooden Club
+base: Runemastered Woven Focus
+base: Runemastered Wrapped Greathelm
+base: Runemastered Wrapped Sandals
+base: Runic Fork
+base: Runic Shortsword
+base: Runner Vest
+base: Rusted Cuirass
+base: Rusted Greathelm
+base: Sacral Quiver
+base: Sacramental Robe
+base: Sacred Focus
+base: Sacred Maul
+base: Sacrificial Axe
+base: Sacrificial Mantle
+base: Sacrificial Regalia
+base: Saintly Crown
+base: Sanctified Staff
+base: Sandsworn Cuirass
+base: Sandsworn Sandals
+base: Sandsworn Tiara
+base: Sapphire
+base: Sapphire Charm
+base: Sapphire Ring
+base: Savage Greataxe
+base: Scale Mail
+base: Scalper's Jacket
+base: Scimitar
+base: Scoundrel Armour
+base: Scoundrel Jacket
+base: Scout's Vest
+base: Seaglass Spear
+base: Seastorm Mantle
+base: Sectarian Crest Shield
+base: Sectioned Bracers
+base: Secured Leggings
+base: Secured Wraps
+base: Seer Crest Shield
+base: Sekhema Sandals
+base: Sekheman Crest Shield
+base: Sentinel Greathelm
+base: Serpentscale Boots
+base: Serpentscale Coat
+base: Serrated Quiver
+base: Shabby Hood
+base: Shaded Mask
+base: Shaman Mantle
+base: Shamanistic Leggings
+base: Sharktooth Claw
+base: Shielded Helm
+base: Shortbow
+base: Shortsword
+base: Shrapnel Trap
+base: Shrine Sceptre
+base: Shrine Sceptre (Purity of Cold)
+base: Shrine Sceptre (Purity of Fire)
+base: Shrine Sceptre (Purity of Lighting)
+base: Shrouded Mail
+base: Shrouded Vest
+base: Sickle Sword
+base: Siege Crossbow
+base: Sigil Crest Shield
+base: Signet Cuffs
+base: Silk Robe
+base: Silk Slippers
+base: Silver Charm
+base: Silverbuckled Shoes
+base: Simple Dagger
+base: Sinew Belt
+base: Sinister Quarterstaff
+base: Siphoning Wand
+base: Sirenscale Gloves
+base: Skinning Knife
+base: Skulking Mask
+base: Skullcrusher Quarterstaff
+base: Skycrown Tiara
+base: Slayer Armour
+base: Sleek Boots
+base: Sleek Jacket
+base: Slender Flail
+base: Slicing Quarterstaff
+base: Slim Mace
+base: Slipstrike Vest
+base: Smithing Hammer
+base: Smooth Quarterstaff
+base: Smuggler Coat
+base: Snakewood Greathammer
+base: Snakewood Shortbow
+base: Soaring Mask
+base: Soaring Spear
+base: Soaring Targe
+base: Solar Amulet
+base: Soldier Cuirass
+base: Soldier Greathelm
+base: Soldier Helm
+base: Soldiering Sabatons
+base: Solemn Maul
+base: Solid Mask
+base: Sombre Gloves
+base: Sorcerous Tiara
+base: Spike Trap
+base: Spiked Bracers
+base: Spiked Buckler
+base: Spiked Club
+base: Spiked Spear
+base: Spikeward Buckler
+base: Spined Bracers
+base: Spiny Talisman
+base: Spiral Wraps
+base: Spired Greathelm
+base: Spiritbone Crown
+base: Splintered Flail
+base: Splintered Tower Shield
+base: Splitting Greataxe
+base: Spriggan Staff
+base: Sprinters Leg
+base: Stacked Sabatons
+base: Staghorn Focus
+base: Stalking Belt
+base: Stalking Bracers
+base: Stalking Spear
+base: Staunching Charm
+base: Steel Plate
+base: Steelhead Spear
+base: Steelmail Gauntlets
+base: Steelpoint Quarterstaff
+base: Steelpoint Shoes
+base: Steeltoe Boots
+base: Stellar Amulet
+base: Stitched Gloves
+base: Stocky Mitts
+base: Stoic Crest Shield
+base: Stoic Sceptre
+base: Stone Charm
+base: Stone Cuirass
+base: Stone Flail
+base: Stone Greatsword
+base: Stone Greaves
+base: Stone Targe
+base: Stone Tower Shield
+base: Stout Crossbow
+base: Stratified Targe
+base: Straw Sandals
+base: Strider Vest
+base: Strife Pick
+base: Striking Quarterstaff
+base: Striking Spear
+base: Structured Hammer
+base: Studded Boots
+base: Studded Greatclub
+base: Studded Sandals
+base: Studded Targe
+base: Studded Vest
+base: Sturdy Crossbow
+base: Sturdy Leg
+base: Suede Bracers
+base: Surefooted Leg
+base: Swathed Cap
+base: Swift Bracers
+base: Swift Spear
+base: Swiftstalker Coat
+base: Sword Spear
+base: Talon Claw
+base: Tasalian Focus
+base: Tasalian Greaves
+base: Tattered Robe
+base: Taut Crossbow
+base: Tawhoan Greatclub
+base: Tawhoan Tower Shield
+base: Tearing Flail
+base: Tempered Mitts
+base: Templar Vestments
+base: Temple Maul
+base: Tenebrous Amulet
+base: Tenebrous Crown
+base: Tenebrous Ring
+base: Tense Crossbow
+base: Tethering Bands
+base: Thane Mail
+base: Thawing Charm
+base: Threaded Shoes
+base: Thunder Talisman
+base: Tideseer Mantle
+base: Time-Lost Diamond
+base: Time-Lost Emerald
+base: Time-Lost Ruby
+base: Time-Lost Sapphire
+base: Timeless Jewel
+base: Titan Mitts
+base: Tonal Focus
+base: Topaz Charm
+base: Topaz Ring
+base: Torment Club
+base: Torment Jacket
+base: Torn Gloves
+base: Torture Wand
+base: Totemic Greatclub
+base: Totemic Greaves
+base: Tournament Mail
+base: Toxic Quiver
+base: Trailblazer Armour
+base: Transcendent Life Flask
+base: Transcendent Mana Flask
+base: Trapper Hood
+base: Trarthan Cannon
+base: Treasured Blade
+base: Treerunner Shoes
+base: Tribal Bow
+base: Tribal Mask
+base: Trimmed Greaves
+base: Twig Circlet
+base: Twig Focus
+base: Twilight Tiara
+base: Twin Bow
+base: Twin Crossbow
+base: Twin Flail
+base: Twisted Amulet
+base: Twisted Wand
+base: Two-Point Quiver
+base: Two-Stone Ring
+base: Ultimate Life Flask
+base: Ultimate Mana Flask
+base: Ultra Greatsword
+base: Unset Ring
+base: Urn Trap
+base: Utility Belt
+base: Utility Wraps
+base: Utzaal Cuirass
+base: Vaal Crest Shield
+base: Vaal Cuirass
+base: Vaal Gloves
+base: Vaal Greaves
+base: Vaal Mitts
+base: Vaal Tower Shield
+base: Vaal Wraps
+base: Vagabond Armour
+base: Vampiric Blade
+base: Varnished Crossbow
+base: Veiled Mask
+base: Velour Shoes
+base: Velvet Cap
+base: Venerable Defender
+base: Venerated Mantle
+base: Veridical Chain
+base: Vermeil Circlet
+base: Veteran Sabatons
+base: Vicious Talisman
+base: Vile Greataxe
+base: Vile Robe
+base: Viper Cap
+base: Visceral Quiver
+base: Visored Helm
+base: Vitalic Ring
+base: Volant Quiver
+base: Volatile Wand
+base: Voltaic Staff
+base: Voltfang Talisman
+base: Voodoo Focus
+base: Votive Raiment
+base: Wanderer Armour
+base: Wanderer Shoes
+base: War Spear
+base: War Wraps
+base: Warded Helm
+base: Warden Bow
+base: Warding Quarterstaff
+base: Warlock Leggings
+base: Warlord Cuirass
+base: Warmonger Bow
+base: Warmonger Greathelm
+base: Warpick
+base: Warrior Greathelm
+base: Waxed Jacket
+base: Waxing Quarterstaff
+base: Wayfarer Jacket
+base: Wayfarer Shoes
+base: Wayward Crest Shield
+base: Weaver Leggings
+base: Whorl Focus
+base: Wicker Tiara
+base: Wide Belt
+base: Wildwood Talisman
+base: Wingbeat Talisman
+base: Winged Spear
+base: Withered Wand
+base: Wolfbone Claw
+base: Wolfskin Mantle
+base: Wooden Buckler
+base: Wooden Club
+base: Wool Cap
+base: Woven Cap
+base: Woven Focus
+base: Wrapped Cap
+base: Wrapped Greathelm
+base: Wrapped Quarterstaff
+base: Wrapped Sandals
+base: Wrath Sceptre
+base: Wreath Focus
+base: Wyrm Quarterstaff
+base: Wyrmscale Coat
+base: Zealot Bow
+base: Zealot Crown
+base: Zealot Gauntlets
+base: Zealot Greathammer
+base: Zenith Vestments
+gem-Attack: Acidic Concoction
+gem-Attack: Armour Breaker
+gem-Attack: Armour Piercing Rounds
+gem-Attack: Artillery Ballista
+gem-Attack: Bleeding Concoction
+gem-Attack: Blood Hunt
+gem-Attack: Boneshatter
+gem-Attack: Bow Shot
+gem-Attack: Bursting Fen Toad
+gem-Attack: Chaotic Surge
+gem-Attack: Cluster Grenade
+gem-Attack: Conductive Runes
+gem-Attack: Cross Slash
+gem-Attack: Crossbow Shot
+gem-Attack: Crushing Fear
+gem-Attack: Cull The Weak
+gem-Attack: Detonate Minion
+gem-Attack: Detonating Arrow
+gem-Attack: Devour
+gem-Attack: Disengage
+gem-Attack: Earthquake
+gem-Attack: Earthshatter
+gem-Attack: Electrocuting Arrow
+gem-Attack: Elemental Sundering
+gem-Attack: Elemental Surge
+gem-Attack: Escape Shot
+gem-Attack: Explosive Concoction
+gem-Attack: Explosive Grenade
+gem-Attack: Explosive Shot
+gem-Attack: Explosive Spear
+gem-Attack: Falling Thunder
+gem-Attack: Fangs of Frost
+gem-Attack: Flame Breath
+gem-Attack: Flash Grenade
+gem-Attack: Flicker Strike
+gem-Attack: Forge Hammer
+gem-Attack: Fragmentation Rounds
+gem-Attack: Fragments Of The Past
+gem-Attack: Freezing Salvo
+gem-Attack: Frozen Locus
+gem-Attack: Fulminating Concoction
+gem-Attack: Furious Slam
+gem-Attack: Fury of the Mountain
+gem-Attack: Galvanic Shards
+gem-Attack: Gas Arrow
+gem-Attack: Gas Grenade
+gem-Attack: Gathering Storm
+gem-Attack: Gemini Surge
+gem-Attack: Glacial Bolt
+gem-Attack: Glacial Cascade
+gem-Attack: Glacial Lance
+gem-Attack: Grenade
+gem-Attack: Hailstorm Rounds
+gem-Attack: Hammer of the Gods
+gem-Attack: Hand of Chayula
+gem-Attack: High Velocity Rounds
+gem-Attack: Hollow Focus
+gem-Attack: Hollow Form
+gem-Attack: Hollow Resonance
+gem-Attack: Ice Fragments
+gem-Attack: Ice Shards
+gem-Attack: Ice Shot
+gem-Attack: Ice Strike
+gem-Attack: Incendiary Shot
+gem-Attack: Killing Palm
+gem-Attack: Leap Slam
+gem-Attack: Lightning Arrow
+gem-Attack: Lightning Rod
+gem-Attack: Lightning Spear
+gem-Attack: Lunar Assault
+gem-Attack: Mace Strike
+gem-Attack: Magnetic Salvo
+gem-Attack: Maul
+gem-Attack: Molten Blast
+gem-Attack: Molten Crash
+gem-Attack: Molten Shower
+gem-Attack: Oil Barrage
+gem-Attack: Oil Grenade
+gem-Attack: Parry
+gem-Attack: Perfect Strike
+gem-Attack: Permafrost Bolts
+gem-Attack: Phantasmal Arrow
+gem-Attack: Plasma Blast
+gem-Attack: Poisonburst Arrow
+gem-Attack: Pounce
+gem-Attack: Primal Strikes
+gem-Attack: Quarterstaff Strike
+gem-Attack: Rain of Arrows
+gem-Attack: Rain of Blades
+gem-Attack: Raise Shield
+gem-Attack: Rake
+gem-Attack: Rampage
+gem-Attack: Rapid Assault
+gem-Attack: Rapid Shot
+gem-Attack: Rend
+gem-Attack: Requiem
+gem-Attack: Resonating Shield
+gem-Attack: Righteous Descent
+gem-Attack: Rolling Magma
+gem-Attack: Rolling Slam
+gem-Attack: Shattering Concoction
+gem-Attack: Shattering Palm
+gem-Attack: Shattering Spite
+gem-Attack: Shield Charge
+gem-Attack: Shield Wall
+gem-Attack: Shockburst Rounds
+gem-Attack: Shockchain Arrow
+gem-Attack: Shockwave Totem
+gem-Attack: Shred
+gem-Attack: Siege Ballista
+gem-Attack: Siege Cascade
+gem-Attack: Siphoning Strike
+gem-Attack: Smash to Smithereens
+gem-Attack: Snipe
+gem-Attack: Soaring Midnight
+gem-Attack: Spear Stab
+gem-Attack: Spear Throw
+gem-Attack: Spear of Solaris
+gem-Attack: Spearfield
+gem-Attack: Spiral Volley
+gem-Attack: Staggering Palm
+gem-Attack: Stampede
+gem-Attack: Starborn Onslaught
+gem-Attack: Storm Lance
+gem-Attack: Storm Wave
+gem-Attack: Stormblast Bolts
+gem-Attack: Stormcaller Arrow
+gem-Attack: Sunder
+gem-Attack: Supercharged Slam
+gem-Attack: Temper Weapon
+gem-Attack: Tempest Bell
+gem-Attack: Tempest Flurry
+gem-Attack: Thunderous Leap
+gem-Attack: Tornado Shot
+gem-Attack: Toxic Growth
+gem-Attack: Trail of Caltrops
+gem-Attack: Twister
+gem-Attack: Vaulting Impact
+gem-Attack: Vine Arrow
+gem-Attack: Vivid Stampede
+gem-Attack: Void Illusion
+gem-Attack: Volcanic Fissure
+gem-Attack: Voltaic Barrier
+gem-Attack: Voltaic Grenade
+gem-Attack: Walking Calamity
+gem-Attack: Wave of Frost
+gem-Attack: Whirling Assault
+gem-Attack: Whirling Slash
+gem-Attack: Whirlwind Lance
+gem-Attack: Wind Blast
+gem-Attack: Wind Serpent's Fury
+gem-Attack: Wing Blast
+gem-Banner: Defiance Banner
+gem-Banner: Dread Banner
+gem-Banner: War Banner
+gem-Buff: Alchemist's Boon
+gem-Buff: Align Fate
+gem-Buff: Apocalypse
+gem-Buff: Archmage
+gem-Buff: Archon of Chayula
+gem-Buff: Arctic Armour
+gem-Buff: Attrition
+gem-Buff: Azmerian Swarms
+gem-Buff: Barkskin
+gem-Buff: Barrier Invocation
+gem-Buff: Berserk
+gem-Buff: Black Powder Blitz
+gem-Buff: Blasphemy
+gem-Buff: Blink
+gem-Buff: Blood Boil
+gem-Buff: Briarpatch
+gem-Buff: Called Shots
+gem-Buff: Cast on Block
+gem-Buff: Cast on Charm Use
+gem-Buff: Cast on Critical
+gem-Buff: Cast on Dodge
+gem-Buff: Cast on Elemental Ailment
+gem-Buff: Cast on Melee Kill
+gem-Buff: Cast on Melee Stun
+gem-Buff: Cast on Minion Death
+gem-Buff: Charge Regulation
+gem-Buff: Combat Frenzy
+gem-Buff: Crackling Palm
+gem-Buff: Curse on Block
+gem-Buff: Discipline
+gem-Buff: Elemental Conflux
+gem-Buff: Elemental Invocation
+gem-Buff: Emergency Reload
+gem-Buff: Eternal Rage
+gem-Buff: Explosive Transmutation
+gem-Buff: Feral Invocation
+gem-Buff: Fire Spell on Hit
+gem-Buff: Fulmination
+gem-Buff: Future-Past
+gem-Buff: Galvanic Field
+gem-Buff: Gelid Palm
+gem-Buff: Ghost Dance
+gem-Buff: Grim Feast
+gem-Buff: Harbinger of Madness
+gem-Buff: Herald of Ash
+gem-Buff: Herald of Blood
+gem-Buff: Herald of Ice
+gem-Buff: Herald of Plague
+gem-Buff: Herald of Thunder
+gem-Buff: Herald of the Royal Queen
+gem-Buff: Impurity
+gem-Buff: Into the Breach
+gem-Buff: Iron Ward
+gem-Buff: Leylines
+gem-Buff: Life Remnants
+gem-Buff: Lingering Illusion
+gem-Buff: Magma Barrier
+gem-Buff: Malice
+gem-Buff: Mana Remnants
+gem-Buff: Mantra of Destruction
+gem-Buff: Midnight Zenith
+gem-Buff: Mirage Archer
+gem-Buff: Mirage Deadeye
+gem-Buff: Mirror of Refraction
+gem-Buff: Overwhelming Presence
+gem-Buff: Plague Bearer
+gem-Buff: Primal Bounty
+gem-Buff: Purity of Fire
+gem-Buff: Purity of Ice
+gem-Buff: Purity of Lightning
+gem-Buff: Raging Spirits
+gem-Buff: Ravenous Swarm
+gem-Buff: Reaper's Invocation
+gem-Buff: Refutation
+gem-Buff: Remnants of Kalguur
+gem-Buff: Ritual Sacrifice
+gem-Buff: Sacrifice
+gem-Buff: Sanguine Revelry
+gem-Buff: Savage Fury
+gem-Buff: Scavenged Plating
+gem-Buff: Shard Scavenger
+gem-Buff: Siphon Elements
+gem-Buff: Spellslinger
+gem-Buff: Thundergod's Wrath
+gem-Buff: Time of Need
+gem-Buff: Toxic Domain
+gem-Buff: Trinity
+gem-Buff: Unbound Avatar
+gem-Buff: Verisium Manifestations
+gem-Buff: Virtuous Barrier
+gem-Buff: Wildwood's Gifts
+gem-Buff: Wind Dancer
+gem-Buff: Withering Presence
+gem-Channelling: Runic Tempering
+gem-Mark: Bloodhound's Mark
+gem-Mark: Freezing Mark
+gem-Mark: Sniper's Mark
+gem-Mark: Voltaic Mark
+gem-Meta: Animus Splinters
+gem-Minion: Ancestral Spirits
+gem-Minion: Azmerian Wolf
+gem-Minion: Bone Offering
+gem-Minion: Cackling Companions
+gem-Minion: Kelari's Malediction
+gem-Minion: Kelari, the Tainted Sands
+gem-Minion: Manifest Weapon
+gem-Minion: Mist Raven
+gem-Minion: Navira, the Last Mirage
+gem-Minion: Pain Offering
+gem-Minion: Raise Zombie
+gem-Minion: Rhoa Mount
+gem-Minion: Ruzhan, the Blazing Sword
+gem-Minion: Skeletal Arsonist
+gem-Minion: Skeletal Brute
+gem-Minion: Skeletal Cleric
+gem-Minion: Skeletal Frost Mage
+gem-Minion: Skeletal Reaver
+gem-Minion: Skeletal Sniper
+gem-Minion: Skeletal Storm Mage
+gem-Minion: Skeletal Warrior
+gem-Minion: Soul Offering
+gem-Minion: Spiraling Conspiracy
+gem-Minion: Spirit Vessel
+gem-Minion: Summon Infernal Hound
+gem-Minion: Supporting Fire
+gem-Minion: Tame Beast
+gem-Minion: Wild Protector
+gem-Minion: Wolf Pack
+gem-Shapeshift: Demon Form
+gem-Spell: Abyssal Apparition
+gem-Spell: Animus Exchange
+gem-Spell: Arc
+gem-Spell: Ball Lightning
+gem-Spell: Barrage
+gem-Spell: Bitter Dead
+gem-Spell: Bone Blast
+gem-Spell: Bone Cage
+gem-Spell: Bonestorm
+gem-Spell: Chaos Bolt
+gem-Spell: Charged Staff
+gem-Spell: Coiling Bolts
+gem-Spell: Comet
+gem-Spell: Consecrate
+gem-Spell: Contagion
+gem-Spell: Convalescence
+gem-Spell: Decompose
+gem-Spell: Despair
+gem-Spell: Detonate Dead
+gem-Spell: Detonate Living
+gem-Spell: Elemental Expression
+gem-Spell: Elemental Storm
+gem-Spell: Elemental Weakness
+gem-Spell: Ember Fusillade
+gem-Spell: Encase in Jade
+gem-Spell: Enervating Nova
+gem-Spell: Enfeeble
+gem-Spell: Entangle
+gem-Spell: Essence Drain
+gem-Spell: Eternal March
+gem-Spell: Exsanguinate
+gem-Spell: Eye of Winter
+gem-Spell: Feast of Flesh
+gem-Spell: Fireball
+gem-Spell: Firebolt
+gem-Spell: Firestorm
+gem-Spell: Flame Wall
+gem-Spell: Flameblast
+gem-Spell: Freezing Shards
+gem-Spell: Frost Bomb
+gem-Spell: Frost Darts
+gem-Spell: Frost Wall
+gem-Spell: Frostbolt
+gem-Spell: Frostflame Nova
+gem-Spell: Grim Pillars
+gem-Spell: Heart of Ice
+gem-Spell: Hexblast
+gem-Spell: His Foul Emergence
+gem-Spell: His Scattering Calamity
+gem-Spell: His Vile Intrusion
+gem-Spell: His Winnowing Flame
+gem-Spell: Hollow Shell
+gem-Spell: Ice Nova
+gem-Spell: Ice-Tipped Arrows
+gem-Spell: Icestorm
+gem-Spell: Incinerate
+gem-Spell: Inevitable Agony
+gem-Spell: Lightning Bolt
+gem-Spell: Lightning Conduit
+gem-Spell: Lightning Warp
+gem-Spell: Living Bomb
+gem-Spell: Mana Drain
+gem-Spell: Mana Tempest
+gem-Spell: Meditate
+gem-Spell: Moment of Vulnerability
+gem-Spell: Orb of Storms
+gem-Spell: Pinnacle of Power
+gem-Spell: Power Siphon
+gem-Spell: Powered by Verisium
+gem-Spell: Profane Ritual
+gem-Spell: Reap
+gem-Spell: Repulsion
+gem-Spell: Rite of Restoration
+gem-Spell: Runic Reprieve
+gem-Spell: Sigil of Power
+gem-Spell: Skyfall
+gem-Spell: Snap
+gem-Spell: Solar Orb
+gem-Spell: Sorcery Ward
+gem-Spell: Soulrend
+gem-Spell: Spark
+gem-Spell: Temporal Chains
+gem-Spell: Temporal Rift
+gem-Spell: The Stars Answer
+gem-Spell: Thrashing Vines
+gem-Spell: Thunderstorm
+gem-Spell: Time Freeze
+gem-Spell: Time Snap
+gem-Spell: Tornado
+gem-Spell: Triskelion Cascade
+gem-Spell: Unearth
+gem-Spell: Unleash
+gem-Spell: Valako's Charge
+gem-Spell: Volatile Dead
+gem-Spell: Volcano
+gem-Spell: Vulnerability
+gem-Spell: Wardbound Minions
+gem-Spell: Wither
+gem-Support: Abiding Hex
+gem-Support: Accelerated Growth
+gem-Support: Accelerated Growth II
+gem-Support: Acrimony
+gem-Support: Adhesive Grenades I
+gem-Support: Adhesive Grenades II
+gem-Support: Admixture
+gem-Support: Advancing Storm
+gem-Support: Aftershock I
+gem-Support: Aftershock II
+gem-Support: Ahn's Citadel
+gem-Support: Ailith's Chimes
+gem-Support: Alignment I
+gem-Support: Alignment II
+gem-Support: Alignment III
+gem-Support: Amanamu's Tithe
+gem-Support: Ambrosia
+gem-Support: Ambrosia II
+gem-Support: Ambush
+gem-Support: Ammo Conservation I
+gem-Support: Ammo Conservation II
+gem-Support: Ammo Conservation III
+gem-Support: Ancestral Aid
+gem-Support: Ancestral Call I
+gem-Support: Ancestral Call II
+gem-Support: Arakaali's Lust
+gem-Support: Arbiter's Ignition
+gem-Support: Arbiter's Reach
+gem-Support: Arcane Surge
+gem-Support: Arjun's Medal
+gem-Support: Armour Break I
+gem-Support: Armour Break II
+gem-Support: Armour Break III
+gem-Support: Armour Demolisher I
+gem-Support: Armour Demolisher II
+gem-Support: Armour Explosion
+gem-Support: Arms Length
+gem-Support: Astral Projection
+gem-Support: Atalui's Bloodletting
+gem-Support: Atziri's Allure
+gem-Support: Atziri's Communion
+gem-Support: Atziri's Impatience
+gem-Support: Auto Reload
+gem-Support: Barbs I
+gem-Support: Barbs II
+gem-Support: Barbs III
+gem-Support: Battershout
+gem-Support: Behead I
+gem-Support: Behead II
+gem-Support: Bhatair's Vengeance
+gem-Support: Bidding I
+gem-Support: Bidding II
+gem-Support: Bidding III
+gem-Support: Biting Frost I
+gem-Support: Biting Frost II
+gem-Support: Blazing Critical
+gem-Support: Bleed I
+gem-Support: Bleed II
+gem-Support: Bleed III
+gem-Support: Bleed IV
+gem-Support: Blind I
+gem-Support: Blind II
+gem-Support: Blindside
+gem-Support: Bloodlust
+gem-Support: Bone Shrapnel
+gem-Support: Boundless Energy I
+gem-Support: Boundless Energy II
+gem-Support: Bounty I
+gem-Support: Bounty II
+gem-Support: Brambleslam
+gem-Support: Branching Fissures I
+gem-Support: Branching Fissures II
+gem-Support: Breachlord's Amalgam
+gem-Support: Breachlord's Rift
+gem-Support: Brink I
+gem-Support: Brink II
+gem-Support: Brittle Armour
+gem-Support: Brutality I
+gem-Support: Brutality II
+gem-Support: Brutality III
+gem-Support: Brutus' Brain
+gem-Support: Burgeon I
+gem-Support: Burgeon II
+gem-Support: Burning Inscription
+gem-Support: Bursting Plague
+gem-Support: Cadence
+gem-Support: Caltrops
+gem-Support: Cannibalism I
+gem-Support: Cannibalism II
+gem-Support: Catalysing Elements
+gem-Support: Catha's Brilliance
+gem-Support: Catharsis
+gem-Support: Chain I
+gem-Support: Chain II
+gem-Support: Chain III
+gem-Support: Chaos Attunement
+gem-Support: Chaos Mastery
+gem-Support: Chaotic Freeze
+gem-Support: Charge Profusion I
+gem-Support: Charge Profusion II
+gem-Support: Charged Mark
+gem-Support: Charged Shots I
+gem-Support: Charged Shots II
+gem-Support: Charm Bounty
+gem-Support: Cirel's Cultivation
+gem-Support: Clarity I
+gem-Support: Clarity II
+gem-Support: Clash
+gem-Support: Close Combat I
+gem-Support: Close Combat II
+gem-Support: Cold Attunement
+gem-Support: Cold Exposure
+gem-Support: Cold Mastery
+gem-Support: Cold Penetration
+gem-Support: Combo Finisher I
+gem-Support: Combo Finisher II
+gem-Support: Commandment
+gem-Support: Commiserate
+gem-Support: Compressed Duration I
+gem-Support: Compressed Duration II
+gem-Support: Concentrated Area
+gem-Support: Concoct I
+gem-Support: Concoct II
+gem-Support: Concussive Runes
+gem-Support: Concussive Spells
+gem-Support: Considered Casting
+gem-Support: Controlled Destruction
+gem-Support: Controlled Hazard
+gem-Support: Cool Headed
+gem-Support: Cooldown Recovery I
+gem-Support: Cooldown Recovery II
+gem-Support: Corpse Conservation
+gem-Support: Corrosion
+gem-Support: Corrupting Cry I
+gem-Support: Corrupting Cry II
+gem-Support: Coursing Current
+gem-Support: Crackling Barrier
+gem-Support: Crater
+gem-Support: Crazed Minions
+gem-Support: Creeping Chill
+gem-Support: Crescendo I
+gem-Support: Crescendo II
+gem-Support: Crescendo III
+gem-Support: Crystalline Shards
+gem-Support: Culling Strike I
+gem-Support: Culling Strike II
+gem-Support: Culmination I
+gem-Support: Culmination II
+gem-Support: Cursed Ground
+gem-Support: Danse Macabre
+gem-Support: Daresso's Passion
+gem-Support: Dauntless
+gem-Support: Daze
+gem-Support: Deadly Herald
+gem-Support: Deadly Poison I
+gem-Support: Deadly Poison II
+gem-Support: Deadly Resolve
+gem-Support: Deathmarch
+gem-Support: Decaying Hex
+gem-Support: Deep Cuts I
+gem-Support: Deep Cuts II
+gem-Support: Deep Freeze
+gem-Support: Defy I
+gem-Support: Defy II
+gem-Support: Delayed Gratification
+gem-Support: Delayed Reaction
+gem-Support: Deliberation
+gem-Support: Derange
+gem-Support: Dialla's Desire
+gem-Support: Direstrike I
+gem-Support: Direstrike II
+gem-Support: Doedre's Undoing
+gem-Support: Dominus' Grasp
+gem-Support: Double Barrel I
+gem-Support: Double Barrel II
+gem-Support: Double Barrel III
+gem-Support: Drain Ailments
+gem-Support: Durability
+gem-Support: Echoing Cry
+gem-Support: Efficiency I
+gem-Support: Efficiency II
+gem-Support: Einhar's Beastrite
+gem-Support: Electrocute
+gem-Support: Electromagnetism
+gem-Support: Elemental Armament I
+gem-Support: Elemental Armament II
+gem-Support: Elemental Armament III
+gem-Support: Elemental Army
+gem-Support: Elemental Discharge
+gem-Support: Elemental Focus
+gem-Support: Embitter
+gem-Support: Empowered Sparks I
+gem-Support: Encroaching Ground
+gem-Support: Enduring Impact I
+gem-Support: Enduring Impact II
+gem-Support: Energy Capacitor
+gem-Support: Energy Retention
+gem-Support: Enraged Warcry I
+gem-Support: Enraged Warcry II
+gem-Support: Eonyr's Thunder
+gem-Support: Escalating Poison
+gem-Support: Esh's Prowess
+gem-Support: Esh's Radiance
+gem-Support: Essence Harvest
+gem-Support: Eternal Flame I
+gem-Support: Eternal Flame II
+gem-Support: Eternal Flame III
+gem-Support: Eternal Mark
+gem-Support: Excise
+gem-Support: Execrate
+gem-Support: Execute I
+gem-Support: Execute II
+gem-Support: Execute III
+gem-Support: Expand
+gem-Support: Expanse
+gem-Support: Exploit Weakness
+gem-Support: Exposing Cry
+gem-Support: Extraction
+gem-Support: Fan The Flames
+gem-Support: Fan The Flames II
+gem-Support: Feeding Frenzy I
+gem-Support: Feeding Frenzy II
+gem-Support: Ferocity
+gem-Support: Fiery Death
+gem-Support: Fire Attunement
+gem-Support: Fire Exposure
+gem-Support: Fire Mastery
+gem-Support: Fire Penetration I
+gem-Support: Fire Penetration II
+gem-Support: Fist Of Kalguur
+gem-Support: Fist of War I
+gem-Support: Fist of War II
+gem-Support: Fist of War III
+gem-Support: Flame Pillar
+gem-Support: Flamepierce
+gem-Support: Fluke
+gem-Support: Focused Curse
+gem-Support: Font of Blood
+gem-Support: Font of Mana
+gem-Support: Fork
+gem-Support: Fortress I
+gem-Support: Fortress II
+gem-Support: Freeze
+gem-Support: Freezefork
+gem-Support: Frenzied Riposte
+gem-Support: Fresh Clip I
+gem-Support: Fresh Clip II
+gem-Support: Frost Nexus
+gem-Support: Frostfire
+gem-Support: Frozen Spite
+gem-Support: Gambleshot
+gem-Support: Garukhan's Resolve
+gem-Support: Glacier
+gem-Support: Gorge
+gem-Support: Guatelitzi's Ablation
+gem-Support: Haemocrystals
+gem-Support: Hardy Totems I
+gem-Support: Hardy Totems II
+gem-Support: Harmonic Remnants I
+gem-Support: Harmonic Remnants II
+gem-Support: Hayoxi's Fulmination
+gem-Support: Healing Runes
+gem-Support: Heavy Swing
+gem-Support: Heft
+gem-Support: Heightened Accuracy I
+gem-Support: Heightened Accuracy II
+gem-Support: Heightened Charges
+gem-Support: Heightened Curse
+gem-Support: Helbrym's Hide
+gem-Support: Her Declaration
+gem-Support: Herbalism I
+gem-Support: Herbalism II
+gem-Support: Hex Bloom
+gem-Support: Hit and Run
+gem-Support: Holy Descent
+gem-Support: Hourglass
+gem-Support: Hulking Minions
+gem-Support: Ice Bite I
+gem-Support: Ice Bite II
+gem-Support: Icicle
+gem-Support: Ignite I
+gem-Support: Ignite II
+gem-Support: Ignite III
+gem-Support: Immolate
+gem-Support: Impact Shockwave
+gem-Support: Impale
+gem-Support: Impending Doom
+gem-Support: Incision
+gem-Support: Inexorable Critical I
+gem-Support: Inexorable Critical II
+gem-Support: Infernal Legion I
+gem-Support: Infernal Legion II
+gem-Support: Infernal Legion III
+gem-Support: Inhibitor
+gem-Support: Innervate
+gem-Support: Intense Agony
+gem-Support: Ixchel's Torment
+gem-Support: Jagged Ground I
+gem-Support: Jagged Ground II
+gem-Support: Kalisa's Crescendo
+gem-Support: Kaom's Madness
+gem-Support: Khatal's Rejuvenation
+gem-Support: Knockback
+gem-Support: Kulemak's Dominion
+gem-Support: Kurgal's Leash
+gem-Support: Last Gasp
+gem-Support: Lasting Ground
+gem-Support: Lasting Shock
+gem-Support: Life Bounty
+gem-Support: Life Drain
+gem-Support: Life Leech I
+gem-Support: Life Leech II
+gem-Support: Life Leech III
+gem-Support: Lifetap
+gem-Support: Lightning Attunement
+gem-Support: Lightning Exposure
+gem-Support: Lightning Mastery
+gem-Support: Lightning Penetration
+gem-Support: Living Lightning
+gem-Support: Living Lightning II
+gem-Support: Lockdown
+gem-Support: Long Fuse I
+gem-Support: Long Fuse II
+gem-Support: Longshot I
+gem-Support: Longshot II
+gem-Support: Loyalty
+gem-Support: Magnetic Remnants
+gem-Support: Magnified Area I
+gem-Support: Magnified Area II
+gem-Support: Maim
+gem-Support: Malady
+gem-Support: Mana Bounty
+gem-Support: Mana Flare
+gem-Support: Mana Leech
+gem-Support: Mark for Death
+gem-Support: Mark for Death II
+gem-Support: Mark of Siphoning
+gem-Support: Mark of Siphoning II
+gem-Support: Meat Shield I
+gem-Support: Meat Shield II
+gem-Support: Medved's Felling
+gem-Support: Minion Instability
+gem-Support: Minion Mastery
+gem-Support: Minion Pact I
+gem-Support: Minion Pact II
+gem-Support: Minion Splash I
+gem-Support: Minion Splash II
+gem-Support: Mobility
+gem-Support: Momentum
+gem-Support: Morgana's Tempest
+gem-Support: Morrigan's Insight
+gem-Support: Multishot I
+gem-Support: Multishot II
+gem-Support: Murderous Intent
+gem-Support: Muster
+gem-Support: Mysticism I
+gem-Support: Mysticism II
+gem-Support: Neural Overload
+gem-Support: Nimble Reload
+gem-Support: Nova Projectiles I
+gem-Support: Nova Projectiles II
+gem-Support: Oisin's Oath
+gem-Support: Olroth's Conviction
+gem-Support: Olroth's Hubris
+gem-Support: Opening Move
+gem-Support: Overabundance I
+gem-Support: Overabundance II
+gem-Support: Overcharge
+gem-Support: Overextend
+gem-Support: Overreach
+gem-Support: Paquate's Pact
+gem-Support: Payload
+gem-Support: Perfected Endurance
+gem-Support: Perfection
+gem-Support: Perpetual Charge
+gem-Support: Persistent Ground I
+gem-Support: Persistent Ground II
+gem-Support: Persistent Ground III
+gem-Support: Physical Mastery
+gem-Support: Pierce I
+gem-Support: Pierce II
+gem-Support: Pierce III
+gem-Support: Pin I
+gem-Support: Pin II
+gem-Support: Pin III
+gem-Support: Pinpoint Critical
+gem-Support: Poison I
+gem-Support: Poison II
+gem-Support: Poison III
+gem-Support: Poison Spores
+gem-Support: Potent Exposure
+gem-Support: Practical Magic I
+gem-Support: Practical Magic II
+gem-Support: Practiced Combo
+gem-Support: Precision I
+gem-Support: Precision II
+gem-Support: Profanity I
+gem-Support: Profanity II
+gem-Support: Projectile Acceleration I
+gem-Support: Projectile Acceleration II
+gem-Support: Projectile Acceleration III
+gem-Support: Projectile Deceleration I
+gem-Support: Projectile Deceleration II
+gem-Support: Prolonged Duration I
+gem-Support: Prolonged Duration II
+gem-Support: Prototype Seventeen
+gem-Support: Punch Through
+gem-Support: Pursuit I
+gem-Support: Pursuit II
+gem-Support: Pursuit III
+gem-Support: Quill Burst
+gem-Support: Rage I
+gem-Support: Rage II
+gem-Support: Rage III
+gem-Support: Rageforged I
+gem-Support: Rageforged II
+gem-Support: Raging Cry
+gem-Support: Rakiata's Flow
+gem-Support: Rapid Attacks I
+gem-Support: Rapid Attacks II
+gem-Support: Rapid Attacks III
+gem-Support: Rapid Casting I
+gem-Support: Rapid Casting II
+gem-Support: Rapid Casting III
+gem-Support: Ratha's Assault
+gem-Support: Rearm I
+gem-Support: Rearm II
+gem-Support: Refraction I
+gem-Support: Refraction II
+gem-Support: Refraction III
+gem-Support: Reinforced Totems I
+gem-Support: Reinforced Totems II
+gem-Support: Relentless Rage
+gem-Support: Remnant Potency I
+gem-Support: Remnant Potency II
+gem-Support: Remnant Potency III
+gem-Support: Rending Apex
+gem-Support: Retaliate I
+gem-Support: Retaliate II
+gem-Support: Retreat I
+gem-Support: Retreat II
+gem-Support: Retreat III
+gem-Support: Reverberate
+gem-Support: Ricochet I
+gem-Support: Ricochet II
+gem-Support: Rigwald's Ferocity
+gem-Support: Rip
+gem-Support: Rising Tempest
+gem-Support: Ritualistic Curse
+gem-Support: Romira's Requital
+gem-Support: Runeforged Blades
+gem-Support: Runic Extraction
+gem-Support: Runic Infusion
+gem-Support: Rupture
+gem-Support: Rusted Spikes
+gem-Support: Ruthless
+gem-Support: Sacrificial Lamb I
+gem-Support: Sacrificial Lamb II
+gem-Support: Sacrificial Offering
+gem-Support: Salvo
+gem-Support: Scouring Flame
+gem-Support: Searing Flame I
+gem-Support: Searing Flame II
+gem-Support: Second Wind I
+gem-Support: Second Wind II
+gem-Support: Second Wind III
+gem-Support: Selfless Remnants
+gem-Support: Seraph's Heart
+gem-Support: Shock
+gem-Support: Shock Conduction
+gem-Support: Shock Conduction II
+gem-Support: Shock Siphon
+gem-Support: Shocking Leap
+gem-Support: Short Fuse I
+gem-Support: Short Fuse II
+gem-Support: Sione's Temper
+gem-Support: Skittering Stone I
+gem-Support: Skittering Stone II
+gem-Support: Slow Potency
+gem-Support: Soul Drain
+gem-Support: Spar
+gem-Support: Spectral Volley
+gem-Support: Spell Cascade
+gem-Support: Spell Echo
+gem-Support: Splinter Totem I
+gem-Support: Splinter Totem II
+gem-Support: Static Shocks
+gem-Support: Steadfast I
+gem-Support: Steadfast II
+gem-Support: Stoicism I
+gem-Support: Stoicism II
+gem-Support: Stomping Ground
+gem-Support: Stormchain
+gem-Support: Stormfire
+gem-Support: Streamlined Rounds
+gem-Support: Strong Hearted
+gem-Support: Stun I
+gem-Support: Stun II
+gem-Support: Stun III
+gem-Support: Styrn's Ferocity
+gem-Support: Styrn's Mountain
+gem-Support: Supercritical
+gem-Support: Swift Affliction I
+gem-Support: Swift Affliction II
+gem-Support: Swift Affliction III
+gem-Support: Syzygy
+gem-Support: Tacati's Ire
+gem-Support: Tangmazu's Thurible
+gem-Support: Tasalio's Rhythm
+gem-Support: Tawhoa's Tending
+gem-Support: Tear
+gem-Support: Tecrod's Revenge
+gem-Support: Tectonic Slams
+gem-Support: Thornskin I
+gem-Support: Thornskin II
+gem-Support: Thrill of the Kill
+gem-Support: Thrill of the Kill II
+gem-Support: Tireless
+gem-Support: Trickster's Shard
+gem-Support: Tul's Avalanche
+gem-Support: Tul's Stillness
+gem-Support: Uhtred's Augury
+gem-Support: Uhtred's Constellation
+gem-Support: Uhtred's Exodus
+gem-Support: Uhtred's Omen
+gem-Support: Uhtred's Rite
+gem-Support: Undermine
+gem-Support: Unerring Power
+gem-Support: Unleash
+gem-Support: Untouchable
+gem-Support: Upheaval I
+gem-Support: Upheaval II
+gem-Support: Upwelling I
+gem-Support: Upwelling II
+gem-Support: Urgent Totems I
+gem-Support: Urgent Totems II
+gem-Support: Urgent Totems III
+gem-Support: Uruk's Smelting
+gem-Support: Uul-Netol's Embrace
+gem-Support: Vanguard I
+gem-Support: Vanguard II
+gem-Support: Varashta's Blessing
+gem-Support: Verglas
+gem-Support: Vilenta's Propulsion
+gem-Support: Vitality I
+gem-Support: Vitality II
+gem-Support: Volatility
+gem-Support: Volcanic Eruption
+gem-Support: Volt
+gem-Support: Vorana's Siege
+gem-Support: Vruun's Aftermath
+gem-Support: Vruun's Inevitability
+gem-Support: Warm Blooded
+gem-Support: Wildfire
+gem-Support: Wildshards I
+gem-Support: Wildshards II
+gem-Support: Wind Wave
+gem-Support: Window of Opportunity I
+gem-Support: Window of Opportunity II
+gem-Support: Withering Touch
+gem-Support: Xibaqua's Rending
+gem-Support: Xoph's Pyre
+gem-Support: Zarokh's Refrain
+gem-Support: Zarokh's Revolt
+gem-Support: Zenith I
+gem-Support: Zenith II
+gem-Support: Zerphi's Infamy
+gem-Totem: Ancestral Warrior Totem
+gem-Totem: Dark Effigy
+gem-Totem: Mortar Cannon
+gem-Totem: Spell Totem
+gem-Warcry: Ancestral Cry
+gem-Warcry: Arctic Howl
+gem-Warcry: Ferocious Roar
+gem-Warcry: Fortifying Cry
+gem-Warcry: Infernal Cry
+gem-Warcry: Lunar Blessing
+gem-Warcry: Seismic Cry
+rune: Adept Rune
+rune: Aldur's Legacy
+rune: Amanamu's Gaze
+rune: Ancient Rune of Animosity
+rune: Ancient Rune of Control
+rune: Ancient Rune of Decay
+rune: Ancient Rune of Detonation
+rune: Ancient Rune of Discovery
+rune: Ancient Rune of Dueling
+rune: Ancient Rune of Prowess
+rune: Ancient Rune of Retaliation
+rune: Ancient Rune of Shattering
+rune: Ancient Rune of Splinters
+rune: Ancient Rune of Witchcraft
+rune: Ancient Rune of the Horde
+rune: Ancient Rune of the Titan
+rune: Astrid's Creativity
+rune: Atmohua's Soul Core of Retreat
+rune: Atziri's Soul Core of Alacrity
+rune: Atziri's Soul Core of Devotion
+rune: Atziri's Soul Core of Inoculation
+rune: Atziri's Soul Core of Vitality
+rune: Bear Idol
+rune: Betrayal of Aldur
+rune: Boar Idol
+rune: Body Rune
+rune: Breath of Aldur
+rune: Cadigan's Epiphany
+rune: Carved Cunning
+rune: Carved Majesty
+rune: Carved Mischief
+rune: Carved Tenacity
+rune: Cat Idol
+rune: Charging Rune
+rune: Cholotl's Soul Core of War
+rune: Citaqualotl's Soul Core of Foulness
+rune: Citaqualotl's Thesis
+rune: Countess Seske's Rune of Archery
+rune: Courtesan Mannan's Rune of Cruelty
+rune: Craiceann's Rune of Recovery
+rune: Craiceann's Rune of Warding
+rune: Desert Rune
+rune: Emergent Instinct
+rune: Emergent Possibility
+rune: Emergent Protection
+rune: Emergent Vigour
+rune: Estazunti's Soul Core of Convalescence
+rune: Farrul's Rune of Grace
+rune: Farrul's Rune of the Chase
+rune: Farrul's Rune of the Hunt
+rune: Fenumus' Rune of Agony
+rune: Fenumus' Rune of Draining
+rune: Fenumus' Rune of Spinning
+rune: Fox Idol
+rune: Glacial Rune
+rune: Greater Adept Rune
+rune: Greater Body Rune
+rune: Greater Charging Rune
+rune: Greater Desert Rune
+rune: Greater Glacial Rune
+rune: Greater Inspiration Rune
+rune: Greater Iron Rune
+rune: Greater Mind Rune
+rune: Greater Rebirth Rune
+rune: Greater Resolve Rune
+rune: Greater Robust Rune
+rune: Greater Rune of Alacrity
+rune: Greater Rune of Leadership
+rune: Greater Rune of Nobility
+rune: Greater Rune of Tithing
+rune: Greater Stone Rune
+rune: Greater Storm Rune
+rune: Greater Tempered Rune
+rune: Greater Vision Rune
+rune: Greater Ward Rune
+rune: Guatelitzi's Soul Core of Endurance
+rune: Guatelitzi's Thesis
+rune: Hawk Idol
+rune: Hayoxi's Soul Core of Heatproofing
+rune: Hedgewitch Assandra's Rune of Wisdom
+rune: Idol of Alira
+rune: Idol of Eeshta
+rune: Idol of Egrin
+rune: Idol of Eramir
+rune: Idol of Greust
+rune: Idol of Grold
+rune: Idol of Kraityn
+rune: Idol of Maxarius
+rune: Idol of Oak
+rune: Idol of Ralakesh
+rune: Idol of Silk
+rune: Idol of Sirrius
+rune: Idol of Thruldana
+rune: Idol of Yeena
+rune: Idol of the Martyr
+rune: Idol of the Pharisee
+rune: Idol of the Sycophant
+rune: Inspiration Rune
+rune: Ire of Aldur
+rune: Iron Rune
+rune: Jiquani's Soul Core of Abundance
+rune: Jiquani's Soul Core of Automation
+rune: Jiquani's Soul Core of Malediction
+rune: Jiquani's Soul Core of Munitions
+rune: Jiquani's Soul Core of Quaking
+rune: Jiquani's Soul Core of Radiance
+rune: Jiquani's Soul Core of Rallying
+rune: Jiquani's Soul Core of Rippling
+rune: Jiquani's Soul Core of Severing
+rune: Jiquani's Soul Core of Snares
+rune: Jiquani's Soul Core of Squalls
+rune: Jiquani's Soul Core of Targeting
+rune: Jiquani's Soul Core of Thundering
+rune: Jiquani's Thesis
+rune: Katla's Gloom
+rune: Kolr's Hunt
+rune: Kurgal's Gaze
+rune: Lady Hestra's Rune of Winter
+rune: Legacy of A Worthy Foe
+rune: Legacy of Adonia's Ego
+rune: Legacy of Alkem Eira
+rune: Legacy of Amor Mandragora
+rune: Legacy of Ashrend
+rune: Legacy of Blackbraid
+rune: Legacy of Brain Rattler
+rune: Legacy of Bramblejack
+rune: Legacy of Briarpatch
+rune: Legacy of Briskwrap
+rune: Legacy of Bristleboar
+rune: Legacy of Brynhand's Mark
+rune: Legacy of Bushwhack
+rune: Legacy of Candlemaker
+rune: Legacy of Chernobog's Pillar
+rune: Legacy of Crown of Thorns
+rune: Legacy of Cursecarver
+rune: Legacy of Deathblow
+rune: Legacy of Deidbell
+rune: Legacy of Dionadair
+rune: Legacy of Duality
+rune: Legacy of Dunkelhalt
+rune: Legacy of Dusk Vigil
+rune: Legacy of Edyrn's Tusks
+rune: Legacy of Elevore
+rune: Legacy of Erian's Cobble
+rune: Legacy of Ezomyte Peak
+rune: Legacy of Facebreaker
+rune: Legacy of Foxshade
+rune: Legacy of Greymake
+rune: Legacy of Hoghunt
+rune: Legacy of Horns of Bynden
+rune: Legacy of Hrimnor's Hymn
+rune: Legacy of Ironbound
+rune: Legacy of Keeper of the Arc
+rune: Legacy of Kingsguard
+rune: Legacy of Legionstride
+rune: Legacy of Lifesprig
+rune: Legacy of Mjolner
+rune: Legacy of Northpaw
+rune: Legacy of Oaksworn
+rune: Legacy of Obern's Bastion
+rune: Legacy of Olrovasara
+rune: Legacy of Quill Rain
+rune: Legacy of Rondel de Ezo
+rune: Legacy of Runeseeker's Call
+rune: Legacy of Serle's Grit
+rune: Legacy of Spiteful Floret
+rune: Legacy of Starkonja's Head
+rune: Legacy of Svalinn
+rune: Legacy of The Blood Thorn
+rune: Legacy of The Knight-errant
+rune: Legacy of The Sentry
+rune: Legacy of The Smiling Knight
+rune: Legacy of The Unleashed
+rune: Legacy of The Vile Knight
+rune: Legacy of Trampletoe
+rune: Legacy of Trenchtimbre
+rune: Legacy of Twisted Empyrean
+rune: Legacy of Tyranny's Grip
+rune: Legacy of Wanderlust
+rune: Legacy of Wings of Caelyn
+rune: Legacy of Wulfsbane
+rune: Lesser Adept Rune
+rune: Lesser Body Rune
+rune: Lesser Charging Rune
+rune: Lesser Desert Rune
+rune: Lesser Glacial Rune
+rune: Lesser Inspiration Rune
+rune: Lesser Iron Rune
+rune: Lesser Mind Rune
+rune: Lesser Rebirth Rune
+rune: Lesser Resolve Rune
+rune: Lesser Robust Rune
+rune: Lesser Stone Rune
+rune: Lesser Storm Rune
+rune: Lesser Tempered Rune
+rune: Lesser Vision Rune
+rune: Lesser Ward Rune
+rune: Masterwork Rune
+rune: Medved's Tending
+rune: Mind Rune
+rune: Opiloti's Soul Core of Assault
+rune: Owl Idol
+rune: Ox Idol
+rune: Panther Idol
+rune: Passion of Aldur
+rune: Perfect Adept Rune
+rune: Perfect Body Rune
+rune: Perfect Charging Rune
+rune: Perfect Desert Rune
+rune: Perfect Glacial Rune
+rune: Perfect Inspiration Rune
+rune: Perfect Iron Rune
+rune: Perfect Mind Rune
+rune: Perfect Rebirth Rune
+rune: Perfect Resolve Rune
+rune: Perfect Robust Rune
+rune: Perfect Stone Rune
+rune: Perfect Storm Rune
+rune: Perfect Vision Rune
+rune: Perfect Ward Rune
+rune: Primate Idol
+rune: Quipolatl's Soul Core of Flow
+rune: Quipolatl's Thesis
+rune: Rabbit Idol
+rune: Raven-Touched Shard
+rune: Rebirth Rune
+rune: Resolve Rune
+rune: Robust Rune
+rune: Rune of Accumulation
+rune: Rune of Acrobatics
+rune: Rune of Confrontation
+rune: Rune of Consistency
+rune: Rune of Culmination
+rune: Rune of Foundations
+rune: Rune of Reach
+rune: Rune of Renown
+rune: Rune of Vital Flame
+rune: Rune of Vitality
+rune: Rune of the Blossom
+rune: Rune of the Hunt
+rune: Rune of the Prism
+rune: Saqawal's Rune of Erosion
+rune: Saqawal's Rune of Memory
+rune: Saqawal's Rune of the Sky
+rune: Serle's Triumph
+rune: Snake Idol
+rune: Soul Core of Atmohua
+rune: Soul Core of Azcapa
+rune: Soul Core of Cholotl
+rune: Soul Core of Citaqualotl
+rune: Soul Core of Jiquani
+rune: Soul Core of Opiloti
+rune: Soul Core of Puhuarte
+rune: Soul Core of Quipolatl
+rune: Soul Core of Tacati
+rune: Soul Core of Ticaba
+rune: Soul Core of Topotante
+rune: Soul Core of Tzamoto
+rune: Soul Core of Vizoma
+rune: Soul Core of Xopec
+rune: Soul Core of Zalatl
+rune: Soul Core of Zantipi
+rune: Stag Idol
+rune: Stoat Idol
+rune: Stone Rune
+rune: Storm Rune
+rune: Tacati's Soul Core of Affliction
+rune: Tecrod's Gaze
+rune: Tempered Rune
+rune: Thane Girt's Rune of Wildness
+rune: Thane Grannell's Rune of Mastery
+rune: Thane Leld's Rune of Spring
+rune: Thane Myrk's Rune of Summer
+rune: The Greatwolf's Rune of Claws
+rune: The Greatwolf's Rune of Willpower
+rune: Thrud's Might
+rune: Topotante's Soul Core of Dampening
+rune: Tzamoto's Soul Core of Ferocity
+rune: Uhtred's Sidereus
+rune: Ulaman's Gaze
+rune: Uromoti's Soul Core of Attenuation
+rune: Vision Rune
+rune: Vorana's Carnage
+rune: Ward Rune
+rune: Warding Rune of Annihilation
+rune: Warding Rune of Armature
+rune: Warding Rune of Bodyguards
+rune: Warding Rune of Courage
+rune: Warding Rune of Desperation
+rune: Warding Rune of Disintegration
+rune: Warding Rune of Equinox
+rune: Warding Rune of Glancing
+rune: Warding Rune of Heart
+rune: Warding Rune of Hollowing
+rune: Warding Rune of Nourishment
+rune: Warding Rune of Obsession
+rune: Warding Rune of Protection
+rune: Warding Rune of Reinforcement
+rune: Warding Rune of Salvaging
+rune: Warding Rune of Stability
+rune: Warding Rune of Symbiosis
+rune: Wolf Idol
+rune: Xipocado's Soul Core of Dominion
+rune: Xopec's Soul Core of Power
+rune: Zalatl's Soul Core of Insulation
+tree-ascendancy: Abyssal Lich
+tree-ascendancy: Acolyte of Chayula
+tree-ascendancy: Amazon
+tree-ascendancy: Blood Mage
+tree-ascendancy: Chronomancer
+tree-ascendancy: Deadeye
+tree-ascendancy: Disciple of Varashta
+tree-ascendancy: Gemling Legionnaire
+tree-ascendancy: Infernalist
+tree-ascendancy: Invoker
+tree-ascendancy: Lich
+tree-ascendancy: Martial Artist
+tree-ascendancy: Oracle
+tree-ascendancy: Pathfinder
+tree-ascendancy: Ritualist
+tree-ascendancy: Shaman
+tree-ascendancy: Smith of Kitava
+tree-ascendancy: Spirit Walker
+tree-ascendancy: Stormweaver
+tree-ascendancy: Tactician
+tree-ascendancy: Titan
+tree-ascendancy: Warbringer
+tree-ascendancy: Witchhunter
+tree-ascendancy-notable: ...and I Shall Rage
+tree-ascendancy-notable: ...and Protect me from Harm
+tree-ascendancy-notable: ...and Scatter Them to the Winds
+tree-ascendancy-notable: A Solid Plan
+tree-ascendancy-notable: Adaptive Capability
+tree-ascendancy-notable: Advanced Thaumaturgy
+tree-ascendancy-notable: Against the Anvil
+tree-ascendancy-notable: Altered Flesh
+tree-ascendancy-notable: Ancestral Empowerment
+tree-ascendancy-notable: Answered Call
+tree-ascendancy-notable: Anvil's Weight
+tree-ascendancy-notable: Apex of the Moment
+tree-ascendancy-notable: Archon of Chayula
+tree-ascendancy-notable: As the Whispers Demand
+tree-ascendancy-notable: Avatar of Evolution
+tree-ascendancy-notable: Avidity
+tree-ascendancy-notable: Azmeri Brew
+tree-ascendancy-notable: Barya of Kelari
+tree-ascendancy-notable: Barya of Navira
+tree-ascendancy-notable: Barya of Ruzhan
+tree-ascendancy-notable: Baryanic Leylines
+tree-ascendancy-notable: Beidat's Gaze
+tree-ascendancy-notable: Beidat's Hand
+tree-ascendancy-notable: Beidat's Will
+tree-ascendancy-notable: Blackened Heart
+tree-ascendancy-notable: Blood Barbs
+tree-ascendancy-notable: Brew Concoction
+tree-ascendancy-notable: Bringer of Flame
+tree-ascendancy-notable: Bringer of the Apocalypse
+tree-ascendancy-notable: Bullseye
+tree-ascendancy-notable: Called Shots
+tree-ascendancy-notable: Cannons, Ready!
+tree-ascendancy-notable: Ceremonial Ablution
+tree-ascendancy-notable: Chayula's Gift
+tree-ascendancy-notable: Coal Stoker
+tree-ascendancy-notable: Colossal Capacity
+tree-ascendancy-notable: Constant Gale
+tree-ascendancy-notable: Converging Paths
+tree-ascendancy-notable: Corrupted Lifeforce
+tree-ascendancy-notable: Crimson Power
+tree-ascendancy-notable: Critical Strike
+tree-ascendancy-notable: Crushing Impacts
+tree-ascendancy-notable: Crystalline Phylactery
+tree-ascendancy-notable: Dedication to Kitava
+tree-ascendancy-notable: Deepening Shadows
+tree-ascendancy-notable: Demonic Possession
+tree-ascendancy-notable: Devotion to the King
+tree-ascendancy-notable: Druidic Champion
+tree-ascendancy-notable: Earthbreaker
+tree-ascendancy-notable: Eldritch Empowerment
+tree-ascendancy-notable: Elemental Surge
+tree-ascendancy-notable: Embrace the Darkness
+tree-ascendancy-notable: Endless Munitions
+tree-ascendancy-notable: Enduring Elixirs
+tree-ascendancy-notable: Enhanced Effectiveness
+tree-ascendancy-notable: Entwined Realities
+tree-ascendancy-notable: Essence of Virtue
+tree-ascendancy-notable: Eternal Life
+tree-ascendancy-notable: Faith is a Choice
+tree-ascendancy-notable: Fateful Vision
+tree-ascendancy-notable: Flowing Metal
+tree-ascendancy-notable: Footprints in the Sand
+tree-ascendancy-notable: Force of Will
+tree-ascendancy-notable: Forced Outcome
+tree-ascendancy-notable: Forged in Flame
+tree-ascendancy-notable: Furious Wellspring
+tree-ascendancy-notable: Gathering Winds
+tree-ascendancy-notable: Gem Studded
+tree-ascendancy-notable: Gore Spike
+tree-ascendancy-notable: Grasp of the Void
+tree-ascendancy-notable: Grasping Wounds
+tree-ascendancy-notable: Grinning Immolation
+tree-ascendancy-notable: Harmony Within
+tree-ascendancy-notable: Heat of the Forge
+tree-ascendancy-notable: Heatproofing
+tree-ascendancy-notable: Heavy Snows
+tree-ascendancy-notable: Hollow Focus Technique
+tree-ascendancy-notable: Hollow Form Technique
+tree-ascendancy-notable: Hollow Resonance Technique
+tree-ascendancy-notable: Hulking Form
+tree-ascendancy-notable: I am the Blizzard...
+tree-ascendancy-notable: I am the Thunder...
+tree-ascendancy-notable: Idolatry
+tree-ascendancy-notable: Implanted Gems
+tree-ascendancy-notable: Imploding Impacts
+tree-ascendancy-notable: In for the Kill
+tree-ascendancy-notable: Incessant Cacophony
+tree-ascendancy-notable: Inevitability
+tree-ascendancy-notable: Inner Turmoil
+tree-ascendancy-notable: Instruments of Power
+tree-ascendancy-notable: Integrated Efficiency
+tree-ascendancy-notable: Internal Layer
+tree-ascendancy-notable: Intricate Sigils
+tree-ascendancy-notable: Jade Heritage
+tree-ascendancy-notable: Judge, Jury, and Executioner
+tree-ascendancy-notable: Kelari's Deception
+tree-ascendancy-notable: Kelari's Judgment
+tree-ascendancy-notable: Kelari's Malediction
+tree-ascendancy-notable: Kitavan Engraving
+tree-ascendancy-notable: Kitavan Imprint
+tree-ascendancy-notable: Lead me through Grace...
+tree-ascendancy-notable: Leather Bindings
+tree-ascendancy-notable: Living Weapon
+tree-ascendancy-notable: Loyal Hellhound
+tree-ascendancy-notable: Lucid Dreaming
+tree-ascendancy-notable: Martial Adept
+tree-ascendancy-notable: Martial Master
+tree-ascendancy-notable: Mastered Darkness
+tree-ascendancy-notable: Mind Phylacteries
+tree-ascendancy-notable: Mirage Deadeye
+tree-ascendancy-notable: Molten Symbol
+tree-ascendancy-notable: Mountain Splitter
+tree-ascendancy-notable: Multiplying Squalls
+tree-ascendancy-notable: Mysterious Lineage
+tree-ascendancy-notable: Mystic Attunement
+tree-ascendancy-notable: Mystic Harvest
+tree-ascendancy-notable: Navira's Fracturing
+tree-ascendancy-notable: Navira's Oasis
+tree-ascendancy-notable: Navira's Well
+tree-ascendancy-notable: Necromantic Conduit
+tree-ascendancy-notable: No Mercy
+tree-ascendancy-notable: Now and Again
+tree-ascendancy-notable: Obsessive Rituals
+tree-ascendancy-notable: Overwhelming Toxicity
+tree-ascendancy-notable: Path Seeker
+tree-ascendancy-notable: Penetrate
+tree-ascendancy-notable: Phased Form
+tree-ascendancy-notable: Pitiless Killer
+tree-ascendancy-notable: Polish That Gear
+tree-ascendancy-notable: Predatory Instinct
+tree-ascendancy-notable: Price of Power
+tree-ascendancy-notable: Primal Bounty
+tree-ascendancy-notable: Projectile Proximity Specialisation
+tree-ascendancy-notable: Pyromantic Pact
+tree-ascendancy-notable: Quicksand Hourglass
+tree-ascendancy-notable: Reactive Growth
+tree-ascendancy-notable: Refracted Infusion
+tree-ascendancy-notable: Relentless Pursuit
+tree-ascendancy-notable: Renly's Training
+tree-ascendancy-notable: Right Where We Want Them
+tree-ascendancy-notable: Runic Meridians
+tree-ascendancy-notable: Running Assault
+tree-ascendancy-notable: Rupture the Soul
+tree-ascendancy-notable: Ruzhan's Fury
+tree-ascendancy-notable: Ruzhan's Reckoning
+tree-ascendancy-notable: Ruzhan's Trap
+tree-ascendancy-notable: Sacred Flow
+tree-ascendancy-notable: Sacred Rituals
+tree-ascendancy-notable: Sacred Unity
+tree-ascendancy-notable: Sanguimancy
+tree-ascendancy-notable: Sanguine Tides
+tree-ascendancy-notable: Sap of Nightmares
+tree-ascendancy-notable: Seething Body
+tree-ascendancy-notable: Shaper of Storms
+tree-ascendancy-notable: Shaper of Winter
+tree-ascendancy-notable: Smith's Masterwork
+tree-ascendancy-notable: Soulless Form
+tree-ascendancy-notable: Spiked Plates
+tree-ascendancy-notable: Stalking Panther
+tree-ascendancy-notable: Stay Light, Use Cover
+tree-ascendancy-notable: Stone Skin
+tree-ascendancy-notable: Storm's Recollection
+tree-ascendancy-notable: Strategic Embankments
+tree-ascendancy-notable: Strike Twice
+tree-ascendancy-notable: Sunder my Enemies...
+tree-ascendancy-notable: Sunder the Flesh
+tree-ascendancy-notable: Support Straps
+tree-ascendancy-notable: Suppressing Fire
+tree-ascendancy-notable: Surging Avatar
+tree-ascendancy-notable: Sustainable Practices
+tree-ascendancy-notable: Tantalum Alloy
+tree-ascendancy-notable: Tempest Caller
+tree-ascendancy-notable: Thaumaturgical Infusion
+tree-ascendancy-notable: The Catha's Balance
+tree-ascendancy-notable: The Fourth Teaching
+tree-ascendancy-notable: The Lesser Harm
+tree-ascendancy-notable: The Mhacha's Gift
+tree-ascendancy-notable: The Mórrigan's Guidance
+tree-ascendancy-notable: The Natural Order
+tree-ascendancy-notable: The Soul Springs Eternal
+tree-ascendancy-notable: The Unseen Path
+tree-ascendancy-notable: Thrilling Chase
+tree-ascendancy-notable: Traveller's Wisdom
+tree-ascendancy-notable: Tribute to Utula
+tree-ascendancy-notable: Turning of the Seasons
+tree-ascendancy-notable: Turtle Charm
+tree-ascendancy-notable: Ultimate Command
+tree-ascendancy-notable: Unbound Encore
+tree-ascendancy-notable: Unfurled Finger
+tree-ascendancy-notable: Unleash Hell!
+tree-ascendancy-notable: Unnamed Heartwood
+tree-ascendancy-notable: Unravelling
+tree-ascendancy-notable: Varashta's Intuition
+tree-ascendancy-notable: Vitality Siphon
+tree-ascendancy-notable: Vivid Stampede
+tree-ascendancy-notable: Waking Dream
+tree-ascendancy-notable: Warcaller's Bellow
+tree-ascendancy-notable: Watch How I Do It
+tree-ascendancy-notable: Way of the Mountain
+tree-ascendancy-notable: Way of the Stonefist
+tree-ascendancy-notable: Weapon Master
+tree-ascendancy-notable: Whispers of the Flesh
+tree-ascendancy-notable: Whoever Pays Best
+tree-ascendancy-notable: Wild Protector
+tree-ascendancy-notable: Wildwood Persistence
+tree-ascendancy-notable: Wisdom of the Maji
+tree-ascendancy-notable: Witchbane
+tree-ascendancy-notable: Wooden Wall
+tree-ascendancy-notable: Zealous Inquisition
+tree-class: Druid
+tree-class: Huntress
+tree-class: Mercenary
+tree-class: Monk
+tree-class: Ranger
+tree-class: Sorceress
+tree-class: Warrior
+tree-class: Witch
+tree-keystone: Ancestral Bond
+tree-keystone: Avatar of Fire
+tree-keystone: Blackflame Covenant
+tree-keystone: Blood Magic
+tree-keystone: Bulwark
+tree-keystone: Chaos Inoculation
+tree-keystone: Conduit
+tree-keystone: Crimson Assault
+tree-keystone: Dance with Death
+tree-keystone: Eldritch Battery
+tree-keystone: Elemental Equilibrium
+tree-keystone: Eternal Youth
+tree-keystone: Giant's Blood
+tree-keystone: Glancing Blows
+tree-keystone: Heartstopper
+tree-keystone: Hollow Palm Technique
+tree-keystone: Iron Reflexes
+tree-keystone: Lord of the Wilds
+tree-keystone: Mind Over Matter
+tree-keystone: Necromantic Talisman
+tree-keystone: Oasis
+tree-keystone: Pain Attunement
+tree-keystone: Primal Hunger
+tree-keystone: Resolute Technique
+tree-keystone: Resonance
+tree-keystone: Ritual Cadence
+tree-keystone: Scarred Faith
+tree-keystone: Trusted Kinship
+tree-keystone: Unwavering Stance
+tree-keystone: Vaal Pact
+tree-keystone: Whispers of Doom
+tree-keystone: Wildsurge Incantation
+tree-keystone: Zealot's Oath
+tree-notable: Abasement
+tree-notable: Acceleration
+tree-notable: Adaptable Assault
+tree-notable: Adaptive Skin
+tree-notable: Admonisher
+tree-notable: Adrenaline Rush
+tree-notable: Advanced Munitions
+tree-notable: Adverse Growth
+tree-notable: Affliction Enforcer
+tree-notable: Afterimage
+tree-notable: Aftershocks
+tree-notable: Against the Elements
+tree-notable: Aggravation
+tree-notable: Agile Sprinter
+tree-notable: Agile Succession
+tree-notable: Agonising Calamity
+tree-notable: Alchemical Oil
+tree-notable: All For One
+tree-notable: All Natural
+tree-notable: Altered Brain Chemistry
+tree-notable: Alternating Current
+tree-notable: Among the Hordes
+tree-notable: Ancestral Alacrity
+tree-notable: Ancestral Artifice
+tree-notable: Ancestral Conduits
+tree-notable: Ancestral Mending
+tree-notable: Ancestral Reach
+tree-notable: Ancestral Unity
+tree-notable: Ancient Aegis
+tree-notable: Anger Management
+tree-notable: Anticipation
+tree-notable: Apocalypse
+tree-notable: Arcane Alchemy
+tree-notable: Arcane Blossom
+tree-notable: Arcane Intensity
+tree-notable: Arcane Mixtures
+tree-notable: Arcane Nature
+tree-notable: Arcane Remnants
+tree-notable: Archon of Undeath
+tree-notable: Archon of the Blizzard
+tree-notable: Archon of the Storm
+tree-notable: Arsonist
+tree-notable: Artillery Strike
+tree-notable: Asceticism
+tree-notable: Aspiring Genius
+tree-notable: At your Command
+tree-notable: Augmented Flesh
+tree-notable: Authority
+tree-notable: Avoiding Deflection
+tree-notable: Back in Action
+tree-notable: Backstabbing
+tree-notable: Backup Plan
+tree-notable: Ball and Chain
+tree-notable: Bannerman
+tree-notable: Barbaric Strength
+tree-notable: Barrier of Venarius
+tree-notable: Bashing Beast
+tree-notable: Bastion of Light
+tree-notable: Battle Fever
+tree-notable: Battle Trance
+tree-notable: Battle-hardened
+tree-notable: Bear's Roar
+tree-notable: Beastial Skin
+tree-notable: Beef
+tree-notable: Behemoth
+tree-notable: Bestial Rage
+tree-notable: Bhatair's Storm
+tree-notable: Biting Frost
+tree-notable: Blade Catcher
+tree-notable: Blade Flurry
+tree-notable: Blazing Arms
+tree-notable: Bleeding Out
+tree-notable: Blessing of the Moon
+tree-notable: Blinding Flash
+tree-notable: Blinding Strike
+tree-notable: Blood Rush
+tree-notable: Blood Tearing
+tree-notable: Blood Transfusion
+tree-notable: Blood of Rage
+tree-notable: Blood of the Wolf
+tree-notable: Bloodletting
+tree-notable: Bloodthirsty
+tree-notable: Blur
+tree-notable: Blurred Motion
+tree-notable: Bolstering Presence
+tree-notable: Bolstering Yell
+tree-notable: Bond of the Ape
+tree-notable: Bond of the Cat
+tree-notable: Bond of the Mamba
+tree-notable: Bond of the Owl
+tree-notable: Bond of the Viper
+tree-notable: Bond of the Wolf
+tree-notable: Bonded Precision
+tree-notable: Bone Chains
+tree-notable: Boon of the Beast
+tree-notable: Boundless Growth
+tree-notable: Bounty Hunter
+tree-notable: Brain Freeze
+tree-notable: Brain Storm
+tree-notable: Branching Bolts
+tree-notable: Bravado
+tree-notable: Breakage
+tree-notable: Breaking Blows
+tree-notable: Breaking Point
+tree-notable: Breath of Fire
+tree-notable: Breath of Ice
+tree-notable: Breath of Lightning
+tree-notable: Brinerot Ferocity
+tree-notable: Bringer of Order
+tree-notable: Briny Carapace
+tree-notable: Brush Off
+tree-notable: Brutal
+tree-notable: Brute Strength
+tree-notable: Building Toxins
+tree-notable: Burn Away
+tree-notable: Burning Nature
+tree-notable: Burning Strikes
+tree-notable: Burnout
+tree-notable: Cacophony
+tree-notable: Calculated Hunter
+tree-notable: Call Upon the Deep
+tree-notable: Captivating Companionship
+tree-notable: Careful Aim
+tree-notable: Careful Assassin
+tree-notable: Careful Consideration
+tree-notable: Carved Earth
+tree-notable: Casting Cascade
+tree-notable: Catalysis
+tree-notable: Catapult
+tree-notable: Catlike Agility
+tree-notable: Cautious Concoctions
+tree-notable: Chakra of Breathing
+tree-notable: Chakra of Elements
+tree-notable: Chakra of Impact
+tree-notable: Chakra of Life
+tree-notable: Chakra of Rhythm
+tree-notable: Chakra of Sight
+tree-notable: Chakra of Stability
+tree-notable: Chakra of Thought
+tree-notable: Channelled Heritage
+tree-notable: Chilled to the Bone
+tree-notable: Chillproof
+tree-notable: Chronomancy
+tree-notable: Cirel of Tarth's Light
+tree-notable: Clean Shot
+tree-notable: Clear Space
+tree-notable: Clever Construction
+tree-notable: Climate Change
+tree-notable: Close Confines
+tree-notable: Cluster Bombs
+tree-notable: Coated Arms
+tree-notable: Coated Knife
+tree-notable: Cold Coat
+tree-notable: Cold Nature
+tree-notable: Colossal Weapon
+tree-notable: Combat Alchemy
+tree-notable: Coming Calamity
+tree-notable: Commanding Rage
+tree-notable: Comradery
+tree-notable: Conall the Hunted
+tree-notable: Concussive Attack
+tree-notable: Conductive Embrace
+tree-notable: Conservative Casting
+tree-notable: Consistent Intake
+tree-notable: Constricting
+tree-notable: Controlled Chaos
+tree-notable: Controlling Magic
+tree-notable: Convalescence
+tree-notable: Cooked
+tree-notable: Core of the Guardian
+tree-notable: Corruption Endures
+tree-notable: Counterstancing
+tree-notable: Coursing Energy
+tree-notable: Cower Before the First Ones
+tree-notable: Cranial Impact
+tree-notable: Crashing Wave
+tree-notable: Craving Slaughter
+tree-notable: Cremating Cries
+tree-notable: Cremation
+tree-notable: Crippling Toxins
+tree-notable: Critical Exploit
+tree-notable: Critical Overload
+tree-notable: Cross Strike
+tree-notable: Cruel Fate
+tree-notable: Cruel Methods
+tree-notable: Crushing Judgement
+tree-notable: Crushing Verdict
+tree-notable: Crystal Elixir
+tree-notable: Crystalline Flesh
+tree-notable: Crystalline Resistance
+tree-notable: Crystallised Immunities
+tree-notable: Cull the Hordes
+tree-notable: Curved Weapon
+tree-notable: Cut to the Bone
+tree-notable: Dampening Shield
+tree-notable: Dangerous Blossom
+tree-notable: Dark Entries
+tree-notable: Dark Entropy
+tree-notable: Dazing Blocks
+tree-notable: Dead can Dance
+tree-notable: Deadly Flourish
+tree-notable: Deadly Force
+tree-notable: Deadly Invocations
+tree-notable: Deadly Swarm
+tree-notable: Deadly Thorns
+tree-notable: Deafening Cries
+tree-notable: Death from Afar
+tree-notable: Decisive Retreat
+tree-notable: Decrepifying Curse
+tree-notable: Deep Freeze
+tree-notable: Deep Trance
+tree-notable: Deep Wounds
+tree-notable: Defender's Resolve
+tree-notable: Defensive Reflexes
+tree-notable: Defensive Stance
+tree-notable: Defiance
+tree-notable: Delayed Danger
+tree-notable: Demolitionist
+tree-notable: Dependable Ward
+tree-notable: Desensitisation
+tree-notable: Desert's Scorn
+tree-notable: Desperate Times
+tree-notable: Destructive Apparatus
+tree-notable: Deterioration
+tree-notable: Determined Precision
+tree-notable: Devastating Devices
+tree-notable: Devastation
+tree-notable: Devoted Protector
+tree-notable: Dimensional Weakspot
+tree-notable: Direct Approach
+tree-notable: Disciplined Training
+tree-notable: Disorientation
+tree-notable: Dispatch Foes
+tree-notable: Distant Dreamer
+tree-notable: Distracted Target
+tree-notable: Distracting Presence
+tree-notable: Dizzying Hits
+tree-notable: Dizzying Sweep
+tree-notable: Dominion
+tree-notable: Dominus' Providence
+tree-notable: Doomsayer
+tree-notable: Draiocht Cleansing
+tree-notable: Dread Engineer's Concoction
+tree-notable: Dreamcatcher
+tree-notable: Drenched
+tree-notable: Dynamism
+tree-notable: Eagle Eye
+tree-notable: Easy Going
+tree-notable: Easy Target
+tree-notable: Echoes of Ferocity
+tree-notable: Echoing Flames
+tree-notable: Echoing Frost
+tree-notable: Echoing Pulse
+tree-notable: Echoing Thunder
+tree-notable: Effervescent
+tree-notable: Efficient Alchemy
+tree-notable: Efficient Casting
+tree-notable: Efficient Contraptions
+tree-notable: Efficient Inscriptions
+tree-notable: Efficient Killing
+tree-notable: Efficient Loading
+tree-notable: Eldritch Will
+tree-notable: Electric Amplification
+tree-notable: Electric Blood
+tree-notable: Electrified Claw
+tree-notable: Electrifying Daze
+tree-notable: Electrifying Nature
+tree-notable: Electrocuting Exposure
+tree-notable: Electrocution
+tree-notable: Electrotherapy
+tree-notable: Elemental Force
+tree-notable: Embodiment of Death
+tree-notable: Embodiment of Frost
+tree-notable: Embodiment of Lightning
+tree-notable: Emboldened Avatar
+tree-notable: Emboldening Casts
+tree-notable: Emboldening Lead
+tree-notable: Embracing Frost
+tree-notable: Empowering Infusions
+tree-notable: Empowering Remains
+tree-notable: Empowering Remnants
+tree-notable: Encompassing Domain
+tree-notable: Endless Blizzard
+tree-notable: Endless Circuit
+tree-notable: Endlessly Soaring
+tree-notable: Endurance
+tree-notable: Endured Suffering
+tree-notable: Enduring Archon
+tree-notable: Enduring Deflection
+tree-notable: Energise
+tree-notable: Energising Archon
+tree-notable: Energising Deflection
+tree-notable: Engineered Blaze
+tree-notable: Enhanced Barrier
+tree-notable: Enhanced Reflexes
+tree-notable: Enhancing Attacks
+tree-notable: Enraged Reaver
+tree-notable: Entropic Incarnation
+tree-notable: Enveloping Presence
+tree-notable: Equilibrium
+tree-notable: Eroding Chains
+tree-notable: Erraticism
+tree-notable: Escalating Mayhem
+tree-notable: Escalating Toxins
+tree-notable: Escalation
+tree-notable: Escape Strategy
+tree-notable: Escape Velocity
+tree-notable: Essence Infusion
+tree-notable: Essence of the Mountain
+tree-notable: Essence of the Storm
+tree-notable: Ether Flow
+tree-notable: Event Horizon
+tree-notable: Everlasting Bloom
+tree-notable: Everlasting Glory
+tree-notable: Everlasting Infusions
+tree-notable: Evocational Practitioner
+tree-notable: Exhaust All Power
+tree-notable: Expendable Army
+tree-notable: Exploit
+tree-notable: Exploit the Elements
+tree-notable: Explosive Empowerment
+tree-notable: Explosive Impact
+tree-notable: Exposed Wounds
+tree-notable: Exposed to the Cosmos
+tree-notable: Exposed to the Inferno
+tree-notable: Exposed to the Storm
+tree-notable: Extinguishing Exhalation
+tree-notable: Falcon Dive
+tree-notable: Falcon Technique
+tree-notable: Fan the Flames
+tree-notable: Far Sighted
+tree-notable: Fast Acting Toxins
+tree-notable: Fast Metabolism
+tree-notable: Fate Finding
+tree-notable: Fated End
+tree-notable: Favourable Odds
+tree-notable: Fearful Paralysis
+tree-notable: Feathered Fletching
+tree-notable: Feel no Pain
+tree-notable: Feel the Earth
+tree-notable: Fervour
+tree-notable: Final Barrage
+tree-notable: Finality
+tree-notable: Finesse
+tree-notable: Finish Them
+tree-notable: Finishing Blows
+tree-notable: Firestarter
+tree-notable: First Approach
+tree-notable: First Principle of the Hollow
+tree-notable: First Sting
+tree-notable: First Teachings of the Keeper
+tree-notable: Flamekeeper
+tree-notable: Flamewalker
+tree-notable: Flare
+tree-notable: Flash Storm
+tree-notable: Flashy Parrying
+tree-notable: Flesh Withstands
+tree-notable: Fleshcrafting
+tree-notable: Flip the Script
+tree-notable: Flow Like Water
+tree-notable: Flow State
+tree-notable: Flow of Life
+tree-notable: Flow of Time
+tree-notable: Flurry
+tree-notable: Focused Channel
+tree-notable: Focused Thrust
+tree-notable: For the Jugular
+tree-notable: Forbidden Path
+tree-notable: Forces of Nature
+tree-notable: Forcewave
+tree-notable: Forthcoming
+tree-notable: Fortified Aegis
+tree-notable: Fortified Location
+tree-notable: Fortifying Blood
+tree-notable: Frantic Fighter
+tree-notable: Frantic Reach
+tree-notable: Frantic Swings
+tree-notable: Frazzled
+tree-notable: Freedom of Movement
+tree-notable: Frenetic
+tree-notable: Friend to Many
+tree-notable: Frightening Shield
+tree-notable: Frostwalker
+tree-notable: Frozen Claw
+tree-notable: Frozen Limit
+tree-notable: Full Recovery
+tree-notable: Full Salvo
+tree-notable: Fulmination
+tree-notable: Gem Enthusiast
+tree-notable: General Electric
+tree-notable: General's Bindings
+tree-notable: Giantslayer
+tree-notable: Gift of the Plains
+tree-notable: Gigantic Following
+tree-notable: Give Up Your Essence
+tree-notable: Glaciation
+tree-notable: Glancing Deflection
+tree-notable: Glazed Flesh
+tree-notable: Glorious Anticipation
+tree-notable: Goring
+tree-notable: Grace of the Ancestors
+tree-notable: Gravedigger
+tree-notable: Greatest Defence
+tree-notable: Grenadier
+tree-notable: Grip of Evil
+tree-notable: Grit
+tree-notable: Grounded in the Earth
+tree-notable: Growing Peril
+tree-notable: Growing Swarm
+tree-notable: Guided Hand
+tree-notable: Guts
+tree-notable: Guttural Roar
+tree-notable: Haemorrhaging Cuts
+tree-notable: Hail
+tree-notable: Hale Heart
+tree-notable: Hale Traveller
+tree-notable: Hallowed
+tree-notable: Hard to Kill
+tree-notable: Hardened Wood
+tree-notable: Harmonic Generator
+tree-notable: Harness the Elements
+tree-notable: Harsh Winter
+tree-notable: Hastening Barrier
+tree-notable: Headshot
+tree-notable: Heart Tissue
+tree-notable: Heartbreaking
+tree-notable: Heartstopping
+tree-notable: Heartstopping Presence
+tree-notable: Heatproof
+tree-notable: Heavy Ammunition
+tree-notable: Heavy Armour
+tree-notable: Heavy Blade
+tree-notable: Heavy Buffer
+tree-notable: Heavy Contact
+tree-notable: Heavy Drinker
+tree-notable: Heavy Frost
+tree-notable: Heavy Weaponry
+tree-notable: Hefty Unit
+tree-notable: Her Final Bite
+tree-notable: Hidden Barb
+tree-notable: Hidden Forms
+tree-notable: Hide of the Bear
+tree-notable: High Alert
+tree-notable: Hindered Capabilities
+tree-notable: Hindering Obstacles
+tree-notable: Holy Protector
+tree-notable: Honed Instincts
+tree-notable: Honourless
+tree-notable: Howling Beast
+tree-notable: Hulking Smash
+tree-notable: Hunker Down
+tree-notable: Hunter
+tree-notable: Hunter's Talisman
+tree-notable: Hunting Companion
+tree-notable: Ice Storm
+tree-notable: Ice Walls
+tree-notable: Icebreaker
+tree-notable: Ichlotl's Inferno
+tree-notable: Ignore Pain
+tree-notable: Illuminated Crown
+tree-notable: Imbibed Power
+tree-notable: Immaterial
+tree-notable: Immolation
+tree-notable: Immortal Infamy
+tree-notable: Immortal Thirst
+tree-notable: Impact Area
+tree-notable: Impact Force
+tree-notable: Impair
+tree-notable: Impending Doom
+tree-notable: Impenetrable Shell
+tree-notable: In Your Face
+tree-notable: In the Thick of It
+tree-notable: Incendiary
+tree-notable: Incision
+tree-notable: Inescapable Cold
+tree-notable: Inevitable Rupture
+tree-notable: Infernal Limit
+tree-notable: Infused Flesh
+tree-notable: Infused Limits
+tree-notable: Infusing Power
+tree-notable: Infusion of Power
+tree-notable: Ingenuity
+tree-notable: Inherited Strength
+tree-notable: Initiative
+tree-notable: Innate Rune
+tree-notable: Inner Faith
+tree-notable: Insightfulness
+tree-notable: Inspiring Ally
+tree-notable: Inspiring Leader
+tree-notable: Instability
+tree-notable: Insulated Treads
+tree-notable: Insulating Hide
+tree-notable: Intense Dose
+tree-notable: Intense Flames
+tree-notable: Internal Bleeding
+tree-notable: Investing Energies
+tree-notable: Invigorating Archon
+tree-notable: Invigorating Grandeur
+tree-notable: Invigorating Hate
+tree-notable: Invocated Echoes
+tree-notable: Invocated Efficiency
+tree-notable: Invocated Limit
+tree-notable: Iron Slippers
+tree-notable: Irreparable
+tree-notable: Jack of all Trades
+tree-notable: Javelin
+tree-notable: Kaom's Blessing
+tree-notable: Kept at Bay
+tree-notable: Killer Instinct
+tree-notable: Kite Runner
+tree-notable: Knight of Chitus
+tree-notable: Knight of Izaro
+tree-notable: Knight of Tarcus
+tree-notable: Known by All
+tree-notable: Last Stand
+tree-notable: Lasting Boons
+tree-notable: Lasting Incantations
+tree-notable: Lasting Toxins
+tree-notable: Lasting Trauma
+tree-notable: Lavianga's Brew
+tree-notable: Lay Siege
+tree-notable: Lead by Example
+tree-notable: Leaping Ambush
+tree-notable: Leather Bound Gauntlets
+tree-notable: Leeching Toxins
+tree-notable: Left Hand of Darkness
+tree-notable: Left Ventricle
+tree-notable: Licking Wounds
+tree-notable: Life from Death
+tree-notable: Lifelong Friend
+tree-notable: Light on your Feet
+tree-notable: Lightning Quick
+tree-notable: Lightning Rod
+tree-notable: Lightning Storm
+tree-notable: Limitless Pursuit
+tree-notable: Lingering Horror
+tree-notable: Lingering Whispers
+tree-notable: Living Death
+tree-notable: Lockdown
+tree-notable: Locked On
+tree-notable: Lone Warrior
+tree-notable: Long Distance Relationship
+tree-notable: Loose Flesh
+tree-notable: Lord of Horrors
+tree-notable: Lord of the Squall
+tree-notable: Low Tolerance
+tree-notable: Lucidity
+tree-notable: Lucky Rabbit Foot
+tree-notable: Lunar Boon
+tree-notable: Lust for Power
+tree-notable: Lust for Sacrifice
+tree-notable: Made to Last
+tree-notable: Madness in the Bones
+tree-notable: Magnum Opus
+tree-notable: Maiming Strike
+tree-notable: Mana Blessing
+tree-notable: Manifold Method
+tree-notable: Marathon Runner
+tree-notable: Marked Agility
+tree-notable: Marked for Death
+tree-notable: Marked for Sickness
+tree-notable: Martial Artistry
+tree-notable: Mass Hysteria
+tree-notable: Mass Rejuvenation
+tree-notable: Master Fletching
+tree-notable: Master of Hexes
+tree-notable: Material Solidification
+tree-notable: Mauling Stuns
+tree-notable: Meat Recycling
+tree-notable: Meditative Focus
+tree-notable: Melding
+tree-notable: Melting Flames
+tree-notable: Mending Deflection
+tree-notable: Mental Alacrity
+tree-notable: Mental Perseverance
+tree-notable: Mental Toughness
+tree-notable: Mentorship
+tree-notable: Mighty Trunk
+tree-notable: Mind Eraser
+tree-notable: Mindful Awareness
+tree-notable: Molten Being
+tree-notable: Molten Carapace
+tree-notable: Molten Claw
+tree-notable: Moment of Truth
+tree-notable: Momentum
+tree-notable: Morgana, the Storm Seer
+tree-notable: Morning Star
+tree-notable: Multi Shot
+tree-notable: Multitasking
+tree-notable: Mutewind Agility
+tree-notable: Mystic Avalanche
+tree-notable: Mystic Stance
+tree-notable: Mystical Rage
+tree-notable: Natural Immunity
+tree-notable: Nature's Bite
+tree-notable: Near Sighted
+tree-notable: Near at Hand
+tree-notable: Necromantic Ward
+tree-notable: Necrotic Touch
+tree-notable: Necrotised Flesh
+tree-notable: Night's Bite
+tree-notable: Nimble Strength
+tree-notable: Nourishing Ally
+tree-notable: Nurturing Guardian
+tree-notable: Nurturing Nature
+tree-notable: Off-Balancing Retort
+tree-notable: One For All
+tree-notable: One With Flame
+tree-notable: One with the River
+tree-notable: One with the Storm
+tree-notable: Open Mind
+tree-notable: Overexposure
+tree-notable: Overflowing Power
+tree-notable: Overheating Blow
+tree-notable: Overload
+tree-notable: Overwhelm
+tree-notable: Overwhelming Strike
+tree-notable: Overzealous
+tree-notable: Pack Encouragement
+tree-notable: Paragon
+tree-notable: Paranoia
+tree-notable: Passthrough Rounds
+tree-notable: Path of the Renegade
+tree-notable: Patient Barrier
+tree-notable: Perfect Opportunity
+tree-notable: Perfectly Placed Knife
+tree-notable: Perforation
+tree-notable: Perpetual Freeze
+tree-notable: Personal Touch
+tree-notable: Pierce the Heart
+tree-notable: Piercing Claw
+tree-notable: Piercing Shot
+tree-notable: Pile On
+tree-notable: Pin and Run
+tree-notable: Pin their Motivation
+tree-notable: Pinpoint Shot
+tree-notable: Pliable Flesh
+tree-notable: Pocket Sand
+tree-notable: Polished Iron
+tree-notable: Polymathy
+tree-notable: Potent Incantation
+tree-notable: Power Conduction
+tree-notable: Power Shots
+tree-notable: Power of the Storm
+tree-notable: Powerful Casting
+tree-notable: Practiced Signs
+tree-notable: Precise Invocations
+tree-notable: Precise Point
+tree-notable: Precise Volatility
+tree-notable: Precision Salvo
+tree-notable: Preemptive Strike
+tree-notable: Presence Present
+tree-notable: Preservation
+tree-notable: Pressure Points
+tree-notable: Price of Freedom
+tree-notable: Primal Growth
+tree-notable: Primal Protection
+tree-notable: Primal Rage
+tree-notable: Primal Sundering
+tree-notable: Primed to Explode
+tree-notable: Principal Infusion
+tree-notable: Prism Guard
+tree-notable: Prize of the Hunt
+tree-notable: Profane Commander
+tree-notable: Proficiency
+tree-notable: Projectile Bulwark
+tree-notable: Proliferating Weeds
+tree-notable: Prolonged Assault
+tree-notable: Prolonged Fury
+tree-notable: Protraction
+tree-notable: Psychic Fragmentation
+tree-notable: Punctured Lung
+tree-notable: Puppet Master chance
+tree-notable: Pure Chaos
+tree-notable: Pure Energy
+tree-notable: Pure Power
+tree-notable: Push the Advantage
+tree-notable: Pyromancer
+tree-notable: Quick Fingers
+tree-notable: Quick Recovery
+tree-notable: Radial Force
+tree-notable: Rallying Form
+tree-notable: Rallying Icon
+tree-notable: Rapid Recharge
+tree-notable: Rapid Reload
+tree-notable: Rapid Strike
+tree-notable: Rattled
+tree-notable: Rattling Ball
+tree-notable: Raw Mana
+tree-notable: Raw Power
+tree-notable: Reaching Strike
+tree-notable: Reaving
+tree-notable: Redblade Discipline
+tree-notable: Refills
+tree-notable: Refocus
+tree-notable: Regenerative Flesh
+tree-notable: Reinforced Rallying
+tree-notable: Reinvigoration
+tree-notable: Relentless
+tree-notable: Relentless Fallen
+tree-notable: Relentless Vindicator
+tree-notable: Relinquish Your Life
+tree-notable: Remnant Attraction
+tree-notable: Remorseless
+tree-notable: Repeating Explosives
+tree-notable: Replenishing Horde
+tree-notable: Reprisal
+tree-notable: Repulsion
+tree-notable: Resilient Soul
+tree-notable: Resolute Reach
+tree-notable: Resolute Reprisal
+tree-notable: Resolution
+tree-notable: Restless Dead
+tree-notable: Resurging Archon
+tree-notable: Retaliation
+tree-notable: Return to Nature
+tree-notable: Reusable Ammunition
+tree-notable: Revenge
+tree-notable: Reverberating Impact
+tree-notable: Reverberating Parry
+tree-notable: Reverberation
+tree-notable: Rhythm of Fire
+tree-notable: Rhythm of Ice
+tree-notable: Ricochet
+tree-notable: Right Hand of Darkness
+tree-notable: Ripping Blade
+tree-notable: Roaring Cries
+tree-notable: Roil
+tree-notable: Roll and Strike
+tree-notable: Rough Carapace
+tree-notable: Ruin
+tree-notable: Ruinic Helm
+tree-notable: Run and Gun
+tree-notable: Rupturing Pins
+tree-notable: Rusted Pins
+tree-notable: Rustle of the Leaves
+tree-notable: Sacrificial Blood
+tree-notable: Sand in the Eyes
+tree-notable: Sanguimantic Rituals
+tree-notable: Sanguine Tolerance
+tree-notable: Saqawal's Guidance
+tree-notable: Saqawal's Hide
+tree-notable: Saqawal's Talon
+tree-notable: Savagery
+tree-notable: Savoured Blood
+tree-notable: Savouring
+tree-notable: Scales of the Wyvern
+tree-notable: Scent of Blood
+tree-notable: Searing Heat
+tree-notable: Secrets of the Orb
+tree-notable: Seeing Stars
+tree-notable: Self Immolation
+tree-notable: Self Mortification
+tree-notable: Self Sacrificing
+tree-notable: Serrated Edges
+tree-notable: Shadow Dancing
+tree-notable: Sharp Sight
+tree-notable: Sharpened Claw
+tree-notable: Shatter Palm
+tree-notable: Shattered Crystal
+tree-notable: Shattering
+tree-notable: Shattering Blow
+tree-notable: Shattering Daze
+tree-notable: Shedding Skin
+tree-notable: Shelter from the Rain
+tree-notable: Shield Expertise
+tree-notable: Shifted Strikes
+tree-notable: Shimmering
+tree-notable: Shimmering Mirage
+tree-notable: Shocking Limit
+tree-notable: Shockproof
+tree-notable: Shockwaves
+tree-notable: Short Shot
+tree-notable: Shrapnel
+tree-notable: Shredding Contraptions
+tree-notable: Shredding Force
+tree-notable: Sic 'Em
+tree-notable: Sigil of Fire
+tree-notable: Sigil of Ice
+tree-notable: Sigil of Lightning
+tree-notable: Silent Guardian
+tree-notable: Silent Shiv
+tree-notable: Singular Purpose
+tree-notable: Siphon
+tree-notable: Sitting Duck
+tree-notable: Skullcrusher
+tree-notable: Sling Shots
+tree-notable: Slippery Ice
+tree-notable: Slow Burn
+tree-notable: Smash
+tree-notable: Smoke Inhalation
+tree-notable: Sniper
+tree-notable: Snowpiercer
+tree-notable: Soul Bloom
+tree-notable: Spaghettification
+tree-notable: Specialised Shots
+tree-notable: Spectral Ward
+tree-notable: Spell Haste
+tree-notable: Spellblade
+tree-notable: Spike Pit
+tree-notable: Spiked Armour
+tree-notable: Spiked Shield
+tree-notable: Spiked Whip
+tree-notable: Spiral into Depression
+tree-notable: Spiral into Insanity
+tree-notable: Spiral into Mania
+tree-notable: Spirit Bond
+tree-notable: Spirit of the Bear
+tree-notable: Spirit of the Wolf
+tree-notable: Spirit of the Wyvern
+tree-notable: Splintering Force
+tree-notable: Splinters
+tree-notable: Split Shot
+tree-notable: Split the Earth
+tree-notable: Splitting Ground
+tree-notable: Spray and Pray
+tree-notable: Spreading Shocks
+tree-notable: Stacking Toxins
+tree-notable: Staggering Palm
+tree-notable: Staggering Wounds
+tree-notable: Stance Breaker
+tree-notable: Stand Ground
+tree-notable: Stand and Deliver
+tree-notable: Stars Aligned
+tree-notable: Staunch Deflection
+tree-notable: Staunching
+tree-notable: Steadfast Resolve
+tree-notable: Steady Footing
+tree-notable: Step Like Mist
+tree-notable: Stigmata
+tree-notable: Stimulants
+tree-notable: Storm Driven
+tree-notable: Storm Surge
+tree-notable: Storm Swell
+tree-notable: Storm's Rebuke
+tree-notable: Stormbreaker
+tree-notable: Stormcharged
+tree-notable: Stormkeeper
+tree-notable: Stormwalker
+tree-notable: Strength of the Deep
+tree-notable: Strike True
+tree-notable: Stripped Defences
+tree-notable: Strong Chin
+tree-notable: Struck Through
+tree-notable: Stupefy
+tree-notable: Sturdy Ally
+tree-notable: Sturdy Metal
+tree-notable: Sturdy Mind
+tree-notable: Stylebender
+tree-notable: Subterfuge Mask
+tree-notable: Succour
+tree-notable: Sudden Escalation
+tree-notable: Sudden Infuriation
+tree-notable: Suffusion
+tree-notable: Sundering
+tree-notable: Supportive Ancestors
+tree-notable: Surging Beast
+tree-notable: Surging Currents
+tree-notable: Swift Blocking
+tree-notable: Swift Claw
+tree-notable: Swift Flight
+tree-notable: Swift Interruption
+tree-notable: Symbol of Defiance
+tree-notable: Tactical Retreat
+tree-notable: Tainted Strike
+tree-notable: Taste for Blood
+tree-notable: Taut Flesh
+tree-notable: Tempered Defences
+tree-notable: Tempered Mind
+tree-notable: Temporal Mastery
+tree-notable: Tenfold Attacks
+tree-notable: Thaumaturgic Generator
+tree-notable: The Ancient Serpent
+tree-notable: The Fabled Stag
+tree-notable: The Frenzied Bear
+tree-notable: The Great Boar
+tree-notable: The Hollowkeeper
+tree-notable: The Howling Primate
+tree-notable: The Molten One's Gift
+tree-notable: The Noble Wolf
+tree-notable: The Power Within
+tree-notable: The Quick Fox
+tree-notable: The Raging Ox
+tree-notable: The Soul Meridian
+tree-notable: The Spring Hare
+tree-notable: The Wild Cat
+tree-notable: The Winter Owl
+tree-notable: Thickened Arteries
+tree-notable: Thicket Warding
+tree-notable: Thin Ice
+tree-notable: Thirst for Endurance
+tree-notable: Thirst for Power
+tree-notable: Thirsting Ally
+tree-notable: Thornhide
+tree-notable: Thousand Cuts
+tree-notable: Thrill of Battle
+tree-notable: Thrill of the Fight
+tree-notable: Throatseeker
+tree-notable: Thunderstruck
+tree-notable: Tides of Change
+tree-notable: Time Manipulation
+tree-notable: Titan's Determination
+tree-notable: Titanic
+tree-notable: Tolerant Equipment
+tree-notable: Total Incineration
+tree-notable: Touch the Arcane
+tree-notable: Towering Shield
+tree-notable: Toxic Sludge
+tree-notable: Toxic Tolerance
+tree-notable: Trained Deflection
+tree-notable: Trained Turrets
+tree-notable: Tribal Fury
+tree-notable: Trick Shot
+tree-notable: True Strike
+tree-notable: Trusted Partner
+tree-notable: Tukohama's Brew
+tree-notable: Turn the Clock Back
+tree-notable: Turn the Clock Forward
+tree-notable: Unbending
+tree-notable: Unbothering Cold
+tree-notable: Unbound Forces
+tree-notable: Unbreakable
+tree-notable: Unbreaking
+tree-notable: Unerring Impact
+tree-notable: Unexpected Finesse
+tree-notable: Unfettered
+tree-notable: Unforgiving
+tree-notable: Unhindered
+tree-notable: Unimpeded
+tree-notable: Unleash Fire
+tree-notable: Unmoving Craiceann
+tree-notable: Unnatural Resilience
+tree-notable: Unquenchable Iron
+tree-notable: Unsight
+tree-notable: Unspoken Bond
+tree-notable: Unstable Bond
+tree-notable: Unstoppable Barrier
+tree-notable: Unyielding
+tree-notable: Urgent Call
+tree-notable: Utility Ordnance
+tree-notable: Utmost Offering
+tree-notable: Vale Dweller
+tree-notable: Vale Shelter
+tree-notable: Vengeance
+tree-notable: Vengeful Fury
+tree-notable: Versatile Arms
+tree-notable: Viciousness
+tree-notable: Vigilance
+tree-notable: Vigorous Remnants
+tree-notable: Vile Mending
+tree-notable: Vile Wounds
+tree-notable: Vocal Empowerment
+tree-notable: Void
+tree-notable: Volatile Catalyst
+tree-notable: Volatile Grenades
+tree-notable: Volcanic Skin
+tree-notable: Voll's Protection
+tree-notable: Voracious
+tree-notable: Vulgar Methods
+tree-notable: Waning Hindrances
+tree-notable: Warding Fetish
+tree-notable: Warding Potions
+tree-notable: Warlord Berserker
+tree-notable: Warlord Leader
+tree-notable: Warm the Heart
+tree-notable: Wary Dodging
+tree-notable: Wasting
+tree-notable: Wasting Casts
+tree-notable: Watchtowers
+tree-notable: Waters of Life
+tree-notable: Well of Power
+tree-notable: Wellspring
+tree-notable: Whirling Assault
+tree-notable: Whirling Onslaught
+tree-notable: Wide Barrier
+tree-notable: Widespread Coverage
+tree-notable: Wild Storm
+tree-notable: Wither Away
+tree-notable: Wolf's Howl
+tree-notable: Woodland Aspect
+tree-notable: Wrapped Quiver
+tree-notable: Wyvern's Breath
+tree-notable: Zone of Control
+unique: Ab Aeterno
+unique: Adonia's Ego
+unique: Aerisvane's Wings
+unique: Alkem Eira
+unique: Alpha's Howl
+unique: Amor Mandragora
+unique: Andvarius
+unique: Apep's Supremacy
+unique: Apron of Emiran
+unique: Arakaali's Gift
+unique: Arvil's Wheel
+unique: Ashrend
+unique: Asphyxia's Wrath
+unique: Assailum
+unique: Astramentis
+unique: Atsak's Sight
+unique: Atziri's Acuity
+unique: Atziri's Contempt
+unique: Atziri's Disdain
+unique: Atziri's Rule
+unique: Atziri's Splendour
+unique: Atziri's Step
+unique: Aurseize
+unique: Beacon of Azis
+unique: Beetlebite
+unique: Beira's Anguish
+unique: Belly of the Beast
+unique: Berek's Grip
+unique: Berek's Pass
+unique: Berek's Respite
+unique: Beyond Reach
+unique: Bijouborne
+unique: Birth of Fury
+unique: Birthright Buckle
+unique: Bitterbloom
+unique: Black Sun Crest
+unique: Blackbraid
+unique: Blackflame
+unique: Blackgleam
+unique: Blackheart
+unique: Blessed Bonds
+unique: Blistering Bond
+unique: Blood Price
+unique: Blood of the Warrior
+unique: Bloodbarrier
+unique: Blueflame Bracers
+unique: Bones of Ullr
+unique: Brain Rattler
+unique: Bramblejack
+unique: Breath of the Mountains
+unique: Briarpatch
+unique: Briskwrap
+unique: Bristleboar
+unique: Bronzebeard
+unique: Brutus' Lead Sprinkler
+unique: Brynhand's Mark
+unique: Bursting Decay
+unique: Bushwhack
+unique: Byrnabas
+unique: Cadiro's Gambit
+unique: Calgyra's Arc
+unique: Call of the Brotherhood
+unique: Candlemaker
+unique: Carnage Heart
+unique: Carrion Call
+unique: Cat O' Nine Tails
+unique: Chainsting
+unique: Chernobog's Pillar
+unique: Chober Chaber
+unique: Choir of the Storm
+unique: Cloak of Defiance
+unique: Cloak of Flame
+unique: Coat of Red
+unique: Collapsing Horizon
+unique: Constricting Command
+unique: Controlled Metamorphosis
+unique: Cornathaum
+unique: Corona of the Red Sun
+unique: Corpsewade
+unique: Cospri's Will
+unique: Couture of Crimson
+unique: Coward's Legacy
+unique: Cracklecreep
+unique: Crest of Ardura
+unique: Crown of Eyes
+unique: Crown of Thorns
+unique: Crown of the Pale King
+unique: Crown of the Victor
+unique: Cursecarver
+unique: Daevata's Wind
+unique: Darkness Enthroned
+unique: Darkray Vectors
+unique: Death Articulated
+unique: Death Rush
+unique: Death's Harp
+unique: Deathblow
+unique: Deathrattle
+unique: Decree of Acuity
+unique: Decree of Flight
+unique: Decree of Loyalty
+unique: Defiance of Destiny
+unique: Deidbell
+unique: Demon Stitcher
+unique: Dionadair
+unique: Doedre's Damning
+unique: Doedre's Tenure
+unique: Doomfletch
+unique: Doomgate
+unique: Doryani's Prototype
+unique: Double Vision
+unique: Dreadfist
+unique: Dream Fragments
+unique: Drillneck
+unique: Duality
+unique: Dunkelhalt
+unique: Dusk Vigil
+unique: Dustbloom
+unique: Earthbound
+unique: Edyrn's Tusks
+unique: Effigy of Cruelty
+unique: Elevore
+unique: Empire's Grasp
+unique: Enezun's Charge
+unique: Enfolding Dawn
+unique: Erian's Cobble
+unique: Eshtera's Path
+unique: Essentia Sanguis
+unique: Eventide Petals
+unique: Evergrasping Ring
+unique: Eye of Chayula
+unique: Eyes of the Runefather
+unique: Ezomyte Peak
+unique: Facebreaker
+unique: Fairgraves' Curse
+unique: Feathered Fortress
+unique: Fireflower
+unique: Fixation of Yix
+unique: Font of Power
+unique: For Utopia
+unique: Forbidden Gaze
+unique: Forgotten Warden
+unique: Forsaken Bangle
+unique: Foxshade
+unique: Frostbreath
+unique: Fury of the King
+unique: Gamblesprint
+unique: Geofri's Sanctuary
+unique: Ghostmarch
+unique: Ghostwrithe
+unique: Gifts from Above
+unique: Glimpse of Chaos
+unique: Gloamgown
+unique: Gloomform
+unique: Glowswarm
+unique: Goldrim
+unique: Goregirdle
+unique: Grand Spectrum
+unique: Gravebind
+unique: Greed's Embrace
+unique: Greymake
+unique: Grip of Winter
+unique: Guiding Palm
+unique: Guiding Palm of the Eye
+unique: Guiding Palm of the Heart
+unique: Guiding Palm of the Mind
+unique: Hand of Wisdom and Action
+unique: Hateforge
+unique: Headhunter
+unique: Heartbound Loop
+unique: Heatshiver
+unique: Heroic Tragedy
+unique: Hinekora's Sight
+unique: Hoghunt
+unique: Horns of Bynden
+unique: Horror's Flight
+unique: Hrimnor's Hymn
+unique: Hyrri's Ire
+unique: Hysseg's Claw
+unique: Icefang Orbit
+unique: Icetomb
+unique: Idle Hands
+unique: Idol of Uldurn
+unique: Igniferis
+unique: Immaculate Adherence
+unique: Indigon
+unique: Infernoclasp
+unique: Ingenuity
+unique: Innsmouth
+unique: Ironbound
+unique: Irongrasp
+unique: Ironride
+unique: Jarngreipr
+unique: Kalandra's Touch
+unique: Kaltenhalt
+unique: Kaom's Heart
+unique: Keelhaul
+unique: Keeper of the Arc
+unique: Killjoy
+unique: Kingsguard
+unique: Kitoko's Current
+unique: Lavianga's Spirits
+unique: Leer Cast
+unique: Legionstride
+unique: Leopold's Applause
+unique: Levinstone
+unique: Lifesprig
+unique: Lightning Coil
+unique: Ligurium Talisman
+unique: Liminal Coil
+unique: Lioneye's Glare
+unique: Lochtonial Caress
+unique: Luminous Pace
+unique: Lycosidae
+unique: Mageblood
+unique: Mahuxotl's Machination
+unique: Maligaro's Virtuosity
+unique: Marohi Erqi
+unique: Mask of the Sanguimancer
+unique: Mask of the Stitched Demon
+unique: Matsya
+unique: Meginord's Girdle
+unique: Melting Maelstrom
+unique: Merit of Service
+unique: Midnight Braid
+unique: Mind of the Council
+unique: Ming's Heart
+unique: Mist Whisper
+unique: Mjölner
+unique: Morior Invictus
+unique: Murkshaft
+unique: Myris Uxor
+unique: Nascent Hope
+unique: Nazir's Judgement
+unique: Nebuloch
+unique: Necromantle
+unique: Ngamahu's Chosen
+unique: Nightfall
+unique: Nightscale
+unique: Nocturne
+unique: Northpaw
+unique: Oaksworn
+unique: Obern's Bastion
+unique: Olroth's Resolve
+unique: Olrovasara
+unique: Opportunity
+unique: Original Sin
+unique: Painter's Servant
+unique: Palm of the Dreamer
+unique: Pariah's Embrace
+unique: Perandus Seal
+unique: Perfidy
+unique: Periphery
+unique: Pillar of the Caged God
+unique: Plaguefinger
+unique: Polcirkeln
+unique: Powertread
+unique: Pragmatism
+unique: Prayers for Rain
+unique: Prism Guardian
+unique: Prized Pain
+unique: Quatl's Molt
+unique: Quecholli
+unique: Queen of the Forest
+unique: Quill Rain
+unique: Radiant Grief
+unique: Rampart Raptor
+unique: Rathpith Globe
+unique: Rearguard
+unique: Redblade Banner
+unique: Redemption
+unique: Redflare Conduit
+unique: Revered Resin
+unique: Reverie
+unique: Rise of the Phoenix
+unique: Rite of Passage
+unique: Rondel de Ezo
+unique: Rondel of Fragility
+unique: Runeseeker's Call
+unique: Ryslatha's Coil
+unique: Sacred Flame
+unique: Sacrosanctum
+unique: Sadist's Mercy
+unique: Saffell's Frame
+unique: Safrin's Resolve
+unique: Saitha's Spear
+unique: Sands of Silk
+unique: Sandstorm Visage
+unique: Sanguine Diviner
+unique: Sanguis Heroum
+unique: Scold's Bridle
+unique: Sculpted Suffering
+unique: Seed of Cataclysm
+unique: Seeing Stars
+unique: Serle's Grit
+unique: Serpent's Egg
+unique: Serpent's Lesson
+unique: Shackles of the Wretched
+unique: Shankgonne
+unique: Shavronne's Satchel
+unique: Shyaba
+unique: Sierran Inheritance
+unique: Silks of Veneration
+unique: Silverthorne
+unique: Sine Aequo
+unique: Sire of Shards
+unique: Skin of the Loyal
+unique: Skysliver
+unique: Slivertongue
+unique: Snakebite
+unique: Snakepit
+unique: Solus Ipse
+unique: Soul Mantle
+unique: Soul Tether
+unique: Spire of Ire
+unique: Spiteful Floret
+unique: Splinter of Lorrata
+unique: Splinterheart
+unique: Split Personality
+unique: Starkonja's Head
+unique: Stone of Lazhwar
+unique: Strugglescream
+unique: Sunsplinter
+unique: Surefooted Sigil
+unique: Surge of the Tide
+unique: Svalinn
+unique: Sylvan's Effigy
+unique: Tabula Rasa
+unique: Tangletongue
+unique: Taryn's Shiver
+unique: Temporalis
+unique: Tetzlapokal's Desire
+unique: The Adorned
+unique: The Anvil
+unique: The Auspex
+unique: The Barrow Dweller
+unique: The Black Cat
+unique: The Black Doubt
+unique: The Black Insignia
+unique: The Blood Thorn
+unique: The Brass Dome
+unique: The Bringer of Rain
+unique: The Burden of Shadows
+unique: The Burrower
+unique: The Coming Calamity
+unique: The Covenant
+unique: The Dancing Mirage
+unique: The Dark Defiler
+unique: The Deepest Tower
+unique: The Devouring Diadem
+unique: The Empty Roar
+unique: The Eternal Spark
+unique: The Everlasting Gaze
+unique: The Fall of the Axe
+unique: The Fallen Formation
+unique: The Flesh Poppet
+unique: The Gnashing Sash
+unique: The Hammer of Faith
+unique: The Hollow Mask
+unique: The Infinite Pursuit
+unique: The Knight-errant
+unique: The Last Lament
+unique: The Lethal Draw
+unique: The Mutable Star
+unique: The Ordained
+unique: The Pandemonius
+unique: The Prisoner's Manacles
+unique: The Rat Cage
+unique: The Raven's Flock
+unique: The Road Warrior
+unique: The Searing Touch
+unique: The Sentry
+unique: The Smiling Knight
+unique: The Sunken Vessel
+unique: The Surrender
+unique: The Taming
+unique: The Three Dragons
+unique: The Unborn Lich
+unique: The Unleashed
+unique: The Vertex
+unique: The Vile Knight
+unique: The Wailing Wall
+unique: The Whispering Ice
+unique: The Wicked Quill
+unique: Thief's Torment
+unique: Threaded Light
+unique: Thrillsteel
+unique: Thunderfist
+unique: Thunderstep
+unique: Tidebreaker
+unique: Titanrot Cataphract
+unique: Trampletoe
+unique: Treefingers
+unique: Trenchtimbre
+unique: Trephina
+unique: Twisted Empyrean
+unique: Tyranny's Grip
+unique: Uhtred's Chalice
+unique: Umbilicus Immortalis
+unique: Undying Hate
+unique: Ungil's Harmony
+unique: Valako's Roar
+unique: Valako's Vice
+unique: Veil of the Night
+unique: Veilpiercer
+unique: Venopuncture
+unique: Ventor's Gamble
+unique: Vestige of Darkness
+unique: Vigilant View
+unique: Vis Mortis
+unique: Visage of Ayah
+unique: Voices
+unique: Voll's Protector
+unique: Voltaxic Rift
+unique: Waistgate
+unique: Wake of Destruction
+unique: Wandering Reliquary
+unique: Wanderlust
+unique: Waveshaper
+unique: Whisper of the Brotherhood
+unique: Widow's Reign
+unique: Widowhail
+unique: Window to Paradise
+unique: Windscream
+unique: Wings of Caelyn
+unique: Wondertrap
+unique: Wulfsbane
+unique: Wylund's Stake
+unique: Xoph's Blood
+unique: Yoke of Suffering
+unique: Yriel's Fostering
+unique: Zaida's Longevity
+unique: Zerphi's Genesis
+unique: Zerphi's Serape

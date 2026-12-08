@@ -1,0 +1,25 @@
+{
+  "siguiente": 21,
+  "entidades": [
+    {"id": "e00001", "tipo": "grupo", "alias": ["Postres"]},
+    {"id": "e00002", "tipo": "ingrediente", "alias": ["Pan"]},
+    {"id": "e00003", "tipo": "ingrediente", "alias": ["Pimentón", "Pimentón de la Vera"]},
+    {"id": "e00004", "tipo": "ingrediente", "alias": ["Sal"]},
+    {"id": "e00005", "tipo": "receta", "alias": ["Arroz con leche"]},
+    {"id": "e00006", "tipo": "receta", "alias": ["Caldo gallego"]},
+    {"id": "e00007", "tipo": "receta", "alias": ["Crema de calabaza", "Puré naranja"]},
+    {"id": "e00008", "tipo": "receta", "alias": ["Flan"]},
+    {"id": "e00009", "tipo": "receta", "alias": ["Flan de la abuela", "Flan de huevo"]},
+    {"id": "e00010", "tipo": "receta", "alias": ["Lentejas con verdura"]},
+    {"id": "e00011", "tipo": "receta", "alias": ["Natillas"]},
+    {"id": "e00012", "tipo": "receta", "alias": ["Sopa castellana", "Sopa de ajo"]},
+    {"id": "e00013", "tipo": "receta", "alias": ["Torrijas", "Pan frito dulce"]},
+    {"id": "e00014", "tipo": "tecnica", "alias": ["Amasar"]},
+    {"id": "e00015", "tipo": "tecnica", "alias": ["Remover"]},
+    {"id": "e00016", "tipo": "utensilio", "alias": ["Cazo"]},
+    {"id": "e00017", "tipo": "utensilio", "alias": ["Cazo de Cobre"]},
+    {"id": "e00018", "tipo": "utensilio", "alias": ["Fuente de Barro"]},
+    {"id": "e00019", "tipo": "utensilio", "alias": ["Olla Exprés"]},
+    {"id": "e00020", "tipo": "utensilio", "alias": ["Sartén de Hierro"]}
+  ]
+}

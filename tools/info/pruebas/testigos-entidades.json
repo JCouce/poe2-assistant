@@ -1,0 +1,25 @@
+{
+  "nota": "Lo que el comprobador exige de las entidades y las menciones de este repo (método de prueba, no juicio). 'misma': esos alias son una sola entidad. 'menciones': los tramos con ese 'texto' (o que lo 'contiene') tienen esas menciones directas y heredadas, y no tienen las de 'no'. 'cuantas_directas': cuántas menciones directas de cada tipo. 'de': qué regla guarda el testigo. 'solo_tipos': las menciones directas de esos tramos son todas de esos tipos.",
+  "testigos": [
+    {"tipo": "misma", "alias": ["Jagged Ground II", "Tectonic Ground"]},
+    {"tipo": "misma", "alias": ["Benevolence", "Keeper's Oblation"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "New Skill: Arcane Parry.", "directas": ["Arcane Parry"], "cuantas_directas": {"skill": 1}, "no": ["Arc"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Mark for Death II: Now grants", "cuantos": 1, "directas": ["Mark for Death II"], "no": ["Mark for Death"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "The Beidat's Gaze, Beidat's Hand, and Beidat's Will Ascendancy Passive Skills each now reserve", "cuantos": 1, "directas": ["Beidat's Gaze", "Beidat's Hand", "Beidat's Will"], "cuantas_directas": {"pasiva": 3}},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Arc: Projectiles deal 2% more Damage with Hits for each remaining Chain (previously 3%).", "cuantos": 2, "directas": ["Arc"], "heredadas": ["Gemling Legionnaire"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "Now has 50% reduced Spirit. Existing items are not affected by this change.", "cuantos": 4, "heredan_distinto": "unico"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "Poison now has a base duration of 4 seconds (previously 2).", "directas": ["Poison"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Forge Maul, Runeforged Forge Maul, Blacksmith Maul and Anvil Maul now have", "cuantos": 1, "directas": ["Forge Maul", "Runeforged Forge Maul", "Blacksmith Maul", "Anvil Maul"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Morning Star and Runeforged Morning Star now have", "cuantos": 1, "directas": ["Morning Star", "Runeforged Morning Star"], "solo_tipos": ["base", "mecanica"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Adhesive Grenades I: No longer has Supported Grenade Skills", "cuantos": 1, "directas": ["Adhesive Grenades I"], "solo_tipos": ["soporte", "mecanica"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "Jagged Ground II: Has been renamed to Tectonic Ground.", "no": ["Support"], "de": "herencia: una línea de Support Gem Changes no hereda Support del título"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "Frost Darts: Now has Forks 1 Additional Time (previously Forks 2 Additional Times).", "heredadas": ["Advanced Thaumaturgy", "Gemling Legionnaire"], "de": "herencia: una hija hereda lo que nombra la línea que abre su bloque, y el título"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Body Runes now grant Leeches", "cuantos": 1, "directas": ["Body Rune"], "de": "plural de un alias de varias palabras"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "Hazards that trigger at the end of their duration no longer ignore arming time.", "directas": ["Hazard"], "de": "título del glosario por prefijo repetido"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "per metre of Expected Knockback Distance", "cuantos": 1, "directas": ["Knock Back"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "previously 20% more Chill magnitude", "cuantos": 1, "directas": ["Chilled"]},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "texto": "No longer grants 12% increased Critical Damage Bonus per Power Charge.", "no": ["Monster Power"], "de": "Power, forma de ruido del glosario, está en 'no' del curado"},
+    {"tipo": "menciones", "fuente": "transcripts/yul3Bt_irNY.md", "contiene": "Mark is going to be grabbing the controls", "cuantos": 1, "no": ["Marks"], "de": "alias vetado en las transcripciones"},
+    {"tipo": "menciones", "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt", "contiene": "Enemies you Mark with Supported Skills take 40% increased Armour Break", "cuantos": 1, "directas": ["Marks"], "de": "y en las notas Mark sí es la mecánica"}
+  ]
+}

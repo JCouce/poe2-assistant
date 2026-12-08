@@ -14,6 +14,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import entidades as E  # noqa: E402
 import manifiesto  # noqa: E402
 import tramos as T  # noqa: E402
 
@@ -317,10 +318,255 @@ def c_sin_nombres(raiz):
             pares |= pares_con_mayusculas(texto)
             textos.setdefault(f["lector"], []).append(texto)
     fallos = [x for nombre, textos_suyos in textos.items() for x in moldes_tramposos(lectores[nombre], textos_suyos)]
+    fallos += moldes_de_nombre_tramposos(raiz, lectores)
     codigo = sorted(AQUI.glob("*.py"))
     for p in codigo + sorted(set(AQUI.glob("*.json")) | {ruta_lectores}):
         fallos += [f"{p.name} {x}" for x in nombrados(p.read_text(encoding="utf-8"), nombres, pares if p in codigo else set())]
     return fallos, [f"{len(nombres)} nombres y {len(pares)} pares de palabras buscados"]
+
+
+def moldes_de_nombre_tramposos(raiz, lectores):
+    """Lo mismo para los moldes de nombre y de renombre: cada uno casa 2 tramos o más con 2 valores distintos."""
+    fallos = []
+    lecturas = T.leer_repo(raiz)
+    for nombre, lector in lectores.items():
+        if not isinstance(lector, dict):
+            continue
+        for molde in lector.get("nombres", []) + lector.get("renombres", []):
+            if "molde" not in molde:  # una entrada {"json": campo} no es un molde: no lleva texto
+                continue
+            if not re.search(r"<\w+>", molde["molde"]):
+                fallos.append(f"el molde '{molde['molde']}' no tiene hueco: es una frase, no una forma")
+                continue
+            (compilado,) = E._compiladas([molde])
+            huecos = [
+                tuple(sorted(h.items()))
+                for f, l in lecturas if f["lector"] == nombre
+                for t in l.tramos
+                for _, h in [E._casar(t.texto, t.papel, [compilado])] if h
+            ]
+            if len(huecos) < 2 or len(set(huecos)) < 2:
+                fallos.append(f"el molde de nombre '{molde['molde']}' casa con {len(huecos)} tramos y {len(set(huecos))} valores distintos; hacen falta 2 y 2")
+    return fallos
+
+
+def _ids_y_alias(tabla):
+    return {e["id"]: (e["tipo"], {E.plano(a).casefold() for a in e["alias"]}) for e in tabla["entidades"]}
+
+
+def _conserva(antes, despues):
+    """Fallos si alguna entidad de 'antes' no sigue en 'despues' con su id, su tipo y todos sus alias."""
+    a, d = _ids_y_alias(antes), _ids_y_alias(despues)
+    return [f"la entidad {i} cambia o desaparece" for i, (tipo, alias) in a.items() if i not in d or d[i][0] != tipo or not alias <= d[i][1]]
+
+
+def renombres_sueltos(tabla, renombres, curado):
+    """Fallos: cada renombre que una forma detecta tiene que estar unido en una entidad o listado en el
+    curado con su motivo; y en el curado no sobra ninguno."""
+    def unidos(viejo, nuevo):
+        return any(i in E.entidad_de(tabla, nuevo) for i in E.entidad_de(tabla, viejo))
+
+    detectados = sorted(set((r.viejo, r.nuevo) for r in renombres))
+    perdonados = {(x["viejo"], x["nuevo"]): x.get("motivo") for x in curado.get("renombres_sin_aplicar", [])}
+    fallos = [f"renombre detectado y sin unir: '{v}' → '{n}' (o se une o se apunta en el curado con su motivo)" for v, n in detectados if not unidos(v, n) and (v, n) not in perdonados]
+    fallos += [f"renombre sin aplicar apuntado sin motivo: '{v}' → '{n}'" for (v, n), motivo in perdonados.items() if not motivo]
+    fallos += [f"el curado perdona un renombre que no hace falta perdonar: '{v}' → '{n}'" for v, n in perdonados if (v, n) not in detectados or unidos(v, n)]
+    return fallos
+
+
+def uniones_sin_motivo(tabla, nombres, renombres, curado):
+    """Fallos: dos alias que una lista mecánica da con tipo, como dos nombres distintos, solo pueden estar en
+    la misma entidad si algo los une: un renombre detectado, un grupo de formas o una fila del curado."""
+    clases, sufijos = curado.get("clases", {}), curado.get("sufijos", {})
+    tipos = {e["tipo"] for e in tabla["entidades"]}
+
+    def k(tipo, nombre):
+        return tipo, E.llave(nombre, sufijos.get(tipo, ()))
+
+    jefe = {}
+
+    def raiz_de(x):
+        while jefe.get(x, x) != x:
+            x = jefe[x]
+        return x
+
+    def une(a, b):
+        jefe[raiz_de(a)] = raiz_de(b)
+
+    listados, grupos = set(), {}
+    for n in nombres:
+        if n.clase in clases:
+            listados.add(k(clases[n.clase], n.nombre))
+            if n.grupo:
+                grupos.setdefault((n.grupo, clases[n.clase]), []).append(n.nombre)
+    for (_, tipo), formas in grupos.items():
+        for forma in formas[1:]:
+            une(k(tipo, formas[0]), k(tipo, forma))
+    for r in renombres:
+        for tipo in tipos:
+            une(k(tipo, r.viejo), k(tipo, r.nuevo))
+    for fila in curado.get("nuevas", []):
+        for a in fila["alias"][1:]:
+            une(k(fila["tipo"], fila["alias"][0]), k(fila["tipo"], a))
+    fallos = []
+    for e in tabla["entidades"]:
+        partes = {}
+        for a in e["alias"]:
+            if k(e["tipo"], a) in listados:
+                partes.setdefault(raiz_de(k(e["tipo"], a)), a)
+        if len(partes) > 1:
+            fallos.append(f"{e['id']} une sin motivo {' y '.join(repr(a) for a in sorted(partes.values()))}: las listas los dan como cosas distintas")
+    return fallos
+
+
+def c_entidades(raiz):
+    """La tabla de entidades: ids opacos y únicos, ningún par (alias, tipo) con dos entidades, ninguna duplicada por una variante trivial, ningún renombre detectado sin unir ni unión sin motivo, y proponer otra vez, renombrar o proponer a trozos no cambia ningún id."""
+    tabla, curado = E.cargar_tabla(raiz), E.cargar_curado(raiz)
+    nombres, renombres = E.listas(raiz)
+    sufijos = curado.get("sufijos", {})
+    fallos = []
+
+    ids = Counter(e["id"] for e in tabla["entidades"])
+    fallos += [f"id repetido: {i}" for i, veces in ids.items() if veces > 1]
+    for e in tabla["entidades"]:
+        if not re.fullmatch(r"e\d+", e["id"]) or int(e["id"][1:]) >= tabla["siguiente"]:
+            fallos.append(f"id que no ha dado el contador: {e['id']}")
+        if not e["alias"]:
+            fallos.append(f"{e['id']} no tiene ningún alias")
+    fallos += [f"alias ambiguo: '{a}' ({tipo}) es de {' y '.join(sorted(ids_))}" for (a, tipo), ids_ in E.ambiguos(tabla).items()]
+    llaves = {}
+    for e in tabla["entidades"]:
+        for a in e["alias"]:
+            llaves.setdefault((e["tipo"], E.llave(a, sufijos.get(e["tipo"], ()))), set()).add(e["id"])
+    fallos += [f"duplicada por variante trivial: {' y '.join(sorted(v))} ({tipo}, '{ll}')" for (tipo, ll), v in llaves.items() if len(v) > 1]
+
+    fallos += renombres_sueltos(tabla, renombres, curado)
+    fallos += uniones_sin_motivo(tabla, nombres, renombres, curado)
+
+    # 1. Proponer otra vez no cambia nada: la tabla está al día y los ids se quedan.
+    otra, avisos = E.proponer(tabla, nombres, renombres, curado)
+    if otra != tabla:
+        fallos.append(f"la tabla no está al día: proponer la cambia ({len(otra['entidades']) - len(tabla['entidades'])} entidades más)")
+    # 2. Renombrar: se le da la vuelta a los alias de todas y a una de cada siete se le pone delante un nombre nuevo.
+    renombrada = dict(tabla, entidades=[
+        dict(e, alias=([f"nombre nuevo {n}"] if n % 7 == 0 else []) + e["alias"][::-1]) for n, e in enumerate(tabla["entidades"])
+    ])
+    tras, _ = E.proponer(renombrada, nombres, renombres, curado)
+    fallos += [f"tras renombrar: {x}" for x in _conserva(renombrada, tras)[:5]]
+    if len(tras["entidades"]) != len(tabla["entidades"]) or [e["alias"] for e in tras["entidades"]] != [e["alias"] for e in renombrada["entidades"]]:
+        fallos.append("tras renombrar, proponer crea entidades o deshace el cambio de nombre")
+    # 3. A trozos: con la mitad de las listas primero y todas después, los ids de la primera tanda se quedan.
+    vacia = {"siguiente": 1, "entidades": []}
+    mitad, _ = E.proponer(vacia, nombres[::2], [], curado)
+    entera, _ = E.proponer(mitad, nombres, renombres, curado)
+    fallos += [f"a trozos: {x}" for x in _conserva(mitad, entera)[:5]]
+    # 4. El id no sale del nombre: los mismos nombres en otro orden de llegada dan otros ids.
+    del_reves, _ = E.proponer(E.proponer(vacia, nombres[1::2], [], curado)[0], nombres, renombres, curado)
+    a, b = _ids_y_alias(entera), _ids_y_alias(del_reves)
+    if len(a) > 3 and all(b.get(i) == v for i, v in a.items()):
+        fallos.append("los ids son los mismos llegue lo que llegue antes: salen del nombre, no del contador")
+
+    tipos = Counter(e["tipo"] for e in tabla["entidades"])
+    unidas = sum(1 for e in tabla["entidades"] if len(e["alias"]) > 1)
+    notas = [
+        f"{len(tabla['entidades'])} entidades y {sum(len(e['alias']) for e in tabla['entidades'])} alias: " + ", ".join(f"{n} {t}" for t, n in tipos.most_common()),
+        f"{len(set((r.viejo, r.nuevo) for r in renombres))} renombres detectados por su forma; {unidas} entidades con más de un alias",
+        f"{len(curado.get('renombres_sin_aplicar', []))} renombres sin aplicar, cada uno con su motivo en el curado",
+    ]
+    return fallos, notas
+
+
+def _de_alias(tabla, alias):
+    return {e["id"] for e in E.entidad_de(tabla, alias)}
+
+
+def _testigo_de_menciones(t, tabla, repo):
+    """Un testigo del curado sobre los tramos de verdad. Devuelve (fallo, nota)."""
+    if t["tipo"] == "misma":
+        comunes = set.intersection(*[_de_alias(tabla, a) for a in t["alias"]])
+        if len(comunes) != 1:
+            return f"{' y '.join(t['alias'])} no son una sola entidad", None
+        return None, f"{' = '.join(t['alias'])}: {comunes.pop()}"
+    if t["tipo"] != "menciones":
+        return f"tipo de testigo desconocido: {t['tipo']}", None
+    hallados = [
+        (x, ms[x.clave]) for f, l, ms in repo if t.get("fuente", f["ruta"]) == f["ruta"]
+        for x in l.tramos if (x.texto == t["texto"] if "texto" in t else t["contiene"] in x.texto)
+    ]
+    que = (t.get("texto") or t["contiene"])[:50]
+    tipo_de = {e["id"]: e["tipo"] for e in tabla["entidades"]}
+    if not hallados or len(hallados) != t.get("cuantos", len(hallados)):
+        return f"'{que}' sale en {len(hallados)} tramos, no en {t.get('cuantos', 'alguno')}", None
+    for x, m in hallados:
+        directas = {i for i, d in m.items() if d == 0}
+        heredadas = {i for i, d in m.items() if d > 0}
+        for campo, donde in (("directas", directas), ("heredadas", heredadas)):
+            for a in t.get(campo, []):
+                if not _de_alias(tabla, a) & donde:
+                    return f"'{que}' (línea {x.linea}) no tiene a '{a}' entre sus {campo}", None
+        for a in t.get("no", []):
+            if _de_alias(tabla, a) & set(m):
+                return f"'{que}' (línea {x.linea}) menciona a '{a}' y no debe", None
+        if "solo_tipos" in t and {tipo_de[i] for i in directas} - set(t["solo_tipos"]):
+            return f"'{que}' (línea {x.linea}) tiene menciones directas de {sorted({tipo_de[i] for i in directas} - set(t['solo_tipos']))}", None
+        for tipo, cuantas in t.get("cuantas_directas", {}).items():
+            if sum(1 for i in directas if tipo_de[i] == tipo) != cuantas:
+                return f"'{que}' (línea {x.linea}) tiene {sum(1 for i in directas if tipo_de[i] == tipo)} menciones directas de tipo {tipo}, no {cuantas}", None
+    if "heredan_distinto" in t:
+        suyas = [frozenset(i for i, d in m.items() if d == 1 and tipo_de[i] == t["heredan_distinto"]) for _, m in hallados]
+        if any(len(s) != 1 for s in suyas) or len(set(suyas)) != len(suyas):
+            return f"'{que}': cada tramo tendría que heredar de su padre un {t['heredan_distinto']} distinto", None
+    return None, f"'{que}': {len(hallados)} tramos, como se pide"
+
+
+def c_menciones(raiz):
+    """Las menciones se calculan: casan por palabra entera, gana el alias más largo, las listas de nombres no cuentan como texto, y se cumplen los testigos (renombres que son una entidad, quién menciona a quién y qué se hereda)."""
+    tabla, curado = E.cargar_tabla(raiz), E.cargar_curado(raiz)
+    repo = E.menciones_del_repo(raiz, tabla)
+    buscadores = {}
+    fallos, notas = [], []
+    testigos = T.cargar_json(Path(raiz) / manifiesto.cargar(raiz)["testigos"])["testigos"]
+    for t in testigos:
+        fallo, nota = _testigo_de_menciones(t, tabla, repo)
+        if fallo:
+            fallos.append(fallo)
+    notas.append(f"{len(testigos)} testigos cumplidos")
+    listas = {f["ruta"] for f in manifiesto.cargar(raiz)["fuentes"] if not E.lectores_de(raiz)[f["lector"]].get("menciona", True)}
+    fallos += [f"{f['ruta']} es una lista de nombres y sale entre los tramos que mencionan" for f, _, _ in repo if f["ruta"] in listas]
+
+    # Por otro camino que el patrón: cada mención directa tiene bordes de palabra y ningún alias más largo la pisa.
+    moldes = {nombre: E.moldes_de(l) for nombre, l in E.lectores_de(raiz).items() if isinstance(l, dict)}
+    directas = 0
+    for f, l, _ in repo:
+        if f["lector"] not in buscadores:
+            b = E.buscador_de(raiz, tabla, f["lector"])
+            buscadores[f["lector"]] = (b, sorted(set(b.exactos) | set(b.flojos)), {})
+        b, todos, contienen = buscadores[f["lector"]]
+        for x in l.tramos:
+            texto = E.plano(x.texto)
+            minusculas = texto.casefold()
+            for i, escrito, pos in E.directas(texto, b, E.huecos_de_nombre(texto, x.papel, moldes[f["lector"]])):
+                directas += 1
+                fin = pos + len(escrito)
+                if texto[pos:fin] != escrito or (pos and texto[pos - 1].isalnum()) or (fin < len(texto) and texto[fin].isalnum()):
+                    fallos.append(f"{f['ruta']} línea {x.linea}: '{escrito}' no está por palabra entera")
+                if escrito not in contienen:
+                    contienen[escrito] = [a for a in todos if len(a) > len(escrito) and escrito.casefold() in a.casefold()]
+                for largo in contienen[escrito]:
+                    donde = texto.find(largo) if largo in b.exactos else minusculas.find(largo)
+                    if donde != -1 and donde <= pos and fin <= donde + len(largo):
+                        antes, tras = texto[donde - 1:donde], texto[donde + len(largo):donde + len(largo) + 1]
+                        if not (donde and antes.isalnum()) and not tras.isalnum():
+                            fallos.append(f"{f['ruta']} línea {x.linea}: casa '{escrito}' dentro de '{largo}', que es un alias más largo")
+    por_distancia = Counter(d for _, _, ms in repo for m in ms.values() for d in m.values())
+    notas.append(f"{directas} menciones directas, todas por palabra entera y con el alias más largo; por distancia: " + ", ".join(f"{d}: {n}" for d, n in sorted(por_distancia.items())))
+
+    filas, top, _ = E.informe(raiz, tabla, repo)
+    notas.append("tramos sin ninguna entidad, por fuente (informe, no tope):")
+    notas += [f"  {sin:5d} de {total:5d}  {ruta}" for ruta, total, sin in filas]
+    notas.append("las 20 entidades con más tramos (directas + heredadas):")
+    notas += [f"  {d + h:5d} = {d:4d} + {h:4d}  {e['id']} {e['tipo']} «{e['alias'][0]}»" for e, d, h in top]
+    return fallos, notas
 
 
 def c_inventado(raiz):
@@ -344,6 +590,8 @@ COMPROBACIONES = [
     ("mover", c_mover),
     ("testigos", c_testigos),
     ("sin-nombres", c_sin_nombres),
+    ("entidades", c_entidades),
+    ("menciones", c_menciones),
     ("inventado", c_inventado),
 ]
 

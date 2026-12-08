@@ -1,10 +1,16 @@
 {
-  "nota": "Fuentes del repo. Declarado a mano: familia (qué documento es; une sus revisiones), lector (cómo se trocea, de 'lectores'), juego (versión del juego de la que habla; null si no se sabe o no aplica), revision y fecha. Testigo calculado por tools/info/manifiesto.py: sha256 y bytes.",
+  "nota": "Fuentes del repo. Declarado a mano: familia (qué documento es; une sus revisiones), lector (cómo se trocea, de 'lectores'), juego (versión del juego de la que habla; null si no se sabe o no aplica), revision y fecha. Testigo calculado por tools/info/manifiesto.py: sha256 y bytes. 'entidades' es la tabla de entidades (id, tipo y alias; la escribe tools/info/entidades.py proponer) y 'curado' lo que una persona ha decidido sobre ellas. 'testigos' es lo que el comprobador exige de entidades y menciones. 'propuestas' son entidades que alguien tiene que decidir; no están en la tabla.",
   "lectores": "tools/info/lectores.json",
+  "entidades": "entidades/entidades.json",
+  "curado": "entidades/curado.json",
+  "propuestas": "entidades/propuestas.json",
+  "testigos": "tools/info/pruebas/testigos-entidades.json",
   "patrones": [
     "investigacion/1.0/notas-*.txt",
     "investigacion/1.0/*-mecanica.txt",
-    "transcripts/*.md"
+    "transcripts/*.md",
+    "investigacion/pob/nombres-pob-*.txt",
+    "investigacion/poe2db/glosario-*.jsonl"
   ],
   "fuentes": [
     {
@@ -36,6 +42,26 @@
       "fecha": "2026-12-07",
       "sha256": "d2c9ad2202c48b9e858638f8868b2a96158d746a1dcd123473f83cc4fd2b9ce2",
       "bytes": 117675
+    },
+    {
+      "ruta": "investigacion/pob/nombres-pob-5b1fd93.txt",
+      "familia": "nombres-pob",
+      "lector": "lista-de-nombres",
+      "juego": "0.5",
+      "revision": "5b1fd93",
+      "fecha": "2026-12-01",
+      "sha256": "8cd4bfa131c8f74983d854353705fde6f0633d529ef40d97b522f62fda159428",
+      "bytes": 129237
+    },
+    {
+      "ruta": "investigacion/poe2db/glosario-2026-12-07.jsonl",
+      "familia": "glosario-poe2db",
+      "lector": "glosario",
+      "juego": "1.0.0",
+      "revision": "2026-12-07",
+      "fecha": "2026-12-07",
+      "sha256": "ac252f2ebd45dcd988c4e0024702cfa89cd17c00a86b26d168ad0d6c8aa8b215",
+      "bytes": 101402
     },
     {
       "ruta": "transcripts/1l_XWh5Weac.md",

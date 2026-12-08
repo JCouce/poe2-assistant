@@ -1,5 +1,5 @@
 {
-  "nota": "Un lector por clase de documento. 'unidad' dice qué es un tramo (linea o parrafo). 'formas' se prueban en orden y la primera que casa da el papel: titulo, ficha o linea. Un molde es texto literal con huecos <así>: casa la línea entera sin mirar mayúsculas ni el punto final, en cada hueco caben como mucho 6 palabras, y no lleva nombres propios. El comprobador exige que cada molde case al menos 2 líneas con 2 valores de hueco distintos. La forma 'titular' es: sin puntuación de cierre y cada palabra con mayúscula o cifra inicial, salvo los conectores.",
+  "nota": "Un lector por clase de documento. 'unidad' dice qué es un tramo (linea o parrafo). 'formas' se prueban en orden y la primera que casa da el papel: titulo, ficha o linea. Un molde es texto literal con huecos <así>: casa la línea entera sin mirar mayúsculas ni el punto final, en cada hueco caben como mucho 6 palabras, y no lleva nombres propios. El comprobador exige que cada molde case al menos 2 líneas con 2 valores de hueco distintos. La forma 'titular' es: sin puntuación de cierre y cada palabra con mayúscula o cifra inicial, salvo los conectores. 'nombres' y 'renombres' son los moldes de los que tools/info/entidades.py saca nombres de entidad: casan desde el principio del tramo (o enteros, con 'casa': 'entera'), y en un hueco cabe un nombre, que se corta en el primer punto, coma, dos puntos, paréntesis o comillas. <clase> es un texto de la fuente (qué tipo de entidad es lo dice el archivo curado), 'clase_del': 'titulo' toma por clase el título de la sección, y sin clase el nombre solo vale como alias de una entidad que ya exista. En un renombre, <viejo> y <nuevo> son la misma entidad; 'viejo': 'padre' toma el nombre de la ficha de la que cuelga; <_> es relleno. Una entrada {'json': campo} lee cada tramo como un objeto JSON: los valores de ese campo son formas de una misma cosa; con 'toma': 'prefijo_repetido' el nombre es el título con que el texto del campo empieza dos veces seguidas. 'menciona': false dice que la fuente es una lista de nombres: da nombres, pero su texto no cuenta como tramos que mencionan.",
   "notas-de-parche": {
     "unidad": "linea",
     "conectores": ["a", "an", "and", "at", "by", "for", "in", "of", "on", "the", "to", "with"],
@@ -9,9 +9,39 @@
       {"papel": "titulo", "molde": "New Class: <nombre>"},
       {"papel": "linea", "molde": "New <clase>: <nombre>"},
       {"papel": "titulo", "forma": "titular"}
+    ],
+    "nombres": [
+      {"molde": "New <clase>: <nombre>"},
+      {"molde": "Reworked Unique item: <nombre>", "clase": "Unique item"},
+      {"molde": "Rebalanced Unique item: <nombre>", "clase": "Unique item"},
+      {"molde": "<nombre>: ", "clase_del": "titulo"},
+      {"molde": "<nombre>", "casa": "entera", "papel": "titulo"}
+    ],
+    "renombres": [
+      {"molde": "New <clase>: <nuevo>. (previously <viejo>)"},
+      {"molde": "<viejo>: Has been renamed to <nuevo>"},
+      {"molde": "<viejo>: Has been renamed <nuevo>"},
+      {"molde": "<viejo>: Has been <_> renamed to <nuevo>"},
+      {"molde": "Has been renamed to <nuevo>", "viejo": "padre"},
+      {"molde": "The <viejo> has been renamed to <nuevo>"}
     ]
   },
   "transcripcion": {
     "unidad": "parrafo"
+  },
+  "lista-de-nombres": {
+    "unidad": "linea",
+    "menciona": false,
+    "nombres": [
+      {"molde": "<clase>: <nombre>", "casa": "entera"}
+    ]
+  },
+  "glosario": {
+    "unidad": "linea",
+    "menciona": false,
+    "nombres": [
+      {"json": "formas", "clase": "keyword"},
+      {"json": "definicion", "toma": "prefijo_repetido", "clase": "keyword"}
+    ]
   }
 }

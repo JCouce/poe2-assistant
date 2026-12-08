@@ -63,7 +63,7 @@
         "B1"
       ],
       "que": "Una entidad es una cosa del juego, con un identificador que no significa nada y su lista de nombres. Qué tramo habla de qué entidad se calcula.",
-      "estado": "pendiente",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "El nombre no es la cosa: hay renombres, nombres traducidos y nombres mal oídos en un vídeo. Si la identidad sale del nombre, cada renombre rompe el sistema.",
       "aporta": "Preguntar por una cosa devuelve todo lo que la menciona, se llame como se llame en cada fuente. Es lo único que se cura a mano, y es pequeño.",
@@ -80,7 +80,9 @@
         "'Arcane Parry' no menciona a Arc, y 'Mark for Death II' no es 'Mark for Death'.",
         "La línea de Beidat's Gaze, Hand y Will menciona tres entidades.",
         "'Arc: Projectiles deal 2%…' bajo Gemling Legionnaire menciona a las dos."
-      ]
+      ],
+      "cierre": "5.130 cosas del juego con número propio (181 mecánicas, 452 skills, 658 soportes, 503 únicos, 1.769 bases, 1.225 pasivas…) y 5.358 nombres. Salen de las notas, de los datos de Path of Building y del glosario del juego, guardados como fuentes. 45 renombres aplicados por su forma. A mano: 34 mecánicas aceptadas por Javier, 4 rechazadas (Life, Mana, Quality, Tier) y unas pocas filas de alias. Menciones falsas medidas por el revisor: 6 de 150. Devuelto dos veces y aprobado a la tercera.",
+      "limite": "240 de las 1.816 líneas de las notas oficiales no mencionan nada: hablan de zonas, monstruos, jefes, ligas y sistemas de endgame, que ninguna lista trae. En los vídeos no se reconocen los nombres mal oídos ni en minúscula. Una pasiva y una skill que se llaman igual se mencionan las dos. Spirit casa dentro de 'Spirit Of The Ox'. La cabecera de cada transcripción cuenta como texto. Los vetos a mano pueden tapar una cosa sin que nada falle: los vigila solo el diff. Desde este commit, un número retirado tiene que quedar marcado, no borrado."
     },
     {
       "id": "B3",
