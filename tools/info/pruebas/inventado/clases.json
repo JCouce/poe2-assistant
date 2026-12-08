@@ -11,8 +11,8 @@
     "fuente": ["*.txt", "charla.md"],
     "derivado": ["entidades/entidades.json"],
     "registro": ["registro/"],
-    "juicio": ["manifiesto.json", "*.lectura.json", "entidades/curado.json", "entidades/propuestas.json", "brain.md", "apuntes-viejos.md"],
-    "metodo": ["clases.json", "lectores.json", "numeros.json", "testigos-entidades.json", "testigos-cambios.json"]
+    "juicio": ["manifiesto.json", "*.lectura.json", "entidades/curado.json", "entidades/propuestas.json", "brain.md"],
+    "metodo": ["clases.json", "apuntes-viejos.md", "lectores.json", "numeros.json", "testigos-entidades.json", "testigos-cambios.json"]
   },
   "derivados": [
     {"comando": ["python3", "{info}/registro.py", "tabla", "."], "escribe": ["entidades/entidades.json"], "lee": ["registro/entidades.json", "entidades/curado.json", "lectores.json", "manifiesto.json", "*.txt"]}

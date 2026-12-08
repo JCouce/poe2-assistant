@@ -1,0 +1,82 @@
+16 cambios entre investigacion/1.0/notas-1.0.0-poe2db.txt (antes) y investigacion/1.0/notas-1.0.0-oficial.txt (ahora)
+
+1. sale 40; entra 20
+   antes (línea 18, tramo:16e76c7a72dc): Added over 40 new Sword Base Types.
+   ahora (línea 35, tramo:c720d07dbcf1): Added over 20 Two Hand Sword base item types
+   emparejados por entidad, parecido 0.83; las dos hablan de: Sword
+
+2. sale 3; entra 4
+   antes (línea 278, tramo:1b903a9d871b): The base duration of Poison is now 3 seconds was 2 seconds.
+   ahora (línea 524, tramo:63969f2695a9): Poison now has a base duration of 4 seconds (previously 2).
+   emparejados por entidad+padre, parecido 0.76; las dos hablan de: Poison
+
+3. sale 1, 7.8, 9.2; entra 16.5, 19.3, 1955.8, 2368.1, 3, 30
+   antes (línea 430, tramo:6463545782fa): Essence Drain: Now deals 7.8–454.8 Chaos Damage per second at gem levels 1–20 was 9.2–443.5.
+   ahora (línea 921, tramo:04bc4897887a): Essence Drain: Damage over time deals 16.5-454.8 Chaos Damage per second from levels 3-20 (previously 19.3-443.5). This continues to scale stronger with higher levels, for example at level 30 it now deals 2368.1 Chaos Damage per second (previously 1955.8).
+   emparejados por entidad, parecido 0.41; las dos hablan de: Chaos, Essence Drain
+
+4. sale 70; entra 50
+   antes (línea 468, tramo:1f4db5e612dc): Snipe: No longer breaks Stealth before being released. Now has 50% reduced base Mana Cost. At gem levels 3–20, the Ice Burst explosion now deals 484–2337% of Attack Damage was 764–3067%, and explosions originating from Unique enemies no longer deal 33–70% more Hit damage.
+   ahora (línea 851, tramo:13676bc2fa4f): Snipe: Now has Does not break Stealth until released. Base Mana cost has been reduced by 50%. Icy Blast Explosions now deal 484-2337% Attack Damage at gem levels 3-20 (previously 764-3067%), and no longer has 33-50% More damage with Hits for Explosions originating from a Unique Enemy. Snipe, like other Freeze Consumption skills, can now consume Freezes multiple times on Rare and Unique Enemies.
+   emparejados por entidad, parecido 0.65; las dos hablan de: Attack, Hit, Mana Cost, Snipe, Stealth
+
+5. sale 361, 451; entra 601, 902
+   antes (línea 472, tramo:17a7ea0fbcea): The Stars Answer, granted by The Runeseeker's Call Unique Wand: Small stars now have a base Critical Hit Chance of 11% was 8%, and large stars now have 14% was 12%. Small stars now deal 245–368 Physical Damage and 245–368 Cold Damage at gem level 20 was 240–361 for both, but scale less per skill level. Large stars now deal 394–592 Physical Damage and 394–592 Cold Damage at gem level 20 was 361–451 for both, but scale less per skill level. Small stars now have a base Area of Effect radius of 1 metre was 0.8 metres, and large stars now have 1.7 metres was 1.4 metres.
+   ahora (línea 471, tramo:4455ebff474c): The Stars Answer: Small Stars now have a base Critical Hit Chance of 11% (previously 8), and Large Stars now have a base Critical Hit Chance of 14% (previously 12%). Small Stars now deal 245 to 368 Physical Damage and 245 to 368 Cold Damage at gem level 20 (previously both 240 to 361), but now have less Skill growth per level. The Large Stars now deal 394 to 592 Physical Damage and 394 to 592 Cold Damage at gem level 20 (previously both 601 to 902), but now have less Skill growth per level. The Small Stars now have a base Area of Effect of 1 metre (previously 0.8), and the Large Stars have a base Area of Effect of 1.7 metres (previously 1.4).
+   emparejados por entidad, parecido 0.84; las dos hablan de: Cold, Critical Hit, Physical, Runeseeker's Call, The Stars Answer
+
+6. sale 110, 82; entra 138, 27.27, 41.67, 52.87, 81.67, 89
+   antes (línea 474, tramo:a837f50f1027): Toxic Domain: At gem levels 13–20, Pustule explosions now deal 82–110% of Attack Damage was 84–119%. Also adjusted the scaling of Pustule explosions when levelling up. Previously, as gem level increased, the Poison damage required to make Pustules detonate faster also increased, which could cause players to avoid levelling Toxic Domain so that Pustules wouldn't detonate too slowly. This can still happen, but has been greatly improved.
+   ahora (línea 856, tramo:25c23b410dc8): Toxic Domain: Toxic Pustule explosion now deals 89-138% damage at Gem levels 13-20 (previously 84-119%). Life Regeneration while in the domain is now 52.87-81.67 life per second (previously 27.27—41.67).The Pustule Explosion has also been changed to allow for smoother progression when gaining gem levels. Previously the per level poison damage required for the pustules to detonate faster could result in players forgoing levelling up their Toxic Domain as pustules would take too long to Detonate. While this can still occur this has been significantly improved.
+   emparejados por entidad, parecido 0.41; las dos hablan de: Toxic Domain
+
+7. sale 20; entra 25
+   antes (línea 493, tramo:61f9a8218548): Ember Fusillade: 40% less Duration and 20% less Damage was 40% reduced Duration and 20% less Cast Speed.
+   ahora (línea 619, tramo:5e43ed9ac94d): Ember Fusillade: Now has 40% less Duration and 25% less Damage (previously 40% reduced Duration and 20% less Cast Speed).
+   emparejados por entidad, parecido 0.95; las dos hablan de: Advanced Thaumaturgy, Cast Speed, Duration, Ember Fusillade, Gemling Legionnaire
+
+8. sale 25; entra 20
+   antes (línea 509, tramo:7e0abd88ebe7): Hammer of the Gods: 25% chance to not consume Glory was 50%.
+   ahora (línea 637, tramo:abcbfb6a66d1): Hammer of the Gods: Now has Skills have a 20% Chance to not consume Glory (previously 50%).
+   emparejados por entidad, parecido 0.90; las dos hablan de: Advanced Thaumaturgy, Gemling Legionnaire, Glory, Hammer of the Gods
+
+9. sale 30; entra 10
+   antes (línea 526, tramo:d896de19dd09): Spiral Volley: 20% chance for the effects of consuming Charges to be doubled was 30%.
+   ahora (línea 662, tramo:21f966ac2177): Spiral Volley: Now has Benefits from Consuming Charges have 10% chance to be doubled (previously 20%).
+   emparejados por entidad+padre, parecido 0.77; las dos hablan de: Advanced Thaumaturgy, Charges, Gemling Legionnaire, Spiral Volley
+
+10. sale 50; entra 20
+   antes (línea 534, tramo:9a44e4c25318): Walking Calamity: 25% chance to not consume Glory was 50%.
+   ahora (línea 673, tramo:3aece243174a): Walking Calamity: Now has 20% Chance to not consume Glory (previously 25%).
+   emparejados por entidad, parecido 0.93; las dos hablan de: Advanced Thaumaturgy, Gemling Legionnaire, Glory, Walking Calamity
+
+11. sale 20; entra 10
+   antes (línea 536, tramo:9192c99870b6): Whirling Slash: Elemental Whirlwinds grant +15% to Damage gained as Extra Damage of the corresponding Element was 20% more Attack Speed.
+   ahora (línea 675, tramo:35fc8bcc5a93): Whirling Slash: Now has Elemental Whirlwinds Gain +15% of damage as damage of the corresponding Type (previously 10% more Attack Speed).
+   emparejados por entidad+padre, parecido 0.80; las dos hablan de: Advanced Thaumaturgy, Attack, Element, Gemling Legionnaire, Whirling Slash
+
+12. sale 100; entra 110
+   antes (línea 543, tramo:494d472f6c44): Acrimony: Now has a 120% Cost Multiplier was 100%. Enemies affected by non-Ailment Damage over Time from Supported Skills have 100% reduced Life Regeneration Rate was 50%. Supported Skills deal 20% more non-Ailment Damage over Time.
+   ahora (línea 1107, tramo:01321546d30e): Acrimony: Now has a Cost Multiplier of 120% (previously 110%). It now grants Enemies affected by non-Ailment Damage over time from Supported Skills have 100% reduced Life regeneration rate (previously 50%), and Supported Skills deal 20% more non-Ailment Damage over Time.
+   emparejados por entidad+padre, parecido 0.93; las dos hablan de: Acrimony, Ailment, Life Regeneration
+
+13. sale 5; entra 6
+   antes (línea 572, tramo:40ff7728921d): Combo Finisher I: Supported Skills lose Combo if they have not gained Combo in the past 6 seconds was 4 seconds, deal 40% more Damage was 25%, and require 5 Combo to use was 3.
+   ahora (línea 1153, tramo:63c7cba7a425): Combo Finisher I: Now grants Supported Skills lose Combo if they generate no Combo for 6 seconds (previously 4), Supported Skills deal 40% More Damage (previously 25%), and Supported Skills Require 6 Combo to use (previously 3).
+   emparejados por entidad+padre, parecido 0.81; las dos hablan de: Combo, Combo Finisher I
+
+14. sale 6; entra 5
+   antes (línea 573, tramo:939bc7c95a19): Combo Finisher II: Supported Skills lose Combo if they have not gained Combo in the past 8 seconds was 6 seconds, and deal 50% more Damage was 40%.
+   ahora (línea 1154, tramo:de9cb3eb2359): Combo Finisher II: Now grants Supported Skills deal 50% More Damage (previously 40%), and Supported Skills Require 8 Combo to use (previously 5).
+   emparejados por entidad+padre, parecido 0.59; las dos hablan de: Combo, Combo Finisher II
+
+15. sale 100, 15, 300, 5; entra 10, 10, 200, 66
+   antes (línea 718, tramo:6b314a370407): Vanguard I: Now scales with the level of the main Gem. Grants 5–100 Guard when you Stun an enemy was 2 Guard per 10 Strength and 15–300 Guard when you Heavy Stun an enemy was 4 Guard per 10 Strength.
+   ahora (línea 1312, tramo:2e8ab1f3373d): Vanguard I: Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 10-200 Guard when heavy Stunning (previously 4 per 10 Strength).
+   emparejados por entidad+padre, parecido 0.74; las dos hablan de: Guard, Heavy Stun, Str, Stun, Vanguard I
+
+16. sale 100, 400, 5; entra 10, 300, 66
+   antes (línea 719, tramo:5e275db3a881): Vanguard II: Now scales with the level of the main Gem. Grants 5–100 Guard when you Stun an enemy was 2 Guard per 10 Strength and 15–400 Guard when you Heavy Stun an enemy was 6 Guard per 10 Strength.
+   ahora (línea 1313, tramo:15bcd1d20515): Vanguard II: Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 15-300 Guard when heavy Stunning (previously 6 per 10 Strength).
+   emparejados por entidad+padre, parecido 0.74; las dos hablan de: Guard, Heavy Stun, Str, Stun, Vanguard II
+

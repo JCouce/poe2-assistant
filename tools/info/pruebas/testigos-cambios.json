@@ -5,10 +5,19 @@
     {"tipo": "par", "que": "la misma frase con otras palabras y los mismos números no es un cambio", "vieja": "3f0cc8d4749a", "nueva": "907efa1defcd", "clase": "reescrito", "sale": [], "entra": []},
     {"tipo": "nuevo", "que": "las cuatro líneas gemelas de cuatro fichas distintas que el borrador no trae", "claves": ["806ea396305d", "57c10d10af13", "92a3caa862f4", "8fe99e77fe61"]},
     {"tipo": "nuevo", "que": "la línea del añadido final que repite otra de más arriba, y la de arriba: el borrador no trae ninguna de las dos", "claves": ["7bd807a5e75a", "25f734201f65"]},
+    {"tipo": "par", "que": "un número que pasa de 20 a 25 mientras otro 20 sigue en la línea", "vieja": "61f9a8218548", "nueva": "5e43ed9ac94d", "clase": "cambio", "sale": ["20"], "entra": ["25"]},
+    {"tipo": "par", "que": "un «antes» que pasa de 100 a 110 mientras otro 100 sigue en la línea", "vieja": "494d472f6c44", "nueva": "01321546d30e", "clase": "cambio", "sale": ["100"], "entra": ["110"]},
+    {"tipo": "par", "que": "la misma frase, sin entidad y bajo títulos que no son pareja: se empareja en el pase de sueltos", "vieja": "c975433b6fa7", "nueva": "00eb9a675e06", "clase": "reescrito", "sale": [], "entra": []},
+    {"tipo": "par", "que": "un 1 escrito con cifra en el borrador y con artículo en la oficial: recortado, no caduca", "vieja": "e4019c0a0b55", "nueva": "70752022552e", "clase": "recortado", "sale": ["1"], "entra": []},
     {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "1b903a9d871b", "estado": "caducada", "nueva": "63969f2695a9"},
     {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "3f0cc8d4749a", "estado": "movida", "nueva": "907efa1defcd"},
     {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "63969f2695a9", "estado": "vigente", "nueva": "63969f2695a9"},
     {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "4fe2fe9c4dde", "estado": "caducada", "nueva": null},
-    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "0123456789ab", "estado": "rota", "nueva": null}
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "0123456789ab", "estado": "rota", "nueva": null},
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "e4019c0a0b55", "estado": "movida", "nueva": "70752022552e"},
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "1b903a9d871b0", "estado": "rota", "nueva": null},
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "1B903A9D871B", "estado": "rota", "nueva": null},
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": "1b903a9d871", "estado": "rota", "nueva": null},
+    {"tipo": "cita", "rutas": ["tools/info/pruebas/citas-del-par-real.md"], "clave": " 1b903a9d871b", "estado": "rota", "nueva": null}
   ]
 }

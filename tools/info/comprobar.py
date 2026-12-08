@@ -8,6 +8,7 @@ Cada comprobación es una función que recibe la carpeta y devuelve (fallos, not
 se escribe la función y se apunta en COMPROBACIONES. Lo que se exige de una fuente concreta no va
 aquí: va en sus testigos, en el archivo .lectura.json que vive junto a ella.
 """
+import random
 import re
 import sys
 from collections import Counter
@@ -590,7 +591,7 @@ def _testigos_de_cambios(raiz):
 def pares_mal_hechos(c):
     """Fallos de una comparación, mirados por otro camino que el que empareja: un tramo con dos
     parejas, una pareja que no era candidata (ni misma clave, ni entidad compartida, ni padres que
-    son pareja, ni la mayoría de las hijas) o que no llega al umbral."""
+    son pareja, ni la mayoría de las hijas) o que no llega a su listón."""
     de_vieja, de_nueva = {t.clave: t for t in c.vieja.tramos}, {t.clave: t for t in c.nueva.tramos}
     fallos = [f"el tramo {k} de la vieja tiene {n} parejas" for k, n in Counter(p.vieja for p in c.pares).items() if n > 1]
     fallos += [f"el tramo {k} de la nueva tiene {n} parejas" for k, n in Counter(p.nueva for p in c.pares).items() if n > 1]
@@ -607,6 +608,8 @@ def pares_mal_hechos(c):
         a, b = de_vieja[p.vieja], de_nueva[p.nueva]
         if p.motivo == "clave":
             bien = a.clave == b.clave
+        elif p.motivo == "texto":
+            bien = p.parecido >= cambios.UMBRAL_SUELTOS
         elif p.motivo == "hijas":
             bien = 2 * sum(1 for h in hijas.get(a.clave, ()) if h in pareja and de_nueva[pareja[h]].padre == b.clave) > len(hijas.get(a.clave, ()))
         else:
@@ -647,8 +650,29 @@ def titulo_retocado(raiz, v):
     return fallos, f"{ruta}: retocado el título de la línea {titulo.linea}; sus {len(hijas)} hijas cambian de clave, los {len(c.pares)} tramos emparejan sin caducar y la cita a una hija sale movida"
 
 
+DETECTADO_MINIMO = 0.85  # medido con 20 semillas sobre las notas oficiales: 382 de 400 (el 95%), la peor semilla 18 de 20
+
+
+def numeros_cambiados(raiz, v, semilla, cuantos=20):
+    """Una copia de una revisión con un número cambiado en 'cuantos' líneas elegidas con semilla fija, y
+    lo que sale al compararla con la original: (líneas cambiadas, cuántas salen como cambio, cambios
+    que salen en líneas que nadie ha tocado). Mide cuánto cambio de verdad se detecta, no cuatro casos."""
+    lineas = (Path(raiz) / v.fuente["ruta"]).read_text(encoding="utf-8").split("\n")
+    de_linea = {t.linea: t for t in v.tramos}
+    con_numero = [n for n, t in sorted(de_linea.items()) if re.search(r"\d", lineas[n - 1]) and not t.texto.endswith(":")]
+    azar = random.Random(semilla)
+    elegidas = azar.sample(con_numero, min(cuantos, len(con_numero)))
+    for n in elegidas:
+        m = azar.choice(list(re.finditer(r"\d+", lineas[n - 1])))
+        lineas[n - 1] = lineas[n - 1][:m.start()] + str(int(m.group(0)) + 7) + lineas[n - 1][m.end():]
+    c = cambios.comparar(v, cambios.vista_de_texto(raiz, v.fuente, "\n".join(lineas)))
+    cambian = {p.vieja for p in c.pares if c.clases[p.vieja][0] in cambios.CADUCAN}
+    tocadas = {de_linea[n].clave for n in elegidas}
+    return len(elegidas), len(cambian & tocadas), sorted(cambian - tocadas)
+
+
 def c_cambios(raiz):
-    """Entre dos revisiones de una familia: ningún tramo tiene dos parejas, cada pareja era candidata (misma clave, entidad compartida, padres que son pareja o la mayoría de las hijas), sale lo mismo con las dos fuentes en otro orden, retocar un título no caduca lo que cuelga de él, y se cumplen los testigos (pares que cambian, pares que no y tramos sin pareja)."""
+    """Entre dos revisiones de una familia: ningún tramo tiene dos parejas, cada pareja era candidata (misma clave, entidad compartida, padres que son pareja o la mayoría de las hijas), sale lo mismo con las dos fuentes en otro orden, retocar un título no caduca lo que cuelga de él, cambiar números en una copia se detecta sin falsos, y se cumplen los testigos (pares que cambian, pares que no y tramos sin pareja)."""
     familias = cambios.vistas(raiz)
     fallos, notas, hechas = [], [], []
     for fam, revs in familias.items():
@@ -664,9 +688,14 @@ def c_cambios(raiz):
             if {(p.vieja, p.nueva) for p in cambios.emparejar(*movidas)} != {(p.vieja, p.nueva) for p in c.pares}:
                 fallos.append(f"{fam}: con las dos fuentes en otro orden salen otras parejas: empareja por posición")
             notas += cambios.cuenta(c)
-        f, nota = titulo_retocado(raiz, revs[-1]) if len(revs) > 1 else ([], None)
-        fallos += f
-        notas += [nota] if nota else []
+        if len(revs) > 1:
+            f, nota = titulo_retocado(raiz, revs[-1])
+            fallos += f
+            notas += [nota] if nota else []
+            tocadas, detectadas, falsos = numeros_cambiados(raiz, revs[-1], 13)
+            if detectadas < DETECTADO_MINIMO * tocadas or falsos:
+                fallos.append(f"{fam}: de {tocadas} líneas con un número cambiado salen como cambio {detectadas} (mínimo el {DETECTADO_MINIMO:.0%}), y {len(falsos)} que nadie ha tocado: {' '.join(falsos[:5])}")
+            notas.append(f"{revs[-1].fuente['ruta']}: de {tocadas} líneas con un número cambiado (semilla 13), {detectadas} salen como cambio y ninguna más")
 
     pares = {p.vieja: (p, c.clases[p.vieja]) for c in hechas for p in c.pares}
     nuevos = {t.clave for c in hechas for t in c.nuevos}
@@ -691,11 +720,11 @@ def c_citas(raiz):
     testigos = [t for t in _testigos_de_cambios(raiz) if t["tipo"] == "cita"]
     halladas = cambios.citas_en(raiz)
     if not halladas and not testigos:
-        return [], [f"ninguna cita en {', '.join(cambios.JUICIO)}"]
+        return [], ["ninguna cita en los archivos de clase juicio"]
     familias = cambios.vistas(raiz)
     suyas = cambios.citas(raiz, familias=familias)
     fallos = [f"{x.archivo}:{x.linea} cita {x.estado}: tramo:{x.clave} ({x.detalle})" for x in suyas if x.estado in ("caducada", "rota")]
-    notas = [f"{len(suyas)} citas en {', '.join(cambios.JUICIO)}" + "".join(f", {n} {e}" for e, n in sorted(Counter(x.estado for x in suyas).items()))]
+    notas = [f"{len(suyas)} citas en los {len(cambios.archivos_de(raiz))} archivos de clase juicio" + "".join(f", {n} {e}" for e, n in sorted(Counter(x.estado for x in suyas).items()))]
     notas += [f"  movida: {x.archivo}:{x.linea} tramo:{x.clave} → tramo:{x.nueva}" for x in suyas if x.estado == "movida"]
     de_prueba = {}
     for t in testigos:

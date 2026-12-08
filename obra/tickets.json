@@ -119,13 +119,8 @@
         "B2"
       ],
       "que": "Saber qué ha cambiado entre dos versiones de una fuente y qué de lo escrito depende de lo que cambió.",
-      "estado": "en-curso",
-      "problemas": [
-        "Primera revisión: devuelto. El emparejado acierta (50 de 50), pero de los 25 avisos de cambio solo 12 eran reales; el resto era formato.",
-        "Se le escapan los cambios donde el número viejo sigue escrito en la línea ('was 100%' frente a 'previously 110%').",
-        "Una de cada cuatro líneas sin pareja sí tenía pareja clara.",
-        "Una cita mal copiada no salía ni como rota."
-      ],
+      "estado": "hecho",
+      "problemas": [],
       "por_que": "El veneno pasó de 3 a 4 segundos entre el borrador y la oficial, y nada avisó a lo que dependía de ese dato.",
       "aporta": "Cuando llega una fuente nueva, sale sola la lista de lo que ha cambiado y de lo que ha quedado caducado. No depende de que alguien se acuerde.",
       "desarrollo": [
@@ -143,7 +138,9 @@
         "La línea '(NEW) Arc' empareja con la de Arc de arriba sin cambio.",
         "Retocar un título no caduca a sus hijos.",
         "Un archivo de prueba que cita una clave cambiada sale como caducado."
-      ]
+      ],
+      "cierre": "Entre el borrador y la oficial: 788 de 978 líneas del borrador tienen pareja en la oficial, y 1.028 de la oficial son nuevas. Salen 16 cambios; revisados uno a uno por el programador y por el revisor, 14 son reales y 2 tienen explicación (una línea que la oficial parte en dos, y Essence Drain, que da el rango desde otro nivel). Están en `tools/info/pruebas/cambios-para-revisar.txt`. Con trampa (cambiar un número a 20 líneas de la oficial) detecta el 95% sin ningún aviso falso. Una cita se escribe `tramo:<clave>` y sale vigente, movida, caducada o rota. Devuelto una vez y aprobado a la segunda.",
+      "limite": "No ve un cambio cuando lo que cambia es una palabra y no un número ('Attack Speed' por 'Skill Speed'). Si el número viejo sigue escrito en otra línea de la misma ficha, se escapa (6 de 140 en la prueba con trampa). Un cambio que quita un número sin meter otro no caduca; hoy hay 16 así y todos son formato. Unas 7 de cada 40 líneas sueltas sí tenían pareja. Los dos listones de parecido están medidos sobre un único par de documentos. Una cita escrita de forma rara (entre comillas, con mayúscula) no se ve."
     },
     {
       "id": "B4",

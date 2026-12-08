@@ -19,7 +19,7 @@ import tramos as T  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
 NOTAS = "notas-de-parche-1.0.0"
-MUESTRA = AQUI / "muestra-cambios.json"
+LISTADO = AQUI / "cambios-para-revisar.txt"
 
 
 def pares(c):
@@ -35,10 +35,10 @@ class Numeros(unittest.TestCase):
         self.assertEqual(K.numero("1.0.0"), "1.0.0")
 
     def test_un_rango_son_sus_dos_numeros_se_escriba_como_se_escriba(self):
-        saca = lambda texto: {K.numero(n) for n in K.NUMERO.findall(texto)}  # noqa: E731
+        saca = lambda texto: sorted(K.numero(n) for n in K.NUMERO.findall(texto))  # noqa: E731
         self.assertEqual(saca("20–30% chance"), saca("20-30% chance"))
         self.assertEqual(saca("20–30% chance"), saca("20 to 30% chance"))
-        self.assertEqual(saca("now 3 seconds was 2 seconds"), saca("3 seconds (previously 2)"))
+        self.assertEqual(saca("now 3 seconds was 2 seconds"), saca("2 seconds (previously 3)"))
 
     def test_las_palabras_declaradas_cuentan_como_su_cifra(self):
         escritos = K.numeros_escritos(T.RAIZ)
@@ -71,6 +71,13 @@ class Mecanica(unittest.TestCase):
         self.assertEqual(self.clase(viejo, base + "Se remueve durante 40 minutos sin parar (antes 30).", "40"), ("ampliado", [], ["30"]))
         self.assertEqual(self.clase(base + "Se remueve durante 40 minutos sin parar, no 30.", base + "Se remueve durante 40 minutos sin parar.", "40"), ("recortado", ["30"], []))
         self.assertEqual(self.clase(viejo, viejo, "40")[0], "identico")
+        self.assertEqual(K.CADUCAN, ("cambio",))
+
+    def test_un_numero_repetido_que_cambia_una_vez_es_un_cambio(self):
+        base = "Postres\nReceta: Arroz con leche.\n"
+        viejo = base + "Se remueve durante 40 minutos sin parar y reposa otros 40 minutos."
+        self.assertEqual(self.clase(viejo, base + "Se remueve durante 45 minutos sin parar y reposa otros 40 minutos.", "40"), ("cambio", ["40"], ["45"]))
+        self.assertEqual(self.clase(viejo, base + "Se remueve durante 40 minutos sin parar y reposa otros 40 minutos, sí.", "40")[0], "reescrito")
 
     def test_cuarenta_y_40_son_el_mismo_numero(self):
         base = "Postres\nReceta: Arroz con leche.\n"
@@ -85,12 +92,21 @@ class Mecanica(unittest.TestCase):
         self.assertEqual(len(c.sin_pareja), 1)
         self.assertEqual(C.pares_mal_hechos(c), [])
 
-    def test_sin_entidad_ni_padre_no_hay_pareja_por_mucho_que_se_parezcan(self):
-        # La misma frase, sin nombre de nada, bajo dos títulos que no son pareja: no son candidatos.
-        viejo = "Guisos de Invierno\nSe sirve templado y con mucho cariño siempre."
-        nuevo = "Ensaladas de Verano\nSe sirve templado y con mucho cariño siempre."
+    def test_sin_entidad_ni_padre_solo_hay_pareja_si_se_parecen_mucho(self):
+        # Sin nombre de nada y bajo dos títulos que no son pareja: solo el pase de sueltos, con su listón.
+        viejo = "Guisos de Invierno\nSe sirve templado y con mucho cariño siempre.\nSe acompaña con pan tostado."
+        nuevo = "Ensaladas de Verano\nSe sirve templado y con mucho cariño siempre.\nNunca se acompaña con vino tinto, eso jamás."
         c = self.comparar(viejo, nuevo)
-        self.assertEqual(c.pares, [])
+        self.assertEqual([(p.motivo, p.parecido) for p in c.pares], [("texto", 1.0)])
+        self.assertEqual(C.pares_mal_hechos(c), [])
+
+    def test_dos_padres_que_optan_al_mismo_tramo_no_se_deciden_por_el_orden(self):
+        # Dos secciones viejas cuyas hijas han ido a parar, mitad y mitad... a una sola sección nueva.
+        a = "Guisos de Invierno\nReceta: Arroz con leche.\nReceta: Flan de huevo."
+        b = "Sopas de Otoño\nReceta: Natillas.\nReceta: Caldo gallego."
+        nuevo = "Cosas Varias\nReceta: Arroz con leche.\nReceta: Flan de huevo.\nReceta: Natillas.\nReceta: Caldo gallego."
+        por_texto = lambda c: {(next(t.texto for t in c.vieja.tramos if t.clave == p.vieja), next(t.texto for t in c.nueva.tramos if t.clave == p.nueva)) for p in c.pares}  # noqa: E731
+        self.assertEqual(por_texto(self.comparar(a + "\n" + b, nuevo)), por_texto(self.comparar(b + "\n" + a, nuevo)))
 
     def test_un_numero_que_sigue_en_la_ficha_no_ha_salido(self):
         viejo = "Postres\nReceta: Arroz con leche.\nRemover 40 minutos y dejar reposar 10 minutos."
@@ -99,7 +115,8 @@ class Mecanica(unittest.TestCase):
         self.assertEqual([x[0] for x in c.clases.values() if x[0] in K.CADUCAN], [])
         # y si de verdad cambia, sale
         c = self.comparar(viejo, nuevo.replace("10", "15"))
-        self.assertEqual([(x[0], x[1]) for x in c.clases.values() if x[0] in K.CADUCAN], [("recortado", ["10"])])
+        # Límite conocido: el 15 entra en la otra línea, la que no es su pareja; el 10 sale, pero el par queda en recortado.
+        self.assertEqual([x for x in c.clases.values() if x[1]], [("recortado", ["10"], [])])
 
     def test_dos_fichas_gemelas_no_se_cruzan(self):
         viejo = "Postres\nReceta: Arroz con leche.\nRemover durante 40 minutos.\nReceta: Flan de huevo.\nRemover durante 40 minutos."
@@ -174,21 +191,48 @@ class ParReal(unittest.TestCase):
     def test_3_las_reescritas_no_salen_como_cambio(self):
         clases = Counter(x[0] for x in self.c.clases.values())
         self.assertGreater(clases["reescrito"], 600)
-        self.assertLess(clases["cambio"] + clases["recortado"], 40)
+        self.assertLess(clases["cambio"], 25)
         par = next(p for p in self.c.pares if p.vieja == "3f0cc8d4749a")
         self.assertNotEqual(self.de_vieja[par.vieja].texto, self.de_nueva[par.nueva].texto)
         self.assertEqual(self.c.clases[par.vieja][0], "reescrito")
 
-    def test_4_el_archivo_para_revisar_a_ojo_es_lo_que_sale_hoy_con_semilla_13(self):
-        guardada = json.loads(MUESTRA.read_text(encoding="utf-8"))
-        hoy = K.muestra(self.c, 30, 13)
-        caducan = [p for p in self.c.pares if self.c.clases[p.vieja][0] in K.CADUCAN]
-        self.assertEqual(len(guardada), min(30, len(caducan)))
-        sin = lambda casos: [{k: v for k, v in x.items() if k != "comparten"} for x in casos]  # noqa: E731
-        self.assertEqual(sin(guardada), sin(hoy), "rehaz el archivo: python3 tools/info/cambios.py muestra 30 13 > tools/info/pruebas/muestra-cambios.json")
-        for x in guardada:
-            self.assertTrue(x["texto_viejo"] and x["texto_nuevo"] and x["sale"] and x["motivo"])
-            self.assertTrue(x["comparten"] or "padre" in x["motivo"])
+    def test_4_el_archivo_para_el_dueño_trae_todos_los_cambios_de_hoy(self):
+        hoy = "\n".join(K.listado(self.c, K.E.cargar_tabla(T.RAIZ))) + "\n"
+        self.assertEqual(LISTADO.read_text(encoding="utf-8"), hoy, "rehaz el archivo: python3 tools/info/cambios.py cambios notas-de-parche-1.0.0 > tools/info/pruebas/cambios-para-revisar.txt")
+        cambian = [p for p in self.c.pares if self.c.clases[p.vieja][0] == "cambio"]
+        self.assertEqual(hoy.count("   antes (línea "), len(cambian))
+        for p in cambian:
+            self.assertIn(self.de_vieja[p.vieja].texto, hoy)
+            self.assertIn(self.de_nueva[p.nueva].texto, hoy)
+
+    def test_4_cambiar_numeros_en_una_copia_se_detecta_y_no_sale_nada_mas(self):
+        tocadas = detectadas = 0
+        for semilla in (1, 2, 3, 4, 5):
+            n, d, falsos = C.numeros_cambiados(T.RAIZ, self.nueva, semilla)
+            self.assertEqual(falsos, [], semilla)
+            tocadas, detectadas = tocadas + n, detectadas + d
+        self.assertEqual(tocadas, 100)
+        self.assertGreaterEqual(detectadas, 90)  # medido: 96 de 100 con estas semillas, 382 de 400 con veinte
+
+    def test_4_los_dos_casos_que_el_conjunto_no_veia(self):
+        for vieja, nueva, sale, entra in (("61f9a8218548", "5e43ed9ac94d", ["20"], ["25"]), ("494d472f6c44", "01321546d30e", ["100"], ["110"])):
+            par = next(p for p in self.c.pares if p.vieja == vieja)
+            self.assertEqual((par.nueva, self.c.clases[vieja]), (nueva, ("cambio", sale, entra)))
+
+    def test_4_un_uno_escrito_con_articulo_no_caduca(self):
+        par = next(p for p in self.c.pares if p.vieja == "e4019c0a0b55")
+        self.assertIn("1 additional", self.de_vieja[par.vieja].texto)
+        self.assertIn("an additional", self.de_nueva[par.nueva].texto)
+        self.assertEqual(self.c.clases[par.vieja], ("recortado", ["1"], []))
+        self.assertEqual(K.estado(par.vieja, self.familias, {})[:2], ("movida", par.nueva))
+
+    def test_4_el_pase_de_sueltos_empareja_la_misma_frase_bajo_otro_titulo(self):
+        sueltos = [p for p in self.c.pares if p.motivo == "texto"]
+        self.assertEqual(len(sueltos), 12)
+        self.assertTrue(all(p.parecido >= K.UMBRAL_SUELTOS for p in sueltos))
+        par = next(p for p in sueltos if p.vieja == "c975433b6fa7")
+        self.assertEqual(par.nueva, "00eb9a675e06")
+        self.assertFalse(set(self.vieja.menciones[par.vieja]) & set(self.nueva.menciones[par.nueva]))
 
     def test_5_el_añadido_del_final_no_es_un_cambio(self):
         repetida = next(t for t in self.nueva.tramos if t.texto.startswith("(NEW) "))
@@ -242,7 +286,7 @@ class ParReal(unittest.TestCase):
             d = Path(d)
             (d / "caduca.md").write_text("Dura tres segundos (tramo:1b903a9d871b).\n", encoding="utf-8")
             (d / "vale.md").write_text(f"Dura cuatro (tramo:63969f2695a9).\nY esto otro: tramo:{reescrita.vieja}, tramo:{reescrita.nueva}\n", encoding="utf-8")
-            (d / "rota.md").write_text(f"Ni idea: tramo:0123456789ab\nSe fue: tramo:{sin_pareja}\nEsto no es una cita: tramo:xyz, tramo:123, 1b903a9d871b\n", encoding="utf-8")
+            (d / "rota.md").write_text(f"Ni idea: tramo:0123456789ab\nSe fue: tramo:{sin_pareja}\nMal copiadas: tramo:1b903a9d871b0, tramo:1B903A9D871B, tramo:1b903a9d871 y tramo: 1b903a9d871b\nEsto no es una cita: cada tramo: una línea; ni esto: 1b903a9d871b\n", encoding="utf-8")
             por_archivo = {}
             for x in K.citas(T.RAIZ, [str(d)], self.familias):
                 por_archivo.setdefault(Path(x.archivo).name, []).append((x.clave, x.estado, x.nueva))
@@ -252,13 +296,13 @@ class ParReal(unittest.TestCase):
             (reescrita.vieja, "movida", reescrita.nueva),
             (reescrita.nueva, "vigente", reescrita.nueva),
         ])
-        self.assertEqual(por_archivo["rota.md"], [("0123456789ab", "rota", None), (sin_pareja, "caducada", None)])
+        self.assertEqual(por_archivo["rota.md"], [("0123456789ab", "rota", None), (sin_pareja, "caducada", None)] + [(k, "rota", None) for k in ("1b903a9d871b0", "1B903A9D871B", "1b903a9d871", " 1b903a9d871b")])
 
     def test_7_las_citas_de_prueba_del_repo_salen_como_dicen_los_testigos(self):
         self.assertEqual(C.c_citas(T.RAIZ)[0], [])
         with contextlib.redirect_stdout(io.StringIO()) as salida:
             self.assertEqual(K.main(["cambios.py", "citas", "tools/info/pruebas/citas-del-par-real.md"]), 1)
-        self.assertIn("5 citas, 2 caducada, 1 movida, 1 rota, 1 vigente", salida.getvalue())
+        self.assertIn("10 citas, 2 caducada, 2 movida, 5 rota, 1 vigente", salida.getvalue())
 
     def test_9_el_comprobador_pasa_y_no_hay_nombres_en_el_codigo(self):
         self.assertEqual(C.c_cambios(T.RAIZ)[0], [])
