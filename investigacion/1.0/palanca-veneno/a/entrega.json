@@ -277,6 +277,49 @@
      "por_que": "No existe la página en poe2db ni con ese nombre; no sé qué hace."
     }
    ]
+  },
+  {
+   "para": "motores",
+   "llamada": "segunda pasada, fichas enteras: poe2db.py \"Blade Vortex\" \"Viper Strike\" \"Ethereal Knives\" \"Pestilent Volley\" \"Poison Trap\" \"Cobra Lash\" \"Shadow Assault\" \"Whirling Blades\" \"Shroud\" \"Shrapnel Trap\" \"Dart Traps\" \"Trail of Caltrops\" \"Duplicity\" \"Eclipse\" \"Grim Bargain\" \"Contingency Plan\" \"Scrap Collector\" \"Plague Bearer\" \"Herald of Plague\"",
+   "salio": "Blade Vortex entera (cuchillas Spectral con 100% del daño como chaos y 100% more por Impale adicional), Shroud (entra en Stealth, 7 s de cooldown), Trap como clase de arma; ninguna skill nueva más que envenene.",
+   "me_quedo": [
+    "Blade Vortex",
+    "Shroud"
+   ],
+   "descarto": [
+    {
+     "nombres": [
+      "Dart Traps"
+     ],
+     "por_que": "Sigue sin saberse de qué nodo sale: la página de Infiltrator solo la enlaza, sin texto de la ascendencia."
+    },
+    {
+     "nombres": [
+      "Trail of Caltrops",
+      "Duplicity",
+      "Eclipse",
+      "Grim Bargain",
+      "Contingency Plan",
+      "Scrap Collector"
+     ],
+     "por_que": "Leídas enteras: ninguna envenena ni nombra el veneno."
+    },
+    {
+     "nombres": [
+      "Cobra Lash"
+     ],
+     "por_que": "La ficha entera sigue siendo solo la descripción antigua; 'CobraLash' no existe."
+    }
+   ]
+  },
+  {
+   "para": "aplicadores",
+   "llamada": "glosario.jsonl (Poison, Debuff, Ailment, Gaseous Poison) + poe2db.py \"Poison\" \"Necrotic Poison\" \"NecroticPoison\" \"GaseousPoison\" \"Corrupting Poison\" \"CorruptingPoison\" \"Corrupted Poison\" \"Venomous Serpent\" \"Serpent's Venom\" \"Spectral Impale\" \"SpectralImpale\"",
+   "salio": "El tope de venenos: la definición de Poison no da número, pero la de Debuff dice que los del mismo tipo no se acumulan salvo que se diga (solo cuenta el más fuerte) y el veneno es un Ailment, que es un Debuff: uno a la vez por defecto. Las páginas de Necrotic, Corrupting, Venomous Serpent y Spectral Impale no existen con ninguna variante.",
+   "me_quedo": [
+    "tope por defecto: 1 veneno, el más fuerte"
+   ],
+   "descarto": []
   }
  ],
  "aperturas": [
@@ -293,7 +336,7 @@
    },
    "aplicador": {
     "nombre": "La propia Viper Strike (de serie)",
-    "como": "Cada golpe envenena, sin tirada; Virulent Burst lo pone en área en cada salto y en los 3 ataques siguientes a un Ambush.",
+    "como": "Cada golpe envenena, sin tirada; Virulent Burst lo pone en área en cada salto y en los 3 ataques siguientes a un Ambush (Shroud mete en Stealth con 7 s de cooldown, que se reinicia al matar fuera de Stealth).",
     "cuesta": "Nada aparte: ni soporte ni guantes. Pide daga, y dos para el veneno extra."
    },
    "pasos": [
@@ -310,8 +353,8 @@
      "apoyo": "L278"
     },
     {
-     "texto": "Con dos dagas pega con las dos por separado (25% less) y el objetivo admite +1 veneno de esta skill; Escalating Poison da otro +1 con 20% less de duración.",
-     "apoyo": "poe2db.py \"Viper Strike\" · pob_lookup {\"name\":\"Escalating Poison\"}"
+     "texto": "Por defecto solo cuenta un veneno a la vez, el más fuerte (el veneno es un Ailment, los Ailments son Debuffs, y los Debuffs del mismo tipo no se acumulan salvo que se diga); con dos dagas Viper Strike pega con las dos por separado (25% less) y admite +1 veneno propio, y Escalating Poison da otro +1 con 20% less de duración.",
+     "apoyo": "glosario.jsonl (Debuff, Ailment) · poe2db.py \"Viper Strike\" · pob_lookup {\"name\":\"Escalating Poison\"}"
     },
     {
      "texto": "A Viper Strike no le llega el encarecimiento (no usa probabilidad) y sí la duración: con dos dagas y Escalating Poison mantiene 3 venenos de 2,4 s, y para tenerlos siempre puestos le basta un golpe cada 0,8 s por veneno.",
@@ -415,6 +458,12 @@
      "fuente": "L278 + glosario (Poison)"
     },
     {
+     "que": "Venenos que cuentan a la vez por defecto",
+     "antes": null,
+     "ahora": "1, el más fuerte",
+     "fuente": "glosario.jsonl (Debuff, Ailment)"
+    },
+    {
      "que": "Venenos de Viper Strike a la vez (dos dagas + Escalating Poison)",
      "antes": null,
      "ahora": "3, de 2,4 s cada uno",
@@ -429,9 +478,8 @@
    ],
    "depende_de": "Que la ficha de poe2db sea la de 1.0: la página mezcla una entrada antigua de Viper Strike (con otra descripción) y las cifras son de nivel 13.",
    "sin_comprobar": [
-    "Cuántos venenos admite un enemigo por defecto: mis fuentes solo dan los '+1'.",
     "Si 100% more y 200% more de la skill se multiplican con Deadly Poison o van al mismo saco.",
-    "Cómo se entra en Stealth en mitad de un jefe para repetir el Ambush (Shroud no tiene ficha legible en poe2db)."
+    "Si Virulent Burst comparte el '+1 veneno de esta skill' o sus venenos compiten por el mismo hueco que los de la puñalada."
    ],
    "como_se_comprueba": "En el juego, con dos dagas contra un jefe: contar los venenos en la barra de vida (ahora se ven) y mirar si se mantienen tres apuñalando sin parar."
   },
@@ -443,13 +491,13 @@
    "que": "Se clavan Impales, se envenena al objetivo y se canaliza Blade Vortex: cada Impale arrancado se vuelve una cuchilla en órbita que envenena con seis veces la magnitud.",
    "motor": {
     "nombre": "Blade Vortex",
-    "por_que": "Arranca un Impale por tiempo de ataque en 6 m y lo convierte en cuchilla (hasta 50, 5 golpes cada una, una vuelta cada 0,67 s); la cuchilla salida de un envenenado lleva 'Poison on Hit, with 500% more Magnitude'.",
+    "por_que": "Arranca un Impale por tiempo de ataque en 6 m y lo convierte en cuchilla (hasta 50, 5 golpes cada una, una vuelta cada 0,67 s); la cuchilla salida de un envenenado lleva 'Poison on Hit, with 500% more Magnitude', las Spectral ganan el 100% de su daño como chaos y cada cuchilla hace 100% more por cada Impale adicional arrancado para crearla.",
     "ritmo": "media: canalizada, pero las cuchillas siguen girando al soltar"
    },
    "aplicador": {
     "nombre": "Viper Strike para el primer veneno; después, las propias cuchillas",
     "como": "Un golpe de Viper Strike deja al objetivo envenenado 3 s; las cuchillas mejoradas vuelven a envenenar en cada golpe.",
-    "cuesta": "Tres botones (clavar Impale, envenenar, canalizar), maná por segundo (15,3 a nivel 13, y sube con la velocidad de ataque) y daga."
+    "cuesta": "Tres botones (clavar Impale, envenenar, canalizar), maná por segundo (15,3 a nivel 13, y sube con la velocidad de ataque) y daga. Para cuchillas Spectral, clavar con Ethereal Knives desde Stealth."
    },
    "pasos": [
     {
@@ -457,12 +505,12 @@
      "apoyo": "poe2db.py \"Blade Vortex\""
     },
     {
-     "texto": "Blade Vortex no puede clavar Impale ('Cannot Impale') y sus cuchillas tampoco.",
-     "apoyo": "poe2db.py \"Blade Vortex\""
+     "texto": "Blade Vortex no clava Impale ni sus cuchillas tampoco; las cuchillas Spectral ganan el 100% de su daño como chaos, y Ethereal Knives desde Stealth clava Spectral Impales sin romper Stealth.",
+     "apoyo": "poe2db.py \"Blade Vortex\" · poe2db.py \"Ethereal Knives\""
     },
     {
-     "texto": "El veneno dura 3 s.",
-     "apoyo": "L278"
+     "texto": "El veneno dura 3 s y su magnitud sale del físico y el chaos del golpe; por defecto solo cuenta el veneno más fuerte.",
+     "apoyo": "L278 + glosario.jsonl (Poison, Debuff)"
     },
     {
      "texto": "Al quitar un Impale a un envenenado hay una explosión con el daño guardado del Impale, a 1,5 m, que no escala con nada.",
@@ -478,10 +526,12 @@
      ]
     },
     {
-     "texto": "Una vez giran cuchillas mejoradas, ellas mismas mantienen envenenado al objetivo y cada arranque suma además la explosión: el veneno es el interruptor de las dos mejoras, y solo hay que ponerlo una vez por tanda.",
+     "texto": "Una vez giran cuchillas mejoradas, ellas mismas mantienen envenenado al objetivo y cada arranque suma la explosión; como solo cuenta el veneno más fuerte, importa el golpe de una cuchilla y no cuántas hay, y una cuchilla Spectral envenenada dobla ese golpe con chaos antes del 500% more.",
      "apoyo": "deducción",
      "de": [
       1,
+      2,
+      3,
       4,
       5
      ]
@@ -545,6 +595,18 @@
      "fuente": "poe2db.py \"Blade Vortex\""
     },
     {
+     "que": "Daño de una cuchilla Spectral",
+     "antes": null,
+     "ahora": "gana el 100% como chaos",
+     "fuente": "poe2db.py \"Blade Vortex\""
+    },
+    {
+     "que": "Daño de una cuchilla por cada Impale adicional arrancado para crearla",
+     "antes": null,
+     "ahora": "100% more",
+     "fuente": "poe2db.py \"Blade Vortex\""
+    },
+    {
      "que": "Tope de Impales por objetivo",
      "antes": "60",
      "ahora": "20",
@@ -553,9 +615,9 @@
    ],
    "depende_de": "Que el veneno de las cuchillas se calcule sobre el golpe de la cuchilla (25% de daño de ataque a nivel 13): si el golpe es pequeño, el 500% more multiplica poco.",
    "sin_comprobar": [
-    "La ficha de poe2db se corta a la mitad de las cuchillas mejoradas (hay también Spectral, con 100% del daño como chaos, y Electrified): no he leído las condiciones de cada una.",
-    "Qué skill clava los Impales mejor: Ethereal Knives (12 proyectiles, 250% more Impale Magnitude) o Whirling Blades (20 proyectiles, +0,6 s de tiempo de ataque).",
-    "Si el tope de venenos por objetivo limita a las cuchillas."
+    "Que una cuchilla Spectral sea la que sale de un Spectral Impale: la ficha nombra las tres mejoras (envenenada, Spectral, Electrified) sin decir de qué Impale sale cada una, y Spectral Impale no tiene página.",
+    "Si una misma cuchilla puede ser envenenada y Spectral a la vez.",
+    "Cómo se arranca más de un Impale por cuchilla (el 100% more por Impale adicional): la ficha habla de 'modificadores al número de Impales arrancados' sin dar ninguno."
    ],
    "como_se_comprueba": "Leer la ficha entera de Blade Vortex en el juego y probar contra un jefe: clavar, apuñalar con Viper Strike, canalizar y mirar en la barra de vida si el veneno sube con cada cuchilla."
   },
@@ -803,7 +865,7 @@
    "id": "A5",
    "titulo": "Gas Arrow: nube mucho más venenosa",
    "efecto": "buff",
-   "efecto_por": "Su nube envenena sin tirada, así que el encarecimiento no le llega, y además el parche le multiplica el daño de la nube por 3,6 y el veneno le dura 3 s.",
+   "efecto_por": "Su nube envenena sin tirada, así que el encarecimiento no le llega, y el parche le multiplica por 3,6 el daño de la nube del que sale el veneno.",
    "que": "Arco que tapiza el suelo con hasta seis nubes que envenenan a todo el que pasa, y que estallan en fuego si algo las detona.",
    "motor": {
     "nombre": "Gas Arrow",
@@ -825,15 +887,15 @@
      "apoyo": "L437"
     },
     {
-     "texto": "La magnitud base del veneno es el 20% por segundo del físico+chaos del golpe que lo pone, y dura 3 s (eran 2).",
-     "apoyo": "glosario.jsonl (Poison) + L278"
+     "texto": "La magnitud base del veneno es el 20% por segundo del físico+chaos del golpe que lo pone y dura 3 s (eran 2); por defecto solo cuenta un veneno a la vez, el más fuerte.",
+     "apoyo": "glosario.jsonl (Poison, Debuff, Ailment) + L278"
     },
     {
      "texto": "El implícito del carcaj Toxic pasa de probabilidad de veneno con ataques a 15-25% de magnitud.",
      "apoyo": "L921"
     },
     {
-     "texto": "El veneno de la nube a nivel 20 sale de una base 3,6 veces mayor y dura un 50% más: cada veneno hace en total unas 5,4 veces lo de antes.",
+     "texto": "Con un solo veneno contando, el daño por segundo de la nube a nivel 20 sube 3,6 veces por la base; la duración no suma daño por segundo dentro de la nube, pero deja 3 s de veneno a quien sale de ella.",
      "apoyo": "deducción",
      "de": [
       2,
@@ -909,16 +971,23 @@
      "fuente": "L437"
     },
     {
-     "que": "Daño total de un veneno de la nube a nivel 20 (base × duración)",
-     "antes": "218% × 2 s",
-     "ahora": "779% × 3 s, unas 5,4 veces",
-     "fuente": "L437 + L278"
+     "que": "Venenos que cuentan a la vez por defecto",
+     "antes": null,
+     "ahora": "1, el más fuerte",
+     "fuente": "glosario.jsonl (Debuff, Ailment)"
+    },
+    {
+     "que": "Daño por segundo del veneno de la nube a nivel 20",
+     "antes": "20% de 218%",
+     "ahora": "20% de 779%, 3,6 veces",
+     "fuente": "L437 + glosario.jsonl (Poison)"
     }
    ],
-   "depende_de": "Que el límite de venenos por enemigo no deje la nube en un solo veneno que se renueva: si es así, la subida se queda en el ×3,6 de la base y la duración solo da margen.",
+   "depende_de": null,
    "sin_comprobar": [
     "Cada cuánto envenena la nube a quien sigue dentro.",
-    "Si detonar la nube (876%) compensa perder el veneno que quedaba por poner."
+    "Si detonar la nube (876%) compensa perder el veneno que quedaba por poner.",
+    "Si seis nubes solapadas dan algo más que una: con un veneno contando, solo sumarían con '+1 veneno' (Escalating Poison no vale, pide golpe)."
    ],
    "como_se_comprueba": "En el juego, contra un jefe quieto: contar en la barra de vida cuántos venenos de nube lleva a la vez."
   },
@@ -1135,6 +1204,12 @@
      "fuente": "L278"
     },
     {
+     "que": "Venenos que cuentan a la vez por defecto",
+     "antes": null,
+     "ahora": "1, el más fuerte: disparar más deprisa no suma veneno",
+     "fuente": "glosario.jsonl (Debuff, Ailment)"
+    },
+    {
      "que": "Implícito del carcaj Toxic",
      "antes": "20-30% de probabilidad de veneno con ataques",
      "ahora": "15-25% de magnitud de veneno",
@@ -1143,7 +1218,7 @@
    ],
    "depende_de": "Que su duración de 3 s no suba con la base nueva (por ejemplo a 4,5 s): la ficha de 1.0 no está en mis fuentes.",
    "sin_comprobar": [
-    "Límite de venenos por enemigo: con disparo rápido y un solo veneno, lo que cuenta es el más gordo."
+    "Si Escalating Poison (pide una skill que golpee) vale para una skill que 'no golpea'."
    ],
    "como_se_comprueba": "Leer la ficha de la gema en 1.0: la línea 'Poison duration is … seconds'."
   },
@@ -1397,7 +1472,7 @@
    "titulo": "Poison Trap: veneno fuera del tope",
    "efecto": "buff",
    "efecto_por": "Skill nueva que envenena sin tirada, con un veneno que va aparte del tope de venenos, y las trampas no rompen Stealth.",
-   "que": "Trampas que sueltan una nube de 8 s; se tiran desde Stealth sin delatarse y su veneno se suma al de la skill principal.",
+   "que": "Trampas que sueltan una nube de 8 s; se tiran desde Stealth sin delatarse y su veneno va aparte del de cualquier otra skill.",
    "motor": {
     "nombre": "Poison Trap",
     "por_que": "La nube 'Does not Hit, but inflicts Necrotic Poison as though Hitting' con 474% del daño de ataque, dura 8 s, 3 usos con 3 s de cooldown; es Detonator y Hazard.",
@@ -1406,7 +1481,7 @@
    "aplicador": {
     "nombre": "La propia nube (de serie)",
     "como": "Envenena a todo lo que hay dentro durante 8 s, sin tirada.",
-    "cuesta": "Nada aparte. Pide 'Trap' como requisito de arma, que no sé qué objeto es."
+    "cuesta": "El arma: 'Requires: Trap', y Trap es una clase de arma (base Shrapnel Trap, etiqueta de dos manos, 0,8 s de lanzamiento). Para juntarla con dagas hace falta el segundo juego de armas."
    },
    "pasos": [
     {
@@ -1422,11 +1497,11 @@
      "apoyo": "hechos-exilecon.md C-83"
     },
     {
-     "texto": "Las trampas no rompen Stealth y recuperan un uso al entrar en Stealth; el veneno dura 3 s y su probabilidad sale del árbol y las joyas.",
-     "apoyo": "glosario.jsonl (Stealth) + L278, L279"
+     "texto": "Trap es una clase de arma con etiqueta de dos manos; las trampas no rompen Stealth y recuperan un uso al entrar en Stealth; el veneno dura 3 s, solo cuenta el más fuerte y su probabilidad sale del árbol y las joyas.",
+     "apoyo": "poe2db.py \"Shrapnel Trap\" · glosario.jsonl (Stealth, Debuff) + L278, L279"
     },
     {
-     "texto": "Es un veneno que no compite con los de la skill principal por el tope y que no paga aplicador: se suma a cualquier build de veneno del Shadow.",
+     "texto": "Es un veneno que no compite por el único hueco de veneno normal y que no paga aplicador, pero no se tira con las dagas en la mano: o la build es de trampas, o va en el segundo juego de armas.",
      "apoyo": "deducción",
      "de": [
       1,
@@ -1490,7 +1565,8 @@
    ],
    "depende_de": "Cuántos Necrotic Poison admite un enemigo: uno (definición de poe2db) o muchos (lo dicho por los desarrolladores).",
    "sin_comprobar": [
-    "De qué arma sale el 'daño de ataque' de una trampa.",
+    "Qué daño tiene un arma Trap: la única base que he visto (Shrapnel Trap) no lo enseña.",
+    "Si las armas Trap entran en la rebaja de las de dos manos (L811 nombra bastones, mazas y ballestas, no trampas).",
     "La ficha mezcla el rótulo 'Fire Trap' con las cifras: puede que el 474% sea de la explosión y no de la nube.",
     "Si Detonate (dispara todas las trampas con más daño y, desde Stealth, como Ambush) vale para una nube."
    ],
@@ -1597,6 +1673,12 @@
      "antes": "2 s",
      "ahora": "3 s",
      "fuente": "L278"
+    },
+    {
+     "que": "Venenos que cuentan a la vez por defecto, sin este único",
+     "antes": null,
+     "ahora": "1, el más fuerte",
+     "fuente": "glosario.jsonl (Debuff, Ailment)"
     },
     {
      "que": "Venenos vivos a 4 golpes por segundo, sin tope",
@@ -1725,7 +1807,7 @@
    ],
    "depende_de": "Que Acidic Concoction siga igual en 1.0: el parche no la nombra y la ficha es de la versión anterior.",
    "sin_comprobar": [
-    "Si consume un veneno o todos los que lleve el enemigo.",
+    "Si consume un veneno o todos los que lleve el enemigo (por defecto solo cuenta uno, el más fuerte).",
     "Si se puede lanzar el frasco con el arco equipado (PoB la da como 'Unarmed')."
    ],
    "como_se_comprueba": "En el juego: nube sobre un jefe y un frasco; mirar el bocado de vida y si el veneno desaparece de la barra."
@@ -2139,7 +2221,7 @@
   {
    "id": "unico:quatl's molt",
    "estado": "falta-leer",
-   "detalle": "L761 le da la skill Venomous Serpent, que al acabar un Sprint suelta veneno guardado e inflige 'Corrupting Poison'. Ni la skill ni Corrupting Poison tienen página en poe2db: falta saber cuánto guarda, cuánto pega y qué es ese veneno."
+   "detalle": "L761 le da la skill Venomous Serpent, que al acabar un Sprint suelta veneno guardado e inflige 'Corrupting Poison'. Segunda pasada: la página del único en poe2db sigue con el texto anterior (sin la skill) y no existen 'Venomous Serpent', 'Serpent's Venom', 'Corrupting Poison', 'CorruptingPoison' ni 'Corrupted Poison': falta saber cuánto guarda, cuánto pega y qué es ese veneno."
   },
   {
    "id": "mod:L880",
@@ -2332,7 +2414,7 @@
   {
    "id": "skill:cobra lash",
    "estado": "falta-leer",
-   "detalle": "poe2db solo trae la descripción de una entrada antigua ('Fires a poisonous projectile... that will chain') sin cifras de 1.0: falta su ficha (si envenena de serie, cuántas veces encadena, con qué arma)."
+   "detalle": "Segunda pasada con la ficha entera: poe2db sigue trayendo solo la descripción de una entrada antigua ('Fires a poisonous projectile based on your weapon that will chain between enemies', tipos Attack, Projectile, Chaos) sin una cifra de 1.0, y 'CobraLash' no existe: falta su ficha (si envenena de serie, cuántas veces encadena, con qué arma)."
   }
  ]
 }

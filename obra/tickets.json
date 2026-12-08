@@ -1,0 +1,222 @@
+{
+  "titulo": "Arquitectura de la información fiable",
+  "nota": "Plan aprobado con cambios por dos revisores. En marcha desde el 8 de diciembre de 2026.",
+  "tickets": [
+    {
+      "id": "B0",
+      "titulo": "Guardar y limpiar",
+      "depende": [],
+      "que": "Guardar una foto de todo lo que hay hoy y borrar después lo que hemos generado nosotros. Las fuentes crudas se quedan.",
+      "estado": "en-curso",
+      "problemas": [],
+      "por_que": "Lo generado hasta ahora (ideas, cartas, palancas) está hecho sobre un borrador con errores y con referencias por número de línea. Migrarlo costaba más que rehacerlo, y no es lo que queremos aprender.",
+      "aporta": "Empezamos sobre un repo limpio, donde solo hay fuentes y herramientas. Y todo lo borrado se puede recuperar desde la etiqueta.",
+      "desarrollo": [
+        "Commit de lo pendiente y etiqueta `antes-de-la-obra`.",
+        "Manifiesto: una lista de cada fuente con su hash.",
+        "Lista de borrado, con qué lee cada ruta (web, scripts, CLAUDE.md) y qué pasa con ese lector.",
+        "Javier aprueba la lista y se borra."
+      ],
+      "hecho": "Existe la etiqueta, existe el manifiesto, lo de la lista está borrado y nada más, y la web sigue cargando.",
+      "prueba": [
+        "La etiqueta `antes-de-la-obra` existe y contiene el árbol de hoy.",
+        "El manifiesto lista cada fuente con su hash; las transcripciones entran en git o el manifiesto dice dónde está su copia.",
+        "La web carga sus cuatro páginas sin error en consola."
+      ]
+    },
+    {
+      "id": "B1",
+      "titulo": "Fuentes y tramos: la identidad es mecánica",
+      "depende": [
+        "B0"
+      ],
+      "que": "El dato central: cada trozo de texto de una fuente es un tramo, identificado por la huella de su texto y la de su padre.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "Hasta ahora todo se citaba por número de línea, y al llegar otra fuente las citas quedaron apuntando a un archivo viejo. Además el troceador dejaba un tercio de las fichas sin nombre.",
+      "aporta": "Lo que entra no se puede perder: cada línea es un tramo y la cuenta cierra exacta. Y una cita sobrevive a que el archivo se reordene.",
+      "desarrollo": [
+        "Manifiesto de fuentes: hash, familia (qué documento es), versión del juego, revisión y fecha.",
+        "Un lector por familia que trocea y dice quién es el padre de cada tramo: títulos por su forma, cabeceras de ficha por moldes declarados, bloques tras dos puntos con su número de hijas.",
+        "Ese poco juicio (unos 3 moldes y 16 bloques en las notas) va en un archivo declarado, no en el código.",
+        "Nace el comprobador único, `tools/info/comprobar.py`."
+      ],
+      "hecho": "Cada línea de las notas oficiales y cada párrafo de una transcripción es exactamente un tramo, sin resto, y las claves no cambian al mover bloques.",
+      "prueba": [
+        "La cuenta de líneas no vacías es igual a la de tramos, en las notas y en una transcripción.",
+        "Las cuatro líneas '50% reduced Spirit' dan cuatro claves distintas.",
+        "Las tres 'Grants Skill: Covenant of…' cuelgan de Infernal Covenant y la siguiente línea es hermana.",
+        "Dos hermanos de texto idéntico se distinguen por su ordinal.",
+        "Falla si una línea acaba en dos puntos sin bloque declarado.",
+        "Mover un bloque entero no cambia ninguna clave.",
+        "Funciona con un archivo inventado que no es de PoE.",
+        "La pregunta '¿cuánto dura ahora el veneno?' se contesta citando claves."
+      ]
+    },
+    {
+      "id": "B2",
+      "titulo": "Entidades y menciones",
+      "depende": [
+        "B1"
+      ],
+      "que": "Una entidad es una cosa del juego, con un identificador que no significa nada y su lista de nombres. Qué tramo habla de qué entidad se calcula.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "El nombre no es la cosa: hay renombres, nombres traducidos y nombres mal oídos en un vídeo. Si la identidad sale del nombre, cada renombre rompe el sistema.",
+      "aporta": "Preguntar por una cosa devuelve todo lo que la menciona, se llame como se llame en cada fuente. Es lo único que se cura a mano, y es pequeño.",
+      "desarrollo": [
+        "Sacar los nombres de listas mecánicas: datos de PoB y cabeceras de las notas.",
+        "Tabla de entidades: identificador opaco, tipo y alias.",
+        "Calcular las menciones: alias en el texto del tramo, más lo que herede del padre.",
+        "Informe de tramos que no mencionan nada y de entidades con más tramos."
+      ],
+      "hecho": "Los renombres conocidos son una sola entidad, ningún alias es ambiguo y las menciones casan por palabra entera.",
+      "prueba": [
+        "'Jagged Ground II' y 'Tectonic Ground' son la misma entidad; 'Benevolence' y 'Keeper's Oblation' también.",
+        "Ningún par (alias, tipo) apunta a dos entidades.",
+        "'Arcane Parry' no menciona a Arc, y 'Mark for Death II' no es 'Mark for Death'.",
+        "La línea de Beidat's Gaze, Hand y Will menciona tres entidades.",
+        "'Arc: Projectiles deal 2%…' bajo Gemling Legionnaire menciona a las dos."
+      ]
+    },
+    {
+      "id": "B3",
+      "titulo": "Clases por ruta y derivados que se rehacen",
+      "depende": [
+        "B1"
+      ],
+      "que": "La ruta de un archivo dice qué clase de información es, y todo lo derivado se puede borrar y rehacer con un comando.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "Hoy en una misma carpeta hay fuentes, archivos generados y opinión nuestra, y un archivo que generé hoy no tiene script en el repo. No se sabe cuánto fiarse de cada cosa.",
+      "aporta": "Sabes qué es un archivo por dónde está: lo que no se toca, lo que se regenera y lo que es juicio. Y nada derivado puede quedarse viejo sin que se note.",
+      "desarrollo": [
+        "Unos pocos prefijos de ruta: fuente, derivado, juicio, método.",
+        "Lo que se baja de poe2db o sale de PoB se guarda crudo y entero como fuente, con fecha.",
+        "Un comando por derivado, que funciona sin red.",
+        "Arreglar el registro de llamadas: hoy corta la respuesta y se traga los errores."
+      ],
+      "hecho": "Toda ruta tiene una clase y solo una, y borrar los derivados y regenerarlos da lo mismo.",
+      "prueba": [
+        "Toda ruta seguida en git o listada en el manifiesto cae en un prefijo y solo en uno.",
+        "Borrar los derivados y regenerar sin red da el mismo hash, y ninguno está vacío.",
+        "Un derivado que ningún comando escribe hace fallar el comprobador.",
+        "El registro de llamadas a red y a PoB guarda la respuesta entera, y si no puede escribir corta la llamada."
+      ]
+    },
+    {
+      "id": "B6",
+      "titulo": "Qué ha cambiado y qué caduca",
+      "depende": [
+        "B1",
+        "B2"
+      ],
+      "que": "Saber qué ha cambiado entre dos versiones de una fuente y qué de lo escrito depende de lo que cambió.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "El veneno pasó de 3 a 4 segundos entre el borrador y la oficial, y nada avisó a lo que dependía de ese dato.",
+      "aporta": "Cuando llega una fuente nueva, sale sola la lista de lo que ha cambiado y de lo que ha quedado caducado. No depende de que alguien se acuerde.",
+      "desarrollo": [
+        "Emparejar tramos entre dos fuentes de la misma familia: uno a uno, y solo entre los que hablan de la misma entidad o cuyo padre ya está emparejado.",
+        "Un par con los números distintos es un cambio.",
+        "Las citas se encuentran buscando claves en los archivos de juicio.",
+        "Caduca una cita si su clave tiene un par con cambio, o si ya no existe y no tiene par."
+      ],
+      "hecho": "Con el par real, borrador contra oficial, lista los cambios de verdad y no lista las frases que solo están reescritas.",
+      "prueba": [
+        "Ningún tramo tiene más de una pareja.",
+        "Lista la duración del veneno, 3 s contra 4 s.",
+        "La línea de Spirit de Guiding Palm no sale como cambio.",
+        "30 cambios listados, sacados con semilla fija y guardados en un archivo, revisados a ojo sin ningún falso.",
+        "La línea '(NEW) Arc' empareja con la de Arc de arriba sin cambio.",
+        "Retocar un título no caduca a sus hijos.",
+        "Un archivo de prueba que cita una clave cambiada sale como caducado."
+      ]
+    },
+    {
+      "id": "B4",
+      "titulo": "Índice por niveles y consulta",
+      "depende": [
+        "B2",
+        "B3",
+        "B6"
+      ],
+      "que": "Una sola orden para preguntar, que enseña por niveles lo que hay y siempre dice cuánto queda por ver.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "Un agente busca lo que se le ocurre y no ve el resto. Y las reglas escritas en un documento que hay que abrir no se leen: manda lo que la herramienta enseña.",
+      "aporta": "El agente sabe qué existe antes de buscar, recibe la lista cerrada de todo lo que menciona una cosa, y cada respuesta le dice el siguiente paso.",
+      "desarrollo": [
+        "Tres niveles calculados: las fuentes; las cabeceras de cada fuente con cuántos tramos hay en cada sección; los tramos.",
+        "Consulta por entidad: todo lo que la menciona, de todas las fuentes, con su total.",
+        "Cada respuesta acaba con 'servidos N de M', las secciones que quedan y una línea `Sigue:` con la orden literal.",
+        "Responde de una sola versión del juego; la otra, solo como 'antes'.",
+        "Una orden `cerrar` que rechaza una respuesta que cite una entidad sin haberla servido entera."
+      ],
+      "hecho": "Un agente que solo conoce el nombre de la orden puede saber qué hay, pedirlo y ver cuánto le falta.",
+      "prueba": [
+        "Sin argumentos enseña las fuentes, la versión vigente y las órdenes.",
+        "Las cabeceras de las notas oficiales suman el total de tramos de la fuente.",
+        "La consulta por entidad trae todos los tramos que la mencionan, con su total M.",
+        "Ninguna respuesta pasa de 4 KB.",
+        "El registro guarda las claves servidas por llamada.",
+        "`cerrar` rechaza una respuesta que cite una entidad con servidos menor que M.",
+        "`CLAUDE.md` nombra la orden en una línea."
+      ],
+      "limite": "En una pregunta suelta, lo que no cuelga de ninguna entidad no se puede forzar."
+    },
+    {
+      "id": "B5",
+      "titulo": "Recorrido: lo que hay que ver se entrega",
+      "depende": [
+        "B4"
+      ],
+      "que": "Para una tarea que exige haberlo visto todo, la fuente se le entrega al agente en tandas y tiene que dar un estado por cada tramo.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "Al llegar las notas oficiales se leyeron enteras unas 500 líneas de 1.816 y el resto se buscó con hipótesis propias. Lo que no se tiene delante no se investiga.",
+      "aporta": "La cobertura deja de ser lo que el agente dice haber leído: la calcula la herramienta y decide si la entrega vale.",
+      "desarrollo": [
+        "La herramienta genera el encargo: parte la fuente en tandas de 80 tramos como mucho, cortadas por sección, con el texto dentro.",
+        "Apunta qué claves ha entregado a esa sesión y da a cada tramo un número corto.",
+        "Dos estados: `toca`, que obliga a nombrar la entidad o el número que lo justifica, y `no toca`.",
+        "Cada tanda lleva dos o tres testigos de respuesta conocida."
+      ],
+      "hecho": "Una entrega incompleta, con un testigo fallado o con algo afirmado sin clave se rechaza sola.",
+      "prueba": [
+        "Se rechaza si la unión de tramos con estado no es igual a los de la fuente.",
+        "Se rechaza si queda una tanda pendiente.",
+        "Se rechaza si falla un testigo.",
+        "Se rechaza si cita una clave no entregada a esa sesión, o afirma algo sin clave.",
+        "Test con una entrega buena y una mala por cada motivo."
+      ],
+      "limite": "Nada prueba que un tramo marcado 'no toca' se haya leído. Los testigos lo acercan, no lo garantizan."
+    },
+    {
+      "id": "B7",
+      "titulo": "Prueba de uso con trampa",
+      "depende": [
+        "B5",
+        "B6"
+      ],
+      "que": "Una prueba que demuestra que un agente no pasa de la información, no solo que encuentra lo que se le pregunta.",
+      "estado": "pendiente",
+      "problemas": [],
+      "por_que": "Una prueba con preguntas de respuesta conocida se aprueba con un grep. No mide el fallo que queremos quitar.",
+      "aporta": "Es el examen de toda la obra: si se aprueba con la arquitectura y se suspende sin ella, la arquitectura sirve para algo.",
+      "desarrollo": [
+        "La tarea nombra unas entidades por un alias.",
+        "Un script elige diez tramos que las mencionan solo por herencia o por otro alias, sin ninguna palabra en común con el enunciado, y diez de control que no tienen que ver.",
+        "Javier aprueba la lista y se congela antes de lanzar.",
+        "Un agente sin contexto recibe solo el nombre de la orden.",
+        "Se repite el mismo encargo dándole solo grep, como control."
+      ],
+      "hecho": "El agente saca los diez tramos escondidos y descarta los diez de control, y el mismo agente solo con grep no lo consigue.",
+      "prueba": [
+        "Los diez tramos plantados salen `toca` y los diez de control `no toca`, con cobertura del 100%, en tres pasadas.",
+        "Solo con grep encuentra menos de diez. Si no, la prueba no vale.",
+        "Una pregunta cuya respuesta cambia entre versiones se contesta con la versión pedida."
+      ]
+    }
+  ]
+}

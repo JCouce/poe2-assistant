@@ -19,7 +19,11 @@ for n in nombres:
     print(f"\n===== {n} · {url}")
     if not txt: print("No existe esa página (prueba otro nombre: las notas del parche traen nombres traducidos)."); 
     else:
-        print(txt[:2600] + (" … (recortado)" if len(txt) > 2600 else ""))
+        # La carta va antes de la lista de soportes y de la tabla por nivel: eso es lo que se enseña entero.
+        corte = min([i for i in (txt.find("Supported By /"), txt.find("Level Effect /")) if i > 0] or [len(txt)])
+        carta = txt[:corte] if corte > 200 else txt
+        print(carta[:9000] + (" … (recortado)" if len(carta) > 9000 else ""))
+        if corte < len(txt): print(f"[Fuera: la tabla por nivel y la lista de soportes, {len(txt) - corte} caracteres.]")
         defs = {}
         for t, h in list(kws.items())[:40]:
             d = limpio(get("https://poe2db.tw/us/hover" + h)); time.sleep(0.15)

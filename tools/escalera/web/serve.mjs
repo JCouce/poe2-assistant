@@ -9,6 +9,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 import { buildIndex } from './build-index.mjs';
 import { listCases } from './build-ficha.mjs';
 import { buildIdeas, guardarVeredicto } from './build-ideas.mjs';
@@ -22,6 +23,10 @@ const li = args.indexOf('--lan');
 const lan = li >= 0;
 if (lan) args.splice(li, 1);
 const host = lan ? '0.0.0.0' : '127.0.0.1';
+// --tailscale: además escucha en la IP de este equipo en Tailscale (solo lectura desde ahí). No abre la red local.
+const ti = args.indexOf('--tailscale');
+const tailnet = ti >= 0;
+if (tailnet) args.splice(ti, 1);
 const dirs = (args.length ? args : [path.join(HERE, 'demo')]).map((d) => path.resolve(d));
 
 for (const d of dirs) {
@@ -33,6 +38,9 @@ for (const d of dirs) {
 
 // Ideas de build (ideas.html): entregas de investigacion/<versión>/. IDEAS_DIR para otra carpeta.
 const ideasDir = path.resolve(process.env.IDEAS_DIR ?? path.join(HERE, '../../../investigacion/1.0'));
+
+// Tickets de la obra en marcha (obra.html).
+const obraFile = path.resolve(HERE, '../../../obra/tickets.json');
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml' };
 
@@ -68,6 +76,7 @@ const server = http.createServer(async (req, res) => {
   try {
     if (p === '/data/index.json') return send(res, 200, JSON.stringify(await buildIndex(dirs)), TYPES['.json']);
     if (p === '/data/ideas.json') return send(res, 200, JSON.stringify(fs.existsSync(ideasDir) ? buildIdeas(ideasDir) : { grupos: [], notas: {}, veredictos: {} }), TYPES['.json']);
+    if (p === '/data/obra.json') return fs.existsSync(obraFile) ? send(res, 200, fs.readFileSync(obraFile), TYPES['.json']) : send(res, 404, 'No encontrado');
     if (p === '/data/fichas.json') return send(res, 200, JSON.stringify({ cases: listCases(dirs) }), TYPES['.json']);
     const m = /^\/data\/(\d+)(\/.+)$/.exec(p);
     if (m) return dirs[m[1]] ? serveFile(res, dirs[m[1]], m[2]) : send(res, 404, 'No encontrado');
@@ -87,3 +96,11 @@ server.listen(port, host, () => {
   if (lan) console.log(`  abierta a la red local (solo se escriben los veredictos de ideas): http://<ip-de-este-equipo>:${port}/ (ciérrala al acabar)`);
   for (const d of dirs) console.log(`  pruebas de ${d}`);
 });
+if (tailnet && !lan) {
+  let ip = '';
+  try { ip = execFileSync('tailscale', ['ip', '-4'], { encoding: 'utf8' }).trim().split('\n')[0]; } catch { /* sin tailscale */ }
+  if (!ip) { console.error('No encuentro la IP de Tailscale: ¿está conectado?'); process.exit(1); }
+  http.createServer((req, res) => server.emit('request', req, res))
+    .on('error', (err) => { console.error(String(err)); process.exit(1); })
+    .listen(port, ip, () => console.log(`  por Tailscale, solo lectura: http://${ip}:${port}/`));
+}

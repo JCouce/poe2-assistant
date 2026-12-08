@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obra</title>
+  <meta name="color-scheme" content="dark">
+  <link rel="stylesheet" href="ficha.css">
+  <style>
+    main { display: grid; gap: 1.25rem; padding: 1.25rem clamp(0.75rem, 3vw, 2rem) 3rem; }
+    h1 { margin: 0; font-size: 1.5rem; }
+    .resumen { color: var(--muted); margin: 0; max-inline-size: 80ch; }
+    .barra { display: flex; block-size: 0.5rem; background: var(--panel-2); border-radius: 2px; overflow: hidden; max-inline-size: 40rem; }
+    .barra i { background: var(--ok); }
+    .barra i.curso { background: var(--warn); }
+    .obra { display: grid; grid-template-columns: minmax(16rem, 24rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+    .tickets { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+    .ticket { display: grid; grid-template-columns: 2.4rem 1fr; gap: 0.15rem 0.6rem; inline-size: 100%; text-align: start; padding: 0.6rem 0.75rem; background: var(--panel); color: var(--ink); font: inherit; border: 1px solid var(--hair); border-inline-start: 5px solid var(--hair); border-radius: 2px; cursor: pointer; }
+    .ticket:hover { border-color: var(--muted); border-inline-start-color: var(--muted); }
+    .ticket[aria-current="true"] { background: var(--panel-2); outline: 1px solid var(--ink); }
+    .ticket[data-estado="hecho"] { border-inline-start-color: var(--ok); }
+    .ticket[data-estado="en-curso"] { border-inline-start-color: var(--warn); }
+    .ticket { scroll-margin-block-start: 4rem; }
+    .ticket__id { grid-row: span 2; font-family: var(--mono, monospace); color: var(--muted); }
+    .ticket__titulo { font-weight: 600; }
+    .estado { font-size: 0.8rem; font-weight: 700; color: var(--muted); }
+    .estado::before { content: ""; display: inline-block; inline-size: 0.6rem; block-size: 0.6rem; border-radius: 50%; margin-inline-end: 0.4rem; border: 2px solid currentColor; }
+    [data-estado="hecho"] .estado { color: var(--ok); }
+    [data-estado="hecho"] .estado::before { background: currentColor; }
+    [data-estado="en-curso"] .estado { color: var(--warn); }
+    .estado .aviso { color: var(--no); margin-inline-start: 0.6rem; }
+    .detalle { position: sticky; inset-block-start: 4rem; display: grid; gap: 1.1rem; padding: 1.1rem 1.25rem 1.4rem; background: var(--panel); border: 1px solid var(--hair); border-radius: 2px; max-inline-size: 72ch; }
+    .detalle__cab { display: flex; flex-wrap: wrap; gap: 0.3rem 1rem; align-items: baseline; }
+    .detalle h2 { margin: 0; font-size: 1.25rem; flex: 1 1 14rem; }
+    .breve { margin: 0; font-size: 1.05rem; line-height: 1.45; }
+    .detalle section { display: grid; gap: 0.35rem; }
+    .detalle h3 { margin: 0; font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .detalle p, .detalle ul, .detalle ol { margin: 0; line-height: 1.5; }
+    .detalle ul, .detalle ol { padding-inline-start: 1.4rem; display: grid; gap: 0.3rem; }
+    .detalle ul { list-style: disc; }
+    .detalle ol { list-style: decimal; }
+    .detalle li::marker { color: var(--muted); }
+    code { font-family: var(--mono, ui-monospace, monospace); font-size: 0.9em; background: var(--panel-2); padding: 0.05em 0.3em; border-radius: 2px; overflow-wrap: anywhere; }
+    .detalle .meta { color: var(--muted); font-size: 0.9rem; }
+    .detalle .limite { border-inline-start: 3px solid var(--warn); padding-inline-start: 0.7rem; }
+    .detalle .problemas li { color: var(--no); }
+    .vacio { color: var(--muted); }
+    .ticket { min-block-size: 3.25rem; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+    @media (max-width: 52rem) {
+      main { padding-inline: 0.75rem; gap: 1rem; }
+      .obra { grid-template-columns: 1fr; }
+      .detalle { position: static; max-inline-size: none; margin-block: 0.4rem 0.6rem; padding: 1rem; border-inline-start: 5px solid var(--ink); scroll-margin-block-start: 4.5rem; }
+      .obra > .detalle { display: none; }
+      li > .detalle .detalle__cab { display: none; }
+      .detalle p, .detalle li, .breve { font-size: 1rem; overflow-wrap: anywhere; }
+      .sitio { overflow-x: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <nav class="sitio" aria-label="Secciones"><a href="./" title="Los retos, contados">Escalera</a><a href="ficha.html" title="Cada build por dentro">Fichas</a><a href="ideas.html" title="Lo que sale del parche">Ideas</a><a href="obra.html" aria-current="page" title="Los tickets en marcha">Obra</a></nav>
+  </header>
+  <main id="main">
+    <h1 id="titulo">Obra</h1>
+    <p class="resumen" id="resumen">Cargando…</p>
+    <div class="barra" id="barra" role="img"></div>
+    <div class="obra">
+      <ol class="tickets" id="tickets" aria-label="Tickets"></ol>
+      <article class="detalle" id="detalle" aria-live="polite"><p class="vacio">Elige un ticket de la lista para ver por qué se hace, cómo y con qué prueba se da por hecho.</p></article>
+    </div>
+  </main>
+  <script type="module">
+    const NOMBRE = { pendiente: 'Pendiente', 'en-curso': 'En curso', hecho: 'Hecho' };
+    // El texto entre comillas invertidas se enseña como código.
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) String(text).split('`').forEach((trozo, i) => e.append(i % 2 ? Object.assign(document.createElement('code'), { textContent: trozo }) : trozo)); return e; };
+    const lista = (items, ordenada) => { const l = el(ordenada ? 'ol' : 'ul'); l.append(...items.map((x) => el('li', '', x))); return l; };
+    const seccion = (titulo, cuerpo, cls) => { const s = el('section', cls); s.append(el('h3', '', titulo), cuerpo); return s; };
+    let obra = { tickets: [] };
+    const elegido = () => decodeURIComponent(location.hash.slice(1));
+
+    const VACIO = 'Elige un ticket de la lista para ver por qué se hace, cómo y con qué prueba se da por hecho.';
+    function cierra() { const d = document.getElementById('detalle'); delete d.dataset.estado; d.replaceChildren(el('p', 'vacio', VACIO)); document.querySelector('.obra').append(d); }
+    function pintaLista() {
+      document.querySelector('.obra').append(document.getElementById('detalle'));
+      const ts = obra.tickets;
+      const n = (e) => ts.filter((t) => t.estado === e).length;
+      document.getElementById('titulo').textContent = obra.titulo ?? 'Obra';
+      document.getElementById('resumen').textContent = `${n('hecho')} de ${ts.length} hechos · ${n('en-curso')} en curso${obra.nota ? ' · ' + obra.nota : ''}`;
+      const barra = document.getElementById('barra');
+      barra.replaceChildren();
+      barra.setAttribute('aria-label', `${n('hecho')} de ${ts.length} hechos`);
+      for (const [e, cls] of [['hecho', ''], ['en-curso', 'curso']]) { const i = el('i', cls); i.style.flex = `0 0 ${ts.length ? (100 * n(e)) / ts.length : 0}%`; barra.append(i); }
+      document.getElementById('tickets').replaceChildren(...ts.map((t) => {
+        const li = el('li'); const b = el('button', 'ticket'); b.type = 'button'; b.dataset.estado = t.estado;
+        if (t.id === elegido()) b.setAttribute('aria-current', 'true');
+        const estado = el('span', 'estado', NOMBRE[t.estado] ?? t.estado);
+        if (t.problemas?.length) estado.append(el('span', 'aviso', `${t.problemas.length} ${t.problemas.length === 1 ? 'problema' : 'problemas'}`));
+        b.append(el('span', 'ticket__id', t.id), el('span', 'ticket__titulo', t.titulo), estado);
+        b.addEventListener('click', () => { if (t.id === elegido()) history.replaceState(null, '', location.pathname); else location.hash = t.id; if (!elegido()) { pintaLista(); cierra(); } });
+        b.setAttribute('aria-expanded', String(t.id === elegido()));
+        li.append(b); return li;
+      }));
+    }
+
+    function pintaDetalle() {
+      const t = obra.tickets.find((x) => x.id === elegido());
+      const d = document.getElementById('detalle');
+      if (!t) return;
+      d.dataset.estado = t.estado;
+      const cab = el('div', 'detalle__cab'); cab.append(el('h2', '', `${t.id} · ${t.titulo}`), el('span', 'estado', NOMBRE[t.estado] ?? t.estado));
+      const partes = [cab, el('p', 'breve', t.que)];
+      if (t.depende?.length) partes.push(el('p', 'meta', `Va después de ${t.depende.join(', ')}.`));
+      if (t.problemas?.length) partes.push(seccion('Problemas', lista(t.problemas), 'problemas'));
+      if (t.por_que) partes.push(seccion('Por qué lo hacemos', el('p', '', t.por_que)));
+      if (t.aporta) partes.push(seccion('Qué nos aporta', el('p', '', t.aporta)));
+      if (t.desarrollo?.length) partes.push(seccion('Cómo es el desarrollo', lista(t.desarrollo, true)));
+      if (t.hecho) partes.push(seccion('Cuándo se considera hecho', el('p', '', t.hecho)));
+      if (t.prueba?.length) partes.push(seccion('La prueba que lo demuestra', lista(t.prueba)));
+      if (t.limite) partes.push(seccion('Lo que no arregla', el('p', '', t.limite), 'limite'));
+      d.replaceChildren(...partes);
+      coloca(true);
+    }
+
+    // En pantalla estrecha el detalle se abre debajo del ticket pulsado; en ancha, a la derecha.
+    const estrecha = matchMedia('(max-width: 52rem)');
+    function coloca(mueve) {
+      const d = document.getElementById('detalle');
+      const actual = document.querySelector('.ticket[aria-current="true"]');
+      if (estrecha.matches && actual) { actual.parentElement.append(d); if (mueve) actual.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      else document.querySelector('.obra').append(d);
+    }
+    estrecha.addEventListener('change', () => coloca(false));
+
+    async function carga() {
+      const res = await fetch('data/obra.json');
+      if (!res.ok) { document.getElementById('resumen').textContent = 'No hay tickets todavía.'; return; }
+      const nueva = await res.json();
+      if (JSON.stringify(nueva) === JSON.stringify(obra)) return;
+      obra = nueva; pintaLista(); pintaDetalle();
+    }
+    addEventListener('hashchange', () => { pintaLista(); pintaDetalle(); });
+    carga();
+    setInterval(carga, 15000);
+  </script>
+</body>
+</html>
