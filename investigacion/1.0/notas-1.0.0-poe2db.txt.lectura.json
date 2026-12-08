@@ -1,0 +1,53 @@
+{
+  "nota": "Juicio de lectura de esta fuente. 'bloques': cada línea acabada en dos puntos, con cuántas de las líneas siguientes son hijas suyas y por dónde empieza la última (las dos cosas tienen que cuadrar); o 'hasta: fin' si todo lo que sigue es suyo. 'cierres': líneas que cierran antes de tiempo la ficha o la sección abierta. 'testigos': lo que el comprobador exige de esta fuente.",
+  "bloques": [
+    {
+      "abre": "Updated the available upscaling modes:",
+      "hijas": 4,
+      "ultima": "Added support for"
+    },
+    {
+      "abre": "Reworked animation-driven movement in player Skills, such as stepping forward to Hit enemies or leaping into the air to slam. The specific changes are as follows:",
+      "hijas": 4,
+      "ultima": "None of the"
+    },
+    {
+      "abre": "Added a new multiple-choice Ascendancy Passive Skill, Infernal Pact. Pact Skills consume a percentage of a resource to apply a buff to you and Allies in an area. The options are as follows:",
+      "hijas": 3,
+      "ultima": "Grants the Pact of Kosis"
+    },
+    {
+      "abre": "The Unravelling Ascendancy Passive Skill now requires Waking Dream to be allocated first, and is now a multiple-choice Passive with 4 options. One option retains the original effect of Unravelling, while the other 3 options are as follows:",
+      "hijas": 3,
+      "ultima": "Your Chaos Damage also contributes to Shock"
+    },
+    {
+      "abre": "The additional Quality effects granted to the following skills by the Gemling Legionnaire's Advanced Thaumaturgy Ascendancy Passive Skill have been updated:",
+      "hijas": 58,
+      "ultima": "Wind Dancer: 40%"
+    },
+    {
+      "abre": "The Knight-errant Unique Boots no longer grant Iron Reflexes. You now gain 1 Valour per metre you move. Valour replaces Rage, and each point grants 1% more Armour and Evasion, up to a maximum of 40% more. They also now grant the following effects, alternating every 5 seconds:",
+      "hijas": 3,
+      "ultima": "+30–50 to Stun"
+    },
+    {
+      "abre": "Removed the effect that causes Wind Skills which can be Empowered by Elemental Ground Surfaces to count as being Empowered by Ignited, Shocked and Chilled Ground simultaneously from The Taming Unique Ring. These Wind Skills now have:",
+      "hijas": 3,
+      "ultima": "25–50% chance to count as being Empowered by Chilled"
+    }
+  ],
+  "cierres": [
+    {
+      "linea": "Translated from the Tencent (China) patch notes. Names that already exist in the game use their official English names; names new in 1.0 have no official English yet and are translated, so they may differ from GGG's final wording.",
+      "cierra": "seccion"
+    }
+  ],
+  "testigos": [
+    {
+      "tipo": "gemelos",
+      "texto": "Added a new Unique: Fidelio.",
+      "cuantas": 2
+    }
+  ]
+}

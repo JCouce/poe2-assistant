@@ -1,0 +1,116 @@
+{
+  "nota": "Juicio de lectura de esta fuente. 'bloques': cada línea acabada en dos puntos, con cuántas de las líneas siguientes son hijas suyas y por dónde empieza la última (las dos cosas tienen que cuadrar); o 'hasta: fin' si todo lo que sigue es suyo. 'cierres': líneas que cierran antes de tiempo la ficha o la sección abierta. 'testigos': lo que el comprobador exige de esta fuente.",
+  "bloques": [
+    {
+      "abre": "The Spirit buffs granted by Rite of the Passage or from any other sources on the player have changed. Below are what each Spirit buff now provides:",
+      "hijas": 9,
+      "ultima": "Spirit Of The Cat:"
+    },
+    {
+      "abre": "Adjustments have been made to existing Hazard skills:",
+      "hijas": 4,
+      "ultima": "Hazards that trigger at the end of their duration now"
+    },
+    {
+      "abre": "The additional Quality effects granted by the Advanced Thaumaturgy Ascendancy Passive Skill have been updated for the following skills (values listed at 20 quality):",
+      "hijas": 78,
+      "ultima": "Wind Dancer: Now"
+    },
+    {
+      "abre": "A number of Unique Beasts that can be Tamed after allocating The Natural Order Ascendancy Passive Skill have been updated:",
+      "hijas": 5,
+      "ultima": "The Tamed Scourge"
+    },
+    {
+      "abre": "Added a new multi-choice Ascendancy Passive Skill, Infernal Covenant. These Covenant Skills are area Buffs which consume a percentage of a resource to Buff you and Allies in the area. The available choices are:",
+      "hijas": 3,
+      "ultima": "Grants Skill: Covenant of K'Tash."
+    },
+    {
+      "abre": "Umbral Souls granted by the Umbral Well Ascendancy Passive Skill have had their bonuses adjusted:",
+      "hijas": 8,
+      "ultima": "Skeletal Reavers now"
+    },
+    {
+      "abre": "The Unravelling Ascendancy Passive Skill now requires Waking Dream, and is now a multi-choice Passive with 4 options available. One of these options grants the previous benefits from Unravelling, with the other 3 being:",
+      "hijas": 3,
+      "ultima": "Your Chaos Damage also contributes to Shock"
+    },
+    {
+      "abre": "The Fist of Stone Gloves Modifiers from the Way of the Stone Ascendancy Passive Skill have been adjusted:",
+      "hijas": 4,
+      "ultima": "Explicit and Implicit"
+    },
+    {
+      "abre": "Player Skill cooldowns have had their functionality adjusted:",
+      "hijas": 3,
+      "ultima": "Improved and standardised"
+    },
+    {
+      "abre": "Animation-driven movement in player skills, such as stepping towards enemies to hit them or jumping into the air to slam, has been reworked. Its behaviour has been changed in the following ways:",
+      "hijas": 4,
+      "ultima": "None of the"
+    },
+    {
+      "abre": "Minion damage calculations have been standardised and unified, fixing a number of issues with Spectres and Tamed Beasts. Two of the bugs fixed have significant balance impacts:",
+      "hijas": 2,
+      "ultima": "High-power Minions are"
+    },
+    {
+      "abre": "A number of changes have been made to reduce the amount to which gem level modifiers outcompete all other sources of damage for spellcaster builds:",
+      "hijas": 7,
+      "ultima": "Additional Suffix modifiers"
+    },
+    {
+      "abre": "Updated the Graphics Upscale Modes available:",
+      "hijas": 4,
+      "ultima": "Added support for"
+    },
+    {
+      "abre": "Fixed several cases of Microtransactions missing audio:",
+      "hijas": 5,
+      "ultima": "Suspicious Rock Pets"
+    },
+    {
+      "abre": "Updated Patch Notes:",
+      "hasta": "fin"
+    },
+    {
+      "abre": "Updates for 8th December:",
+      "hasta": "fin"
+    }
+  ],
+  "cierres": [
+    {
+      "linea": "We will be continuing to redesign and rebalance underperforming existing uniques in future content updates.",
+      "cierra": "ficha"
+    },
+    {
+      "linea": "We really hope you enjoy the Full Release of Path of Exile 2. Thank you for your continued support!",
+      "cierra": "seccion"
+    }
+  ],
+  "testigos": [
+    {
+      "tipo": "distintas",
+      "contiene": "Now has 50% reduced Spirit. Existing items are not affected",
+      "cuantas": 4
+    },
+    {
+      "tipo": "cuelgan",
+      "padre_acaba": "The available choices are:",
+      "hijas_empiezan": "Grants Skill: Covenant of",
+      "cuantas": 3,
+      "siguiente": "hermana"
+    },
+    {
+      "tipo": "responde",
+      "pregunta": "¿cuánto dura ahora el veneno?",
+      "palabras": [
+        "poison",
+        "duration"
+      ],
+      "clave": "63969f2695a9"
+    }
+  ]
+}

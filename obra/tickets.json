@@ -32,7 +32,7 @@
         "B0"
       ],
       "que": "El dato central: cada trozo de texto de una fuente es un tramo, identificado por la huella de su texto y la de su padre.",
-      "estado": "pendiente",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "Hasta ahora todo se citaba por número de línea, y al llegar otra fuente las citas quedaron apuntando a un archivo viejo. Además el troceador dejaba un tercio de las fichas sin nombre.",
       "aporta": "Lo que entra no se puede perder: cada línea es un tramo y la cuenta cierra exacta. Y una cita sobrevive a que el archivo se reordene.",
@@ -49,10 +49,12 @@
         "Las tres 'Grants Skill: Covenant of…' cuelgan de Infernal Covenant y la siguiente línea es hermana.",
         "Dos hermanos de texto idéntico se distinguen por su ordinal.",
         "Falla si una línea acaba en dos puntos sin bloque declarado.",
-        "Mover un bloque entero no cambia ninguna clave.",
+        "Mover un bloque entero sin sacarlo de su padre no cambia ninguna clave; sacarlo de su padre hace fallar el comprobador.",
         "Funciona con un archivo inventado que no es de PoE.",
         "La pregunta '¿cuánto dura ahora el veneno?' se contesta citando claves."
-      ]
+      ],
+      "cierre": "3.999 tramos: 1.816 de las notas oficiales, 978 del borrador y 1.205 de 18 transcripciones. 4 moldes, 23 bloques y 3 cierres declarados. El comprobador corre 8 comprobaciones en menos de un segundo y hay 34 pruebas. Devuelto una vez por el revisor (las claves dependían del orden entre secciones de título repetido; las hijas de un bloque no se comprobaban; la comprobación de nombres se podía engañar) y aprobado a la segunda.",
+      "limite": "Las subsecciones cuelgan todas de la raíz, no unas de otras. Retocar el título de una sección grande cambia la clave de todo lo que cuelga de ella (hasta 419). Las listas que no abren con dos puntos no se ven como listas. Un bloque declarado de forma coherente pero equivocada pasa: es juicio en datos, se revisa a ojo. La comprobación de nombres del juego caza descuidos, no a quien quiera esconderlos."
     },
     {
       "id": "B2",

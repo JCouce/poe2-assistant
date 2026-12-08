@@ -1,0 +1,13 @@
+{
+  "recetario": {
+    "unidad": "linea",
+    "conectores": ["a", "con", "de", "del", "el", "en", "la", "las", "los", "y"],
+    "formas": [
+      {"papel": "ficha", "molde": "Receta: <nombre>."},
+      {"papel": "titulo", "forma": "titular"}
+    ]
+  },
+  "charla": {
+    "unidad": "parrafo"
+  }
+}

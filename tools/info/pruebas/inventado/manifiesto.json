@@ -1,0 +1,30 @@
+{
+  "nota": "Repo inventado para probar tools/info con algo que no es del juego.",
+  "lectores": "lectores.json",
+  "patrones": [
+    "recetario.txt",
+    "charla.md"
+  ],
+  "fuentes": [
+    {
+      "ruta": "charla.md",
+      "familia": "charla-huerto",
+      "lector": "charla",
+      "juego": null,
+      "revision": "1",
+      "fecha": "2024-03-02",
+      "sha256": "0ec2827537e6c07aa594552a1f9cd066d94cf57b48f4389247ef219ceee307f6",
+      "bytes": 274
+    },
+    {
+      "ruta": "recetario.txt",
+      "familia": "recetario-casa",
+      "lector": "recetario",
+      "juego": null,
+      "revision": "segunda-edicion",
+      "fecha": "2024-01-15",
+      "sha256": "3e838960c212362b14b5029f1c3b43d3f079b1e2bbdebdb94836d75ae49e2e84",
+      "bytes": 1206
+    }
+  ]
+}
