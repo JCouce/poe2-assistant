@@ -1,0 +1,13 @@
+{
+  "nota": "Palabras de las fuentes que son un número. Al comparar dos revisiones cuentan como la cifra: «three seconds» y «3 seconds» traen el mismo número. «single» cuenta como 1. No están «one» ni «a»: casi nunca son una cantidad.",
+  "single": 1,
+  "two": 2,
+  "three": 3,
+  "four": 4,
+  "five": 5,
+  "six": 6,
+  "seven": 7,
+  "eight": 8,
+  "nine": 9,
+  "ten": 10
+}

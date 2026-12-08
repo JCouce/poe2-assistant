@@ -1,0 +1,25 @@
+{
+ "nota": "Registro: sha256 y bytes de cada fuente el día que entró. Lo escribe tools/info/manifiesto.py, que no pisa un hash que ya está; cambiarlo es --cambia, con su motivo. No se edita ni se borra.",
+ "fuentes": {
+  "charla.md": {
+   "sha256": "0ec2827537e6c07aa594552a1f9cd066d94cf57b48f4389247ef219ceee307f6",
+   "bytes": 274
+  },
+  "despensa.txt": {
+   "sha256": "fccae296a5ff23bb2863ea5af58112a4daba051613b4edd8eb9b8274a0ab6842",
+   "bytes": 289
+  },
+  "novedades.txt": {
+   "sha256": "c17c42275c9d1b883672470e13c2850f06c9f8a915f1996808a2302d26a6aac1",
+   "bytes": 681
+  },
+  "recetario-tercera.txt": {
+   "sha256": "492f82fb2e02ae0a8382b3791f1f8f713ec70aebc4951c2fe9d326924a1baef2",
+   "bytes": 1250
+  },
+  "recetario.txt": {
+   "sha256": "3e838960c212362b14b5029f1c3b43d3f079b1e2bbdebdb94836d75ae49e2e84",
+   "bytes": 1206
+  }
+ }
+}

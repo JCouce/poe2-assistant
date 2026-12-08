@@ -1,0 +1,25 @@
+{
+  "nota": "Mapa de clases del repo inventado: mismas reglas que el de verdad.",
+  "clases": {
+    "fuente": "Texto crudo que no se edita: notas, transcripciones, lo bajado de la red o sacado de otro repo. Cada archivo está declarado en manifiesto.json y tiene su hash.",
+    "derivado": "Lo escribe un comando sin red a partir de otros archivos del repo. Se puede borrar: su comando está en 'derivados' y rehacerlo da lo mismo.",
+    "registro": "Lo apunta una orden una sola vez y no se puede volver a calcular: el identificador que se le dio a una entidad, el hash con el que entró una fuente. Cada archivo va en 'registros' con su orden y su motivo. No se edita a mano ni se borra.",
+    "juicio": "Lo decide una persona o un agente: lo declarado y lo curado, el brain, las fichas, los diseños, las pruebas de builds hechas por agentes.",
+    "metodo": "Cómo se trabaja: código, herramientas, instrucciones, el plan y las pruebas del propio código, con sus datos de ejemplo."
+  },
+  "rutas": {
+    "fuente": ["*.txt", "charla.md"],
+    "derivado": ["entidades/entidades.json"],
+    "registro": ["registro/"],
+    "juicio": ["manifiesto.json", "*.lectura.json", "entidades/curado.json", "entidades/propuestas.json", "brain.md", "apuntes-viejos.md"],
+    "metodo": ["clases.json", "lectores.json", "numeros.json", "testigos-entidades.json", "testigos-cambios.json"]
+  },
+  "derivados": [
+    {"comando": ["python3", "{info}/registro.py", "tabla", "."], "escribe": ["entidades/entidades.json"], "lee": ["registro/entidades.json", "entidades/curado.json", "lectores.json", "manifiesto.json", "*.txt"]}
+  ],
+  "registros": [
+    {"ruta": "registro/entidades.json", "apunta": ["python3", "{info}/registro.py", "apuntar", "."], "motivo": "El id de una entidad no significa nada: se da una vez, por orden de llegada, y lo citan otros archivos. Calculado de nuevo saldría otro."},
+    {"ruta": "registro/hashes.json", "apunta": ["python3", "{info}/manifiesto.py", "."], "motivo": "Es el hash de cada fuente el día que entró, el testigo de que nadie la ha tocado. Calculado de nuevo diría siempre que todo está bien."}
+  ],
+  "excepciones": []
+}

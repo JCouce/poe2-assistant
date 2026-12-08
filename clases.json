@@ -1,0 +1,29 @@
+{
+  "nota": "Qué clase de información es cada ruta. Un patrón acabado en / es la carpeta entera; si no, es una ruta en la que * vale por cualquier cosa menos una barra. Toda ruta que git sigue (o seguiría) y toda ruta del manifiesto casa con un patrón y solo con uno; no hay orden entre patrones. 'derivados': el comando que escribe cada derivado y lo que lee; el comprobador los borra en una copia, los rehace sin red y exige el mismo hash, y que quitando cada cosa leída el resultado cambie. 'registros': la orden que apunta en cada archivo de registro y por qué no se puede calcular. 'excepciones': rutas que por dentro son de otra clase que la de su carpeta, con el motivo y lo que las quita; diez como mucho. Lo comprueba tools/info/comprobar.py (clases y derivados).",
+  "clases": {
+    "fuente": "Texto crudo que no se edita: notas, transcripciones, lo bajado de la red o sacado de otro repo. Cada archivo está declarado en manifiesto.json y tiene su hash.",
+    "derivado": "Lo escribe un comando sin red a partir de otros archivos del repo. Se puede borrar: su comando está en 'derivados' y rehacerlo da lo mismo.",
+    "registro": "Lo apunta una orden una sola vez y no se puede volver a calcular: el identificador que se le dio a una entidad, el hash con el que entró una fuente. Cada archivo va en 'registros' con su orden y su motivo. No se edita a mano ni se borra.",
+    "juicio": "Lo decide una persona o un agente: lo declarado y lo curado, el brain, las fichas, los diseños, las pruebas de builds hechas por agentes.",
+    "metodo": "Cómo se trabaja: código, herramientas, instrucciones, el plan y las pruebas del propio código, con sus datos de ejemplo."
+  },
+  "rutas": {
+    "fuente": ["transcripts/", "investigacion/1.0/*.txt", "investigacion/pob/", "investigacion/poe2db/"],
+    "derivado": ["entidades/entidades.json"],
+    "registro": ["registro/"],
+    "juicio": ["manifiesto.json", "entidades/curado.json", "entidades/propuestas.json", "investigacion/1.0/*.lectura.json", "brain.md", "catalogo/", "skills/", "state/", "tools/escalera/pruebas/", "tools/escalera/ejemplo/t10opus/", "tools/escalera/capas/ejemplo/"],
+    "metodo": ["CLAUDE.md", "README.md", ".gitignore", ".mcp.json", "clases.json", "harness/", "obra/", "mcp-tools/", "tools/ojo.py", "tools/info/", "tools/market/", "tools/skills/", "tools/escalera/*", "tools/escalera/capas/*", "tools/escalera/ejemplo/pruebas/", "tools/escalera/web/"]
+  },
+  "derivados": [
+    {"comando": ["python3", "tools/info/registro.py", "tabla"], "escribe": ["entidades/entidades.json"], "lee": ["registro/entidades.json", "entidades/curado.json", "tools/info/lectores.json", "manifiesto.json", "investigacion/1.0/*.txt", "investigacion/pob/", "investigacion/poe2db/"]}
+  ],
+  "registros": [
+    {"ruta": "registro/entidades.json", "apunta": ["python3", "tools/info/registro.py", "apuntar"], "motivo": "El id de una entidad no significa nada: se da una vez, por orden de llegada, y lo citan otros archivos. Calculado de nuevo saldría otro."},
+    {"ruta": "registro/hashes.json", "apunta": ["python3", "tools/info/manifiesto.py"], "motivo": "Es el hash de cada fuente el día que entró, el testigo de que nadie la ha tocado. Calculado de nuevo diría siempre que todo está bien."}
+  ],
+  "excepciones": [
+    {"nombre": "salidas-de-pob-en-las-pruebas", "rutas": ["tools/escalera/pruebas/*/*/registro*.jsonl", "tools/escalera/pruebas/*/*/ficha.json", "tools/escalera/ejemplo/t10opus/ficha.json"], "esta_en": "juicio", "es": "fuente", "motivo": "Son salida cruda de Path of Building (el registro de llamadas de pob.mjs y la ficha de build-ficha.mjs) guardada junto al caso, donde la leen validar.mjs y la web; no tienen hash en el manifiesto, y los registros anteriores a B3 están cortados a 4.000 caracteres por respuesta.", "ticket": "B8"},
+    {"nombre": "arbol-de-pob-en-la-web", "rutas": ["tools/escalera/web/arbol/*"], "esta_en": "metodo", "es": "fuente", "motivo": "Los sacan build-tree-names.mjs y build-tree-pos.mjs del repo vecino pob2-mcp: sin él no se rehacen, así que no son derivados, y no están en el manifiesto. La web no se toca en esta obra.", "ticket": "B8"},
+    {"nombre": "fichas-de-pob-en-los-casos-de-rechazo", "rutas": ["tools/escalera/ejemplo/pruebas/*/ficha.json"], "esta_en": "metodo", "es": "fuente", "motivo": "Los casos de rechazo de validate.mjs son datos de prueba del código, pero su ficha.json es salida cruda de Path of Building (build-ficha.mjs), sin hash en el manifiesto.", "ticket": "B8"}
+  ]
+}

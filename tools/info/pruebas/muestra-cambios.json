@@ -1,0 +1,597 @@
+[
+ {
+  "clase": "cambio",
+  "sale": [
+   "25"
+  ],
+  "entra": [
+   "20"
+  ],
+  "vieja": "7e0abd88ebe7",
+  "texto_viejo": "Hammer of the Gods: 25% chance to not consume Glory was 50%.",
+  "nueva": "abcbfb6a66d1",
+  "texto_nuevo": "Hammer of the Gods: Now has Skills have a 20% Chance to not consume Glory (previously 50%).",
+  "motivo": "entidad",
+  "parecido": 0.9,
+  "comparten": [
+   "e00008 «Gemling Legionnaire»",
+   "e01867 «Glory»",
+   "e01971 «Advanced Thaumaturgy»",
+   "e03676 «Hammer of the Gods»"
+  ],
+  "padres": [
+   "a8a60ab36205",
+   "bb07a6411f00"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "30"
+  ],
+  "entra": [
+   "10"
+  ],
+  "vieja": "d896de19dd09",
+  "texto_viejo": "Spiral Volley: 20% chance for the effects of consuming Charges to be doubled was 30%.",
+  "nueva": "21f966ac2177",
+  "texto_nuevo": "Spiral Volley: Now has Benefits from Consuming Charges have 10% chance to be doubled (previously 20%).",
+  "motivo": "entidad+padre",
+  "parecido": 0.77,
+  "comparten": [
+   "e00008 «Gemling Legionnaire»",
+   "e01830 «Charges»",
+   "e01971 «Advanced Thaumaturgy»",
+   "e03865 «Spiral Volley»"
+  ],
+  "padres": [
+   "a8a60ab36205",
+   "bb07a6411f00"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "100",
+   "400",
+   "5"
+  ],
+  "entra": [
+   "300",
+   "66"
+  ],
+  "vieja": "5e275db3a881",
+  "texto_viejo": "Vanguard II: Now scales with the level of the main Gem. Grants 5–100 Guard when you Stun an enemy was 2 Guard per 10 Strength and 15–400 Guard when you Heavy Stun an enemy was 6 Guard per 10 Strength.",
+  "nueva": "15bcd1d20515",
+  "texto_nuevo": "Vanguard II: Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 15-300 Guard when heavy Stunning (previously 6 per 10 Strength).",
+  "motivo": "entidad+padre",
+  "parecido": 0.74,
+  "comparten": [
+   "e01870 «Heavy Stun»",
+   "e01936 «Str»",
+   "e01938 «Stun»",
+   "e04568 «Vanguard II»",
+   "e05119 «Guard»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "1"
+  ],
+  "entra": [],
+  "vieja": "48c418cf157c",
+  "texto_viejo": "The implicit modifier on Dyad Crossbows, Gemini Crossbows and Twin Spirit Crossbows now causes Rain skills to fire 1 additional Projectile was loaded 1 additional bolt. This change does not affect existing items.",
+  "nueva": "40c40f2d192d",
+  "texto_nuevo": "The Implicit Modifier on Dyad Crossbow, Twin Crossbow and Gemini Crossbow is now Rain Skills fire an additional Projectile (previously Loads an additional Bolt). This does not affect existing items.",
+  "motivo": "entidad+padre",
+  "parecido": 0.66,
+  "comparten": [
+   "e00300 «Dyad Crossbow»",
+   "e00403 «Gemini Crossbow»",
+   "e01911 «Projectile»"
+  ],
+  "padres": [
+   "805db82a24f8",
+   "805db82a24f8"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "70"
+  ],
+  "entra": [],
+  "vieja": "1f4db5e612dc",
+  "texto_viejo": "Snipe: No longer breaks Stealth before being released. Now has 50% reduced base Mana Cost. At gem levels 3–20, the Ice Burst explosion now deals 484–2337% of Attack Damage was 764–3067%, and explosions originating from Unique enemies no longer deal 33–70% more Hit damage.",
+  "nueva": "13676bc2fa4f",
+  "texto_nuevo": "Snipe: Now has Does not break Stealth until released. Base Mana cost has been reduced by 50%. Icy Blast Explosions now deal 484-2337% Attack Damage at gem levels 3-20 (previously 764-3067%), and no longer has 33-50% More damage with Hits for Explosions originating from a Unique Enemy. Snipe, like other Freeze Consumption skills, can now consume Freezes multiple times on Rare and Unique Enemies.",
+  "motivo": "entidad",
+  "parecido": 0.65,
+  "comparten": [
+   "e01817 «Attack»",
+   "e01871 «Hit»",
+   "e01935 «Stealth»",
+   "e03850 «Snipe»",
+   "e05124 «Mana Cost»"
+  ],
+  "padres": [
+   "1f955c010a55",
+   "ee5c7be4fee5"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "110",
+   "82"
+  ],
+  "entra": [
+   "138",
+   "27.27",
+   "41.67",
+   "52.87",
+   "81.67",
+   "89"
+  ],
+  "vieja": "a837f50f1027",
+  "texto_viejo": "Toxic Domain: At gem levels 13–20, Pustule explosions now deal 82–110% of Attack Damage was 84–119%. Also adjusted the scaling of Pustule explosions when levelling up. Previously, as gem level increased, the Poison damage required to make Pustules detonate faster also increased, which could cause players to avoid levelling Toxic Domain so that Pustules wouldn't detonate too slowly. This can still happen, but has been greatly improved.",
+  "nueva": "25c23b410dc8",
+  "texto_nuevo": "Toxic Domain: Toxic Pustule explosion now deals 89-138% damage at Gem levels 13-20 (previously 84-119%). Life Regeneration while in the domain is now 52.87-81.67 life per second (previously 27.27—41.67).The Pustule Explosion has also been changed to allow for smoother progression when gaining gem levels. Previously the per level poison damage required for the pustules to detonate faster could result in players forgoing levelling up their Toxic Domain as pustules would take too long to Detonate. While this can still occur this has been significantly improved.",
+  "motivo": "entidad",
+  "parecido": 0.41,
+  "comparten": [
+   "e03896 «Toxic Domain»"
+  ],
+  "padres": [
+   "1f955c010a55",
+   "ee5c7be4fee5"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "1",
+   "7.8",
+   "9.2"
+  ],
+  "entra": [
+   "16.5",
+   "19.3",
+   "1955.8",
+   "2368.1",
+   "3",
+   "30"
+  ],
+  "vieja": "6463545782fa",
+  "texto_viejo": "Essence Drain: Now deals 7.8–454.8 Chaos Damage per second at gem levels 1–20 was 9.2–443.5.",
+  "nueva": "04bc4897887a",
+  "texto_nuevo": "Essence Drain: Damage over time deals 16.5-454.8 Chaos Damage per second from levels 3-20 (previously 19.3-443.5). This continues to scale stronger with higher levels, for example at level 30 it now deals 2368.1 Chaos Damage per second (previously 1955.8).",
+  "motivo": "entidad",
+  "parecido": 0.41,
+  "comparten": [
+   "e01829 «Chaos»",
+   "e03612 «Essence Drain»"
+  ],
+  "padres": [
+   "1f955c010a55",
+   "e97ef76418cc"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "100"
+  ],
+  "entra": [],
+  "vieja": "5fc64af53b8d",
+  "texto_viejo": "Rearm II: Hazards now have a 35% chance to Rearm after being triggered was 30%. This chance can Surpass 100%.",
+  "nueva": "b5b70fd2038e",
+  "texto_nuevo": "Rearm II: Now grants 35% Surpassing Chance for Hazards to rearm after they are triggered (previously 30% chance).",
+  "motivo": "entidad+padre",
+  "parecido": 0.73,
+  "comparten": [
+   "e01869 «Hazard»",
+   "e04435 «Rearm II»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "100",
+   "15",
+   "300",
+   "5"
+  ],
+  "entra": [
+   "200",
+   "66"
+  ],
+  "vieja": "6b314a370407",
+  "texto_viejo": "Vanguard I: Now scales with the level of the main Gem. Grants 5–100 Guard when you Stun an enemy was 2 Guard per 10 Strength and 15–300 Guard when you Heavy Stun an enemy was 4 Guard per 10 Strength.",
+  "nueva": "2e8ab1f3373d",
+  "texto_nuevo": "Vanguard I: Now scales with the level of the parent gem. It now grants 10-66 Guard when you Stun an enemy (previously 2 per 10 Strength), and 10-200 Guard when heavy Stunning (previously 4 per 10 Strength).",
+  "motivo": "entidad+padre",
+  "parecido": 0.74,
+  "comparten": [
+   "e01870 «Heavy Stun»",
+   "e01936 «Str»",
+   "e01938 «Stun»",
+   "e04567 «Vanguard I»",
+   "e05119 «Guard»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "100"
+  ],
+  "entra": [],
+  "vieja": "3ab2c8839e0f",
+  "texto_viejo": "Rearm I: Is now a Tier 1 Support Gem was Tier 3. When a Hazard is Triggered, it has a 25% chance to be re-armed, which can Surpass 100% was a 20% chance.",
+  "nueva": "5920e88f9438",
+  "texto_nuevo": "Rearm I: Now a Tier 1 Support Gem (previously Tier 3). Now grants 25% Surpassing Chance for Hazards to rearm after they are triggered (previously 20% chance).",
+  "motivo": "entidad+padre",
+  "parecido": 0.47,
+  "comparten": [
+   "e01869 «Hazard»",
+   "e01940 «Support»",
+   "e04434 «Rearm I»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "40"
+  ],
+  "entra": [
+   "20"
+  ],
+  "vieja": "16e76c7a72dc",
+  "texto_viejo": "Added over 40 new Sword Base Types.",
+  "nueva": "c720d07dbcf1",
+  "texto_nuevo": "Added over 20 Two Hand Sword base item types",
+  "motivo": "entidad",
+  "parecido": 0.83,
+  "comparten": [
+   "e01944 «Sword»"
+  ],
+  "padres": [
+   "a0f91f5c9fc7",
+   "54f48b516f8e"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "1"
+  ],
+  "entra": [],
+  "vieja": "752bbdcebd78",
+  "texto_viejo": "The implicit modifier on Piercing Crossbows and Elegant Crossbows now causes bolts to Pierce 1 additional target was 20–30% chance to Pierce an Enemy. This change does not affect existing items.",
+  "nueva": "50067255f745",
+  "texto_nuevo": "The Implicit Modifier on Piercing Crossbow and Elegant Crossbow is now Bolts Pierce an additional target (previously 20-30% chance to Pierce an enemy). This does not affect existing items.",
+  "motivo": "entidad+padre",
+  "parecido": 0.9,
+  "comparten": [
+   "e00305 «Elegant Crossbow»",
+   "e00681 «Piercing Crossbow»",
+   "e01905 «Pierce»"
+  ],
+  "padres": [
+   "805db82a24f8",
+   "805db82a24f8"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "1"
+  ],
+  "entra": [],
+  "vieja": "2c38dff2271f",
+  "texto_viejo": "Grants the Pact of Kosis Skill. Forms a Pact that continuously drains your Energy Shield and interrupts its Recharge while active. You and Allies within the Pact's area have more Minion Damage and recover Energy Shield on Kill. Whenever any Ally within the Pact's area gets a Kill, all Allied Minions within the area gain 1 Soul.",
+  "nueva": "5185b804cc0f",
+  "texto_nuevo": "Grants Skill: Covenant of K'Tash. Forms a Covenant of K'Tash that drains your Energy Shield and interrupts Energy Shield Recharge while it is active. You and Allies have more Minion Damage and recover Energy Shield on Kill while within the Covenant. All Allied Minions within the Covenant gain a Soul when any Ally within the Covenant Kills.",
+  "motivo": "entidad",
+  "parecido": 0.69,
+  "comparten": [
+   "e00009 «Infernalist»",
+   "e01811 «Allies»",
+   "e01858 «Energy Shield»",
+   "e01897 «Minion»"
+  ],
+  "padres": [
+   "61191fb12df6",
+   "08fd91d31623"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "20"
+  ],
+  "entra": [
+   "10"
+  ],
+  "vieja": "9192c99870b6",
+  "texto_viejo": "Whirling Slash: Elemental Whirlwinds grant +15% to Damage gained as Extra Damage of the corresponding Element was 20% more Attack Speed.",
+  "nueva": "35fc8bcc5a93",
+  "texto_nuevo": "Whirling Slash: Now has Elemental Whirlwinds Gain +15% of damage as damage of the corresponding Type (previously 10% more Attack Speed).",
+  "motivo": "entidad+padre",
+  "parecido": 0.8,
+  "comparten": [
+   "e00008 «Gemling Legionnaire»",
+   "e01817 «Attack»",
+   "e01950 «Element»",
+   "e01971 «Advanced Thaumaturgy»",
+   "e03928 «Whirling Slash»"
+  ],
+  "padres": [
+   "a8a60ab36205",
+   "bb07a6411f00"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "100"
+  ],
+  "entra": [],
+  "vieja": "07b91919a5e9",
+  "texto_viejo": "Enduring Impact I has been reworked. When the supported Skill Heavy Stuns an enemy, you have +10% chance to gain an Endurance Charge per Power of that enemy. This chance can Surpass 100%.",
+  "nueva": "85f4344fc689",
+  "texto_nuevo": "Enduring Impact I: Has been reworked, it now grants +10% Surpassing Chance to gain an Endurance Charge per enemy Power on Heavily Stunning with Supported Skills.",
+  "motivo": "entidad+padre",
+  "parecido": 0.59,
+  "comparten": [
+   "e01830 «Charges»",
+   "e04157 «Enduring Impact I»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "2"
+  ],
+  "entra": [],
+  "vieja": "93e6cad2103c",
+  "texto_viejo": "Added two new Ascendancy Classes for the Shadow: the Assassin and the Infiltrator.",
+  "nueva": "d8f70253744a",
+  "texto_nuevo": "New Ascendancy: The Assassin",
+  "motivo": "entidad",
+  "parecido": 0.61,
+  "comparten": [
+   "e00021 «The Assassin»",
+   "e01804 «The Shadow»"
+  ],
+  "padres": [
+   "a0f91f5c9fc7",
+   "923b7ffb00ce"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "451"
+  ],
+  "entra": [
+   "601",
+   "902"
+  ],
+  "vieja": "17a7ea0fbcea",
+  "texto_viejo": "The Stars Answer, granted by The Runeseeker's Call Unique Wand: Small stars now have a base Critical Hit Chance of 11% was 8%, and large stars now have 14% was 12%. Small stars now deal 245–368 Physical Damage and 245–368 Cold Damage at gem level 20 was 240–361 for both, but scale less per skill level. Large stars now deal 394–592 Physical Damage and 394–592 Cold Damage at gem level 20 was 361–451 for both, but scale less per skill level. Small stars now have a base Area of Effect radius of 1 metre was 0.8 metres, and large stars now have 1.7 metres was 1.4 metres.",
+  "nueva": "4455ebff474c",
+  "texto_nuevo": "The Stars Answer: Small Stars now have a base Critical Hit Chance of 11% (previously 8), and Large Stars now have a base Critical Hit Chance of 14% (previously 12%). Small Stars now deal 245 to 368 Physical Damage and 245 to 368 Cold Damage at gem level 20 (previously both 240 to 361), but now have less Skill growth per level. The Large Stars now deal 394 to 592 Physical Damage and 394 to 592 Cold Damage at gem level 20 (previously both 601 to 902), but now have less Skill growth per level. The Small Stars now have a base Area of Effect of 1 metre (previously 0.8), and the Large Stars have a base Area of Effect of 1.7 metres (previously 1.4).",
+  "motivo": "entidad",
+  "parecido": 0.84,
+  "comparten": [
+   "e01834 «Cold»",
+   "e01844 «Critical Hit»",
+   "e01904 «Physical»",
+   "e03886 «The Stars Answer»",
+   "e04919 «Runeseeker's Call»"
+  ],
+  "padres": [
+   "1f955c010a55",
+   "3b488596fad0"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "3"
+  ],
+  "entra": [
+   "4"
+  ],
+  "vieja": "1b903a9d871b",
+  "texto_viejo": "The base duration of Poison is now 3 seconds was 2 seconds.",
+  "nueva": "63969f2695a9",
+  "texto_nuevo": "Poison now has a base duration of 4 seconds (previously 2).",
+  "motivo": "entidad+padre",
+  "parecido": 0.76,
+  "comparten": [
+   "e01907 «Poison»"
+  ],
+  "padres": [
+   "c4332117fbad",
+   "c4332117fbad"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "5"
+  ],
+  "entra": [],
+  "vieja": "40ff7728921d",
+  "texto_viejo": "Combo Finisher I: Supported Skills lose Combo if they have not gained Combo in the past 6 seconds was 4 seconds, deal 40% more Damage was 25%, and require 5 Combo to use was 3.",
+  "nueva": "63c7cba7a425",
+  "texto_nuevo": "Combo Finisher I: Now grants Supported Skills lose Combo if they generate no Combo for 6 seconds (previously 4), Supported Skills deal 40% More Damage (previously 25%), and Supported Skills Require 6 Combo to use (previously 3).",
+  "motivo": "entidad+padre",
+  "parecido": 0.81,
+  "comparten": [
+   "e04069 «Combo Finisher I»",
+   "e05109 «Combo»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "100"
+  ],
+  "entra": [],
+  "vieja": "b9396df59ea4",
+  "texto_viejo": "Enduring Impact II has been reworked. When the supported Skill Heavy Stuns an enemy, you have +15% chance to gain an Endurance Charge per Power of that enemy. This chance can Surpass 100%.",
+  "nueva": "8f777b45e642",
+  "texto_nuevo": "Enduring Impact II: Has been reworked, it now grants +15% Surpassing Chance to gain an Endurance Charge per enemy Power on Heavily Stunning with Supported Skills.",
+  "motivo": "entidad+padre",
+  "parecido": 0.59,
+  "comparten": [
+   "e01830 «Charges»",
+   "e04158 «Enduring Impact II»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "50"
+  ],
+  "entra": [
+   "20"
+  ],
+  "vieja": "9a44e4c25318",
+  "texto_viejo": "Walking Calamity: 25% chance to not consume Glory was 50%.",
+  "nueva": "3aece243174a",
+  "texto_nuevo": "Walking Calamity: Now has 20% Chance to not consume Glory (previously 25%).",
+  "motivo": "entidad",
+  "parecido": 0.93,
+  "comparten": [
+   "e00008 «Gemling Legionnaire»",
+   "e01867 «Glory»",
+   "e01971 «Advanced Thaumaturgy»",
+   "e03921 «Walking Calamity»"
+  ],
+  "padres": [
+   "a8a60ab36205",
+   "bb07a6411f00"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "1"
+  ],
+  "entra": [],
+  "vieja": "e4019c0a0b55",
+  "texto_viejo": "Construct Crossbows, Bleak Crossbows and Desolate Crossbows now have an implicit modifier causing them to load 1 additional bolt. This change does not affect existing items.",
+  "nueva": "70752022552e",
+  "texto_nuevo": "The Implicit Modifier on Construct Crossbow, Bleak Crossbow and Desolate Crossbow is now Loads an additional Bolt. This does not affect existing items.",
+  "motivo": "entidad+padre",
+  "parecido": 0.72,
+  "comparten": [
+   "e00127 «Bleak Crossbow»",
+   "e00213 «Construct Crossbow»",
+   "e00273 «Desolate Crossbow»"
+  ],
+  "padres": [
+   "805db82a24f8",
+   "805db82a24f8"
+  ]
+ },
+ {
+  "clase": "cambio",
+  "sale": [
+   "6"
+  ],
+  "entra": [
+   "5"
+  ],
+  "vieja": "939bc7c95a19",
+  "texto_viejo": "Combo Finisher II: Supported Skills lose Combo if they have not gained Combo in the past 8 seconds was 6 seconds, and deal 50% more Damage was 40%.",
+  "nueva": "de9cb3eb2359",
+  "texto_nuevo": "Combo Finisher II: Now grants Supported Skills deal 50% More Damage (previously 40%), and Supported Skills Require 8 Combo to use (previously 5).",
+  "motivo": "entidad+padre",
+  "parecido": 0.59,
+  "comparten": [
+   "e04070 «Combo Finisher II»",
+   "e05109 «Combo»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "100"
+  ],
+  "entra": [],
+  "vieja": "294b4eb43e4f",
+  "texto_viejo": "Break Endurance: Has been re-enabled. When Supported Skills Fully Break an enemy's Armour, you have 10% chance per point of Energy the enemy has to gain an Endurance Charge. This chance can Surpass 100%.",
+  "nueva": "a32c7818ad41",
+  "texto_nuevo": "Break Endurance: Has been re-enabled. It now grants 10% Surpassing Chance to gain an Endurance Charge per Power of enemies Fully Armour Broken by Supported Skills.",
+  "motivo": "entidad+padre",
+  "parecido": 0.62,
+  "comparten": [
+   "e01824 «Break»",
+   "e01830 «Charges»",
+   "e04023 «Break Endurance»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ },
+ {
+  "clase": "recortado",
+  "sale": [
+   "1"
+  ],
+  "entra": [],
+  "vieja": "aaf68dd1146b",
+  "texto_viejo": "Fan The Flames: Now has 10 Cooldown uses was 5, and gains 1 Cooldown use every 0.2 seconds was every 0.5 seconds.",
+  "nueva": "45cf918e988d",
+  "texto_nuevo": "Fan the Flames: Now has 10 cooldown charges (previously 5), and gains a cooldown charge every 0.2 seconds (previously 0.5).",
+  "motivo": "entidad+padre",
+  "parecido": 0.72,
+  "comparten": [
+   "e02359 «Fan the Flames»",
+   "e04185 «Fan The Flames»"
+  ],
+  "padres": [
+   "24081eddfb20",
+   "24081eddfb20"
+  ]
+ }
+]

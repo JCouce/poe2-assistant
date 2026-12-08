@@ -1,0 +1,16 @@
+{
+  "nota": "Testigos de cambios y citas del repo inventado: la tercera edición del recetario contra la segunda.",
+  "testigos": [
+    {"tipo": "par", "que": "cuarenta minutos pasan a ser 50", "vieja": "68189a0f403f", "nueva": "e0b9f61879a3", "clase": "cambio", "sale": ["40"], "entra": ["50"]},
+    {"tipo": "par", "que": "cuatro personas y 4 personas son el mismo número", "vieja": "d831a755e217", "nueva": "33ae88109106", "clase": "reescrito", "sale": [], "entra": []},
+    {"tipo": "par", "que": "el título retocado", "vieja": "d937db37a448", "nueva": "d52b267ba4a8", "clase": "reescrito", "sale": [], "entra": []},
+    {"tipo": "par", "que": "una línea bajo el título retocado: clave nueva, mismo texto", "vieja": "0a8ed66bf865", "nueva": "55973d39b292", "clase": "identico", "sale": [], "entra": []},
+    {"tipo": "nuevo", "que": "una línea que la segunda edición no traía", "claves": ["d370da4cf1ce"]},
+    {"tipo": "cita", "rutas": ["brain.md"], "clave": "6c6d5c0713a2", "estado": "vigente", "nueva": "6c6d5c0713a2"},
+    {"tipo": "cita", "rutas": ["brain.md"], "clave": "0a8ed66bf865", "estado": "movida", "nueva": "55973d39b292"},
+    {"tipo": "cita", "rutas": ["brain.md"], "clave": "d831a755e217", "estado": "movida", "nueva": "33ae88109106"},
+    {"tipo": "cita", "rutas": ["apuntes-viejos.md"], "clave": "68189a0f403f", "estado": "caducada", "nueva": "e0b9f61879a3"},
+    {"tipo": "cita", "rutas": ["apuntes-viejos.md"], "clave": "168e2903e4e0", "estado": "caducada", "nueva": null},
+    {"tipo": "cita", "rutas": ["apuntes-viejos.md"], "clave": "0123456789ab", "estado": "rota", "nueva": null}
+  ]
+}

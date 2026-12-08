@@ -538,15 +538,9 @@ def _nombre(e):
 
 def main(argv):
     orden = argv[1] if len(argv) > 1 else ""
-    if orden == "proponer":
-        antes = cargar_tabla()
-        tabla, avisos = proponer(antes, *listas(), cargar_curado())
-        guardar_tabla(tabla)
-        for a in avisos:
-            print(f"aviso: {a}")
-        n_alias = lambda t: sum(len(e["alias"]) for e in t["entidades"])  # noqa: E731
-        print(f"{len(tabla['entidades'])} entidades ({len(tabla['entidades']) - len(antes['entidades'])} nuevas) y {n_alias(tabla)} alias ({n_alias(tabla) - n_alias(antes)} nuevos)")
-        return 0
+    if orden == "proponer":  # los ids se asignan por una sola puerta: el registro
+        import registro
+        return registro.main(["registro.py", "apuntar"])
     tabla = cargar_tabla()
     por_id = {e["id"]: e for e in tabla["entidades"]}
     if orden == "de" and len(argv) == 3:

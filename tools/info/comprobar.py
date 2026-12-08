@@ -14,6 +14,8 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import cambios  # noqa: E402
+import clases  # noqa: E402
 import entidades as E  # noqa: E402
 import manifiesto  # noqa: E402
 import tramos as T  # noqa: E402
@@ -33,7 +35,7 @@ def _fuentes(raiz):
 # --- comprobaciones ---
 
 def c_manifiesto(raiz):
-    """Cada fuente está apuntada con su hash, no ha cambiado y tiene familia, lector, revisión y fecha."""
+    """Los archivos de clase fuente y los del manifiesto son los mismos; cada uno tiene su hash, no ha cambiado y tiene familia, lector, revisión y fecha."""
     return manifiesto.comprobar(raiz), []
 
 
@@ -569,6 +571,146 @@ def c_menciones(raiz):
     return fallos, notas
 
 
+def c_clases(raiz):
+    """Toda ruta seguida en git o listada en el manifiesto cae en una clase y solo en una; las excepciones van con nombre y contadas."""
+    return clases.comprobar_mapa(raiz)
+
+
+def c_derivados(raiz):
+    """Cada derivado tiene un comando que lo escribe; borrados en una copia y rehechos sin red dan el mismo hash, ninguno vacío, y dependen de lo que dicen leer."""
+    return clases.comprobar_derivados(raiz)
+
+
+def _testigos_de_cambios(raiz):
+    """Los testigos de cambios y citas: testigos-cambios.json, junto a los testigos de entidades."""
+    ruta = (Path(raiz) / manifiesto.cargar(raiz)["testigos"]).parent / "testigos-cambios.json"
+    return T.cargar_json(ruta)["testigos"] if ruta.exists() else []
+
+
+def pares_mal_hechos(c):
+    """Fallos de una comparación, mirados por otro camino que el que empareja: un tramo con dos
+    parejas, una pareja que no era candidata (ni misma clave, ni entidad compartida, ni padres que
+    son pareja, ni la mayoría de las hijas) o que no llega al umbral."""
+    de_vieja, de_nueva = {t.clave: t for t in c.vieja.tramos}, {t.clave: t for t in c.nueva.tramos}
+    fallos = [f"el tramo {k} de la vieja tiene {n} parejas" for k, n in Counter(p.vieja for p in c.pares).items() if n > 1]
+    fallos += [f"el tramo {k} de la nueva tiene {n} parejas" for k, n in Counter(p.nueva for p in c.pares).items() if n > 1]
+    fallos += [f"par con una clave que no existe: {p.vieja} → {p.nueva}" for p in c.pares if p.vieja not in de_vieja or p.nueva not in de_nueva]
+    if fallos:
+        return fallos
+    son_pareja = {(p.vieja, p.nueva) for p in c.pares}
+    raiz = T.raiz_de(c.vieja.fuente["familia"])
+    hijas = {}
+    for t in c.vieja.tramos:
+        hijas.setdefault(t.padre, []).append(t.clave)
+    pareja = dict(son_pareja)
+    for p in c.pares:
+        a, b = de_vieja[p.vieja], de_nueva[p.nueva]
+        if p.motivo == "clave":
+            bien = a.clave == b.clave
+        elif p.motivo == "hijas":
+            bien = 2 * sum(1 for h in hijas.get(a.clave, ()) if h in pareja and de_nueva[pareja[h]].padre == b.clave) > len(hijas.get(a.clave, ()))
+        else:
+            comparten = set(c.vieja.menciones[a.clave]) & set(c.nueva.menciones[b.clave])
+            padres = (a.padre, b.padre) in son_pareja or a.padre == b.padre == raiz
+            dicho = set(p.motivo.split("+"))  # el motivo es lo que se sabía al proponer el par: puede callar que los padres acabaron siendo pareja
+            bien = p.parecido >= cambios.UMBRAL and dicho and dicho <= {m for m, vale in (("entidad", comparten), ("padre", padres)) if vale}
+        if not bien:
+            fallos.append(f"par sin motivo o con el motivo mal dicho ({p.motivo}, {p.parecido:.2f}): {p.vieja} → {p.nueva}")
+    return fallos
+
+
+def titulo_retocado(raiz, v):
+    """Fallos al retocar, en una copia, el título del que más cuelga: todo tiene que emparejar con lo
+    de antes sin caducar nada, y una cita a una de sus hijas tiene que salir movida, no caducada.
+    Devuelve (fallos, nota)."""
+    por_padre = Counter(t.padre for t in v.tramos)
+    titulos = [t for t in v.tramos if t.papel == "titulo" and por_padre[t.clave]]
+    if not titulos:
+        return [], None
+    titulo = max(titulos, key=lambda t: (por_padre[t.clave], t.clave))
+    lineas = (Path(raiz) / v.fuente["ruta"]).read_text(encoding="utf-8").split("\n")
+    lineas[titulo.linea - 1] += " Bis"
+    copia = cambios.vista_de_texto(raiz, v.fuente, "\n".join(lineas))
+    c = cambios.comparar(v, copia)
+    ruta, fallos = v.fuente["ruta"], []
+    hijas = [t.clave for t in v.tramos if t.padre == titulo.clave]
+    if any(h in copia.dice for h in hijas) or len(copia.tramos) != len(v.tramos):
+        return [f"{ruta}: retocar el título de la línea {titulo.linea} no cambia la clave de sus hijas: la prueba no prueba nada"], None
+    if c.sin_pareja or c.nuevos:
+        fallos.append(f"{ruta}: con el título de la línea {titulo.linea} retocado quedan {len(c.sin_pareja)} tramos sin pareja y {len(c.nuevos)} nuevos")
+    otras = Counter(clase for clase, _, _ in c.clases.values()) - Counter(identico=len(v.tramos))
+    if otras != Counter(reescrito=1):
+        fallos.append(f"{ruta}: con el título de la línea {titulo.linea} retocado tendría que salir un par reescrito (el título) y el resto idénticos; sobran {dict(otras)}")
+    estado, nueva, _ = cambios.estado(hijas[0], {v.fuente["familia"]: [v, copia]}, {})
+    if estado != "movida" or nueva not in copia.dice or nueva == hijas[0]:
+        fallos.append(f"{ruta}: la cita a una hija del título retocado sale '{estado}', no movida a su clave nueva")
+    return fallos, f"{ruta}: retocado el título de la línea {titulo.linea}; sus {len(hijas)} hijas cambian de clave, los {len(c.pares)} tramos emparejan sin caducar y la cita a una hija sale movida"
+
+
+def c_cambios(raiz):
+    """Entre dos revisiones de una familia: ningún tramo tiene dos parejas, cada pareja era candidata (misma clave, entidad compartida, padres que son pareja o la mayoría de las hijas), sale lo mismo con las dos fuentes en otro orden, retocar un título no caduca lo que cuelga de él, y se cumplen los testigos (pares que cambian, pares que no y tramos sin pareja)."""
+    familias = cambios.vistas(raiz)
+    fallos, notas, hechas = [], [], []
+    for fam, revs in familias.items():
+        for vieja in revs[:-1]:
+            c = cambios.comparar(vieja, revs[-1])
+            hechas.append(c)
+            fallos += [f"{fam}: {x}" for x in pares_mal_hechos(c)]
+            movidas = []
+            for v in (vieja, revs[-1]):  # lo mismo en otro orden: si emparejara por posición, saldría otra cosa
+                texto = (Path(raiz) / v.fuente["ruta"]).read_text(encoding="utf-8")
+                lector = E.lectores_de(raiz)[v.fuente["lector"]]
+                movidas.append(cambios.vista_de_texto(raiz, v.fuente, copias_movidas(texto, fam, lector, T.declaracion_de(raiz, v.fuente["ruta"]))[-1][1]))
+            if {(p.vieja, p.nueva) for p in cambios.emparejar(*movidas)} != {(p.vieja, p.nueva) for p in c.pares}:
+                fallos.append(f"{fam}: con las dos fuentes en otro orden salen otras parejas: empareja por posición")
+            notas += cambios.cuenta(c)
+        f, nota = titulo_retocado(raiz, revs[-1]) if len(revs) > 1 else ([], None)
+        fallos += f
+        notas += [nota] if nota else []
+
+    pares = {p.vieja: (p, c.clases[p.vieja]) for c in hechas for p in c.pares}
+    nuevos = {t.clave for c in hechas for t in c.nuevos}
+    testigos = [t for t in _testigos_de_cambios(raiz) if t["tipo"] != "cita"]
+    for t in testigos:
+        if t["tipo"] == "par":
+            p, (clase, sale, entra) = pares.get(t["vieja"], (None, (None, None, None)))
+            if p is None or p.nueva != t["nueva"]:
+                fallos.append(f"testigo: {t['vieja']} tendría que ser pareja de {t['nueva']} y lo es de {p.nueva if p else 'nadie'} ({t.get('que', '')})")
+            elif (clase, sale, entra) != (t["clase"], t["sale"], t["entra"]):
+                fallos.append(f"testigo: {t['vieja']} → {t['nueva']} sale {clase} (sale {sale}, entra {entra}), no {t['clase']} (sale {t['sale']}, entra {t['entra']})")
+        elif t["tipo"] == "nuevo":
+            fallos += [f"testigo: {k} tendría que estar en la revisión nueva sin pareja ({t.get('que', '')})" for k in t["claves"] if k not in nuevos]
+        else:
+            fallos.append(f"tipo de testigo desconocido: {t['tipo']}")
+    notas.append(f"{len(testigos)} testigos cumplidos")
+    return fallos, notas
+
+
+def c_citas(raiz):
+    """Las citas (tramo: y la clave) escritas en los archivos de juicio: ninguna rota ni caducada, y las movidas con su clave nueva. Y los testigos de citas: cada una sale en el estado que se espera (vigente, movida, caducada o rota)."""
+    testigos = [t for t in _testigos_de_cambios(raiz) if t["tipo"] == "cita"]
+    halladas = cambios.citas_en(raiz)
+    if not halladas and not testigos:
+        return [], [f"ninguna cita en {', '.join(cambios.JUICIO)}"]
+    familias = cambios.vistas(raiz)
+    suyas = cambios.citas(raiz, familias=familias)
+    fallos = [f"{x.archivo}:{x.linea} cita {x.estado}: tramo:{x.clave} ({x.detalle})" for x in suyas if x.estado in ("caducada", "rota")]
+    notas = [f"{len(suyas)} citas en {', '.join(cambios.JUICIO)}" + "".join(f", {n} {e}" for e, n in sorted(Counter(x.estado for x in suyas).items()))]
+    notas += [f"  movida: {x.archivo}:{x.linea} tramo:{x.clave} → tramo:{x.nueva}" for x in suyas if x.estado == "movida"]
+    de_prueba = {}
+    for t in testigos:
+        rutas = tuple(t["rutas"])
+        if rutas not in de_prueba:
+            de_prueba[rutas] = {x.clave: x for x in cambios.citas(raiz, rutas, familias)}
+        x = de_prueba[rutas].get(t["clave"])
+        if x is None:
+            fallos.append(f"testigo: no hay ninguna cita a {t['clave']} en {', '.join(rutas)}")
+        elif (x.estado, x.nueva) != (t["estado"], t["nueva"]):
+            fallos.append(f"testigo: la cita a {t['clave']} sale {x.estado} (→ {x.nueva}), no {t['estado']} (→ {t['nueva']})")
+    notas.append(f"{len(testigos)} testigos de citas cumplidos: " + ", ".join(f"{n} {e}" for e, n in sorted(Counter(t["estado"] for t in testigos).items())))
+    return fallos, notas
+
+
 def c_inventado(raiz):
     """Todo lo anterior funciona igual con un repo inventado que no es del juego."""
     fallos, notas = [], []
@@ -592,6 +734,10 @@ COMPROBACIONES = [
     ("sin-nombres", c_sin_nombres),
     ("entidades", c_entidades),
     ("menciones", c_menciones),
+    ("clases", c_clases),
+    ("derivados", c_derivados),
+    ("cambios", c_cambios),
+    ("citas", c_citas),
     ("inventado", c_inventado),
 ]
 

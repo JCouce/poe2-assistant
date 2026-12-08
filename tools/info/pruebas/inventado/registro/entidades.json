@@ -1,0 +1,26 @@
+{
+  "nota": "Registro: el id de cada entidad con su tipo y su nombre de hoy. Solo lo escribe tools/info/registro.py apuntar. La tabla con los alias es un derivado.",
+  "siguiente": 21,
+  "entidades": [
+    {"id": "e00001", "tipo": "grupo", "nombre": "Postres"},
+    {"id": "e00002", "tipo": "ingrediente", "nombre": "Pan"},
+    {"id": "e00003", "tipo": "ingrediente", "nombre": "Pimentón"},
+    {"id": "e00004", "tipo": "ingrediente", "nombre": "Sal"},
+    {"id": "e00005", "tipo": "receta", "nombre": "Arroz con leche"},
+    {"id": "e00006", "tipo": "receta", "nombre": "Caldo gallego"},
+    {"id": "e00007", "tipo": "receta", "nombre": "Crema de calabaza"},
+    {"id": "e00008", "tipo": "receta", "nombre": "Flan"},
+    {"id": "e00009", "tipo": "receta", "nombre": "Flan de la abuela"},
+    {"id": "e00010", "tipo": "receta", "nombre": "Lentejas con verdura"},
+    {"id": "e00011", "tipo": "receta", "nombre": "Natillas"},
+    {"id": "e00012", "tipo": "receta", "nombre": "Sopa castellana"},
+    {"id": "e00013", "tipo": "receta", "nombre": "Torrijas"},
+    {"id": "e00014", "tipo": "tecnica", "nombre": "Amasar"},
+    {"id": "e00015", "tipo": "tecnica", "nombre": "Remover"},
+    {"id": "e00016", "tipo": "utensilio", "nombre": "Cazo"},
+    {"id": "e00017", "tipo": "utensilio", "nombre": "Cazo de Cobre"},
+    {"id": "e00018", "tipo": "utensilio", "nombre": "Fuente de Barro"},
+    {"id": "e00019", "tipo": "utensilio", "nombre": "Olla Exprés"},
+    {"id": "e00020", "tipo": "utensilio", "nombre": "Sartén de Hierro"}
+  ]
+}

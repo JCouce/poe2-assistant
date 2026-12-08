@@ -1,16 +1,12 @@
 {
   "nota": "Repo inventado para probar tools/info con algo que no es del juego.",
   "lectores": "lectores.json",
+  "hashes": "registro/hashes.json",
   "entidades": "entidades/entidades.json",
+  "registro": "registro/entidades.json",
   "curado": "entidades/curado.json",
   "propuestas": "entidades/propuestas.json",
   "testigos": "testigos-entidades.json",
-  "patrones": [
-    "recetario.txt",
-    "charla.md",
-    "despensa.txt",
-    "novedades.txt"
-  ],
   "fuentes": [
     {
       "ruta": "charla.md",
@@ -18,9 +14,7 @@
       "lector": "charla",
       "juego": null,
       "revision": "1",
-      "fecha": "2024-03-02",
-      "sha256": "0ec2827537e6c07aa594552a1f9cd066d94cf57b48f4389247ef219ceee307f6",
-      "bytes": 274
+      "fecha": "2024-03-02"
     },
     {
       "ruta": "despensa.txt",
@@ -28,9 +22,7 @@
       "lector": "despensa",
       "juego": null,
       "revision": "inventario-de-marzo",
-      "fecha": "2024-03-10",
-      "sha256": "fccae296a5ff23bb2863ea5af58112a4daba051613b4edd8eb9b8274a0ab6842",
-      "bytes": 289
+      "fecha": "2024-03-10"
     },
     {
       "ruta": "novedades.txt",
@@ -38,9 +30,15 @@
       "lector": "novedades",
       "juego": null,
       "revision": "1",
-      "fecha": "2024-06-01",
-      "sha256": "c17c42275c9d1b883672470e13c2850f06c9f8a915f1996808a2302d26a6aac1",
-      "bytes": 681
+      "fecha": "2024-06-01"
+    },
+    {
+      "ruta": "recetario-tercera.txt",
+      "familia": "recetario-casa",
+      "lector": "recetario",
+      "juego": null,
+      "revision": "tercera-edicion",
+      "fecha": "2024-09-01"
     },
     {
       "ruta": "recetario.txt",
@@ -48,9 +46,7 @@
       "lector": "recetario",
       "juego": null,
       "revision": "segunda-edicion",
-      "fecha": "2024-01-15",
-      "sha256": "3e838960c212362b14b5029f1c3b43d3f079b1e2bbdebdb94836d75ae49e2e84",
-      "bytes": 1206
+      "fecha": "2024-01-15"
     }
   ]
 }

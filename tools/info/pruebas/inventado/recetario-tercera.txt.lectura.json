@@ -1,0 +1,33 @@
+{
+  "bloques": [
+    {
+      "abre": "Los ingredientes son:",
+      "hijas": 3,
+      "ultima": "Una cebolla"
+    },
+    {
+      "abre": "Hay tres maneras de aromatizarlo:",
+      "hijas": 3,
+      "ultima": "Con vainilla"
+    },
+    {
+      "abre": "Se guardan en el armario grande:",
+      "hijas": 3,
+      "ultima": "Fuente de Barro"
+    },
+    {
+      "abre": "Añadido en la segunda edición:",
+      "hasta": "fin"
+    }
+  ],
+  "cierres": [
+    {
+      "linea": "Hasta aquí las recetas de cuchara; lo que sigue vale para todas.",
+      "cierra": "ficha"
+    },
+    {
+      "linea": "Fin de la primera edición.",
+      "cierra": "seccion"
+    }
+  ]
+}

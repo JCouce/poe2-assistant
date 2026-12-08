@@ -90,8 +90,8 @@
       "depende": [
         "B1"
       ],
-      "que": "La ruta de un archivo dice qué clase de información es, y todo lo derivado se puede borrar y rehacer con un comando.",
-      "estado": "en-curso",
+      "que": "La ruta de un archivo dice qué clase de información es, y lo derivado se puede borrar y rehacer con un comando.",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "Hoy en una misma carpeta hay fuentes, archivos generados y opinión nuestra, y un archivo que generé hoy no tiene script en el repo. No se sabe cuánto fiarse de cada cosa.",
       "aporta": "Sabes qué es un archivo por dónde está: lo que no se toca, lo que se regenera y lo que es juicio. Y nada derivado puede quedarse viejo sin que se note.",
@@ -107,7 +107,9 @@
         "Borrar los derivados y regenerar sin red da el mismo hash, y ninguno está vacío.",
         "Un derivado que ningún comando escribe hace fallar el comprobador.",
         "El registro de llamadas a red y a PoB guarda la respuesta entera, y si no puede escribir corta la llamada."
-      ]
+      ],
+      "cierre": "392 rutas con clase: 191 método, 176 juicio, 22 fuente, 2 registro y 1 derivado. Salió una quinta clase, registro: lo que se asigna una vez y no se recalcula ni se opina (el número de cada cosa del juego y el hash de cada fuente). El hash de una fuente no se pisa nunca; cambiarlo es una orden aparte que deja el hash anterior, el motivo y la fecha. Hay una sola puerta para dar número a una cosa nueva. El registro de llamadas a PoB guarda ya la respuesta entera y corta si no puede escribir. Devuelto una vez (el hash como derivado dejaba de avisar de que una fuente había cambiado) y aprobado a la segunda.",
+      "limite": "Tres excepciones, 30 rutas: salidas de PoB guardadas dentro de carpetas de pruebas de builds, y el árbol de PoB dentro de la web. Se quitan en B8. Editar a mano el registro de hashes no hace fallar nada: solo se ve en el diff. Lo que se baja de poe.ninja, del trade y de YouTube no se guarda crudo. 'Sin red' solo se impone a comandos de Python."
     },
     {
       "id": "B6",
@@ -221,6 +223,33 @@
         "Los diez tramos plantados salen `toca` y los diez de control `no toca`, con cobertura del 100%, en tres pasadas.",
         "Solo con grep encuentra menos de diez. Si no, la prueba no vale.",
         "Una pregunta cuya respuesta cambia entre versiones se contesta con la versión pedida."
+      ]
+    },
+    {
+      "id": "B8",
+      "titulo": "Remates",
+      "depende": [
+        "B7"
+      ],
+      "estado": "pendiente",
+      "problemas": [],
+      "que": "Cerrar lo que los revisores han ido dejando apuntado como deuda en los tickets anteriores.",
+      "por_que": "Cada ticket se ha cerrado con límites conocidos y algunas excepciones con nombre. Si no hay un sitio donde quitarlas, se quedan para siempre.",
+      "aporta": "El comprobador termina sin excepciones, y lo que hoy solo vigila una persona mirando el diff lo vigila un script.",
+      "desarrollo": [
+        "Quitar las tres excepciones de B3: mudar o apuntar en el manifiesto las salidas de PoB que viven en carpetas de pruebas y el árbol de PoB de la web.",
+        "Que el comprobador compare el registro de hashes con el del último commit: un hash distinto sin su entrada de cambio, o uno desaparecido, es fallo.",
+        "Una orden para retirar el hash de una fuente que se borra, con motivo; y que un número de entidad retirado quede marcado, no borrado.",
+        "Guardar crudo lo que se baja de poe.ninja, del trade y de YouTube.",
+        "Que los vetos a mano de entidades salgan contados en cada ejecución.",
+        "Marcar como metadatos la cabecera de las transcripciones.",
+        "Si sigue habiendo un solo derivado, quitar la maquinaria que sobra."
+      ],
+      "hecho": "El comprobador pasa con cero excepciones y cada límite apuntado en los tickets B1 a B7 está arreglado o descartado con su motivo escrito.",
+      "prueba": [
+        "Cero excepciones en el mapa de clases.",
+        "Editar a mano el hash de una fuente, o borrar el registro y volver a apuntarlo, hace fallar el comprobador.",
+        "Cada límite de los tickets anteriores tiene al lado 'arreglado' o 'descartado porque…'."
       ]
     }
   ]
