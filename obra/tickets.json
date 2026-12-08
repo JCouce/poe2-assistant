@@ -91,7 +91,7 @@
         "B1"
       ],
       "que": "La ruta de un archivo dice qué clase de información es, y todo lo derivado se puede borrar y rehacer con un comando.",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "problemas": [],
       "por_que": "Hoy en una misma carpeta hay fuentes, archivos generados y opinión nuestra, y un archivo que generé hoy no tiene script en el repo. No se sabe cuánto fiarse de cada cosa.",
       "aporta": "Sabes qué es un archivo por dónde está: lo que no se toca, lo que se regenera y lo que es juicio. Y nada derivado puede quedarse viejo sin que se note.",
@@ -117,7 +117,7 @@
         "B2"
       ],
       "que": "Saber qué ha cambiado entre dos versiones de una fuente y qué de lo escrito depende de lo que cambió.",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "problemas": [],
       "por_que": "El veneno pasó de 3 a 4 segundos entre el borrador y la oficial, y nada avisó a lo que dependía de ese dato.",
       "aporta": "Cuando llega una fuente nueva, sale sola la lista de lo que ha cambiado y de lo que ha quedado caducado. No depende de que alguien se acuerde.",
