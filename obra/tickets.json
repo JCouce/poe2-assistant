@@ -185,7 +185,7 @@
         "B4"
       ],
       "que": "Para una tarea que exige haberlo visto todo, la fuente se le entrega al agente en tandas y tiene que dar un estado por cada tramo.",
-      "estado": "en-curso",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "Al llegar las notas oficiales se leyeron enteras unas 500 líneas de 1.816 y el resto se buscó con hipótesis propias. Lo que no se tiene delante no se investiga.",
       "aporta": "La cobertura deja de ser lo que el agente dice haber leído: la calcula la herramienta y decide si la entrega vale.",
@@ -203,7 +203,8 @@
         "Se rechaza si cita una clave no entregada a esa sesión, o afirma algo sin clave.",
         "Test con una entrega buena y una mala por cada motivo."
       ],
-      "limite": "Nada prueba que un tramo marcado 'no toca' se haya leído. Los testigos lo acercan, no lo garantizan."
+      "limite": "Garantiza que todo se entrega, no que se lea. Medido: buscando solo la palabra de la tarea, sin leer, se pasan las 28 tandas a la primera, y se queda fuera el 27 % de lo que importaba (lo que afecta sin nombrarlo). No se ha encontrado un testigo barato que lo arregle. Reintentando, el vago acaba igual: lo delata el número de tandas rechazadas, que sale en el resumen (unas 3 si se salta el 5 % de las líneas). Un agente honrado puede marcar 'toca' una línea intrusa que le parezca relevante y le toca rehacer la tanda. El recorrido es opcional: nada obliga a usarlo en vez de preguntar.",
+      "cierre": "Va dentro de la misma orden: `recorrer` abre el recorrido de una fuente con su pregunta y `entregar` valida cada tanda. Las notas oficiales son 28 tandas de hasta 80 líneas. Un revisor recorrió las 19 fuentes en 87 tandas: no falta ni sobra una línea, y no se puede acabar sin haberlas recibido todas. Marcarlo todo igual no pasa nunca. Si falla un testigo, no se dice cuál, se borra lo escrito y la tanda vuelve barajada. Aprobado a la primera, con dos arreglos pequeños."
     },
     {
       "id": "B7",

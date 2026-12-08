@@ -7,6 +7,8 @@ dice cuánto queda por ver y la orden que sigue.
     python3 tools/info/consulta.py cabeceras <ruta>        títulos y fichas de una fuente, con sus tramos
     python3 tools/info/consulta.py tramos <clave|ruta>     el texto de una sección (un tramo y lo que cuelga de él)
     python3 tools/info/consulta.py entidad [nombre|id]     todo lo que menciona una cosa, en todas las fuentes, y sus vecinas; sin nombre, qué entidades hay
+    python3 tools/info/consulta.py recorrer <ruta|clave> <tarea>   abre un recorrido: la fuente (o una sección), entera y en tandas, con la tarea en una frase
+    python3 tools/info/consulta.py entregar                entrega los estados de la tanda pendiente; si se aceptan, sirve la siguiente
     python3 tools/info/consulta.py cerrar                  comprueba la respuesta escrita contra lo servido en la sesión
 
     --desde N[.P]   desde qué elemento de la lista (y qué parte de él) se sirve; lo pone la línea Sigue:
@@ -56,6 +58,26 @@ La rechaza si:
 Si las citas mencionan entidades que la respuesta no nombra, avisa de cuáles y con cuántos tramos,
 sin rechazar. El veredicto no prueba que nadie haya leído nada: solo impide callarse.
 
+Recorrer no es preguntar: aquí el agente no elige qué mira. Lo calcula recorrido.py; esto es la orden.
+Una sesión lleva un recorrido como mucho. recorrer lo abre y sirve la tanda 1; sin argumentos sirve
+otra vez la tanda pendiente o, si no queda ninguna, la lista cerrada (los tramos que tocan, con su
+clave y su porqué). Cada línea de una tanda lleva un número corto y el agente escribe un estado por
+línea en <raíz>/sesiones/<sesión>.tanda-<k>.md:
+
+    t3-041 no toca
+    t3-042 toca: <por qué, con una palabra o un número copiados de esa línea>
+
+entregar juzga ese archivo. Si la forma falla (falta una línea, sobra otra, un estado que no es de
+los dos, un rango, un «toca» sin porqué o con uno que no nombra nada de la línea) dice qué y la tanda
+no cambia. Si falla un testigo no dice cuál, borra el archivo y entrega la tanda otra vez con otro
+reparto. Si se acepta, dice qué líneas eran testigos puestos y sirve la tanda siguiente. Ninguna
+orden recibe un número de tanda. En el registro, cada tanda servida apunta las claves de sus tramos
+(los testigos puestos no) y cada entrega su veredicto. Qué tandas están aceptadas se calcula: las
+que una entrega aceptó y cuyo archivo sigue pasando hoy.
+
+cerrar, en una sesión con recorrido, además rechaza si queda una tanda sin aceptar, si se cita un
+tramo marcado «no toca» o si un párrafo de la respuesta no cita ningún tramo.
+
 Fontanería de pruebas, que ninguna respuesta enseña salvo que se use: --raiz CARPETA responde sobre
 otra carpeta con manifiesto.json (relativa a la raíz del repo) y la variable INFO_SESIONES cambia
 la carpeta del registro.
@@ -75,10 +97,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cambios as K  # noqa: E402
 import entidades as E  # noqa: E402
+import recorrido as R  # noqa: E402
 import tramos as T  # noqa: E402
 
 TOPE = 16 * 1024  # bytes de una respuesta. Medido en pruebas/llamadas_por_tope.py: con 4 KB una pregunta que nombra tres entidades son 13-20 llamadas
 RESERVA = 2048  # de ellos, lo que se guarda para la línea de sesión y el pie. Lo fijo (saludo, veredictos, dónde va la respuesta, servidos) ronda 1.000; el resto son filas de secciones, que se resumen si no caben
+RESERVA_TANDA = 3584  # de una respuesta con una tanda, lo que se guarda para lo que no son sus líneas: saludo, veredicto de la entrega anterior, cabecera, cómo se contesta y Sigue:
+RESERVA_PUESTOS = 1536  # y de lo que queda, lo que se guarda para los testigos puestos: los tramos de una tanda caben en el resto
 CADUCA_DIAS = 7  # lo que dura el registro de una sesión
 VECINAS = 6
 ORDEN = ["python3", "tools/info/consulta.py"]
@@ -226,6 +251,7 @@ def l_puerta(ix):
         "Por dónde se empieza:",
         f"  ¿Preguntas por una cosa con nombre?   {aqui} entidad <nombre>     todo lo que la menciona, en todas las fuentes ({len(ix.de_entidad)} entidades tienen algún tramo)",
         f"  ¿Quieres ver qué trae una fuente?     {aqui} cabeceras <carpeta/ o ruta>   sus fuentes, o sus títulos y fichas; y {aqui} tramos <clave|ruta> para leer una sección",
+        f"  ¿Tienes que procesar una fuente entera? {aqui} recorrer <ruta> <tu tarea en una frase>   te la entrega en tandas y das un estado por tramo",
         f"  Antes de dar tu respuesta:            {aqui} cerrar     la comprueba contra lo que se te ha servido",
         "Cada respuesta acaba con cuánto llevas servido y con la orden que sigue, ya con tu sesión.",
         f"Carpetas de fuentes ({len(ix.fuentes)} fuentes):",
@@ -501,6 +527,10 @@ class Sesion:
         self.ruta = self.carpeta / f"{self.id}.jsonl"
         self.respuesta = self.carpeta / f"{self.id}.respuesta.md"
 
+    def tanda(self, k):
+        """Dónde escribe el agente los estados de la tanda k de su recorrido."""
+        return self.carpeta / f"{self.id}.tanda-{k}.md"
+
     def registros(self):
         """Una fila por línea del registro. Una línea que no es de la herramienta sale sin número: cerrar la nota."""
         filas = []
@@ -544,6 +574,11 @@ def _registro_roto(ix, registros):
             return f"al registro de la sesión le faltan llamadas o le sobran líneas (la línea {n} no es la llamada {n})", consultadas
         if r["orden"][:1] == ["cerrar"]:
             continue
+        if r["orden"][:1] in (["recorrer"], ["entregar"]):
+            rec = _recorrido_de(ix, registros)
+            if not isinstance(rec, R.Rec) or R.apuntado(ix, rec, registros, n) != r["claves"]:
+                return f"el registro de la sesión no cuadra: la llamada {n} ({T._corto(' '.join(r['orden']), 80)}) no entrega la tanda que tiene apuntada. O se ha tocado a mano o las fuentes han cambiado", consultadas
+            continue
         args, desde, parte = _desde(r["orden"])
         lista = lista_de(ix, args) if desde is not None else None
         pag = servir(lista, desde, parte)[1] if lista is not None and not lista.codigo else None
@@ -563,8 +598,11 @@ def cerrar(ix, sesion, o):
     roto, consultadas = _registro_roto(ix, registros)
     if roto:
         return [f"RECHAZADA: {roto}. Lo servido en esta sesión ya no vale: empieza otra."], 0, 0, None, "rechazada"
+    est = _estado(ix, sesion, registros)
     if not sesion.respuesta.exists():
         lineas = [f"Aún no hay respuesta que comprobar. Llevas {len(registros)} llamadas y {len(servidas)} tramos servidos en esta sesión."]
+        if est and est.pendiente:
+            return lineas + [f"Tu recorrido de {est.rec.ruta} está sin acabar: {len(est.aceptadas)} tandas aceptadas de {len(est.rec.tandas)}. Acábalo antes de escribir la respuesta."], 0, 0, ["recorrer"], "sin respuesta"
         lineas += [f"  {ix.nombre(i)}: servidos {sum(1 for it in l.items if it.clave in servidas)} de {len(l.items)}" for i, l in consultadas.items()]
         lineas += [
             f"Escribe tu respuesta en {donde} y lanza otra vez esta orden. Lo que afirmes, apoyado en los tramos que lo dicen, cada uno citado con su marca entera (tramo:<clave>); no hace falta citar todo lo servido.",
@@ -589,6 +627,9 @@ def cerrar(ix, sesion, o):
             problemas.append((f"tramo:{T._corto(c, 40)} está {estado} ({detalle}): es de una revisión vieja. El vigente es tramo:{nueva}", [], ["tramos", nueva]))
         else:
             problemas.append((f"tramo:{T._corto(c, 40)} está {estado} ({detalle}): quítala o copia la marca de una respuesta de la herramienta", [], None))
+
+    if est:
+        problemas += _del_recorrido(ix, sesion, est, texto, citadas)
 
     dichos = {}  # id -> {clase de veredicto: claves citadas en esa línea}
     for linea in texto.split("\n"):
@@ -638,7 +679,7 @@ def cerrar(ix, sesion, o):
             f"Entidades usadas ({len(usadas)}): " + ("; ".join(usadas) or "ninguna") + ".",
             f"Entidades nombradas y descartadas con «no me sirve» ({len(descartadas)}): " + ("; ".join(descartadas) or "ninguna") + ".",
         ]
-        return _caben(lineas + aviso), servidos, len(exigidas), None, "aceptada"
+        return _caben(lineas + (_resumen(ix, est, citadas) if est else []) + aviso), servidos, len(exigidas), None, "aceptada"
     lineas = [f"RECHAZADA la respuesta de {donde}: {len(problemas)} problemas. Arregla cada uno (con su orden, o copiando y completando su línea) y lanza cerrar otra vez."]
     for que, copiar, arreglo in problemas:
         lineas.append("\n".join([f"- {que}."] + [f"    {l}" for l in copiar] + ([f"    {o(arreglo)}"] if arreglo else [])))
@@ -653,6 +694,185 @@ def _caben(lineas):
         if _b("\n".join(lineas[:n] + resto)) <= TOPE - RESERVA:
             return lineas[:n] + resto
     return [T._corto(lineas[0], 500)]
+
+
+# --- el recorrido ---
+
+def _rec(ix, pedido, tarea):
+    """El recorrido de una fuente o de una sección con una tarea; o el aviso de por qué no lo hay."""
+    lista = lista_de(ix, ["tramos", pedido])
+    if lista.codigo or not lista.items:
+        return lista if lista.codigo else _aviso([f"«{T._corto(pedido, 80)}» no tiene ningún tramo que recorrer."])
+    ruta, desde = ix.donde[lista.items[0].clave]
+    if ruta not in ix.menciones:
+        return _aviso([f"{ruta} es una lista de nombres: su texto no cuenta y no hay nada que recorrer."])
+    rec = R.abrir(ix, pedido, tarea, ruta, desde, desde + len(lista.items), TOPE - RESERVA_TANDA - RESERVA_PUESTOS)
+    gordo = next((a for a, b in rec.tandas if b - a == 1 and R.peso(ix, ruta, desde, a) > TOPE - RESERVA_TANDA), None)
+    if gordo is not None:
+        return _aviso([f"tramo:{ix.tramos[ruta][gordo].clave} no cabe en una tanda ({R.peso(ix, ruta, desde, gordo)} bytes): este recorrido no se puede entregar. Ese tramo se lee por partes con la orden tramos."], ["tramos", ix.tramos[ruta][gordo].clave])
+    return rec
+
+
+def _recorrido_de(ix, registros):
+    abierto = R.abierto(registros)
+    return _rec(ix, *abierto) if abierto else None
+
+
+def _estado(ix, sesion, registros):
+    """Cómo va el recorrido de la sesión, o None si no tiene."""
+    rec = _recorrido_de(ix, registros)
+    return R.estado(ix, rec, sesion.id, sesion.tanda, registros, TOPE - RESERVA_TANDA) if isinstance(rec, R.Rec) else None
+
+
+def _nombra(ix, rec):
+    if not rec.nombra:
+        return "Tu tarea no nombra ninguna cosa que la herramienta conozca: este recorrido va sin testigos de «toca» y nada comprobará tus «no toca». Si va de algo con nombre, empieza otra sesión y nómbralo en la tarea (qué nombres hay: " + _orden(["entidad"], "<palabra>", sesion=None, raiz=ix.raiz) + ")."
+    ids = sorted(rec.nombra)
+    filas = [ix.nombre(i) + (f" (también {', '.join(ix.por_id[i]['alias'][1:3])})" if ix.por_id[i]["alias"][1:] else "") for i in ids[:6]]
+    return "Tu tarea nombra: " + "; ".join(filas) + (f" y {len(ids) - 6} más" if len(ids) > 6 else "") + ". Toca siempre lo que nombre algo de eso: la línea, o la ficha o el título del que cuelga."
+
+
+def _tanda(ix, sesion, est, k, intento):
+    """Las líneas de la respuesta que entrega la tanda k en ese intento."""
+    rec = est.rec
+    lineas = R.repartir(ix, rec, k, sesion.id, intento, TOPE - RESERVA_TANDA)
+    total, tandas = rec.hasta - rec.desde, len(rec.tandas)
+    entregados = rec.tandas[max(est.entregadas | {k}) - 1][1] - rec.desde
+    try:
+        archivo = sesion.tanda(k).relative_to(ix.raiz)
+    except ValueError:
+        archivo = sesion.tanda(k)
+    return [
+        f"Recorrido de {ix.ficha_de(ix.de_ruta[rec.ruta])}: {total} tramos en {tandas} tandas. Tarea: «{rec.tarea}».",
+        _nombra(ix, rec),
+        f"Tanda {k} de {tandas}: {len(lineas)} líneas, cada una con su número.",
+    ] + R.pintar(ix, rec, lineas) + [
+        f"Escribe en {archivo} un estado por cada línea de la tanda, con su número:",
+        f"  {lineas[0].numero} no toca",
+        f"  {lineas[-1].numero} toca: <por qué, con una palabra o un número copiados de esa línea>",
+        "«toca» es lo que importa a tu tarea; «no toca» va sin texto. Un estado por línea: ni rangos ni líneas sin estado.",
+        "Entre las líneas hay testigos: la herramienta sabe cómo tienen que salir. Si fallas uno, la tanda se rechaza sin decir cuál y se te entrega otra vez con otro reparto.",
+        f"servidos {entregados} de {total} tramos del recorrido; tandas aceptadas: {len(est.aceptadas)} de {tandas}",
+    ]
+
+
+def _cuenta(est):
+    """(tramos que tocan como [(línea, porqué)], cuántos no) de las tandas aceptadas, sin los testigos puestos."""
+    suyas = [(l, estados[l.numero]) for lineas, estados in est.aceptadas for l in lineas if not l.puesto]
+    return [(l, porque) for l, (estado, porque) in suyas if estado == "toca"], sum(1 for _, (estado, _) in suyas if estado == "no toca")
+
+
+def _cerrada(ix, sesion, est):
+    """La lista cerrada de un recorrido acabado: los tramos que tocan, con su clave y el porqué que se les dio."""
+    rec = est.rec
+    tocan, no = _cuenta(est)
+    items = []
+    for l, porque in tocan:
+        t = ix.tramos[l.ruta][l.n]
+        items.append(Item(None, "", f"tramo:{t.clave} {l.numero} toca: {porque}\n    «{T._corto(t.texto, 160)}»"))
+    cabeza = [
+        f"Recorrido completo de {ix.ficha_de(ix.de_ruta[rec.ruta])}: {len(rec.tandas)} tandas aceptadas, {rec.hasta - rec.desde} tramos. Tarea: «{rec.tarea}».",
+        f"Tocan {len(tocan)} y no tocan {no}. Tandas rechazadas por un testigo: {sum(est.intentos.values())}.",
+        f"Tu respuesta se escribe en {_donde(ix, sesion)} y sale de esta lista: cada párrafo con las citas tramo:<clave> que lo apoyan. La orden cerrar la rechaza si un párrafo no cita nada o si cita un tramo que marcaste «no toca».",
+        "Los que tocan, con tu porqué y cómo empiezan (el texto entero de uno: " + _orden(["tramos"], "<clave>", sesion=None, raiz=ix.raiz) + "):",
+    ]
+    return Lista(["recorrer"], "tramos que tocan", cabeza, [], items, ["cerrar"])
+
+
+def _recorrer(ix, sesion, args, con_desde, previos, o, saludo):
+    """Las órdenes recorrer y entregar. Devuelve la lista que toca servir (un aviso, o la lista cerrada)
+    o, si ha entregado o juzgado una tanda, la respuesta ya montada: (texto, código)."""
+    abierto = R.abierto(previos)
+    tarea = " ".join(" ".join(args[2:]).split())
+    uso = "Un recorrido se abre con la ruta de una fuente (o la clave de una sección) y tu tarea en una frase: " + _orden(["recorrer"], "<ruta|clave> <tarea>", sesion=None, raiz=ix.raiz) + ". Cada tanda se contesta con la orden entregar, sin más argumentos."
+    if len(args) == 2 or (args[0] == "entregar" and len(args) > 1):
+        return _aviso([uso])
+    if abierto is None:
+        if len(args) < 3:
+            return _aviso(["En esta sesión no hay ningún recorrido abierto. " + uso])
+        if len(tarea) > R.TAREA_MAX:
+            return _aviso([f"La tarea es una frase: {R.TAREA_MAX} caracteres como mucho, y la tuya tiene {len(tarea)}."])
+        abierto = (args[1], tarea)
+    elif len(args) >= 3 and (args[1], tarea) != abierto:
+        return _aviso([f"Esta sesión ya tiene un recorrido ({T._corto(abierto[0], 80)}, «{abierto[1]}») y lleva uno solo. Sigue con él, o empieza otra sesión lanzando la orden sin --sesion."], ["recorrer"])
+    rec = _rec(ix, *abierto)
+    if not isinstance(rec, R.Rec):
+        return rec
+    est = R.estado(ix, rec, sesion.id, sesion.tanda, previos, TOPE - RESERVA_TANDA)
+    k, tandas = est.pendiente, len(rec.tandas)
+    if args[0] == "recorrer":
+        if k is None:
+            return _cerrada(ix, sesion, est)
+        if con_desde:
+            return _aviso(["--desde no elige tanda: las tandas se entregan en orden, y la siguiente solo cuando la anterior está aceptada."], ["recorrer"])
+        sesion.apuntar(args, R.claves(ix, rec, k), tanda=k)
+        return _montar([saludo] + _tanda(ix, sesion, est, k, est.intentos[k]), o(["entregar"])), 0
+
+    if k is None:
+        return _aviso(["El recorrido está completo: no queda ninguna tanda por entregar."], ["recorrer"])
+    archivo = sesion.tanda(k)
+    if not archivo.exists():
+        return _aviso([f"No hay estados que entregar: los de la tanda {k} se escriben en {archivo}. Para verla otra vez, la orden recorrer."], ["recorrer"])
+    lineas = R.repartir(ix, rec, k, sesion.id, est.intentos[k], TOPE - RESERVA_TANDA)
+    estados, problemas, lados = R.juzgar(ix, lineas, archivo.read_text(encoding="utf-8", errors="replace"))
+    hechos = f"servidos {rec.tandas[max(est.entregadas) - 1][1] - rec.desde} de {rec.hasta - rec.desde} tramos del recorrido; tandas aceptadas: {len(est.aceptadas)} de {tandas}"
+    if problemas:
+        sesion.apuntar(["entregar"], [], entrega=k, veredicto="rechazada")
+        cabeza = f"RECHAZADA la tanda {k}: {len(problemas)} problemas en {archivo.name}. Corrígelo y lanza entregar otra vez. La tanda no cambia; para verla de nuevo: {o(['recorrer'])}"
+        return _montar([saludo] + _caben([cabeza] + [f"- {p}." for p in problemas]) + [hechos], o(["entregar"])), 1
+    if lados:
+        sesion.apuntar(["entregar"], R.claves(ix, rec, k), entrega=k, veredicto="testigo", tanda=k)
+        archivo.unlink()
+        que = {"toca": "has dicho «no toca» de alguna línea que nombra una cosa de tu tarea (ella, o la ficha o el título del que cuelga)", "no toca": "has dicho «toca» de alguna línea que no tiene que ver con tu tarea"}
+        rechazo = [
+            f"RECHAZADA la tanda {k}: falla un testigo, una línea de la que la herramienta sabe la respuesta. No se dice cuál: " + "; y ".join(que[lado] for lado in lados) + ".",
+            f"Tu archivo de estados se ha borrado y la tanda se te entrega otra vez con otro reparto: los números de línea han cambiado. Léela entera y escribe {archivo.name} de nuevo.",
+        ]
+        return _montar([saludo] + rechazo + _tanda(ix, sesion, est, k, est.intentos[k] + 1), o(["entregar"])), 1
+
+    puestos = [l.numero for l in lineas if l.puesto]
+    tocan = sum(1 for l in lineas if not l.puesto and estados[l.numero][0] == "toca")
+    acepto = f"ACEPTADA la tanda {k}: de sus {sum(1 for l in lineas if not l.puesto)} tramos, {tocan} tocan."
+    if puestos:
+        acepto += f" Eran testigos puestos por la herramienta: {', '.join(puestos)}. No son de esta parte de la fuente: no cuentan, no se citan y lo que dicen no vale para tu respuesta."
+    est = R.estado(ix, rec, sesion.id, sesion.tanda, previos + [{"entrega": k, "veredicto": "aceptada"}], TOPE - RESERVA_TANDA)
+    juzgada, k = k, est.pendiente
+    if k is None:
+        sesion.apuntar(["entregar"], [], entrega=juzgada, veredicto="aceptada")
+        fin = f"Recorrido completo: las {tandas} tandas están aceptadas. Tandas rechazadas por un testigo: {sum(est.intentos.values())}. Lo que sigue te da la lista cerrada: los tramos que tocan, con su clave para citarlos."
+        return _montar([saludo, acepto, fin, f"servidos {rec.hasta - rec.desde} de {rec.hasta - rec.desde} tramos del recorrido; tandas aceptadas: {tandas} de {tandas}"], o(["recorrer"])), 0
+    sesion.apuntar(["entregar"], R.claves(ix, rec, k), entrega=juzgada, veredicto="aceptada", tanda=k)
+    return _montar([saludo, acepto] + _tanda(ix, sesion, est._replace(entregadas=est.entregadas | {k}), k, est.intentos[k]), o(["entregar"])), 0
+
+
+def _del_recorrido(ix, sesion, est, texto, citadas):
+    """Lo que una sesión con recorrido exige además a su respuesta: [(qué pasa, líneas, orden que lo arregla)]."""
+    rec, problemas = est.rec, []
+    if est.pendiente:
+        problemas.append((f"esta sesión tiene un recorrido de {rec.ruta} sin acabar: {len(est.aceptadas)} tandas aceptadas de {len(rec.tandas)}. Su respuesta se basa en él: acábalo", [], ["recorrer"]))
+    marcado = {ix.tramos[l.ruta][l.n].clave: (l.numero, estados[l.numero][0]) for lineas, estados in est.aceptadas for l in lineas if not l.puesto}
+    for c in citadas:
+        numero, estado = marcado.get(c, ("", ""))
+        if estado == "no toca":
+            problemas.append((f"tramo:{c} lo marcaste «no toca» en el recorrido ({numero}): no puedes apoyar nada en él. Si toca, cambia su línea en {sesion.tanda(int(numero[1:].split('-')[0])).name} por «{numero} toca: <porqué>»", [], None))
+    if _cuenta(est)[0]:
+        for parrafo in re.split(r"\n[ \t]*\n", texto):
+            dice = [l.strip() for l in parrafo.split("\n") if l.strip() and not l.lstrip().startswith("#") and "entidad:" not in l]
+            if dice and not any(K.CITA.search(l) for l in dice):
+                problemas.append((f"este párrafo afirma algo sin citar ningún tramo: «{T._corto(dice[0], 80)}». En la respuesta de un recorrido cada párrafo lleva las citas tramo:<clave> que lo apoyan; los títulos (líneas que empiezan por #) y los veredictos, no", [], None))
+    return problemas
+
+
+def _resumen(ix, est, citadas):
+    """Lo que el cierre aceptado enseña del recorrido: lo que se hizo y con cuántos testigos."""
+    tocan, no = _cuenta(est)
+    claves = {ix.tramos[l.ruta][l.n].clave for l, _ in tocan}
+    testigos = Counter(l.esperado for lineas, _ in est.aceptadas for l in lineas if l.esperado)
+    sin = sum(1 for lineas, _ in est.aceptadas if not any(l.esperado == "toca" for l in lineas))
+    return [
+        f"Recorrido de {est.rec.ruta}: {len(est.rec.tandas)} tandas aceptadas; tocan {len(tocan)} tramos y no tocan {no}; la respuesta cita {len(claves & set(citadas))} de los que tocan.",
+        f"Testigos: {testigos['toca']} de «toca» y {testigos['no toca']} de «no toca»; tandas rechazadas por un testigo: {sum(est.intentos.values())}." + (f" OJO: {sin} tandas no llevaban ningún testigo de «toca»: en ellas nada comprobó los «no toca»." if sin else ""),
+    ]
 
 
 # --- la orden ---
@@ -708,7 +928,12 @@ def responder(argv, sesiones=None):
 
     orden = args + (["--desde", opciones["desde"]] if "desde" in opciones else [])
     _, desde, parte = _desde(orden)
-    lista = lista_de(ix, args)
+    if args[:1] in (["recorrer"], ["entregar"]):
+        lista = _recorrer(ix, sesion, args, "desde" in opciones, previos, o, saludo)
+        if not isinstance(lista, Lista):
+            return lista
+    else:
+        lista = lista_de(ix, args)
     pag = servir(lista, desde, parte)[1] if desde is not None else None
     if lista.codigo or pag is None:  # una orden que no sirve nada no se apunta: la sesión sigue como estaba
         que = lista.cabeza if lista.codigo else [f"«--desde {T._corto(opciones['desde'], 40)}» no señala nada de esta lista: es un número de elemento y, si acaso, un punto y un número de parte."]

@@ -23,6 +23,7 @@ import clases  # noqa: E402
 import consulta  # noqa: E402
 import entidades as E  # noqa: E402
 import manifiesto  # noqa: E402
+import recorrido  # noqa: E402
 import tramos as T  # noqa: E402
 
 AQUI = Path(__file__).resolve().parent
@@ -1085,6 +1086,240 @@ def c_cerrar(raiz):
         return fallos + r.fallos, notas
 
 
+# --- el recorrido ---
+
+LINEA_DE_TANDA = re.compile(r"^(t\d+-\d{3}) +(.*)$", re.M)
+PUESTOS_DICHOS = re.compile(r"Eran testigos puestos por la herramienta: ([^.\n]*)\.")
+TOCA_EN_LA_LISTA = re.compile(r"^tramo:([0-9a-f]{12}) t\d+-\d{3} toca: ", re.M)
+
+
+def _sesion_fija(r, n):
+    """Una sesión con un id elegido, para que el reparto de testigos sea el mismo en cada pasada."""
+    sesion = f"s{n:08x}"
+    (r.carpeta / f"{sesion}.jsonl").touch()
+    return sesion
+
+
+def _ancla(dicho):
+    return next((w for w in re.findall(r"\w+", dicho) if len(w) >= 4 or w.isdigit()), "eso")
+
+
+class Sabio:
+    """Un agente que lo sabe todo de una fuente, por otro camino que recorrido.py: qué líneas de una
+    tanda son tramos suyos (las que casan, en orden, con las claves que el registro apunta) y cómo
+    tiene que salir cada una (las menciones de entidades.py). Con él se contesta bien y mal a propósito."""
+
+    def __init__(self, r, sesion, lectura, menciona, directas, nombra):
+        self.r, self.sesion, self.menciona, self.directas, self.nombra = r, sesion, menciona, directas, nombra
+        self.de_clave = {t.clave: t for t in lectura.tramos}
+
+    def tanda(self, texto):
+        """(k, [(número, lo que dice la línea, clave o None si no es un tramo de la tanda)]) de la tanda que trae una respuesta."""
+        apuntada = [g for g in consulta.Sesion(self.r.carpeta, self.sesion).registros() if g.get("tanda")][-1]
+        reales, lineas, pos = [self.de_clave[c] for c in apuntada["claves"]], [], 0
+        for numero, dicho in LINEA_DE_TANDA.findall(texto):
+            suyo = pos < len(reales) and dicho == reales[pos].texto
+            lineas.append((numero, dicho, reales[pos].clave if suyo else None))
+            pos += suyo
+        if pos != len(reales):
+            self.r.fallos.append(f"sesión {self.sesion}: la tanda {apuntada['tanda']} apunta {len(reales)} claves y solo enseña {pos} de esos tramos, en su orden")
+        return apuntada["tanda"], lineas
+
+    def toca(self, dicho, clave):
+        return bool((set(self.menciona[clave]) if clave else self.directas.get(dicho, set())) & self.nombra)
+
+    def estados(self, lineas, modo="bien"):
+        """Las líneas del archivo de estados: bien, o todo «no toca» (nada), o todo «toca» con un porqué que vale (todo)."""
+        toca = {"bien": self.toca, "nada": lambda *_: False, "todo": lambda *_: True}[modo]
+        return [f"{numero} toca: {_ancla(dicho)}" if toca(dicho, clave) else f"{numero} no toca" for numero, dicho, clave in lineas]
+
+    def entregar(self, k, filas):
+        consulta.Sesion(self.r.carpeta, self.sesion).tanda(k).write_text("\n".join(filas) + "\n", encoding="utf-8")
+        return self.r.lanzar(["entregar", "--sesion", self.sesion])
+
+
+def _recorrer_entera(r, sesion, f, lectura, menciona, directas, tarea, nombra):
+    """Recorre una fuente de punta a punta contestando bien. Devuelve (el sabio, las claves que tocan,
+    cuenta de testigos, tandas, tandas sin testigo de «toca») y apunta en r.fallos lo que no cuadre."""
+    sabio = Sabio(r, sesion, lectura, menciona, directas, nombra)
+    texto, _, _, sigue = r.lanzar(["recorrer", f["ruta"], tarea, "--sesion", sesion])
+    servidas, tocan, testigos, tandas, sin = [], [], Counter(), 0, 0
+    while sigue and _sin_opciones(sigue) == ["entregar"] and tandas < 5000:
+        tandas += 1
+        k, lineas = sabio.tanda(texto)
+        suyas = [c for _, _, c in lineas if c]
+        puestas = [numero for numero, _, c in lineas if c is None]
+        servidas += suyas
+        tocan += [c for _, dicho, c in lineas if c and sabio.toca(dicho, c)]
+        esperadas = Counter(("toca" if sabio.toca(dicho, c) else "no toca") for _, dicho, c in lineas if c is None or sabio.toca(dicho, c))
+        testigos += Counter({("toca", "puesto"): sum(1 for _, dicho, c in lineas if c is None and sabio.toca(dicho, c)), ("toca", "natural"): len([c for c in suyas if c in tocan]), ("no toca", "puesto"): esperadas["no toca"]})
+        sin += not esperadas["toca"]
+        if k != tandas or len(suyas) > recorrido.TANDA or len(lineas) > recorrido.TANDA + sum(n for _, n in recorrido.PUESTOS) or not suyas:
+            r.fallos.append(f"{f['ruta']}: la tanda {tandas} sale como {k}, con {len(suyas)} tramos y {len(lineas)} líneas (tope {recorrido.TANDA})")
+        if lineas and lineas[0][2] is None:
+            r.fallos.append(f"{f['ruta']}: la tanda {k} empieza por una línea que no es suya")
+        texto, _, _, sigue = sabio.entregar(k, sabio.estados(lineas))
+        dichas = PUESTOS_DICHOS.search(texto)
+        if f"ACEPTADA la tanda {k}:" not in texto or sorted(dichas.group(1).split(", ") if dichas else []) != sorted(puestas):
+            r.fallos.append(f"{f['ruta']}: la tanda {k}, bien contestada, no se acepta diciendo qué líneas eran testigos puestos ({', '.join(puestas) or 'ninguna'}): {texto[:300]}")
+            break
+    if servidas != [t.clave for t in lectura.tramos]:
+        r.fallos.append(f"{f['ruta']}: sus tandas entregan {len(servidas)} tramos ({len(set(servidas))} distintos) y la fuente tiene {len(lectura.tramos)}, o van en otro orden")
+    return sabio, tocan, testigos, tandas, sin
+
+
+def c_recorrido(raiz):
+    """El recorrido: las tandas de cada fuente cuyo texto cuenta entregan todos sus tramos, cada uno una vez y en su orden, sin pasar de 80 ni de una página, y bien contestadas se aceptan una tras otra hasta la lista cerrada, que trae justo los que tocan; se rechaza la tanda a la que le falta o le sobra un estado, con uno que no es de los dos, con un rango, con un «toca» sin porqué o con uno que no nombra nada de su línea, y la que falla un testigo por cualquiera de los dos lados (todo «no toca», todo «toca»), sin decir cuál y con otro reparto; no se entrega una tanda sin aceptar la anterior, se pida como se pida; los testigos puestos no caen siempre en el mismo sitio; y cerrar rechaza la respuesta de un recorrido sin acabar, la que cita un tramo marcado «no toca» o no servido, y el párrafo sin cita, y acepta la bien hecha."""
+    try:
+        return _recorrido_comprobado(raiz)
+    except Exception as e:  # un recorrido que revienta a media comprobación está roto: se dice, no se propaga
+        return [f"el recorrido revienta al comprobarlo: {type(e).__name__}: {e}"], []
+
+
+def _recorrido_comprobado(raiz):
+    vigentes, _ = _vigentes(raiz)
+    tabla = E.cargar_tabla(raiz)
+    nombre = {e["id"]: e["alias"][0] for e in tabla["entidades"]}
+    menciona, directas = {}, {}
+    for f, l, ms in E.menciones_del_repo(raiz, tabla):
+        menciona[f["ruta"]] = ms
+        for t in l.tramos:
+            directas.setdefault(t.texto, set()).update(i for i, d in ms[t.clave].items() if d == 0)
+    ix = consulta.indice(Path(raiz).resolve())
+    fallos, notas, casos = [], [], []
+
+    def exige(texto, esperado, que):
+        if not re.search(esperado, texto, re.S):
+            fallos.append(f"{que}: tendría que decir «{esperado}» y dice: {texto[:400]}")
+
+    with tempfile.TemporaryDirectory() as carpeta:
+        r = Recorrido(raiz, carpeta)
+        total, cuenta, tandas_en_total, sin_toca, fuentes = 0, Counter(), 0, 0, 0
+        for n, (f, l) in enumerate(vigentes):
+            if f["ruta"] not in menciona or not l.tramos:
+                continue
+            veces = Counter(i for t in l.tramos for i in menciona[f["ruta"]][t.clave])
+            con_nombre = [i for i, _ in sorted(veces.items(), key=lambda p: (-p[1], p[0])) if ix.nombradas(nombre[i]) == [i]]
+            tarea, nombra = (nombre[con_nombre[0]], {con_nombre[0]}) if con_nombre else ("lo que no tiene nombre", set())
+            sabio, tocan, testigos, tandas, sin = _recorrer_entera(r, _sesion_fija(r, n), f, l, menciona[f["ruta"]], directas, tarea, nombra)
+            fuentes, total, cuenta, tandas_en_total, sin_toca = fuentes + 1, total + len(l.tramos), cuenta + testigos, tandas_en_total + tandas, sin_toca + sin
+            casos.append((not tocan, not testigos["no toca", "puesto"], tandas < 2, len(l.tramos), f, l, tarea, nombra))
+            # La lista cerrada trae los que tocan, ni uno más ni uno menos.
+            textos, hechos, de, _ = r.seguir(["recorrer", "--sesion", sabio.sesion])
+            if sorted(c for t in textos for c in TOCA_EN_LA_LISTA.findall(t)) != sorted(tocan) or (hechos, de) != (len(tocan),) * 2:
+                fallos.append(f"{f['ruta']}: la lista cerrada no trae los {len(tocan)} tramos que tocan: {textos[0][:300]}")
+            if not nombra and "no nombra ninguna cosa" not in "".join(g for g in textos[:1]) + r.lanzar(["recorrer", f["ruta"], tarea])[0]:
+                fallos.append(f"{f['ruta']}: una tarea que no nombra ninguna entidad no se avisa al abrir el recorrido")
+        notas.append(f"{fuentes} fuentes recorridas enteras: {total} tramos en {tandas_en_total} tandas, cada uno entregado una vez y en su orden; ninguna tanda pasa de {recorrido.TANDA} tramos")
+        notas.append(f"testigos: {cuenta['toca', 'natural']} de «toca» que ya estaban en su tanda y {cuenta['toca', 'puesto']} puestos; {cuenta['no toca', 'puesto']} de «no toca», todos puestos; {sin_toca} tandas sin ninguno de «toca»")
+        if not casos:
+            return ["no hay ninguna fuente que recorrer"], notas
+
+        # Una fuente para las entregas malas: con testigos de los dos lados y dos tandas si la hay, y la más corta de ellas.
+        # Y de ella, la primera tanda que lleve testigos de los dos lados (o, si ninguna, la última).
+        sin_toca, sin_no_toca, _, _, f, l, tarea, nombra = min(casos, key=lambda c: c[:4])
+        sesion = _sesion_fija(r, 1000)
+        sabio = Sabio(r, sesion, l, menciona[f["ruta"]], directas, nombra)
+        registros = lambda: consulta.Sesion(carpeta, sesion).registros()  # noqa: E731
+        texto, _, _, sigue = r.lanzar(["recorrer", f["ruta"], tarea, "--sesion", sesion])
+        k, lineas = sabio.tanda(texto)
+        lleva = lambda: (any(sabio.toca(dicho, c) for _, dicho, c in lineas), any(c is None and not sabio.toca(dicho, c) for _, dicho, c in lineas))  # noqa: E731
+        while lleva() != (not sin_toca, not sin_no_toca):
+            siguiente, _, _, sigue = sabio.entregar(k, sabio.estados(lineas))
+            if _sin_opciones(sigue or []) != ["entregar"] or f"ACEPTADA la tanda {k}:" not in siguiente:
+                Path(consulta.Sesion(carpeta, sesion).ruta).write_text("".join(json.dumps(g, ensure_ascii=False) + "\n" for g in registros()[:-1]), encoding="utf-8")  # era la última: como si no se hubiera entregado
+                consulta.Sesion(carpeta, sesion).tanda(k).unlink()
+                break
+            texto = siguiente
+            k, lineas = sabio.tanda(texto)
+        hechas, llamadas = k - 1, len(registros())
+        buenas = sabio.estados(lineas)
+        una_toca = next((n for n, fila in enumerate(buenas) if " toca: " in fila), 0)
+        numero = buenas[una_toca].split()[0]
+        malas = [
+            ("falta el estado de una línea", buenas[:-1], rf"- faltan los estados de 1 líneas: {lineas[-1][0]}\."),
+            ("sobra el estado de una línea que no es de la tanda", buenas + [f"t{k}-999 no toca", f"t{k + 1}-001 no toca"], rf"- sobran 2 estados de líneas que no son de esta tanda: t{k}-999, t{k + 1}-001\."),
+            ("un estado que no es de los dos", buenas[:una_toca] + [f"{numero} quizá"] + buenas[una_toca + 1:], rf"- línea {una_toca + 1} «{numero} quizá»: no la entiendo\."),
+            ("un rango", [f"{lineas[0][0]} a {lineas[-1][0]}: no toca"], rf"- línea 1 «[^\n]*»: no la entiendo\..*\n- faltan los estados de {len(lineas)} líneas"),
+            ("un «toca» sin porqué", buenas[:una_toca] + [f"{numero} toca"] + buenas[una_toca + 1:], rf"- {numero} dice «toca» sin su porqué"),
+            ("un «toca» con un porqué que no nombra nada de su línea", buenas[:una_toca] + [f"{numero} toca: zzzzqq"] + buenas[una_toca + 1:], rf"- {numero}: su porqué no nombra nada de esa línea"),
+            ("un «no toca» con texto", buenas[:una_toca] + [f"{numero} no toca: zzzzqq"] + buenas[una_toca + 1:], rf"- {numero}: «no toca» va sin texto"),
+            ("una línea con dos estados", buenas + buenas[:1], rf"- hay líneas con más de un estado: {lineas[0][0]}\."),
+        ]
+        for que, filas, esperado in malas:
+            exige(sabio.entregar(k, filas)[0], rf"RECHAZADA la tanda {k}: \d+ problemas.*\n" + esperado, que)
+        # Pedir la tanda siguiente por otro camino: con --desde, con sus estados escritos de antemano, desde otra sesión.
+        consulta.Sesion(carpeta, sesion).tanda(k + 1).write_text(f"t{k + 1}-001 no toca\n", encoding="utf-8")
+        for orden in (["recorrer", "--desde", "2"], ["recorrer", "2"], ["entregar", "2"], ["recorrer", f["ruta"], "otra tarea distinta"]):
+            texto, codigo = consulta.responder(orden + ["--sesion", sesion] + (["--raiz", str(raiz)] if Path(raiz) != T.RAIZ else []), sesiones=carpeta)
+            if codigo != 2 or LINEA_DE_TANDA.search(texto):
+                fallos.append(f"«{' '.join(orden)}» con la tanda {k} sin aceptar no se despacha con un aviso")
+        otra = _sesion_fija(r, 1001)
+        exige(r.lanzar(["entregar", "--sesion", otra])[0], r"En esta sesión no hay ningún recorrido abierto", "entregar desde otra sesión")
+        if [g.get("tanda") for g in registros() if g.get("tanda")] != list(range(1, k + 1)) or len(registros()) != llamadas + len(malas):
+            fallos.append("tras las entregas rechazadas y los intentos de saltar, el registro no es una tanda entregada y una línea por entrega rechazada")
+        # Los testigos, por los dos lados. Cada fallo trae otro reparto y no dice qué líneas eran.
+        lados = []
+        for modo, lado, dice in (("nada", "toca", r"has dicho «no toca» de alguna línea que nombra una cosa de tu tarea \([^\n]*\)"), ("todo", "no toca", "has dicho «toca» de alguna línea que no tiene que ver con tu tarea")):
+            if not any(sabio.toca(dicho, c) == (lado == "toca") for _, dicho, c in lineas if c is None or lado == "toca"):
+                continue
+            lados.append(lado)
+            antes = lineas
+            texto, _, _, _ = sabio.entregar(k, sabio.estados(lineas, modo))
+            exige(texto, rf"RECHAZADA la tanda {k}: falla un testigo[^\n]*No se dice cuál: {dice}\.\n[^\n]*se ha borrado[^\n]*\nRecorrido de ", f"todo «{'no toca' if modo == 'nada' else 'toca'}»")
+            if PUESTOS_DICHOS.search(texto) or consulta.Sesion(carpeta, sesion).tanda(k).exists() or registros()[-1].get("veredicto") != "testigo":
+                fallos.append(f"un testigo fallado por el lado de «{lado}» dice qué líneas eran, no borra el archivo de estados o no se apunta")
+            k, lineas = sabio.tanda(texto)
+            if [c for _, _, c in lineas if c] != [c for _, _, c in antes if c]:
+                fallos.append("el reparto que sigue a un testigo fallado no trae los mismos tramos de la tanda")
+        if "toca" not in lados or ("no toca" not in lados and cuenta["no toca", "puesto"]):
+            fallos.append(f"{f['ruta']}: su tanda {k} no lleva testigos con los que probar los dos lados, y en el repo los hay")
+        notas.append(f"entregas malas sobre la tanda {k} de {f['ruta']} ({len(l.tramos)} tramos, tarea «{tarea}»): {len(malas)} rechazadas por su forma y {len(lados)} por un testigo ({' y '.join('todo «' + ('no toca' if x == 'toca' else 'toca') + '»' for x in lados)})" + ("" if "no toca" in lados else "; en este repo ninguna fuente lleva testigos de «no toca» (no hay dos con el mismo lector): ese lado no se prueba aquí"))
+        # Los testigos puestos no caen siempre en el mismo sitio.
+        sitios = set()
+        for n in range(8):
+            _, vistas = Sabio(r, _sesion_fija(r, 2000 + n), l, menciona[f["ruta"]], directas, nombra).tanda(r.lanzar(["recorrer", f["ruta"], tarea, "--sesion", f"s{2000 + n:08x}"])[0])
+            sitios.add(tuple(n for n, (_, _, c) in enumerate(vistas) if c is None))
+        if len(sitios) < 2 and any(sitios):
+            fallos.append(f"{f['ruta']}: en 8 sesiones los testigos puestos caen siempre en las mismas líneas: {sorted(sitios)}")
+        notas.append(f"en 8 sesiones, los testigos puestos de la tanda 1 caen en {len(sitios)} repartos de sitios distintos")
+
+        # cerrar con el recorrido a medias, y después acabado.
+        anteriores = [c for g in registros()[:llamadas] if g.get("tanda") for c in g["claves"]][:-sum(1 for _, _, c in lineas if c)]
+        tocan = [c for c in anteriores if nombra & set(menciona[f["ruta"]][c])] + [c for _, dicho, c in lineas if c and sabio.toca(dicho, c)]
+        no_tocan = [c for c in anteriores if not nombra & set(menciona[f["ruta"]][c])] + [c for _, dicho, c in lineas if c and not sabio.toca(dicho, c)]
+        texto, _, _, sigue = sabio.entregar(k, sabio.estados(lineas))
+        exige(texto, rf"ACEPTADA la tanda {k}:", "la tanda bien contestada tras dos repartos")
+        pendientes = 0
+        if sigue and _sin_opciones(sigue) == ["entregar"]:
+            pendientes = 1
+            exige(_cierre(r, sesion, f"Lo dice tramo:{tocan[0] if tocan else lineas[0][2]}.\n")[0], rf"RECHAZADA.*\n- esta sesión tiene un recorrido de [^\n]* sin acabar: {hechas + 1} tandas aceptadas de \d+\.", "cerrar con una tanda pendiente")
+            while sigue and _sin_opciones(sigue) == ["entregar"]:
+                k, lineas = sabio.tanda(texto)
+                tocan += [c for _, dicho, c in lineas if c and sabio.toca(dicho, c)]
+                no_tocan += [c for _, dicho, c in lineas if c and not sabio.toca(dicho, c)]
+                texto, _, _, sigue = sabio.entregar(k, sabio.estados(lineas))
+        exige(texto, r"Recorrido completo: las \d+ tandas están aceptadas", "la última tanda aceptada")
+        ajena = next((t.clave for g, m in vigentes for t in m.tramos if g is not f and g["ruta"] in menciona), None)
+        cita = f"Lo que toca (tramo:{tocan[0]}).\n" if tocan else ""
+        if tocan and no_tocan:
+            exige(_cierre(r, sesion, cita + f"\nY esto (tramo:{no_tocan[0]}).\n")[0], rf"RECHAZADA.*\n- tramo:{no_tocan[0]} lo marcaste «no toca» en el recorrido \(t\d+-\d+\)", "citar un tramo marcado «no toca»")
+            exige(_cierre(r, sesion, cita + "\nY algo más, porque sí.\n")[0], r"RECHAZADA.*\n- este párrafo afirma algo sin citar ningún tramo: «Y algo más, porque sí\.»", "un párrafo sin cita")
+        if tocan and ajena:
+            exige(_cierre(r, sesion, cita + f"\nY esto (tramo:{ajena}).\n")[0], rf"RECHAZADA.*\n- tramo:{ajena} no se te ha servido", "citar un tramo que no se entregó a la sesión")
+        if tocan:
+            exige(_cierre(r, sesion, "# Lo que hay\n\n" + cita)[0], rf"ACEPTADA.*\nRecorrido de {re.escape(f['ruta'])}: \d+ tandas aceptadas; tocan {len(tocan)} tramos y no tocan {len(no_tocan)}; la respuesta cita 1 de los que tocan\.\nTestigos: \d+ de «toca» y \d+ de «no toca»; tandas rechazadas por un testigo: {len(lados)}\.", "la respuesta bien hecha")
+            if hechas:
+                exige(_cierre(r, sesion, cita + f"\nY esto (tramo:{no_tocan[0]}).\n")[0], rf"RECHAZADA.*\n- tramo:{no_tocan[0]} lo marcaste «no toca» en el recorrido \(t1-\d+\)", "citar un tramo marcado «no toca» en una tanda anterior")
+            # Y con el archivo de estados de una tanda aceptada estropeado después, el recorrido vuelve a estar sin acabar.
+            ruta = consulta.Sesion(carpeta, sesion).tanda(1)
+            ruta.write_text(ruta.read_text(encoding="utf-8").split("\n", 1)[1], encoding="utf-8")
+            exige(_cierre(r, sesion, cita)[0], r"RECHAZADA.*\n- esta sesión tiene un recorrido de [^\n]* sin acabar: 0 tandas aceptadas", "cerrar tras quitar una línea a los estados de una tanda aceptada")
+        notas.append(f"cerrar: rechazados {pendientes} recorrido a medias, la cita de un «no toca», la de un tramo no entregado, el párrafo sin cita y los estados tocados después; aceptada la respuesta bien hecha")
+        notas.append(f"{r.respuestas} respuestas; la mayor, de {r.mayor} bytes (tope {consulta.TOPE})")
+        return fallos + r.fallos, notas
+
+
 def c_inventado(raiz):
     """Todo lo anterior funciona igual con un repo inventado que no es del juego."""
     fallos, notas = [], []
@@ -1115,6 +1350,7 @@ COMPROBACIONES = [
     ("niveles", c_niveles),
     ("consulta", c_consulta),
     ("cerrar", c_cerrar),
+    ("recorrido", c_recorrido),
     ("inventado", c_inventado),
 ]
 
