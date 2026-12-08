@@ -16,6 +16,7 @@ Antes de responder se lee el centro (arriba) y, si la pregunta es de un verbo, s
 - `state/personajes/`: una ficha por personaje de Javier y por diseño en curso. `state/archivados/`: personajes cerrados; no se leen ni se citan.
 - `catalogo/objetos.md`: objetos que sirven a otras builds.
 - Path of Building y el trade oficial: MCP `pob2` (skill `pob2`). poe.ninja: skill `poe-ninja`.
+- Qué dicen las fuentes (notas de parche, transcripciones de vídeos): `python3 tools/info/consulta.py`, sin argumentos; cada respuesta suya dice cuánto queda por ver y la orden que sigue.
 
 ## Reglas
 

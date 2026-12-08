@@ -8,15 +8,19 @@ Cada comprobación es una función que recibe la carpeta y devuelve (fallos, not
 se escribe la función y se apunta en COMPROBACIONES. Lo que se exige de una fuente concreta no va
 aquí: va en sus testigos, en el archivo .lectura.json que vive junto a ella.
 """
+import json
 import random
 import re
+import shlex
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cambios  # noqa: E402
 import clases  # noqa: E402
+import consulta  # noqa: E402
 import entidades as E  # noqa: E402
 import manifiesto  # noqa: E402
 import tramos as T  # noqa: E402
@@ -740,6 +744,347 @@ def c_citas(raiz):
     return fallos, notas
 
 
+# --- la consulta ---
+
+PIE = re.compile(r"\nservidos (\d+) de (\d+) [^\n]*\nSigue: ([^\n]+)\n\Z")
+FILA_DE_CABECERA = re.compile(r"\((?:sin cabecera: )?(\d+) tramos[;)]")
+TRAMO_SERVIDO = re.compile(r"^ *tramo:([0-9a-f]{12}) (\[[^\]]*\])(?: parte (\d+) de (\d+) \(| )")
+OPCIONES = ("--desde", "--sesion", "--raiz")
+
+
+def _sin_opciones(args):
+    """Una orden sin sus opciones: lo que dice qué lista se pide."""
+    salida, args = [], list(args)
+    while args:
+        a = args.pop(0)
+        if a in OPCIONES and args:
+            args.pop(0)
+        else:
+            salida.append(a)
+    return salida
+
+
+class Recorrido:
+    """Lanza órdenes de la consulta sobre una carpeta, con el registro en otra, y apunta lo que toda
+    respuesta tiene que cumplir: el tope de bytes, el final con «servidos N de M» y una línea Sigue:
+    que es una orden de la consulta."""
+
+    def __init__(self, raiz, carpeta):
+        self.raiz, self.carpeta, self.fallos, self.respuestas, self.mayor = Path(raiz), Path(carpeta), [], 0, 0
+
+    def lanzar(self, args):
+        """(texto, N, M, argumentos de la orden que sigue) de una llamada; los argumentos son None si la respuesta no acaba como debe."""
+        if self.raiz != T.RAIZ and "--raiz" not in args:
+            args = list(args) + ["--raiz", str(self.raiz)]
+        texto, _ = consulta.responder(args, sesiones=self.carpeta)
+        self.respuestas += 1
+        self.mayor = max(self.mayor, len(texto.encode("utf-8")))
+        if len(texto.encode("utf-8")) > consulta.TOPE:
+            self.fallos.append(f"{' '.join(args)}: la respuesta tiene {len(texto.encode('utf-8'))} bytes")
+        m = PIE.search(texto)
+        orden = shlex.split(m.group(3)) if m else []
+        if orden[:2] != consulta.ORDEN:
+            self.fallos.append(f"{' '.join(args)}: la respuesta no acaba con «servidos N de M» y una línea Sigue: con una orden de la consulta")
+            return texto, 0, 0, None
+        return texto, int(m.group(1)), int(m.group(2)), orden[2:]
+
+    def seguir(self, args):
+        """Lanza una orden y sus Sigue: mientras lleven a la misma lista. Devuelve los textos, el último
+        N y M, la sesión y la orden con la que la lista se despide, que se lanza una vez para ver que funciona."""
+        lista, textos, pasos = _sin_opciones(args), [], 0
+        while True:
+            texto, n, m, sigue = self.lanzar(args)
+            textos.append(texto)
+            pasos += 1
+            if sigue is None:
+                return textos, n, m, None
+            if _sin_opciones(sigue) != lista or pasos > 5000:
+                if pasos > 5000:
+                    self.fallos.append(f"{' '.join(lista)}: los Sigue: no acaban")
+                self.lanzar(sigue)
+                return textos, n, m, sigue[sigue.index("--sesion") + 1] if "--sesion" in sigue else None
+            args = sigue
+
+    def servidas(self, sesion):
+        """Las claves que el registro de una sesión dice que se sirvieron, llamada a llamada y en orden."""
+        return [c for r in consulta.Sesion(self.carpeta, sesion).registros() for c in r["claves"]]
+
+
+def tramos_en(textos):
+    """{clave: texto} de los tramos que enseñan unas respuestas, leído de lo impreso: una línea que empieza por
+    la marca tramo:<clave> y la versión de su fuente; lo que va por partes, juntando las partes. Las líneas
+    que siguen a un tramo sin ser otra cosa (un «antes») no son suyas."""
+    vistos, partes = {}, {}
+    for texto in textos:
+        lineas = texto.split("\n")
+        for n, linea in enumerate(lineas):
+            m = TRAMO_SERVIDO.match(linea)
+            if m and m.group(3):
+                fin = next(k for k in range(n + 1, len(lineas)) if lineas[k].startswith(("Quedan sin servir ", "Lista entera", "Si tu respuesta nombra ", "Tu respuesta se escribe ", "servidos ")))
+                partes.setdefault(m.group(1), {})[int(m.group(3))] = "\n".join(lineas[n + 1:fin])
+                if len(partes[m.group(1)]) == int(m.group(4)):
+                    vistos[m.group(1)] = "".join(v for _, v in sorted(partes[m.group(1)].items()))
+            elif m:
+                vistos[m.group(1)] = linea[m.end():]
+    return vistos
+
+
+def _vigentes(raiz):
+    """Por otro camino que la consulta: la fuente más nueva de cada familia, con sus tramos."""
+    lecturas, nuevas = T.leer_repo(raiz), {}
+    for f, l in lecturas:
+        if f["familia"] not in nuevas or (f["fecha"], f["ruta"]) > (nuevas[f["familia"]][0]["fecha"], nuevas[f["familia"]][0]["ruta"]):
+            nuevas[f["familia"]] = (f, l)
+    return [(f, l) for f, l in lecturas if nuevas[f["familia"]][0] is f], [(f, l) for f, l in lecturas if nuevas[f["familia"]][0] is not f]
+
+
+def _descendencia(tramos, clave):
+    dentro = {clave}
+    for t in tramos:  # el padre va siempre antes
+        if t.padre in dentro:
+            dentro.add(t.clave)
+    return [t.clave for t in tramos if t.clave in dentro]
+
+
+def c_niveles(raiz):
+    """La consulta por niveles: sin argumentos enseña las carpetas de fuentes, la versión vigente y las órdenes, y cada carpeta sus fuentes; las cabeceras de cada fuente suman sus tramos; paginar una fuente o una sección entera sirve cada tramo una vez, entero y con la versión de su fuente; una revisión vieja no se sirve; ninguna respuesta pasa del tope y toda línea Sigue: funciona; y CLAUDE.md nombra la orden en una línea."""
+    vigentes, viejas = _vigentes(raiz)
+    notas = []
+    with tempfile.TemporaryDirectory() as carpeta:
+        r = Recorrido(raiz, carpeta)
+        textos, n, m, _ = r.seguir([])
+        juegos = [f["juego"] for f, _ in vigentes + viejas if f["juego"]]
+        vigente = max(juegos, key=lambda j: [int(x) for x in re.findall(r"\d+", j)]) if juegos else "no declarada"
+        carpetas = sorted({f["ruta"].rsplit("/", 1)[0] + "/" if "/" in f["ruta"] else "./" for f, _ in vigentes + viejas})
+        r.fallos += [f"la puerta no enseña la carpeta {c}" for c in carpetas if f"\n{c}  " not in "\n".join(textos)]
+        r.fallos += [f"la puerta no enseña la orden {o}" for o in ("cabeceras", "tramos", "entidad", "cerrar") if f"{' '.join(consulta.ORDEN)} {o} " not in textos[0]]
+        if f"Versión vigente del juego: {vigente} " not in textos[0] or (n, m) != (len(carpetas),) * 2:
+            r.fallos.append(f"la puerta no dice que la versión vigente es {vigente}, o no llega a las {len(carpetas)} carpetas")
+        todo = "\n".join(t for c in carpetas for t in r.seguir(["cabeceras", c])[0])
+        r.fallos += [f"ninguna carpeta enseña la fuente {f['ruta']} con su familia, su revisión y su versión" for f, _ in vigentes + viejas if f"\n{f['ruta']} [{f['juego'] or 'juego ?'}" not in todo or f"] {f['familia']}, {f['revision']}, " not in todo]
+        textos, n, m, _ = r.seguir(["entidad"])
+        if n != m or m != len({i for _, _, ms in E.menciones_del_repo(raiz) for d in ms.values() for i in d} & set(consulta.indice(Path(raiz).resolve()).de_entidad)):
+            r.fallos.append("la orden entidad, sin nombre, no enseña todas las entidades con algún tramo")
+        secciones = 0
+        for f, l in vigentes:
+            textos, n, m, _ = r.seguir(["cabeceras", f["ruta"]])
+            suma = sum(int(x) for t in textos for x in FILA_DE_CABECERA.findall(t.split("\n", 3)[3]))
+            if suma != len(l.tramos) or n != m:
+                r.fallos.append(f"{f['ruta']}: sus cabeceras suman {suma} tramos y tiene {len(l.tramos)}")
+            de_clave = {t.clave: t for t in l.tramos}
+            for pedido, esperadas in [(f["ruta"], [t.clave for t in l.tramos])] + [(t.clave, _descendencia(l.tramos, t.clave)) for t in l.tramos if t.papel in consulta.CABECERAS]:
+                secciones += 1
+                textos, n, m, sesion = r.seguir(["tramos", pedido])
+                if r.servidas(sesion) != esperadas or (n, m) != (len(esperadas),) * 2:
+                    r.fallos.append(f"{f['ruta']}: paginando «{pedido}» se sirven {len(r.servidas(sesion))} claves y son {len(esperadas)}, o se repiten o van en otro orden")
+                vistos = tramos_en(textos)
+                cortados = [c for c in esperadas if not vistos.get(c, "").startswith(de_clave[c].texto)]
+                if cortados:
+                    r.fallos.append(f"{f['ruta']}: paginando «{pedido}», {len(cortados)} tramos no salen enteros: {' '.join(cortados[:3])}")
+                etiqueta = f"[{f['juego']}" if f["juego"] else "[juego ?]"
+                if any(m_.group(1) in de_clave and not m_.group(2).startswith(etiqueta) for t in textos for linea in t.split("\n") if (m_ := TRAMO_SERVIDO.match(linea))):
+                    r.fallos.append(f"{f['ruta']}: hay tramos servidos sin la versión del juego de su fuente ({etiqueta}…)")
+        for f, l in viejas:
+            for orden in ("cabeceras", "tramos"):
+                texto, n, m, sigue = r.lanzar([orden, f["ruta"]])
+                nueva = next(g["ruta"] for g, _ in vigentes if g["familia"] == f["familia"])
+                if m or TRAMO_SERVIDO.search(texto) or sigue is None or _sin_opciones(sigue) != [orden, nueva]:
+                    r.fallos.append(f"{orden} {f['ruta']}: es una revisión vieja y no manda a {nueva} sin servir nada")
+        notas.append(f"{len(vigentes)} fuentes vigentes y {secciones} secciones paginadas enteras: cada tramo una vez, entero y con su versión; {len(viejas)} revisiones viejas, que no se sirven")
+        notas.append(f"{r.respuestas} respuestas; la mayor, de {r.mayor} bytes (tope {consulta.TOPE}); todas acaban con «servidos N de M» y un Sigue: que funciona")
+        fallos = r.fallos
+    if (Path(raiz) / "CLAUDE.md").exists():
+        lineas = [l for l in (Path(raiz) / "CLAUDE.md").read_text(encoding="utf-8").split("\n") if " ".join(consulta.ORDEN) in l]
+        if len(lineas) != 1:
+            fallos.append(f"CLAUDE.md nombra la orden de la consulta en {len(lineas)} líneas; tiene que ser en una")
+        notas.append("CLAUDE.md nombra la orden en una línea")
+    return fallos, notas
+
+
+def c_consulta(raiz):
+    """La consulta por entidad: siguiendo los Sigue: hasta el final se sirven todos los tramos que mencionan a cada entidad (directa o heredada, en la revisión más nueva de cada familia cuyo texto cuenta), N llega a M y ninguna respuesta pasa del tope; las vecinas son las que más salen en esos tramos; ningún tramo de una revisión vieja se sirve, y donde un dato cambió el texto viejo sale debajo como «antes»."""
+    vigentes, viejas = _vigentes(raiz)
+    rutas = {f["ruta"] for f, _ in vigentes}
+    tabla = E.cargar_tabla(raiz)
+    nombre = {e["id"]: e["alias"][0] for e in tabla["entidades"]}
+    suyos, texto_de, juntas = {}, {}, {}
+    for f, l, ms in E.menciones_del_repo(raiz, tabla):  # por otro camino: las menciones, sin pasar por cambios.py
+        for t in l.tramos if f["ruta"] in rutas else ():
+            texto_de[t.clave] = t.texto
+            for i in ms[t.clave]:
+                suyos.setdefault(i, []).append(t.clave)
+                juntas.setdefault(i, Counter()).update(j for j in ms[t.clave] if j != i)
+    antes = {}  # clave nueva -> textos viejos, de los pares que cambios.py da por cambio
+    for cs in cambios.comparaciones(raiz).values():
+        for c in cs:
+            viejo = {t.clave: t.texto for t in c.vieja.tramos}
+            for p in c.pares:
+                if c.clases[p.vieja][0] in cambios.CADUCAN:
+                    antes.setdefault(p.nueva, []).append(viejo[p.vieja])
+    solo_viejas = {t.clave for _, l in viejas for t in l.tramos} - {t.clave for _, l in vigentes for t in l.tramos}
+    con_antes, grandes = set(), 0
+    with tempfile.TemporaryDirectory() as carpeta:
+        r = Recorrido(raiz, carpeta)
+        for i, esperadas in sorted(suyos.items(), key=lambda p: (-len(p[1]), p[0])):
+            textos, n, m, sesion = r.seguir(["entidad", i])
+            grandes = max(grandes, len(textos))
+            servidas = r.servidas(sesion)
+            if sorted(servidas) != sorted(esperadas) or (n, m) != (len(esperadas),) * 2:
+                r.fallos.append(f"entidad {i}: la mencionan {len(esperadas)} tramos; se sirven {len(servidas)} ({len(set(servidas))} distintos) y acaba en «servidos {n} de {m}»")
+            vistos = tramos_en(textos)
+            if any(not vistos.get(c, "").startswith(texto_de[c]) for c in esperadas):
+                r.fallos.append(f"entidad {i}: hay tramos que no salen enteros")
+            if set(servidas) & solo_viejas:
+                r.fallos.append(f"entidad {i}: se sirven tramos de una revisión vieja: {' '.join(sorted(set(servidas) & solo_viejas)[:3])}")
+            for c in set(esperadas) & set(antes):
+                con_antes.add(c)
+                pagina = next(t for t in textos if f"tramo:{c} " in t)
+                donde = pagina.index(f"tramo:{c} ")
+                r.fallos += [f"entidad {i}: tramo:{c} cambió y no lleva debajo su «antes»: {v[:60]}" for v in antes[c] if not re.match(r"[^\n]*\n +antes \([^\n]*\): " + re.escape(v) + r"\n", pagina[donde:])]
+            vecinas = [f"«{nombre[j]}» {j} ×{k}" for j, k in sorted(juntas[i].items(), key=lambda p: (-p[1], p[0]))[:consulta.VECINAS]]
+            if vecinas and "\nVecinas (las que más salen en esos mismos tramos): " + "; ".join(vecinas) + "\n" not in textos[0]:
+                r.fallos.append(f"entidad {i}: sus vecinas no son las que más salen con ella: {'; '.join(vecinas)}")
+        r.fallos += [f"el cambio de tramo:{c} no sale en ninguna entidad" for c in sorted(set(antes) - con_antes) if any(c in s for s in suyos.values())]
+        notas = [
+            f"{len(suyos)} entidades con algún tramo, todas recorridas hasta el final: {sum(len(s) for s in suyos.values())} tramos servidos, ni uno de más ni de menos",
+            f"la entidad con más tramos tiene {max((len(s) for s in suyos.values()), default=0)}; la lista más larga se sirve en {grandes} llamadas",
+            f"{len(con_antes)} tramos cuyo dato cambió entre revisiones salen con su «antes»; ninguna clave de una revisión vieja se sirve",
+            f"{r.respuestas} respuestas; la mayor, de {r.mayor} bytes (tope {consulta.TOPE})",
+        ]
+        return r.fallos, notas
+
+
+def _cierre(r, sesion, respuesta):
+    """Escribe la respuesta de una sesión y lanza cerrar: (texto, argumentos del Sigue:)."""
+    consulta.Sesion(r.carpeta, sesion).respuesta.write_text(respuesta, encoding="utf-8")
+    texto, _, _, sigue = r.lanzar(["cerrar", "--sesion", sesion])
+    return texto, sigue
+
+
+def _sesion_con(r, args):
+    """Una sesión nueva en la que se ha lanzado una orden (una página, sin seguir)."""
+    _, _, _, sigue = r.lanzar(args)
+    return sigue[sigue.index("--sesion") + 1]
+
+
+def c_cerrar(raiz):
+    """El registro y cerrar: cada llamada que sirve apunta su orden y sus claves, sin texto, y una orden mal escrita no se apunta ni estropea la sesión; cerrar no revienta con un registro con basura; rechaza, diciendo la orden o la línea que lo arregla, la respuesta que nombra una entidad (aunque sea en minúscula) sin tener servida su lista entera o sin veredicto, el «uso» que no cita su lista, la cita no servida, rota o de una revisión vieja, la que no cita nada, y toda sesión con el registro borrado, recortado o con claves que la herramienta no sirvió; acepta el «no me sirve» y lo enseña en el resumen; avisa, sin rechazar, de las entidades que mencionan las citas y la respuesta calla; y la última parte de un tramo no cuenta sin las anteriores."""
+    vigentes, viejas = _vigentes(raiz)
+    rutas = {f["ruta"] for f, _ in vigentes}
+    tabla = E.cargar_tabla(raiz)
+    nombre = {e["id"]: e["alias"][0] for e in tabla["entidades"]}
+    suyos, de_tramo = {}, {}
+    for f, l, ms in E.menciones_del_repo(raiz, tabla):
+        for t in l.tramos if f["ruta"] in rutas else ():
+            de_tramo[t.clave] = set(ms[t.clave])
+            for i in ms[t.clave]:
+                suyos.setdefault(i, []).append(t.clave)
+    ix = consulta.indice(Path(raiz).resolve())
+    se_nombra = lambda i: ix.nombradas(nombre[i].lower()) == [i]  # noqa: E731
+    candidatas = sorted((i for i, s in suyos.items() if len(s) >= 2 and se_nombra(i)), key=lambda i: (-len(suyos[i]), i))
+    if not candidatas:
+        return ["no hay ninguna entidad con dos tramos o más con la que probar cerrar"], []
+    fallos, notas = [], []
+
+    def exige(texto, esperado, que):
+        if not re.search(esperado, texto, re.S):
+            fallos.append(f"{que}: cerrar tendría que decir «{esperado}» y dice: {texto[:400]}")
+
+    with tempfile.TemporaryDirectory() as carpeta:
+        r = Recorrido(raiz, carpeta)
+        x = candidatas[0]
+        primera = suyos[x][0]
+        como = f"«{re.escape(nombre[x])}» {x}"
+
+        # 1. Nombrar en minúscula una entidad con servidos < M y sin veredicto. Con las órdenes y las líneas del rechazo se llega a aceptada.
+        s = _sesion_con(r, ["tramos", primera])
+        ya = set(r.servidas(s))
+        if set(suyos[x]) <= ya:
+            fallos.append(f"el caso de prueba no vale: «tramos {primera}» ya sirve todos los tramos de {x}")
+        respuesta = f"Sobre {nombre[x].lower()}: lo dice tramo:{primera}.\n"
+        texto, sigue = _cierre(r, s, respuesta)
+        exige(texto, rf"RECHAZADA.*\n- nombras {como} y no has visto todo lo que la menciona: servidos {len(set(suyos[x]) & ya)} de {len(suyos[x])}\.\n", "entidad nombrada en minúscula con servidos < M")
+        exige(texto, rf"\n- nombras {como} y no dices si la usas: añade a tu respuesta una de estas dos líneas\.\n    (entidad:{x} [^\n]* -> uso tramo:<[^\n]*>)\n    (entidad:{x} [^\n]* -> no me sirve)\n", "entidad nombrada sin veredicto")
+        pasos = 0
+        while sigue is not None and _sin_opciones(sigue) != ["cerrar"] and pasos < 500:
+            pasos += 1
+            texto, _, _, sigue = r.lanzar(sigue)
+        if not set(suyos[x]) <= set(r.servidas(s)):
+            fallos.append(f"siguiendo los Sigue: del rechazo no se sirven todos los tramos de {x}")
+        usa, descarta = (v.replace("<clave de su lista que apoya lo que afirmas>", primera) for v in consulta.veredictos(ix, x))
+        texto, _ = _cierre(r, s, respuesta + usa + "\n")
+        exige(texto, rf"ACEPTADA.*\nEntidades usadas \(1\): {como}, 1 citas de sus {len(suyos[x])} tramos\.\n", "la respuesta con la lista servida y el veredicto «uso»")
+        notas.append(f"nombrar {x} en minúscula con {len(set(suyos[x]) & ya)} de {len(suyos[x])} tramos servidos y sin veredicto se rechaza; tras {pasos} líneas Sigue: y su línea de veredicto se acepta")
+
+        # 2. Los veredictos: «no me sirve» vale sin cita y sale en el resumen; «uso» sin cita de su lista, no; los dos a la vez, tampoco.
+        ajena = next(t.clave for _, l in vigentes for t in l.tramos if t.clave not in set(r.servidas(s)) and x not in de_tramo.get(t.clave, {x}))
+        exige(_cierre(r, s, f"De {nombre[x]} no saco nada.\n{descarta}\n")[0], rf"ACEPTADA.*\nEntidades nombradas y descartadas con «no me sirve» \(1\): {como}, {len(suyos[x])} tramos\.\n", "el veredicto «no me sirve»")
+        exige(_cierre(r, s, f"{usa.replace(primera, ajena)}\n")[0], rf"RECHAZADA.*\n- dices que usas {como} y esa línea no cita ningún tramo de su lista", "un «uso» que cita un tramo que no es de su lista")
+        exige(_cierre(r, s, f"{usa}\n{descarta}\n")[0], rf"RECHAZADA.*\n- nombras {como} y le das dos veredictos distintos", "dos veredictos para la misma entidad")
+        exige(_cierre(r, s, f"entidad:{x} {nombre[x]} -> quizá\n")[0], r"RECHAZADA.*\n- veredicto mal escrito", "un veredicto que no es ninguno de los dos")
+
+        # 3. El registro: una línea por llamada que sirve, con su número, su orden y sus claves, y nada de texto.
+        registros = consulta.Sesion(carpeta, s).registros()
+        if [g["n"] for g in registros] != list(range(1, len(registros) + 1)) or any(set(g) - {"n", "hora", "orden", "claves", "veredicto"} or not all(re.fullmatch(r"[0-9a-f]{12}", c) for c in g["claves"]) for g in registros):
+            fallos.append("el registro de la sesión no es una línea por llamada con número, hora, orden y claves")
+        if registros[0]["orden"] != ["tramos", primera] or primera not in registros[0]["claves"] or [g.get("veredicto") for g in registros if g["orden"] == ["cerrar"]][:2] != ["rechazada", "aceptada"]:
+            fallos.append("el registro no apunta la orden y las claves de la primera llamada, o el veredicto de cada cerrar")
+        notas.append(f"el registro de esa sesión: {len(registros)} llamadas, {len(set(r.servidas(s)))} claves distintas, ningún texto")
+
+        # 4. Una orden mal escrita no se apunta y la sesión sigue valiendo.
+        antes = len(registros)
+        for mala in (["tramos", primera, "--desde", "abc"], ["tramos", primera, "--desde", "-1"], ["tramos", primera, "--desde", "0.7"], ["tramos", "x" * 5000], ["entidad", "y" * 5000], ["inventada"]):
+            texto, codigo = consulta.responder(mala + ["--sesion", s] + (["--raiz", str(raiz)] if Path(raiz) != T.RAIZ else []), sesiones=carpeta)
+            if codigo != 2 or not PIE.search(texto) or len(texto.encode("utf-8")) > 2000:
+                fallos.append(f"la orden mal escrita «{' '.join(mala)[:40]}» no se despacha con un aviso corto y su Sigue:")
+        if len(consulta.Sesion(carpeta, s).registros()) != antes:
+            fallos.append("una orden mal escrita se apunta en el registro")
+        exige(_cierre(r, s, respuesta + usa + "\n")[0], r"ACEPTADA", "la misma respuesta tras seis órdenes mal escritas")
+
+        # 5. El registro tocado: una clave añadida a mano, una línea de basura, una llamada borrada, el archivo borrado.
+        ruta = consulta.Sesion(carpeta, s).ruta
+        lineas = ruta.read_text(encoding="utf-8").strip().split("\n")
+        ruta.write_text("\n".join([json.dumps(dict(json.loads(lineas[0]), claves=json.loads(lineas[0])["claves"] + [ajena]))] + lineas[1:]) + "\n", encoding="utf-8")
+        exige(_cierre(r, s, respuesta + usa + f"\nY tramo:{ajena}.\n")[0], r"RECHAZADA: el registro de la sesión no cuadra", "una clave añadida a mano al registro")
+        for basura in ("esto no es json", "[1, 2]", '{"n": 1, "orden": 7, "claves": "x"}'):
+            ruta.write_text("\n".join(lineas + [basura]) + "\n", encoding="utf-8")
+            exige(_cierre(r, s, respuesta + usa + "\n")[0], r"RECHAZADA: al registro de la sesión le faltan llamadas o le sobran líneas", f"una línea de basura en el registro ({basura})")
+        ruta.write_text("\n".join(lineas[1:]) + "\n", encoding="utf-8")
+        exige(_cierre(r, s, respuesta + usa + "\n")[0], r"RECHAZADA: al registro de la sesión le faltan llamadas", "una llamada borrada del registro")
+        ruta.unlink()
+        texto, _ = consulta.responder(["cerrar", "--sesion", s] + (["--raiz", str(raiz)] if Path(raiz) != T.RAIZ else []), sesiones=carpeta)
+        exige(texto, r"no tiene registro", "el registro borrado")
+
+        # 6. Citas: una clave vigente no servida, una que no es de ningún tramo, una de una revisión vieja, y ninguna.
+        s = _sesion_con(r, ["tramos", primera])
+        exige(_cierre(r, s, f"Lo dice tramo:{ajena}.\n")[0], rf"RECHAZADA.*\n- tramo:{ajena} no se te ha servido", "una clave no servida")
+        todas = {t.clave for _, l in vigentes + viejas for t in l.tramos}
+        rota = next(c for c in (f"{n:012x}" for n in range(1, 99)) if c not in todas)
+        exige(_cierre(r, s, f"Lo dice tramo:{rota}.\n")[0], rf"RECHAZADA.*\n- tramo:{rota} está rota", "una cita rota")
+        exige(_cierre(r, s, "Todo sigue igual.\n")[0], r"RECHAZADA.*\n- la respuesta de .* no cita ningún tramo", "una respuesta sin citas")
+        caducadas = [p.vieja for cs in cambios.comparaciones(raiz).values() for c in cs for p in c.pares if c.clases[p.vieja][0] in cambios.CADUCAN]
+        for vieja in caducadas[:1]:
+            exige(_cierre(r, s, f"Lo dice tramo:{vieja}.\n")[0], rf"RECHAZADA.*\n- tramo:{vieja} está caducada .*El vigente es tramo:", "una cita caducada")
+        # Y la cita suelta: se acepta, con el aviso de las entidades que el tramo menciona y la respuesta no nombra.
+        texto, _ = _cierre(r, s, f"Lo dice tramo:{primera}.\n")
+        exige(texto, rf"ACEPTADA.*\nAviso, no rechazo: tus citas mencionan también a [^\n]*{como} \({len(suyos[x])} tramos\)", "una cita cuyo tramo menciona una entidad que la respuesta no nombra")
+        notas.append(f"rechazadas una clave no servida, una rota, {len(caducadas[:1])} caducada y una respuesta sin citas; la cita suelta se acepta con el aviso de las entidades que calla")
+
+        # 7. Un tramo que va por partes: la última sola no cuenta.
+        largo = next((t for _, l in vigentes for t in l.tramos if len(t.texto.encode("utf-8")) > consulta.TOPE), None)
+        if largo:
+            _, _, _, sigue = r.lanzar(["tramos", largo.clave])
+            partes = 1
+            while sigue[:3] == ["tramos", largo.clave, "--desde"] and "." in sigue[3]:
+                ultima, partes = sigue[3], partes + 1
+                _, _, _, sigue = r.lanzar(sigue)
+            s = _sesion_con(r, ["tramos", largo.clave, "--desde", ultima])
+            if largo.clave in r.servidas(s):
+                fallos.append(f"la última parte de tramo:{largo.clave}, pedida sola, cuenta como servido")
+            notas.append(f"tramo:{largo.clave} va en {partes} partes; la última sola no cuenta como servido")
+        return fallos + r.fallos, notas
+
+
 def c_inventado(raiz):
     """Todo lo anterior funciona igual con un repo inventado que no es del juego."""
     fallos, notas = [], []
@@ -767,6 +1112,9 @@ COMPROBACIONES = [
     ("derivados", c_derivados),
     ("cambios", c_cambios),
     ("citas", c_citas),
+    ("niveles", c_niveles),
+    ("consulta", c_consulta),
+    ("cerrar", c_cerrar),
     ("inventado", c_inventado),
 ]
 

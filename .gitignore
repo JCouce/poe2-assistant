@@ -3,3 +3,5 @@ __pycache__/
 *.pyc
 .env
 mcp-tools/data/
+# registro de sesiones de tools/info/consulta.py: un archivo por conversación de un agente
+sesiones/

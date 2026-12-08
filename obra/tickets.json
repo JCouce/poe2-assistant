@@ -151,7 +151,7 @@
         "B6"
       ],
       "que": "Una sola orden para preguntar, que enseña por niveles lo que hay y siempre dice cuánto queda por ver.",
-      "estado": "en-curso",
+      "estado": "hecho",
       "problemas": [],
       "por_que": "Un agente busca lo que se le ocurre y no ve el resto. Y las reglas escritas en un documento que hay que abrir no se leen: manda lo que la herramienta enseña.",
       "aporta": "El agente sabe qué existe antes de buscar, recibe la lista cerrada de todo lo que menciona una cosa, y cada respuesta le dice el siguiente paso.",
@@ -160,19 +160,23 @@
         "Consulta por entidad: todo lo que la menciona, de todas las fuentes, con su total.",
         "Cada respuesta acaba con 'servidos N de M', las secciones que quedan y una línea `Sigue:` con la orden literal.",
         "Responde de una sola versión del juego; la otra, solo como 'antes'.",
-        "Una orden `cerrar` que rechaza una respuesta que cite una entidad sin haberla servido entera."
+        "Una orden `cerrar` que rechaza una respuesta que cite una entidad sin haberla servido entera.",
+        "Decidido por Javier: la regla de 'si lo nombras, lo has visto entero' se queda. Lo que cambia es el tamaño de página, que sube del tope de 4 KB al que se mida, y desaparece la excepción de las palabras enormes.",
+        "Nuevo: por cada cosa nombrada, la respuesta tiene que decir 'la uso, por esta línea' o 'no me sirve'. No prueba que se haya leído, pero no deja pasar de largo en silencio."
       ],
       "hecho": "Un agente que solo conoce el nombre de la orden puede saber qué hay, pedirlo y ver cuánto le falta.",
       "prueba": [
         "Sin argumentos enseña las fuentes, la versión vigente y las órdenes.",
         "Las cabeceras de las notas oficiales suman el total de tramos de la fuente.",
         "La consulta por entidad trae todos los tramos que la mencionan, con su total M.",
-        "Ninguna respuesta pasa de 4 KB.",
+        "Ninguna respuesta pasa del tope de página, que se elige midiendo cuántas llamadas cuesta cada pregunta.",
         "El registro guarda las claves servidas por llamada.",
         "`cerrar` rechaza una respuesta que cite una entidad con servidos menor que M.",
-        "`CLAUDE.md` nombra la orden en una línea."
+        "`CLAUDE.md` nombra la orden en una línea.",
+        "Una cosa nombrada sin su 'la uso' o 'no me sirve' hace que el cierre rechace la respuesta."
       ],
-      "limite": "En una pregunta suelta, lo que no cuelga de ninguna entidad no se puede forzar."
+      "limite": "No prueba que el agente haya leído: solo que se le sirvió y que no pudo callarse. Poner 'no me sirve' a todo cuela; queda a la vista en el resumen. Si el agente no escribe el nombre (usa una perífrasis o lo dice en castellano, 'veneno') y cita una línea suelta, solo recibe un aviso. Algunas palabras corrientes cuentan como nombrar una cosa ('consume', 'elemental', 'aura', 'rare', 'hit'): cuesta una llamada y un 'no me sirve'. El registro se puede falsear a mano con una línea idéntica a la de la herramienta. Lo que no cuelga de ninguna cosa del juego no se puede forzar en una pregunta suelta.",
+      "cierre": "La orden es `python3 tools/info/consulta.py`. Un revisor la usó sin leer nada y contestó tres preguntas siguiendo solo lo que imprime: el veneno en 3 llamadas, Snipe en 7 y Cyclone en 10 (con páginas de 4 KB eran 7, 11 y 21). Página de 16 KB, elegida midiendo. Regla única: si nombras una cosa, has visto todo lo suyo, y además dices 'la uso, por esta línea' o 'no me sirve'. Al aceptar, el cierre lista lo usado y lo descartado con cuántas líneas tenía. De una fuente con dos revisiones responde con la nueva y da la vieja como 'antes'. Devuelto una vez y aprobado a la segunda."
     },
     {
       "id": "B5",
@@ -245,7 +249,8 @@
         "Guardar crudo lo que se baja de poe.ninja, del trade y de YouTube.",
         "Que los vetos a mano de entidades salgan contados en cada ejecución.",
         "Marcar como metadatos la cabecera de las transcripciones.",
-        "Si sigue habiendo un solo derivado, quitar la maquinaria que sobra."
+        "Si sigue habiendo un solo derivado, quitar la maquinaria que sobra.",
+        "De la consulta: avisar si el nombre de un veredicto no corresponde a su número; rechazar una respuesta que solo sea un veredicto, sin texto ni citas; y recortar la lista de todas las cosas a su primera página."
       ],
       "hecho": "El comprobador pasa con cero excepciones y cada límite apuntado en los tickets B1 a B7 está arreglado o descartado con su motivo escrito.",
       "prueba": [
