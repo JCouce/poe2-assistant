@@ -151,7 +151,7 @@
         "B6"
       ],
       "que": "Una sola orden para preguntar, que enseña por niveles lo que hay y siempre dice cuánto queda por ver.",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "problemas": [],
       "por_que": "Un agente busca lo que se le ocurre y no ve el resto. Y las reglas escritas en un documento que hay que abrir no se leen: manda lo que la herramienta enseña.",
       "aporta": "El agente sabe qué existe antes de buscar, recibe la lista cerrada de todo lo que menciona una cosa, y cada respuesta le dice el siguiente paso.",
