@@ -185,7 +185,7 @@
         "B4"
       ],
       "que": "Para una tarea que exige haberlo visto todo, la fuente se le entrega al agente en tandas y tiene que dar un estado por cada tramo.",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "problemas": [],
       "por_que": "Al llegar las notas oficiales se leyeron enteras unas 500 líneas de 1.816 y el resto se buscó con hipótesis propias. Lo que no se tiene delante no se investiga.",
       "aporta": "La cobertura deja de ser lo que el agente dice haber leído: la calcula la herramienta y decide si la entrega vale.",
