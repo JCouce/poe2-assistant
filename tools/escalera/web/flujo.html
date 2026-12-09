@@ -33,6 +33,8 @@
     .nodo[aria-current="true"] { background: var(--panel-2); outline: 2px solid var(--ink); }
     .nodo.entra { outline: 2px solid var(--entra); } .nodo.sale { outline: 2px solid var(--sale); }
     .diagrama.con-eleccion .nodo:not(.entra):not(.sale):not([aria-current="true"]) { opacity: 0.45; }
+    .nodo.nuevo { border-style: dashed; border-block-start-style: solid; }
+    .nodo.nuevo .nodo__tipo::after { content: " · por hacer"; color: var(--muted); font-weight: 400; }
     .nodo__tipo { font-size: 0.7rem; color: var(--c); font-weight: 700; }
     .nodo__titulo { font-weight: 600; line-height: 1.25; }
     .detalle { position: sticky; inset-block-start: 4rem; display: grid; gap: 0.9rem; padding: 1.1rem 1.25rem 1.3rem; background: var(--panel); border: 1px solid var(--hair); border-block-start: 4px solid var(--c, var(--hair)); border-radius: 2px; }
@@ -105,7 +107,7 @@
         const s = el('section', 'etapa'); const h = el('h2', '', e.titulo); if (e.nota) h.append(el('span', '', e.nota));
         const fila = el('div', 'nodos');
         fila.append(...mapa.nodos.filter((n) => n.etapa === e.id).map((n) => {
-          const b = el('button', 'nodo'); b.type = 'button'; b.dataset.id = n.id; b.style.setProperty('--c', `var(--t-${n.tipo})`);
+          const b = el('button', 'nodo'); b.type = 'button'; b.dataset.id = n.id; if (n.nuevo) b.classList.add('nuevo'); b.style.setProperty('--c', `var(--t-${n.tipo})`);
           b.append(el('span', 'nodo__tipo', TIPOS[n.tipo]), el('span', 'nodo__titulo', n.titulo));
           b.addEventListener('click', () => ve(mapa.id, elegido?.id === n.id ? null : n.id));
           return b;
@@ -155,7 +157,7 @@
       if (!elegido) { d.hidden = estrecha.matches; d.style.removeProperty('--c'); d.replaceChildren(el('p', 'vacio', 'Pulsa una caja para ver qué hace, de quién recibe y a quién entrega. Verde es lo que le llega; naranja, lo que sale de ella.')); return; }
       d.hidden = false; d.style.setProperty('--c', `var(--t-${elegido.tipo})`);
       const cerrar = el('button', 'cerrar', '×'); cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Cerrar'); cerrar.addEventListener('click', () => ve(mapa.id));
-      const partes = [cerrar, el('p', 'tipo', TIPOS[elegido.tipo]), el('h2', '', elegido.titulo), el('p', 'breve', elegido.que)];
+      const partes = [cerrar, el('p', 'tipo', TIPOS[elegido.tipo] + (elegido.nuevo ? ' · por hacer' : '')), el('h2', '', elegido.titulo), el('p', 'breve', elegido.que)];
       if (elegido.detalle) partes.push(el('p', '', elegido.detalle));
       const lado = (titulo, pares, color, flecha) => {
         if (!pares.length) return; const s = el('section'); const ul = el('ul');

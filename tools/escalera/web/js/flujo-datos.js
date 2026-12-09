@@ -106,4 +106,66 @@ export const MAPAS = [
       ['comprobador-obra', 'commit', 'si pasa'], ['commit', 'pestana', 'en verde'], ['pestana', 'javier-obra', 'lo ve en el móvil'], ['javier-obra', 'tickets', 'el sí al siguiente'],
     ],
   },
+  {
+    id: 'reparto',
+    titulo: 'El reparto (propuesta)',
+    resumen: 'La teoría de Javier: con un plato demasiado grande, un agente no se lo acaba. Aquí el plato se corta en trozos que caben y cada uno lo lee entero un agente distinto. Lo de borde discontinuo está por hacer; lo demás ya existe.',
+    etapas: [
+      { id: 'r1', titulo: '1 · El encargo', nota: 'Qué se quiere saber.' },
+      { id: 'r2', titulo: '2 · El agente A pide una búsqueda', nota: 'Él no lee las fuentes.' },
+      { id: 'r3', titulo: '3 · Se corta el plato', nota: 'Trozos que caben, y entre todos, la fuente entera.' },
+      { id: 'r4', titulo: '4 · Los lectores', nota: 'Uno por trozo, todos con la misma pregunta.' },
+      { id: 'r5', titulo: '5 · Se recoge', nota: 'Solo vale si no falta ninguna línea.' },
+      { id: 'r6', titulo: '6 · El agente A monta la idea', nota: 'Con todo lo que toca delante.' },
+      { id: 'r7', titulo: '7 · El revisor', nota: 'Intenta tumbarla y la puede devolver.' },
+      { id: 'r8', titulo: '8 · Javier', nota: 'Lee, pone criterio y decide.' },
+    ],
+    nodos: [
+      { id: 'r-javier', etapa: 'r1', tipo: 'persona', titulo: 'Javier', que: 'Dice qué quiere: «una build de Glacial Cascade», «qué es lo más fuerte del parche».', detalle: '' },
+      { id: 'r-coord', etapa: 'r1', tipo: 'agente', titulo: 'El coordinador', que: 'Convierte lo que dice Javier en un encargo: la pregunta en una frase, qué fuentes entran y de qué versión del juego.', detalle: 'Es Claude en la conversación. No lee las fuentes ni monta la build.' },
+      { id: 'r-prompt', etapa: 'r1', tipo: 'dato', titulo: 'El encargo', que: 'La pregunta y las fuentes. Es lo único que recibe el agente A.', detalle: 'La misma pregunta, palabra por palabra, llegará luego a cada lector.' },
+
+      { id: 'r-a1', etapa: 'r2', tipo: 'agente', titulo: 'Agente A', que: 'Recibe el encargo y pide la búsqueda. Todavía no intenta contestar.', detalle: 'No se lee las fuentes él: si lo hiciera, con un plato grande se saltaría partes. Es lo que se midió: con un archivo lo leyó entero; con veintidós, de nueve solo miró la cabecera.' },
+      { id: 'r-orden', etapa: 'r2', tipo: 'orden', nuevo: true, titulo: 'Orden de reparto', que: 'Una orden nueva de la consulta: «reparte estas fuentes con esta pregunta».', detalle: 'Por hacer. Hoy existe `recorrer`, que entrega las tandas a un solo agente una detrás de otra. Esto sería lo mismo, pero abriendo todas a la vez para agentes distintos.' },
+
+      { id: 'r-fuentes', etapa: 'r3', tipo: 'fuente', titulo: 'Las fuentes', que: 'Notas del parche, transcripciones de vídeos, y lo que se vaya metiendo.', detalle: 'Hoy: 25 fuentes y unos 4.150 trozos de texto.' },
+      { id: 'r-partir', etapa: 'r3', tipo: 'script', titulo: 'Partir en trozos', que: 'Corta cada fuente en trozos que caben de sobra, por secciones, y comprueba que entre todos suman la fuente entera.', detalle: 'Ya existe: es lo que hace el recorrido con sus tandas. Se corta por trozos de la fuente y no por tema («objetos», «árbol»), porque para repartir por tema hay que saber antes qué es de cada tema, y lo que cruza temas se cae por la rendija.' },
+      { id: 'r-testigos', etapa: 'r3', tipo: 'script', titulo: 'Líneas trampa', que: 'En cada trozo se cuelan unas pocas líneas de las que ya se sabe la respuesta.', detalle: 'Ya existe. Si el lector falla una, su trozo se devuelve. No demuestra que haya leído todo, pero hace que marcar sin leer sea arriesgado.' },
+      { id: 'r-quien', etapa: 'r3', tipo: 'dato', titulo: 'Quién lleva qué', que: 'El registro de qué trozo se le dio a qué lector.', detalle: 'Lo escribe la herramienta. Con él se puede ver después qué decidió cada uno sobre cada línea.' },
+
+      { id: 'r-l1', etapa: 'r4', tipo: 'agente', nuevo: true, titulo: 'Lector 1', que: 'Recibe un trozo y la pregunta. Se lo lee entero y pone al lado de cada línea «toca», «podría tocar» o «no toca».', detalle: 'Por hacer como agente lanzado por la herramienta. «Toca» y «podría tocar» llevan una frase de por qué. El «podría tocar» es para lo que solo importa combinado con algo que él no ve.' },
+      { id: 'r-l2', etapa: 'r4', tipo: 'agente', nuevo: true, titulo: 'Lector 2', que: 'Lo mismo, con otro trozo.', detalle: 'No sabe qué han leído los demás. Todos trabajan a la vez.' },
+      { id: 'r-ln', etapa: 'r4', tipo: 'agente', nuevo: true, titulo: 'Lector N', que: 'Tantos lectores como trozos. Las notas del parche serían unos seis; todo lo de hoy, unos quince.', detalle: 'Cada línea la lee un agente una sola vez, así que en total no debería gastar mucho más que leerlo todo de una vez. Es una estimación, no una medida.' },
+
+      { id: 'r-cobertura', etapa: 'r5', tipo: 'script', titulo: 'Comprobar que no falta nada', que: 'Mira que cada línea de cada trozo tiene su estado y que las líneas trampa han salido bien.', detalle: 'Ya existe para un agente. Si a un lector le falta una línea o falla una trampa, su trozo se le devuelve o se le da a otro.' },
+      { id: 'r-toca', etapa: 'r5', tipo: 'dato', titulo: 'Lo que toca', que: 'Las líneas marcadas «toca» o «podría tocar», cada una con su cita y su porqué. De miles de líneas quedan unas decenas.', detalle: 'Esto sí cabe entero en la cabeza de un agente.' },
+      { id: 'r-notoca', etapa: 'r5', tipo: 'dato', titulo: 'Lo que no toca', que: 'Todo lo demás, guardado con quién lo descartó.', detalle: 'No se tira. Es donde mira el revisor, y de donde se rescata algo en la segunda vuelta.' },
+
+      { id: 'r-a2', etapa: 'r6', tipo: 'agente', titulo: 'Agente A', que: 'Con todo lo que toca delante, intenta montar la idea: qué piezas se juntan y por qué.', detalle: 'Aquí es donde pasa lo de juntar una skill con dos mecánicas que estaban en trozos distintos.' },
+      { id: 'r-vuelta', etapa: 'r6', tipo: 'orden', titulo: 'Segunda vuelta', que: 'Cuando la idea tiene piezas con nombre, pregunta por cada una: todo lo que la menciona, también entre lo que se marcó «no toca».', detalle: 'Ya existe: es la orden `entidad`. Sirve para lo que un lector descartó porque solo importaba combinado con otra cosa.' },
+      { id: 'r-pob', etapa: 'r6', tipo: 'script', titulo: 'Path of Building', que: 'Pone los números: cuánto pega y cuánto aguanta.', detalle: 'Mide la versión anterior del juego. Lo que cambia el parche se aplica a mano y se dice como cálculo.' },
+      { id: 'r-idea', etapa: 'r6', tipo: 'dato', titulo: 'La idea', que: 'Qué piezas, cada una con su cita; lo malo también; qué se miró y se descartó; y qué no se sabe.', detalle: 'No es una build terminada: es una idea con sus papeles en regla y sus primeros números.' },
+
+      { id: 'r-revisor', etapa: 'r7', tipo: 'agente', titulo: 'El revisor', que: 'Otro agente, que no ha visto cómo se montó. Comprueba las citas, rehace las cuentas y busca entre lo descartado algo que debería haber entrado.', detalle: 'Es el mismo papel que ha tenido en toda la obra. Saca una muestra de «lo que no toca» y la lee: si encuentra algo que importaba, la idea vuelve.' },
+      { id: 'r-cerrar', etapa: 'r7', tipo: 'orden', titulo: 'Cerrar', que: 'La comprobación automática: cada cita existe, está vigente y se le sirvió a alguien.', detalle: 'Ya existe.' },
+      { id: 'r-devuelve', etapa: 'r7', tipo: 'dato', titulo: 'Devolución', que: 'Lo que el revisor ha encontrado, con cómo reproducirlo.', detalle: 'El agente A arregla y vuelve a entregar. A la segunda devolución, se le cuenta a Javier.' },
+
+      { id: 'r-javier2', etapa: 'r8', tipo: 'persona', titulo: 'Javier', que: 'Lee la idea aprobada: qué se usó, qué se descartó y qué no se sabe.', detalle: 'Es quien dice «esto está roto», «esto no lo juega nadie» o «¿y por qué has dejado fuera esto?».' },
+      { id: 'r-brain', etapa: 'r8', tipo: 'dato', titulo: 'El brain', que: 'Lo que merece guardarse, con sus citas.', detalle: 'Si mañana cambia una línea de una fuente, la herramienta avisa de qué idea se ha quedado vieja.' },
+    ],
+    flechas: [
+      ['r-javier', 'r-coord', 'lo que quiere'], ['r-coord', 'r-prompt', 'lo escribe'], ['r-prompt', 'r-a1', 'el encargo'],
+      ['r-a1', 'r-orden', 'pide la búsqueda'], ['r-orden', 'r-partir', 'qué fuentes y qué pregunta'],
+      ['r-fuentes', 'r-partir', 'el texto'], ['r-partir', 'r-testigos', 'en cada trozo'], ['r-partir', 'r-quien', 'apunta el reparto'],
+      ['r-partir', 'r-l1', 'trozo 1 y la pregunta'], ['r-partir', 'r-l2', 'trozo 2 y la pregunta'], ['r-partir', 'r-ln', 'trozo N y la pregunta'],
+      ['r-l1', 'r-cobertura', 'un estado por línea'], ['r-l2', 'r-cobertura', 'un estado por línea'], ['r-ln', 'r-cobertura', 'un estado por línea'],
+      ['r-testigos', 'r-cobertura', 'las respuestas que se sabían'], ['r-cobertura', 'r-l2', 'si falta algo, se devuelve el trozo'],
+      ['r-cobertura', 'r-toca', 'lo marcado «toca» o «podría tocar»'], ['r-cobertura', 'r-notoca', 'el resto'],
+      ['r-toca', 'r-a2', 'todo delante'], ['r-a2', 'r-vuelta', 'nombra las piezas'], ['r-notoca', 'r-vuelta', 'se rescata lo que mencione esas piezas'], ['r-vuelta', 'r-a2', 'lo que faltaba'],
+      ['r-a2', 'r-pob', 'la monta y la mide'], ['r-pob', 'r-idea', 'los números'], ['r-a2', 'r-idea', 'la escribe'],
+      ['r-idea', 'r-cerrar', 'las citas'], ['r-idea', 'r-revisor', 'la entrega'], ['r-notoca', 'r-revisor', 'una muestra de lo descartado'], ['r-cerrar', 'r-revisor', 'citas en regla o no'],
+      ['r-revisor', 'r-devuelve', 'devolver'], ['r-devuelve', 'r-a2', 'otra vuelta'], ['r-revisor', 'r-javier2', 'aprobar'],
+      ['r-javier2', 'r-brain', 'lo que se guarda'], ['r-javier2', 'r-devuelve', 'si algo no le cuadra'],
+    ],
+  },
 ];
