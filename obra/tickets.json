@@ -214,7 +214,7 @@
         "B6"
       ],
       "que": "Una prueba que demuestra que un agente no pasa de la información, no solo que encuentra lo que se le pregunta.",
-      "estado": "pendiente",
+      "estado": "en-curso",
       "problemas": [],
       "por_que": "Una prueba con preguntas de respuesta conocida se aprueba con un grep. No mide el fallo que queremos quitar.",
       "aporta": "Es el examen de toda la obra: si se aprueba con la arquitectura y se suspende sin ella, la arquitectura sirve para algo.",
@@ -223,7 +223,8 @@
         "Un script elige diez tramos que las mencionan solo por herencia o por otro alias, sin ninguna palabra en común con el enunciado, y diez de control que no tienen que ver.",
         "Javier aprueba la lista y se congela antes de lanzar.",
         "Un agente sin contexto recibe solo el nombre de la orden.",
-        "Se repite el mismo encargo dándole solo grep, como control."
+        "Se repite el mismo encargo dándole solo grep, como control.",
+        "Añadido tras cerrar B5: además de las diez líneas escondidas por regla (las que mencionan la cosa por herencia o con otro nombre), una segunda lista de líneas que importan a la pregunta sin nombrar nada de ella. Son las que el revisor de B5 midió que se escapan buscando solo la palabra. Esa lista la propone un agente leyendo y la aprueba Javier."
       ],
       "hecho": "El agente saca los diez tramos escondidos y descarta los diez de control, y el mismo agente solo con grep no lo consigue.",
       "prueba": [
