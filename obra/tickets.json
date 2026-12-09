@@ -214,8 +214,11 @@
         "B6"
       ],
       "que": "Una prueba que demuestra que un agente no pasa de la información, no solo que encuentra lo que se le pregunta.",
-      "estado": "en-curso",
-      "problemas": [],
+      "estado": "hecho",
+      "problemas": [
+        "La prueba se ha hecho y el sistema NO ha ganado al control. Tres agentes sin el sistema, leyéndose el archivo entero, sacaron 8 de las 8 líneas escondidas en unas 7 llamadas y minuto y medio. Tres con la orden sacaron 7, 8 y 8, en 60, 91 y 128 llamadas y de cuatro a cinco minutos.",
+        "Ninguno de los tres con la orden usó el recorrido: era opcional y prefirieron preguntar por cosas y leer secciones."
+      ],
       "por_que": "Una prueba con preguntas de respuesta conocida se aprueba con un grep. No mide el fallo que queremos quitar.",
       "aporta": "Es el examen de toda la obra: si se aprueba con la arquitectura y se suspende sin ella, la arquitectura sirve para algo.",
       "desarrollo": [
@@ -231,7 +234,9 @@
         "Los diez tramos plantados salen `toca` y los diez de control `no toca`, con cobertura del 100%, en tres pasadas.",
         "Solo con grep encuentra menos de diez. Si no, la prueba no vale.",
         "Una pregunta cuya respuesta cambia entre versiones se contesta con la versión pedida."
-      ]
+      ],
+      "cierre": "Pregunta: «¿Qué cambia en este parche para una build de Poison con Pathfinder?». Lista B, la que mide leer: 8 líneas aprobadas por Javier que afectan a la build sin nombrar nada de ella. Congelada antes de lanzar (huella de86455d…). Seis agentes, 2026-12-09. Control (solo el archivo de notas): B 8/8, 8/8 y 8/8; control 0/10 los tres; 7-8 llamadas; unos 160.000 tokens cada uno. Con la orden: B 7/8, 8/8 y 8/8; control 0/10 los tres; 60, 91 y 128 llamadas; de 206.000 a 238.000 tokens; el cierre aceptó las tres respuestas. Respuestas y registros en `obra/prueba-b7/tarea-1/resultados/`.",
+      "limite": "Según el criterio del propio ticket, si el control saca lo mismo la arquitectura no demuestra ventaja en esta tarea. Es lo que ha pasado: con una fuente de 1.816 líneas, que cabe entera en la cabeza de un agente, leerla entera es mejor y más barato. No se ha probado donde el sistema debería ganar: un corpus que no cabe de una vez, una pregunta que cruza muchas fuentes, o saber qué caduca al cambiar una fuente. La muestra es pequeña (tres contra tres, una pregunta, ocho líneas): 7 frente a 8 no es una diferencia que se pueda defender, pero el coste sí."
     },
     {
       "id": "B8",
