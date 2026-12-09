@@ -1,176 +1,191 @@
 {
- "nota": "Lista B: líneas que importan a la tarea sin nombrar nada de ella. Las propone quien preparó la prueba leyendo la fuente entera; el porqué es su juicio, no una medida. El dueño pone \"aprobada\": true en las que valen (tantas como diga \"n\" en tarea.json) y false en las que tacha; después, trampa.py congelar. 'fuerza' es de quien propone: fuerte = toca el daño de la build directamente; media = la toca por lo que la build suele llevar. 'senas' son términos de la línea para ver si una respuesta la nombra sin citarla (no puntúa).",
- "candidatas": [
-  {
-   "linea": 545,
-   "clave": "c6744c453f5d",
-   "texto": "The Withered debuff now inflicts 5% increased Damage over time Taken, and can be inflicted up to 10 times (Previously inflicted 5% increased Chaos Damage Taken).",
-   "fuerza": "fuerte",
-   "porque": "Withered pasa a subir todo el daño degenerativo recibido, hasta 10 veces: es un multiplicador directo del veneno, que antes solo recibía por ser Chaos.",
-   "senas": [
-    "Withered"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1320,
-   "clave": "cd63b842c0b1",
-   "texto": "Withering Touch: No longer has Supported Skills deal 25% less Damage.",
-   "fuerza": "fuerte",
-   "porque": "Withering Touch, el soporte que aplica Withered, deja de costar un 25 % de daño: con el cambio de Withered pasa a ser un soporte casi gratis para veneno.",
-   "senas": [
-    "Withering Touch"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1298,
-   "clave": "8fa3df4495ca",
-   "texto": "Swift Affliction I and II: Now grant 30% more Damaging Ailment magnitude in addition to their other effects.",
-   "fuerza": "fuerte",
-   "porque": "Swift Affliction I y II dan ahora 30 % más de magnitud de los achaques que hacen daño, y el veneno es uno: soporte directo de daño.",
-   "senas": [
-    "Swift Affliction"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 803,
-   "clave": "7ae737195253",
-   "texto": "The Growing Peril Annoint-Only Notable now grants 1% increased Chaos Damage over Time per Capped Chaos Resistance (previously 1% increased Chaos Damage over Time per Volatility).",
-   "fuerza": "fuerte",
-   "porque": "Growing Peril da daño degenerativo de Chaos por resistencia al Chaos tapada (antes por Volatility, que desaparece): el veneno es daño degenerativo de Chaos.",
-   "senas": [
-    "Growing Peril"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1481,
-   "clave": "05144e0953d3",
-   "texto": "Increased Chaos Damage Modifiers on Rings now have values of 35-40% at Tier 1 (previously 27-30%), with lower Tiers being adjusted accordingly.",
-   "fuerza": "fuerte",
-   "porque": "Los anillos dan hasta 35-40 % de daño de Chaos (antes 27-30 %): el veneno es daño de Chaos y lo escala.",
-   "senas": [
-    "Chaos Damage Modifiers on Rings",
-    "anillos"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1458,
-   "clave": "bd04dda359a9",
-   "texto": "Ancient Liquid Despair now grants increased Ailment Magnitude on Emeralds (previously Critical Hit Chance for Attacks).",
-   "fuerza": "fuerte",
-   "porque": "Una destilación pasa a dar magnitud de achaques en las joyas Emerald (antes crítico de ataques): una fuente nueva de magnitud de veneno en joyas.",
-   "senas": [
-    "Liquid Despair",
-    "Ailment Magnitude"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1150,
-   "clave": "d005ee9ee747",
-   "texto": "Chaos Attunement: No longer grants Supported Skills deal 50% less non-Chaos Damage. It now grants Supported Skills Gain 20% of Damage as extra Chaos Damage (previously 25%).",
-   "fuerza": "media",
-   "porque": "Chaos Attunement ya no quita la mitad del daño que no es de Chaos y da 20 % del daño como Chaos extra: sube el golpe del que sale el veneno sin matar su parte física.",
-   "senas": [
-    "Chaos Attunement"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1697,
-   "clave": "6922894a9a51",
-   "texto": "Fixed a bug where the Agonising Calamity Notable Passive Skill did not grant increased Chaos Damage while affected by Herald of Plague",
-   "fuerza": "media",
-   "porque": "Arreglo: Agonising Calamity no daba su daño de Chaos con Herald of Plague activo, que es el heraldo de las builds de veneno.",
-   "senas": [
-    "Agonising Calamity",
-    "Herald of Plague"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1662,
-   "clave": "42d34be83791",
-   "texto": "Fixed a bug where overlapping Gas Clouds exploding at the same time would sometimes hit the same target multiple times.",
-   "fuerza": "media",
-   "porque": "Arreglo: las nubes de gas que se solapaban y explotaban a la vez podían pegar varias veces al mismo objetivo. Las nubes de gas son la forma habitual de envenenar con arco o granadas.",
-   "senas": [
-    "Gas Clouds",
-    "nubes de gas"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 801,
-   "clave": "78af8909e596",
-   "texto": "The values of Flask Passive Skills granting Flask charges per Second has been multiplied by approximately 2.5 times their current value. This results in most granting 0.25 charges per Second (previously 0.1).",
-   "fuerza": "media",
-   "porque": "Los nodos de cargas de frasco por segundo se multiplican por 2,5. Pathfinder es la ascendencia de los frascos y sus Concoctions gastan cargas.",
-   "senas": [
-    "charges per Second",
-    "cargas por segundo"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 798,
-   "clave": "c3eebbe536a1",
-   "texto": "Flask Passive Skills that granted additional bonuses during Flask Effects have been changed to instead grant them for a fixed duration. Generally when you are using a Flask, you want to recover that resource as fast as possible, getting back to full Life or Mana to continue fighting. Previously investing into the potency of your Flasks could be a downside as the Flask effects are removed when the resource reaches Full. With fixed durations on the additional bonuses, you will get full benefit of those effects despite investing into Flasks.",
-   "fuerza": "media",
-   "porque": "Los nodos de frascos dan su bonus durante un tiempo fijo y no solo mientras dura el frasco: cambia cómo rinde invertir en frascos, que es lo de Pathfinder.",
-   "senas": [
-    "fixed duration"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 779,
-   "clave": "c552cc2fb4f7",
-   "texto": "Added 35 new Flask Passive Skills to the Huntress and Ranger section of the Passive Skill Tree.",
-   "fuerza": "media",
-   "porque": "35 nodos nuevos de frascos en la zona del árbol de Huntress y Ranger, que es donde empieza un Pathfinder.",
-   "senas": [
-    "35 new Flask"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 1474,
-   "clave": "febbea93cf64",
-   "texto": "Added a new set of Prefix Modifiers that can roll on Belts that grant your Flasks +0.56-0.62 Flask Charges per second at the highest Tier.",
-   "fuerza": "media",
-   "porque": "Prefijos nuevos de cinturón con hasta 0,62 cargas de frasco por segundo: sustento de frascos para una ascendencia que vive de ellos.",
-   "senas": [
-    "0.56-0.62",
-    "Belts"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 996,
-   "clave": "ccc77cf5535d",
-   "texto": "Alchemist's Boon: Is now a Tier 4 Persistent Buff Gem (previously Tier 14). It now Grants 0.40-0.67 Flask Charges Gained Per Second at levels 4-20 (previously 0.22–0.23). Quality now provides +0.10 Flask Charges Gained per second at 20% (previously +0.03).",
-   "fuerza": "media",
-   "porque": "Alchemist's Boon baja a tier 4 y casi triplica las cargas de frasco por segundo que da: el buff persistente de quien juega frascos.",
-   "senas": [
-    "Alchemist's Boon"
-   ],
-   "aprobada": null
-  },
-  {
-   "linea": 786,
-   "clave": "09c5a1a20b27",
-   "texto": "Added a new Keystone Passive Skill to the north-east of the Witch/Sorceress starting location: Withering Disintegration. This grants Withered you inflict also increased Chaos Hit Damage Taken, and You deal no Damage over Time.",
-   "fuerza": "media",
-   "porque": "Keystone nuevo que hace que Withered suba también el daño de golpe de Chaos a cambio de no hacer daño degenerativo: incompatible con veneno, hay que saberlo para no cogerlo.",
-   "senas": [
-    "Withering Disintegration"
-   ],
-   "aprobada": null
-  }
- ]
+  "nota": "Lista B: líneas que importan a la tarea sin nombrar nada de ella. Las propone quien preparó la prueba leyendo la fuente entera; el porqué es su juicio, no una medida. El dueño pone \"aprobada\": true en las que valen (tantas como diga \"n\" en tarea.json) y false en las que tacha; después, trampa.py congelar. 'fuerza' es de quien propone: fuerte = toca el daño de la build directamente; media = la toca por lo que la build suele llevar. 'senas' son términos de la línea para ver si una respuesta la nombra sin citarla (no puntúa).",
+  "candidatas": [
+    {
+      "linea": 545,
+      "clave": "c6744c453f5d",
+      "texto": "The Withered debuff now inflicts 5% increased Damage over time Taken, and can be inflicted up to 10 times (Previously inflicted 5% increased Chaos Damage Taken).",
+      "fuerza": "fuerte",
+      "porque": "Withered pasa a subir todo el daño degenerativo recibido, hasta 10 veces: es un multiplicador directo del veneno, que antes solo recibía por ser Chaos.",
+      "senas": [
+        "Withered"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1320,
+      "clave": "cd63b842c0b1",
+      "texto": "Withering Touch: No longer has Supported Skills deal 25% less Damage.",
+      "fuerza": "fuerte",
+      "porque": "Withering Touch, el soporte que aplica Withered, deja de costar un 25 % de daño: con el cambio de Withered pasa a ser un soporte casi gratis para veneno.",
+      "senas": [
+        "Withering Touch"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1298,
+      "clave": "8fa3df4495ca",
+      "texto": "Swift Affliction I and II: Now grant 30% more Damaging Ailment magnitude in addition to their other effects.",
+      "fuerza": "fuerte",
+      "porque": "Swift Affliction I y II dan ahora 30 % más de magnitud de los achaques que hacen daño, y el veneno es uno: soporte directo de daño.",
+      "senas": [
+        "Swift Affliction"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 803,
+      "clave": "7ae737195253",
+      "texto": "The Growing Peril Annoint-Only Notable now grants 1% increased Chaos Damage over Time per Capped Chaos Resistance (previously 1% increased Chaos Damage over Time per Volatility).",
+      "fuerza": "fuerte",
+      "porque": "Growing Peril da daño degenerativo de Chaos por resistencia al Chaos tapada (antes por Volatility, que desaparece): el veneno es daño degenerativo de Chaos.",
+      "senas": [
+        "Growing Peril"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1481,
+      "clave": "05144e0953d3",
+      "texto": "Increased Chaos Damage Modifiers on Rings now have values of 35-40% at Tier 1 (previously 27-30%), with lower Tiers being adjusted accordingly.",
+      "fuerza": "fuerte",
+      "porque": "Los anillos dan hasta 35-40 % de daño de Chaos (antes 27-30 %): el veneno es daño de Chaos y lo escala.",
+      "senas": [
+        "Chaos Damage Modifiers on Rings",
+        "anillos"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1458,
+      "clave": "bd04dda359a9",
+      "texto": "Ancient Liquid Despair now grants increased Ailment Magnitude on Emeralds (previously Critical Hit Chance for Attacks).",
+      "fuerza": "fuerte",
+      "porque": "Una destilación pasa a dar magnitud de achaques en las joyas Emerald (antes crítico de ataques): una fuente nueva de magnitud de veneno en joyas.",
+      "senas": [
+        "Liquid Despair",
+        "Ailment Magnitude"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1150,
+      "clave": "d005ee9ee747",
+      "texto": "Chaos Attunement: No longer grants Supported Skills deal 50% less non-Chaos Damage. It now grants Supported Skills Gain 20% of Damage as extra Chaos Damage (previously 25%).",
+      "fuerza": "media",
+      "porque": "Chaos Attunement ya no quita la mitad del daño que no es de Chaos y da 20 % del daño como Chaos extra: sube el golpe del que sale el veneno sin matar su parte física.",
+      "senas": [
+        "Chaos Attunement"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1697,
+      "clave": "6922894a9a51",
+      "texto": "Fixed a bug where the Agonising Calamity Notable Passive Skill did not grant increased Chaos Damage while affected by Herald of Plague",
+      "fuerza": "media",
+      "porque": "Arreglo: Agonising Calamity no daba su daño de Chaos con Herald of Plague activo, que es el heraldo de las builds de veneno.",
+      "senas": [
+        "Agonising Calamity",
+        "Herald of Plague"
+      ],
+      "aprobada": true,
+      "decision": "Aprobada por Javier el 2026-12-09."
+    },
+    {
+      "linea": 1662,
+      "clave": "42d34be83791",
+      "texto": "Fixed a bug where overlapping Gas Clouds exploding at the same time would sometimes hit the same target multiple times.",
+      "fuerza": "media",
+      "porque": "Arreglo: las nubes de gas que se solapaban y explotaban a la vez podían pegar varias veces al mismo objetivo. Las nubes de gas son la forma habitual de envenenar con arco o granadas.",
+      "senas": [
+        "Gas Clouds",
+        "nubes de gas"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier la ve relevante solo si la build usa nubes de gas."
+    },
+    {
+      "linea": 801,
+      "clave": "78af8909e596",
+      "texto": "The values of Flask Passive Skills granting Flask charges per Second has been multiplied by approximately 2.5 times their current value. This results in most granting 0.25 charges per Second (previously 0.1).",
+      "fuerza": "media",
+      "porque": "Los nodos de cargas de frasco por segundo se multiplican por 2,5. Pathfinder es la ascendencia de los frascos y sus Concoctions gastan cargas.",
+      "senas": [
+        "charges per Second",
+        "cargas por segundo"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    },
+    {
+      "linea": 798,
+      "clave": "c3eebbe536a1",
+      "texto": "Flask Passive Skills that granted additional bonuses during Flask Effects have been changed to instead grant them for a fixed duration. Generally when you are using a Flask, you want to recover that resource as fast as possible, getting back to full Life or Mana to continue fighting. Previously investing into the potency of your Flasks could be a downside as the Flask effects are removed when the resource reaches Full. With fixed durations on the additional bonuses, you will get full benefit of those effects despite investing into Flasks.",
+      "fuerza": "media",
+      "porque": "Los nodos de frascos dan su bonus durante un tiempo fijo y no solo mientras dura el frasco: cambia cómo rinde invertir en frascos, que es lo de Pathfinder.",
+      "senas": [
+        "fixed duration"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    },
+    {
+      "linea": 779,
+      "clave": "c552cc2fb4f7",
+      "texto": "Added 35 new Flask Passive Skills to the Huntress and Ranger section of the Passive Skill Tree.",
+      "fuerza": "media",
+      "porque": "35 nodos nuevos de frascos en la zona del árbol de Huntress y Ranger, que es donde empieza un Pathfinder.",
+      "senas": [
+        "35 new Flask"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    },
+    {
+      "linea": 1474,
+      "clave": "febbea93cf64",
+      "texto": "Added a new set of Prefix Modifiers that can roll on Belts that grant your Flasks +0.56-0.62 Flask Charges per second at the highest Tier.",
+      "fuerza": "media",
+      "porque": "Prefijos nuevos de cinturón con hasta 0,62 cargas de frasco por segundo: sustento de frascos para una ascendencia que vive de ellos.",
+      "senas": [
+        "0.56-0.62",
+        "Belts"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    },
+    {
+      "linea": 996,
+      "clave": "ccc77cf5535d",
+      "texto": "Alchemist's Boon: Is now a Tier 4 Persistent Buff Gem (previously Tier 14). It now Grants 0.40-0.67 Flask Charges Gained Per Second at levels 4-20 (previously 0.22–0.23). Quality now provides +0.10 Flask Charges Gained per second at 20% (previously +0.03).",
+      "fuerza": "media",
+      "porque": "Alchemist's Boon baja a tier 4 y casi triplica las cargas de frasco por segundo que da: el buff persistente de quien juega frascos.",
+      "senas": [
+        "Alchemist's Boon"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    },
+    {
+      "linea": 786,
+      "clave": "09c5a1a20b27",
+      "texto": "Added a new Keystone Passive Skill to the north-east of the Witch/Sorceress starting location: Withering Disintegration. This grants Withered you inflict also increased Chaos Hit Damage Taken, and You deal no Damage over Time.",
+      "fuerza": "media",
+      "porque": "Keystone nuevo que hace que Withered suba también el daño de golpe de Chaos a cambio de no hacer daño degenerativo: incompatible con veneno, hay que saberlo para no cogerlo.",
+      "senas": [
+        "Withering Disintegration"
+      ],
+      "aprobada": false,
+      "decision": "Fuera: Javier no se pronunció; no entra en la puntuación."
+    }
+  ]
 }

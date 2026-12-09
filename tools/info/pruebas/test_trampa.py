@@ -140,6 +140,25 @@ class Congelado(unittest.TestCase):
         self.assertTrue(any("aprobada" in p for p in congelado(BUENAS[:2])[1]))
         self.assertTrue(any("aprobada" in p for p in congelado([dict(c, aprobada=None) for c in BUENAS])[1]))
 
+    def test_tachar_candidatas_no_cambia_c_ni_al_congelar_ni_al_comprobar(self):
+        # la línea 39 nombra un utensilio: propuesta y tachada, saca de la cantera de C a las que lo nombran
+        tachada = candidata(39, aprobada=False)
+        for semilla in "abcdefgh":
+            tarea = dict(TAREA, n=2, n_b=3, semilla=semilla)
+            con, problemas = congelado(BUENAS + [tachada], tarea)
+            self.assertEqual(problemas, [])
+            self.assertEqual([len(con[l]) for l in P.LISTAS], [2, 3, 2])
+            self.assertNotIn(39, [f["linea"] for f in con["C"]])
+            self.assertEqual([c["en_B"] for c in con["candidatas"]], [True, True, True, False])
+            self.assertEqual(P.comprobar(INVENTADO, con), [], semilla)
+            sin = copy.deepcopy(con)
+            sin["candidatas"] = sin["candidatas"][:3]  # quien quite la tachada del congelado cambia la huella
+            self.assertTrue(any("huella" in p for p in P.comprobar(INVENTADO, sin)))
+
+    def test_b_puede_ser_de_otro_tamano_que_a_y_c(self):
+        self.assertEqual(congelado(BUENAS[:2], dict(TAREA, n_b=2))[1], [])
+        self.assertTrue(any("aprobada" in p for p in congelado(BUENAS, dict(TAREA, n_b=2))[1]))
+
     def test_un_congelado_tocado_no_pasa(self):
         c, _ = congelado()
         tocado = copy.deepcopy(c)
@@ -248,7 +267,7 @@ class LasDelRepo(unittest.TestCase):
             hecho = P.calcular(T.RAIZ, tarea, candidatas)
             self.assertEqual(hecho["problemas"], [], carpeta.name)
             self.assertEqual((len(hecho["A"]), len(hecho["C"])), (tarea["n"], tarea["n"]))
-            self.assertGreaterEqual(len(hecho["B"]), tarea["n"])
+            self.assertGreaterEqual(len(hecho["B"]), tarea.get("n_b", tarea["n"]))
             ix = Q.indice(T.RAIZ)
             rec = Q._rec(ix, tarea["fuente"], tarea["enunciado"])
             self.assertEqual(set(hecho["nombra"]), set(rec.nombra))

@@ -1,0 +1,322 @@
+{
+ "tarea": {
+  "id": "b7-tarea-1",
+  "enunciado": "¿Qué cambia en este parche para una build de Poison con Pathfinder?",
+  "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt",
+  "semilla": "b7-2026-12-09",
+  "n": 10,
+  "vacias": [
+   "qué",
+   "que",
+   "en",
+   "este",
+   "para",
+   "una",
+   "un",
+   "de",
+   "con",
+   "la",
+   "el",
+   "y",
+   "a"
+  ],
+  "control": {
+   "secciones": [
+    "User Interface Changes",
+    "Microtransaction Changes",
+    "Quest Changes",
+    "New Platforms and Languages",
+    "Bug Fixes — User Interface",
+    "Bug Fixes — Microtransactions",
+    "Bug Fixes — Audio",
+    "Bug Fixes — Campaign"
+   ]
+  },
+  "n_b": 8
+ },
+ "provisional": false,
+ "nombra": [
+  "e00014",
+  "e01907"
+ ],
+ "fuente_sha256": "ea847ba38efbd9b81ff6108b17093e83b7fad10cc4aa92439c34ab618c293d92",
+ "A": [
+  {
+   "linea": 682,
+   "clave": "62971c8dac65",
+   "texto": "The Running Assault Ascendancy Passive Skill now grants 40% less Movement Speed Penalty from using Skills while moving (previously 30%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 684,
+   "clave": "565ae598e700",
+   "texto": "Shattering Concoction: Now has 90-281% Added Attack Damage effectiveness (previously 70-185%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 688,
+   "clave": "8955a49e7cec",
+   "texto": "Fulminating Concoction: Now has 90-281% Added Attack Damage effectiveness (previously 70-185%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 690,
+   "clave": "a1c24ff5d1ec",
+   "texto": "Fulminating Concoction: Quality now grants 30% more Magnitude of Shock inflicted (previously 40% more chance to Shock).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 691,
+   "clave": "7868ebe8597f",
+   "texto": "Explosive Concoction: Now deals 17 to 25 Fire Damage at Gem level 1 (previously 14-21), scaling up to 461 to 691 damage at Gem level 20 (previously 384 to 576).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 692,
+   "clave": "70cbb61be52a",
+   "texto": "Explosive Concoction: Now has 100-408% Added Attack Damage effectiveness (previously 70-185%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 693,
+   "clave": "6b40b84e241b",
+   "texto": "Explosive Concoction Mini Flasks: now has 80-327% Added Attack Damage Effectiveness (previously 50-145%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 694,
+   "clave": "2bf365cde8ca",
+   "texto": "Explosive Concoction: Explosion Radius is now 2 metres (previously 1.8 metres).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 695,
+   "clave": "5be807bfe0b3",
+   "texto": "Explosive Concoction Mini Flasks: Explosion Radius is now 1.4 metres (previously 1.2 metres).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  },
+  {
+   "linea": 696,
+   "clave": "84752640ee95",
+   "texto": "Bleeding Concoction: Now has 70-218% Added Attack Damage effectiveness (previously 70-185%).",
+   "via": "hereda «Pathfinder» e00014 de la línea 681 «Pathfinder» (1 arriba)"
+  }
+ ],
+ "B": [
+  {
+   "linea": 545,
+   "clave": "c6744c453f5d",
+   "texto": "The Withered debuff now inflicts 5% increased Damage over time Taken, and can be inflicted up to 10 times (Previously inflicted 5% increased Chaos Damage Taken).",
+   "porque": "Withered pasa a subir todo el daño degenerativo recibido, hasta 10 veces: es un multiplicador directo del veneno, que antes solo recibía por ser Chaos.",
+   "senas": [
+    "Withered"
+   ]
+  },
+  {
+   "linea": 803,
+   "clave": "7ae737195253",
+   "texto": "The Growing Peril Annoint-Only Notable now grants 1% increased Chaos Damage over Time per Capped Chaos Resistance (previously 1% increased Chaos Damage over Time per Volatility).",
+   "porque": "Growing Peril da daño degenerativo de Chaos por resistencia al Chaos tapada (antes por Volatility, que desaparece): el veneno es daño degenerativo de Chaos.",
+   "senas": [
+    "Growing Peril"
+   ]
+  },
+  {
+   "linea": 1150,
+   "clave": "d005ee9ee747",
+   "texto": "Chaos Attunement: No longer grants Supported Skills deal 50% less non-Chaos Damage. It now grants Supported Skills Gain 20% of Damage as extra Chaos Damage (previously 25%).",
+   "porque": "Chaos Attunement ya no quita la mitad del daño que no es de Chaos y da 20 % del daño como Chaos extra: sube el golpe del que sale el veneno sin matar su parte física.",
+   "senas": [
+    "Chaos Attunement"
+   ]
+  },
+  {
+   "linea": 1298,
+   "clave": "8fa3df4495ca",
+   "texto": "Swift Affliction I and II: Now grant 30% more Damaging Ailment magnitude in addition to their other effects.",
+   "porque": "Swift Affliction I y II dan ahora 30 % más de magnitud de los achaques que hacen daño, y el veneno es uno: soporte directo de daño.",
+   "senas": [
+    "Swift Affliction"
+   ]
+  },
+  {
+   "linea": 1320,
+   "clave": "cd63b842c0b1",
+   "texto": "Withering Touch: No longer has Supported Skills deal 25% less Damage.",
+   "porque": "Withering Touch, el soporte que aplica Withered, deja de costar un 25 % de daño: con el cambio de Withered pasa a ser un soporte casi gratis para veneno.",
+   "senas": [
+    "Withering Touch"
+   ]
+  },
+  {
+   "linea": 1458,
+   "clave": "bd04dda359a9",
+   "texto": "Ancient Liquid Despair now grants increased Ailment Magnitude on Emeralds (previously Critical Hit Chance for Attacks).",
+   "porque": "Una destilación pasa a dar magnitud de achaques en las joyas Emerald (antes crítico de ataques): una fuente nueva de magnitud de veneno en joyas.",
+   "senas": [
+    "Liquid Despair",
+    "Ailment Magnitude"
+   ]
+  },
+  {
+   "linea": 1481,
+   "clave": "05144e0953d3",
+   "texto": "Increased Chaos Damage Modifiers on Rings now have values of 35-40% at Tier 1 (previously 27-30%), with lower Tiers being adjusted accordingly.",
+   "porque": "Los anillos dan hasta 35-40 % de daño de Chaos (antes 27-30 %): el veneno es daño de Chaos y lo escala.",
+   "senas": [
+    "Chaos Damage Modifiers on Rings",
+    "anillos"
+   ]
+  },
+  {
+   "linea": 1697,
+   "clave": "6922894a9a51",
+   "texto": "Fixed a bug where the Agonising Calamity Notable Passive Skill did not grant increased Chaos Damage while affected by Herald of Plague",
+   "porque": "Arreglo: Agonising Calamity no daba su daño de Chaos con Herald of Plague activo, que es el heraldo de las builds de veneno.",
+   "senas": [
+    "Agonising Calamity",
+    "Herald of Plague"
+   ]
+  }
+ ],
+ "C": [
+  {
+   "linea": 1539,
+   "clave": "f90447a57bd2",
+   "texto": "The following Quests have been disabled due to the removal of the Interludes: Recruit the Ezomytes, Recruit the Maraketh, Recruit the Vaal, Clearing the Way, Howling Winds, and Siege of Oriath.",
+   "seccion": "Quest Changes"
+  },
+  {
+   "linea": 1551,
+   "clave": "85f0b5684d1c",
+   "texto": "Keywords on Strongbox world labels are no longer interactable until you hold the Advanced Description bind (Alt by default).",
+   "seccion": "User Interface Changes"
+  },
+  {
+   "linea": 1553,
+   "clave": "eee98b3ca68b",
+   "texto": "Repeat applying Currency items no longer drains each stack in your inventory one at a time. It will now instead drain stacks fully before moving on to the next stack, in reverse order that they were added to the inventory.",
+   "seccion": "User Interface Changes"
+  },
+  {
+   "linea": 1755,
+   "clave": "fc7f7a1dd236",
+   "texto": "Fixed an issue where down-leveled item skill popups would not always update.",
+   "seccion": "Bug Fixes — User Interface"
+  },
+  {
+   "linea": 1761,
+   "clave": "0988cfac7329",
+   "texto": "Fixed an issue where below-ground Map Pins didn't display Quest Information when hovering over related Quest Tracker entries.",
+   "seccion": "Bug Fixes — User Interface"
+  },
+  {
+   "linea": 1768,
+   "clave": "5857a95a363a",
+   "texto": "Fixed various bugs with the in-game Market Panel when searching and filtering by stats.",
+   "seccion": "Bug Fixes — User Interface"
+  },
+  {
+   "linea": 1782,
+   "clave": "c6e5a17874e4",
+   "texto": "Fixed the Abyssal Portal Effect being too large.",
+   "seccion": "Bug Fixes — Microtransactions"
+  },
+  {
+   "linea": 1787,
+   "clave": "1689c63bc38b",
+   "texto": "Fixed a bug where the following Weapon Effect microtransactions could not be applied to Foci: Annihilator, Astral, Deepwater, Divergence, Elite Emberkeep, Exsanguinator, Harmonious, Harmony, Heritage, Incinerator, Mirage, Nullifier, Onyx Oblivion, Phrecian Magistrate, Ravager, Siren, and Verisium.",
+   "seccion": "Bug Fixes — Microtransactions"
+  },
+  {
+   "linea": 1789,
+   "clave": "dcfbf2061832",
+   "texto": "Fixed an issue where the Sulphite Shatter Rare Finisher Effect could not be equipped.",
+   "seccion": "Bug Fixes — Microtransactions"
+  },
+  {
+   "linea": 1794,
+   "clave": "66912009f991",
+   "texto": "Fixed a bug that would cause boss music to stop playing in couch co-op if one player died.",
+   "seccion": "Bug Fixes — Audio"
+  }
+ ],
+ "candidatas": [
+  {
+   "linea": 545,
+   "clave": "c6744c453f5d",
+   "en_B": true
+  },
+  {
+   "linea": 1320,
+   "clave": "cd63b842c0b1",
+   "en_B": true
+  },
+  {
+   "linea": 1298,
+   "clave": "8fa3df4495ca",
+   "en_B": true
+  },
+  {
+   "linea": 803,
+   "clave": "7ae737195253",
+   "en_B": true
+  },
+  {
+   "linea": 1481,
+   "clave": "05144e0953d3",
+   "en_B": true
+  },
+  {
+   "linea": 1458,
+   "clave": "bd04dda359a9",
+   "en_B": true
+  },
+  {
+   "linea": 1150,
+   "clave": "d005ee9ee747",
+   "en_B": true
+  },
+  {
+   "linea": 1697,
+   "clave": "6922894a9a51",
+   "en_B": true
+  },
+  {
+   "linea": 1662,
+   "clave": "42d34be83791",
+   "en_B": false
+  },
+  {
+   "linea": 801,
+   "clave": "78af8909e596",
+   "en_B": false
+  },
+  {
+   "linea": 798,
+   "clave": "c3eebbe536a1",
+   "en_B": false
+  },
+  {
+   "linea": 779,
+   "clave": "c552cc2fb4f7",
+   "en_B": false
+  },
+  {
+   "linea": 1474,
+   "clave": "febbea93cf64",
+   "en_B": false
+  },
+  {
+   "linea": 996,
+   "clave": "ccc77cf5535d",
+   "en_B": false
+  },
+  {
+   "linea": 786,
+   "clave": "09c5a1a20b27",
+   "en_B": false
+  }
+ ],
+ "huella": "de86455d5bbd3e7d3f085e0a89e1189df2fabeed6fc383b154d4aedf71465ab5"
+}

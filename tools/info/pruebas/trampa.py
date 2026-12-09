@@ -3,14 +3,14 @@
 
     python3 tools/info/pruebas/trampa.py listas <carpeta>                    las tres listas de una tarea, calculadas ahora
     python3 tools/info/pruebas/trampa.py congelar <carpeta> [--provisional] [--salida archivo]
-    python3 tools/info/pruebas/trampa.py comprobar <congelado>               el congelado sigue saliendo igual
+    python3 tools/info/pruebas/trampa.py comprobar <congelado|carpeta>       el congelado sigue saliendo igual
     python3 tools/info/pruebas/trampa.py puntuar <congelado> --sesion ID     un agente con la orden (lee su sesión)
     python3 tools/info/pruebas/trampa.py puntuar <congelado> --respuesta F   un agente sin la orden (solo su respuesta)
         [--llamadas N] [--json]
 
 Aquí no hay nada del juego: la tarea, las candidatas y sus porqués viven en la carpeta de la prueba.
 
-    <carpeta>/tarea.json          enunciado, fuente, semilla, cuántas por lista, palabras vacías, secciones de control
+    <carpeta>/tarea.json          enunciado, fuente, semilla, cuántas por lista ("n"; "n_b" si B es de otro tamaño), palabras vacías, secciones de control
     <carpeta>/candidatas-b.json   lo que propone quien ha leído la fuente; el dueño pone "aprobada": true o false
     <carpeta>/congelado.json      lo que escribe congelar: las tres listas y su huella
 
@@ -199,13 +199,16 @@ def congelar(raiz, carpeta, provisional=False):
     hecho = calcular(raiz, tarea, candidatas)
     problemas = list(hecho["problemas"])
     b = hecho["B"] if provisional else [f for f in hecho["B"] if f["aprobada"] is True]
-    if not provisional and len(b) != tarea["n"]:
-        problemas.append(f"hay {len(b)} candidatas con \"aprobada\": true y la lista B es de {tarea['n']}: lo decide el dueño en candidatas-b.json")
+    n_b = tarea.get("n_b", tarea["n"])  # la lista B mide lo que el dueño aprueba; puede no ser del tamaño de A y C
+    if not provisional and len(b) != n_b:
+        problemas.append(f"hay {len(b)} candidatas con \"aprobada\": true y la lista B es de {n_b}: lo decide el dueño en candidatas-b.json")
     fuente = Path(raiz).resolve() / tarea["fuente"]
     congelado = {
         "tarea": tarea, "provisional": provisional, "nombra": hecho["nombra"],
         "fuente_sha256": hashlib.sha256(fuente.read_bytes()).hexdigest(),
         "A": hecho["A"], "B": [{k: v for k, v in f.items() if k != "aprobada"} for f in b], "C": hecho["C"],
+        # todas las que se propusieron, entren o no en B: C se calculó contra todas, y comprobar tiene que poder rehacerla
+        "candidatas": [{"linea": c.get("linea"), "clave": c.get("clave"), "en_B": c.get("clave") in {f["clave"] for f in b}} for c in candidatas],
     }
     congelado["huella"] = huella_de(congelado)
     return congelado, problemas
@@ -220,7 +223,12 @@ def comprobar(raiz, congelado):
     fuente = Path(raiz).resolve() / tarea["fuente"]
     if hashlib.sha256(fuente.read_bytes()).hexdigest() != congelado["fuente_sha256"]:
         problemas.append(f"{tarea['fuente']} ha cambiado desde que se congeló")
-    hoy = calcular(raiz, tarea, [dict(f, aprobada=True) for f in congelado["B"]])
+    de_b = {f["clave"]: f for f in congelado["B"]}
+    vistas = congelado.get("candidatas", congelado["B"])
+    if {c["clave"] for c in vistas if c.get("en_B", True)} != set(de_b):
+        problemas.append("las candidatas marcadas como de B no son las de la lista B")
+    # las mismas candidatas que vio congelar, tachadas incluidas: con menos, C saldría de otra cantera
+    hoy = calcular(raiz, tarea, [dict(de_b[c["clave"]], aprobada=True) if c["clave"] in de_b else {"linea": c["linea"], "clave": c["clave"], "porque": "tachada", "aprobada": False} for c in vistas])
     problemas += hoy["problemas"]
     for lista in ("A", "C"):
         if [f["clave"] for f in hoy[lista]] != [f["clave"] for f in congelado[lista]]:
@@ -408,7 +416,11 @@ def main(argv):
         salida.write_text(json.dumps(congelado, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         print(f"Congelado en {salida}" + (" (PROVISIONAL)" if congelado["provisional"] else "") + f": A {len(congelado['A'])}, B {len(congelado['B'])}, C {len(congelado['C'])}; huella {congelado['huella']}")
         return 0
-    congelado = _json(args[1])
+    ruta = Path(args[1]) / "congelado.json" if Path(args[1]).is_dir() else Path(args[1])
+    if not ruta.is_file():
+        print(f"No hay congelado en {ruta}: {args[0]} quiere un congelado.json o la carpeta de una prueba que lo tenga (lo escribe congelar).")
+        return 2
+    congelado = _json(ruta)
     problemas = comprobar(raiz, congelado)
     if args[0] == "comprobar" or problemas:
         print("\n".join(f"PROBLEMA: {p}" for p in problemas) or f"bien: el congelado {congelado['huella'][:12]} sale hoy igual")
