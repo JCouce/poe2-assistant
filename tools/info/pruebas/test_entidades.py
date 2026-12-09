@@ -285,7 +285,10 @@ class FuentesReales(unittest.TestCase):
 
     def test_7_informe(self):
         filas, top, distancias = E.informe(tabla=self.tabla, repo=self.repo)
-        self.assertEqual(len(filas), 20)  # las 22 fuentes menos las dos listas de nombres
+        lectores = T.cargar_json(T.RAIZ / "tools/info/lectores.json")
+        con_texto = [f["ruta"] for f in T.cargar_json(T.RAIZ / "manifiesto.json")["fuentes"] if lectores[f["lector"]].get("menciona", True)]
+        self.assertEqual([ruta for ruta, _, _ in filas], con_texto)  # todas las del manifiesto menos las listas de nombres
+        self.assertLess(len(con_texto), len(T.cargar_json(T.RAIZ / "manifiesto.json")["fuentes"]))
         self.assertTrue(all(0 <= sin <= total for _, total, sin in filas))
         self.assertEqual(len(top), 20)
         self.assertEqual(sorted(top, key=lambda x: -(x[1] + x[2])), top)

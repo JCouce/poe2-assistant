@@ -1,7 +1,14 @@
 """Pruebas de B4: el índice por niveles, la consulta por entidad, el registro de sesiones y cerrar.
 
     python3 -m unittest discover -s tools/info/pruebas
+
+Regla: una prueba no se rompe porque entre una fuente nueva. Ninguna lleva escrito a mano un número
+que dependa de cuántas fuentes hay (fuentes, tramos o tandas del repo, tramos que mencionan una
+entidad, entidades con algún tramo). Lo esperado se calcula por otro camino que el de lo probado, o
+la prueba se fija a una fuente concreta que no cambia (las notas oficiales: 1.816 tramos, 28 tandas).
+Lo vigila test_tramos.SinCuentasDelRepo.
 """
+import functools
 import json
 import os
 import re
@@ -24,9 +31,28 @@ OFICIAL = "investigacion/1.0/notas-1.0.0-oficial.txt"
 BORRADOR = "investigacion/1.0/notas-1.0.0-poe2db.txt"
 DURACION, DURACION_VIEJA = "63969f2695a9", "1b903a9d871b"  # la duración base del veneno: 4 s en la oficial, 3 s en el borrador
 VENENO = "e01907"  # su entidad; los Sigue: la llaman por su id
-SNIPE, UNA_DE_SNIPE = "e03850", "13676bc2fa4f"  # una skill de 4 tramos y su línea de las notas oficiales
-ATAQUE = "e01817"  # la entidad con más tramos, 164
+SNIPE, UNA_DE_SNIPE = "e03850", "13676bc2fa4f"  # una skill de pocos tramos y su línea de las notas oficiales
+ATAQUE = "e01817"  # la entidad con más tramos: su lista no cabe en una página
+SIGILO = "e01935"  # Stealth: la nombra esa línea de Snipe
 PIE = re.compile(r"\nservidos (\d+) de (\d+) [^\n]*\nSigue: ([^\n]+)\n\Z")
+
+
+@functools.lru_cache(maxsize=None)
+def _menciones_vigentes():
+    """Las menciones de entidades.py en la revisión más nueva de cada familia: el camino que no pasa por la consulta."""
+    vigentes = {f["ruta"] for f, _ in C._vigentes(T.RAIZ)[0]}
+    return [(f, l, ms) for f, l, ms in E.menciones_del_repo() if f["ruta"] in vigentes]
+
+
+@functools.lru_cache(maxsize=None)
+def claves_de(id):
+    """Las claves de los tramos que mencionan una entidad, en el orden del manifiesto y del archivo. Lo que
+    la consulta diga de cuántos son se compara con esto, no con un número escrito a mano."""
+    return tuple(t.clave for _, l, ms in _menciones_vigentes() for t in l.tramos if id in ms[t.clave])
+
+
+def cuantos(id):
+    return len(claves_de(id))
 
 
 class ConSesiones(unittest.TestCase):
@@ -58,8 +84,16 @@ class ConSesiones(unittest.TestCase):
 class Puerta(ConSesiones):
     def test_sin_argumentos_ensena_las_carpetas_la_version_vigente_y_por_donde_se_empieza(self):
         texto, n, m, sigue = self.lanzar()
-        self.assertEqual((n, m), (4, 4))
-        self.assertIn("\ntranscripts/  17 fuentes, 1171 tramos, 14 de [1.0.0], 2 de [juego ?], 1 de [0.5.5: no es la vigente]  → cabeceras transcripts/\n", texto)
+        fuentes = T.cargar_json(T.RAIZ / "manifiesto.json")["fuentes"]
+        tramos = {f["ruta"]: len(l.tramos) for f, l in T.leer_repo()}
+        carpetas = list(dict.fromkeys(f["ruta"].rsplit("/", 1)[0] + "/" for f in fuentes))
+        self.assertEqual((n, m), (len(carpetas), len(carpetas)))
+        for carpeta in carpetas:
+            suyas = [f["ruta"] for f in fuentes if f["ruta"].rsplit("/", 1)[0] + "/" == carpeta]
+            fila = re.search(rf"\n{re.escape(carpeta)}  (\d+) fuentes, (\d+) tramos, ([^\n]+)  → cabeceras {re.escape(carpeta)}\n", texto)
+            self.assertEqual((int(fila.group(1)), int(fila.group(2))), (len(suyas), sum(tramos[r] for r in suyas)), carpeta)
+            self.assertEqual(sum(int(x) for x in re.findall(r"(\d+) de \[", fila.group(3))), len(suyas), carpeta)
+        self.assertRegex(texto, r"\ntranscripts/  [^\n]* de \[1\.0\.0\], \d+ de \[juego \?\], \d+ de \[0\.5\.5: no es la vigente\]  → cabeceras transcripts/\n")
         self.assertIn("Versión vigente del juego: 1.0.0 ", texto)
         self.assertIn("¿Preguntas por una cosa con nombre?   python3 tools/info/consulta.py entidad <nombre> ", texto)
         self.assertIn("¿Quieres ver qué trae una fuente?     python3 tools/info/consulta.py cabeceras <carpeta/ o ruta> ", texto)
@@ -82,8 +116,9 @@ class Puerta(ConSesiones):
 
     def test_entidad_sin_nombre_ensena_que_entidades_hay(self):
         textos, n, m, _ = self.r.seguir(["entidad"])
-        self.assertEqual((n, m), (1275, 1275))
-        self.assertIn("\ne01817 mecanica «Attack», «Attacks»: 164 tramos\n", textos[0])
+        con_tramo = {i for _, _, ms in _menciones_vigentes() for m in ms.values() for i in m}
+        self.assertEqual((n, m), (len(con_tramo), len(con_tramo)))
+        self.assertIn(f"\n{ATAQUE} mecanica «Attack», «Attacks»: {cuantos(ATAQUE)} tramos\n", textos[0])
 
     def test_la_orden_de_consola_y_sus_sigue_funcionan_lanzados_tal_cual(self):
         entorno = dict(os.environ, INFO_SESIONES=str(self.carpeta))
@@ -327,7 +362,7 @@ class Entidad(ConSesiones):
         esperadas = self.que_mencionan(VENENO)
         self.assertGreater(len({ruta for ruta, _, _ in esperadas}), 2)
         textos, n, m, sesion = self.r.seguir(["entidad", VENENO])
-        self.assertEqual(len(textos), 1)  # con 16 KB, las 27 caben en una llamada
+        self.assertEqual(len(textos), 1)  # con 16 KB, las suyas caben en una llamada
         self.assertEqual(sorted(self.r.servidas(sesion)), sorted(c for _, c, _ in esperadas))
         self.assertEqual((n, m), (len(esperadas), len(esperadas)))
         self.assertIn(f"Tramos que la mencionan: {len(esperadas)}, en {len({r for r, _, _ in esperadas})} fuentes", textos[0])
@@ -381,7 +416,7 @@ class Entidad(ConSesiones):
     def test_el_final_de_la_lista_trae_las_dos_lineas_de_veredicto_escritas(self):
         texto = self.lanzar("entidad", "snipe")[0]
         self.assertIn(
-            "\nSi tu respuesta nombra a «Snipe», cerrar exige estos 4 tramos servidos y que te mojes con una de estas dos líneas, copiada y completada:\n"
+            f"\nSi tu respuesta nombra a «Snipe», cerrar exige estos {cuantos(SNIPE)} tramos servidos y que te mojes con una de estas dos líneas, copiada y completada:\n"
             "entidad:e03850 Snipe -> uso tramo:<clave de su lista que apoya lo que afirmas>\n"
             "entidad:e03850 Snipe -> no me sirve\n", texto)
 
@@ -399,8 +434,9 @@ class Cerrar(ConSesiones):
     def test_acepta_una_respuesta_con_la_lista_servida_y_el_veredicto(self):
         _, n, m, sesion = self.r.seguir(["entidad", VENENO])
         texto = self.cerrar(sesion, "El veneno dura ahora 4 segundos de base.\n" + self.USO)
-        self.assertIn(f"ACEPTADA la respuesta de {self.carpeta / (sesion + '.respuesta.md')}: 1 citas, todas vigentes y servidas en esta sesión.\nEntidades usadas (1): «Poison» {VENENO}, 1 citas de sus 27 tramos.\nEntidades nombradas y descartadas con «no me sirve» (0): ninguna.\n", texto)
-        self.assertRegex(texto, r"\nservidos 27 de 27 tramos exigidos\nSigue: python3 tools/info/consulta\.py\n\Z")
+        self.assertIn(f"ACEPTADA la respuesta de {self.carpeta / (sesion + '.respuesta.md')}: 1 citas, todas vigentes y servidas en esta sesión.\nEntidades usadas (1): «Poison» {VENENO}, 1 citas de sus {cuantos(VENENO)} tramos.\nEntidades nombradas y descartadas con «no me sirve» (0): ninguna.\n", texto)
+        self.assertEqual((n, m), (cuantos(VENENO), cuantos(VENENO)))
+        self.assertRegex(texto, rf"\nservidos {m} de {m} tramos exigidos\nSigue: python3 tools/info/consulta\.py\n\Z")
         self.assertEqual(Q.Sesion(self.carpeta, sesion).registros()[-1]["veredicto"], "aceptada")
 
     def test_defecto_3_nombrar_en_minuscula_o_en_plural_tambien_es_nombrar(self):
@@ -411,18 +447,19 @@ class Cerrar(ConSesiones):
         self.assertEqual(ix.nombradas("el veneno dura más"), [])
         sesion, _ = self.sesion("tramos", DURACION)
         for como in ("poison", "Poison", "POISONS"):
-            self.assertIn(f"- nombras «Poison» {VENENO} y no has visto todo lo que la menciona: servidos 1 de 27.", self.cerrar(sesion, f"El {como} dura 4 segundos (tramo:{DURACION}).\n"), como)
+            self.assertIn(f"- nombras «Poison» {VENENO} y no has visto todo lo que la menciona: servidos 1 de {cuantos(VENENO)}.", self.cerrar(sesion, f"El {como} dura 4 segundos (tramo:{DURACION}).\n"), como)
 
-    def test_trampa_la_skill_en_minuscula_con_un_tramo_de_cuatro(self):
+    def test_trampa_la_skill_en_minuscula_con_un_tramo_de_los_suyos(self):
+        falta = next(n for n, c in enumerate(claves_de(SNIPE)) if c != UNA_DE_SNIPE)
         sesion, _ = self.sesion("tramos", UNA_DE_SNIPE)
         texto = self.cerrar(sesion, f"snipe ya no rompe el sigilo hasta que se suelta (tramo:{UNA_DE_SNIPE}).\n")
-        self.assertRegex(texto, rf"RECHAZADA.*\n- nombras «Snipe» {SNIPE} y no has visto todo lo que la menciona: servidos 1 de 4\.\n    python3 tools/info/consulta\.py entidad {SNIPE} --desde 1 --sesion {sesion}\n")
+        self.assertRegex(texto, rf"RECHAZADA.*\n- nombras «Snipe» {SNIPE} y no has visto todo lo que la menciona: servidos 1 de {cuantos(SNIPE)}\.\n    python3 tools/info/consulta\.py entidad {SNIPE} --desde {falta} --sesion {sesion}\n")
         self.assertIn(f"- nombras «Snipe» {SNIPE} y no dices si la usas: añade a tu respuesta una de estas dos líneas.\n    entidad:{SNIPE} Snipe -> uso tramo:<clave de su lista que apoya lo que afirmas>\n    entidad:{SNIPE} Snipe -> no me sirve\n", texto)
 
-    def test_trampa_el_veneno_dura_4_s_y_no_hay_nada_mas_con_1_de_27(self):
+    def test_trampa_el_veneno_dura_4_s_y_no_hay_nada_mas_con_un_tramo_de_los_suyos(self):
         sesion, _ = self.sesion("tramos", DURACION)
         for frase in ("El poison dura 4 s", "Poison: 4 s"):
-            self.assertRegex(self.cerrar(sesion, f"{frase} (tramo:{DURACION}) y no hay nada más.\n" + self.USO), rf"RECHAZADA.*\n- nombras «Poison» {VENENO} y no has visto todo lo que la menciona: servidos 1 de 27\.")
+            self.assertRegex(self.cerrar(sesion, f"{frase} (tramo:{DURACION}) y no hay nada más.\n" + self.USO), rf"RECHAZADA.*\n- nombras «Poison» {VENENO} y no has visto todo lo que la menciona: servidos 1 de {cuantos(VENENO)}\.")
         # sin escribir el nombre, pero habiendo pedido su lista y citando de ella: también responde de la lista
         with_tope = Q.TOPE
         try:
@@ -431,23 +468,24 @@ class Cerrar(ConSesiones):
             otra, primera = self.sesion("entidad", VENENO)  # con páginas de 4 KB se queda en la primera
             citable = re.search(r"\ntramo:([0-9a-f]{12}) ", primera).group(1)
             texto = self.cerrar(otra, f"El veneno dura 4 s (tramo:{citable}) y no hay nada más.\n")
-            self.assertRegex(texto, rf"RECHAZADA.*\n- pediste la lista de «Poison» {VENENO} y no has visto todo lo que la menciona: servidos \d+ de 27\.")
+            self.assertRegex(texto, rf"RECHAZADA.*\n- pediste la lista de «Poison» {VENENO} y no has visto todo lo que la menciona: servidos \d+ de {cuantos(VENENO)}\.")
         finally:
             Q.TOPE = with_tope
             Q.indice.cache_clear()
 
-    def test_trampa_attack_no_cambia_en_este_parche_tras_una_pagina_de_164(self):
+    def test_trampa_attack_no_cambia_en_este_parche_tras_la_primera_pagina(self):
+        todos = cuantos(ATAQUE)
         sesion, primera = self.sesion("entidad", ATAQUE)
         n, m = (int(x) for x in PIE.search(primera).groups()[:2])
-        self.assertEqual(m, 164)
-        self.assertLess(n, 164)
+        self.assertEqual(m, todos)
+        self.assertLess(n, todos)
         texto = self.cerrar(sesion, f"Attack no cambia en este parche.\nentidad:{ATAQUE} Attack -> no me sirve\n")
-        self.assertRegex(texto, rf"RECHAZADA.*\n- nombras «Attack» {ATAQUE} y no has visto todo lo que la menciona: servidos {n} de 164\.\n    python3 tools/info/consulta\.py entidad {ATAQUE} --desde {n} --sesion {sesion}\n")
+        self.assertRegex(texto, rf"RECHAZADA.*\n- nombras «Attack» {ATAQUE} y no has visto todo lo que la menciona: servidos {n} de {todos}\.\n    python3 tools/info/consulta\.py entidad {ATAQUE} --desde {n} --sesion {sesion}\n")
         _, n, m, _ = self.r.seguir(["entidad", ATAQUE, "--sesion", sesion])
-        self.assertEqual((n, m), (164, 164))
+        self.assertEqual((n, m), (todos, todos))
         texto = self.cerrar(sesion, f"Attack no cambia en este parche.\nentidad:{ATAQUE} Attack -> no me sirve\n")
         self.assertIn(f"ACEPTADA", texto)
-        self.assertIn(f"Entidades nombradas y descartadas con «no me sirve» (1): «Attack» {ATAQUE}, 164 tramos.", texto)
+        self.assertIn(f"Entidades nombradas y descartadas con «no me sirve» (1): «Attack» {ATAQUE}, {todos} tramos.", texto)
 
     def test_veredictos(self):
         _, _, _, sesion = self.r.seguir(["entidad", VENENO])
@@ -463,7 +501,7 @@ class Cerrar(ConSesiones):
         self.assertRegex(self.cerrar(sesion, f"entidad:e99999 Nadie -> uso tramo:{DURACION}\n"), r"(?s)RECHAZADA.*\n- veredicto mal escrito o de una entidad que no existe")
         vale = self.cerrar(sesion, f"Lo de Poison no viene al caso; lo que importa es tramo:{ajena}.\n- entidad:{VENENO} Poison -> No me sirve.\n")
         self.assertIn("ACEPTADA", vale)
-        self.assertIn(f"Entidades usadas (0): ninguna.\nEntidades nombradas y descartadas con «no me sirve» (1): «Poison» {VENENO}, 27 tramos.\n", vale)
+        self.assertIn(f"Entidades usadas (0): ninguna.\nEntidades nombradas y descartadas con «no me sirve» (1): «Poison» {VENENO}, {cuantos(VENENO)} tramos.\n", vale)
         self.assertIn("ACEPTADA", self.cerrar(sesion, f"entidad:{VENENO} -> USO tramo:{DURACION} y tramo:{ajena}\n"))  # el veredicto ya la nombra
 
     def test_la_cita_suelta_se_acepta_con_aviso_de_lo_que_calla(self):
@@ -471,7 +509,7 @@ class Cerrar(ConSesiones):
         texto = self.cerrar(sesion, f"Ya no rompe el sigilo hasta que se suelta (tramo:{UNA_DE_SNIPE}).\n")
         self.assertIn("ACEPTADA", texto)
         aviso = re.search(r"\nAviso, no rechazo: tus citas mencionan también a ([^\n]+), que tu respuesta no nombra: no se te ha exigido ver sus listas\.\n", texto).group(1)
-        for callada in (f"«Snipe» {SNIPE} (4 tramos)", "«Stealth» e01935 (7 tramos)", f"«Attack» {ATAQUE} (164 tramos)"):
+        for callada in (f"«Snipe» {SNIPE} ({cuantos(SNIPE)} tramos)", f"«Stealth» {SIGILO} ({cuantos(SIGILO)} tramos)", f"«Attack» {ATAQUE} ({cuantos(ATAQUE)} tramos)"):
             self.assertIn(callada, aviso)
 
     def test_rechaza_una_clave_que_no_se_sirvio_en_esa_sesion(self):
@@ -502,7 +540,7 @@ class Cerrar(ConSesiones):
         sesion, _ = self.sesion("entidad", "Poison")
         texto, n, m, sigue = self.lanzar("cerrar", "--sesion", sesion)
         self.assertIn(f"Escribe tu respuesta en {self.carpeta / (sesion + '.respuesta.md')}", texto)
-        self.assertIn(f"«Poison» {VENENO}: servidos 27 de 27", texto)
+        self.assertIn(f"«Poison» {VENENO}: servidos {cuantos(VENENO)} de {cuantos(VENENO)}", texto)
         self.assertIn("\n  entidad:<id> <nombre> -> uso tramo:<clave de su lista>\n  entidad:<id> <nombre> -> no me sirve\n", texto)
         self.assertEqual(sigue[:1], ["cerrar"])
 

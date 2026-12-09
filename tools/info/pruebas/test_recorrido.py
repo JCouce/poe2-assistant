@@ -662,7 +662,11 @@ class Inventado(ConRecorrido):
         self.assertIn(("recorrido", C.c_recorrido), C.COMPROBACIONES)
         self.assertLess(C.COMPROBACIONES.index(("recorrido", C.c_recorrido)), C.COMPROBACIONES.index(("inventado", C.c_inventado)))
         fallos, notas = C.c_recorrido(T.RAIZ)
-        self.assertRegex("\n".join(notas), r"19 fuentes recorridas enteras: 3021 tramos en 87 tandas")
+        suyas = fuentes_que_cuentan(T.RAIZ)  # por otro camino: las menciones de entidades.py en las fuentes vigentes
+        tramos = sum(len(l.tramos) for _, l, _ in suyas)
+        cuenta = re.search(r"(\d+) fuentes recorridas enteras: (\d+) tramos en (\d+) tandas", "\n".join(notas))
+        self.assertEqual((int(cuenta.group(1)), int(cuenta.group(2))), (len(suyas), tramos))
+        self.assertGreaterEqual(int(cuenta.group(3)), sum(-(-len(l.tramos) // R.TANDA) for _, l, _ in suyas))  # ninguna tanda pasa del tope; las 28 de las notas oficiales las fija otra prueba
         self.assertIn("8 rechazadas por su forma y 2 por un testigo (todo «no toca» y todo «toca»)", "\n".join(notas))
 
 

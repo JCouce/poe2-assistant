@@ -1,0 +1,34 @@
+{
+ "id": "b7-tarea-2",
+ "enunciado": "¿Qué cambia en este parche para un Gemling Legionnaire?",
+ "fuente": "investigacion/1.0/notas-1.0.0-oficial.txt",
+ "semilla": "b7-2026-12-09",
+ "n": 10,
+ "vacias": [
+  "qué",
+  "que",
+  "en",
+  "este",
+  "para",
+  "una",
+  "un",
+  "de",
+  "con",
+  "la",
+  "el",
+  "y",
+  "a"
+ ],
+ "control": {
+  "secciones": [
+   "User Interface Changes",
+   "Microtransaction Changes",
+   "Quest Changes",
+   "New Platforms and Languages",
+   "Bug Fixes — User Interface",
+   "Bug Fixes — Microtransactions",
+   "Bug Fixes — Audio",
+   "Bug Fixes — Campaign"
+  ]
+ }
+}

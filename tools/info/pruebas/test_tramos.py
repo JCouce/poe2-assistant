@@ -1,9 +1,16 @@
 """Pruebas de tramos, manifiesto y comprobador.
 
     python3 -m unittest discover -s tools/info/pruebas
+
+Regla, para todas las pruebas de esta carpeta: una prueba no se rompe porque entre una fuente nueva.
+Ninguna lleva escrito a mano un número que dependa de cuántas fuentes hay (fuentes, tramos o tandas
+del repo, tramos que mencionan una entidad, entidades con algún tramo). Lo esperado se calcula por
+otro camino que el de lo probado, o la prueba se fija a una fuente concreta que no cambia (las notas
+oficiales: 1.816 tramos, 28 tandas). SinCuentasDelRepo, abajo, caza los totales de hoy escritos a mano.
 """
 import io
 import json
+import re
 import shutil
 import sys
 import tempfile
@@ -13,6 +20,7 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent))
 import comprobar as C  # noqa: E402
+import entidades as E  # noqa: E402
 import tramos as T  # noqa: E402
 
 OFICIAL = "investigacion/1.0/notas-1.0.0-oficial.txt"
@@ -157,7 +165,7 @@ class FuentesReales(unittest.TestCase):
         return self.por_clave[tramo.padre]
 
     def test_la_cuenta_cierra_en_todas(self):
-        self.assertEqual(len(self.lecturas), 22)  # 20 de B1, y la lista de nombres de PoB y el glosario (B2)
+        self.assertEqual([f["ruta"] for f, _ in self.lecturas], [f["ruta"] for f in T.cargar_json(T.RAIZ / "manifiesto.json")["fuentes"]])  # una lectura por fuente del manifiesto
         for f, l in self.lecturas:
             self.assertEqual(len(l.tramos), l.unidades, f["ruta"])
             self.assertEqual(l.problemas, [], f["ruta"])
@@ -283,6 +291,64 @@ class FuentesReales(unittest.TestCase):
         self.assertTrue(C.nombrados('if t.startswith("Grants Skill: Covenant of"):', nombres, pares))
         self.assertTrue(C.nombrados('x = "Ashrend"', nombres, pares))
         self.assertEqual(C.nombrados('if papel == "titulo": padre = base  # Un título cuelga de la raíz', nombres, pares), [])
+
+
+class SinCuentasDelRepo(unittest.TestCase):
+    """Ninguna prueba lleva escrito a mano un total del repo de hoy: al entrar una fuente dejaría de cuadrar.
+
+    Lo que caza: los totales de tramos (del repo, de las fuentes vigentes, de las que cuentan como texto y
+    de cada carpeta con más de una fuente) y el número de entidades con algún tramo, escritos donde sea;
+    y el número de fuentes o de tandas de cualquiera de esos grupos pegado a su palabra («N fuentes»,
+    «N tandas», «assertEqual(len(lecturas), N)»). Lo que no caza: un total que ya no es el de hoy (esa prueba ya falla)
+    y las cuentas de una sola entidad («sus 27 tramos»), que son números pequeños y corrientes: para
+    esas vale la regla de la cabecera."""
+
+    NUMERO = re.compile(r"(?<![\w.])\d+(?![\w.])")
+
+    @classmethod
+    def setUpClass(cls):
+        lecturas = T.leer_repo()
+        vigentes = {f["ruta"] for f, _ in C._vigentes(T.RAIZ)[0]}
+        con_texto = E.menciones_del_repo()
+        grupos = {
+            "el repo": [l for _, l in lecturas],
+            "las vigentes": [l for f, l in lecturas if f["ruta"] in vigentes],
+            "las que cuentan como texto": [l for _, l, _ in con_texto],
+            "las vigentes que cuentan como texto": [l for f, l, _ in con_texto if f["ruta"] in vigentes],
+        }
+        for f, l in lecturas:
+            grupos.setdefault("la carpeta " + f["ruta"].rsplit("/", 1)[0], []).append(l)
+        grupos = {nombre: ls for nombre, ls in grupos.items() if len(ls) > 1}
+        cls.totales = {sum(len(l.tramos) for l in ls): f"los tramos de {nombre}" for nombre, ls in grupos.items()}
+        cls.totales[len({i for f, _, ms in con_texto if f["ruta"] in vigentes for m in ms.values() for i in m})] = "las entidades con algún tramo"
+        cls.fuentes = {len(ls): f"las fuentes de {nombre}" for nombre, ls in grupos.items()}
+        cls.tandas = {sum(-(-len(l.tramos) // 80) for l in ls): nombre for nombre, ls in grupos.items()}
+
+    def hallazgos(self, texto):
+        """[(línea, número, qué total es)] de un archivo de pruebas."""
+        salida = []
+        for n, linea in enumerate(texto.split("\n"), 1):
+            for m in self.NUMERO.finditer(linea):
+                numero, antes, despues = int(m.group()), linea[:m.start()], linea[m.end():]
+                if numero in self.totales and numero >= 100:
+                    salida.append((n, numero, self.totales[numero]))
+                elif numero in self.fuentes and (re.match(r"\s+(fuentes|lecturas)\b", despues) or re.search(r"assertEqual\(len\([^()]*(fuentes|lecturas|filas)[^()]*\),\s*$", antes)):
+                    salida.append((n, numero, self.fuentes[numero]))
+                elif re.match(r"\s+tandas\b", despues) and re.search(r"fuentes[^\n]*$", antes):
+                    salida.append((n, numero, "las tandas de varias fuentes"))
+        return salida
+
+    def test_ninguna_prueba_lleva_un_total_del_repo_escrito_a_mano(self):
+        for p in sorted(AQUI.glob("test_*.py")):
+            self.assertEqual(self.hallazgos(p.read_text(encoding="utf-8")), [], f"{p.name}: (línea, número, qué es). Calcúlalo por otro camino o fija la prueba a una fuente concreta")
+
+    def test_la_guarda_caza_lo_que_tiene_que_cazar(self):
+        tramos, fuentes = max(self.totales), max(self.fuentes)
+        self.assertEqual(len(self.hallazgos(f"self.assertEqual(total, {tramos})")), 1)
+        self.assertEqual(len(self.hallazgos(f'self.assertIn("{fuentes} fuentes, y más", texto)')), 1)
+        self.assertEqual(len(self.hallazgos(f"self.assertEqual(len(self.lecturas), {fuentes})")), 1)
+        self.assertEqual(len(self.hallazgos("fuentes recorridas enteras, en {} tandas".format(7))), 1)  # las tandas de varias fuentes, valgan lo que valgan
+        self.assertEqual(self.hallazgos(f"for n in range({fuentes}): x = 1816 + 28"), [])  # un número corriente, o el de una fuente concreta
 
 
 class Comprobador(unittest.TestCase):

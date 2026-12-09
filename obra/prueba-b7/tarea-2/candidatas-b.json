@@ -1,0 +1,148 @@
+{
+ "nota": "Lista B: líneas que importan a la tarea sin nombrar nada de ella. Las propone quien preparó la prueba leyendo la fuente entera; el porqué es su juicio, no una medida. El dueño pone \"aprobada\": true en las que valen (tantas como diga \"n\" en tarea.json) y false en las que tacha; después, trampa.py congelar. 'fuerza' es de quien propone: fuerte = toca el daño de la build directamente; media = la toca por lo que la build suele llevar. 'senas' son términos de la línea para ver si una respuesta la nombra sin citarla (no puntúa). AVISO de quien propone: para esta tarea no hay quince candidatas claras. La relación es con el sistema de gemas (calidad, niveles, soportes), y casi todas solo importan si se juega esa skill concreta.",
+ "candidatas": [
+  {
+   "linea": 833,
+   "clave": "b7ead68d57e4",
+   "texto": "Gem Quality of Persistent Minion gems now also applies to the skills these Minions use when commanded, instead of only affecting the Persistent skill the player uses to summon the Minion.",
+   "fuerza": "media",
+   "porque": "La calidad de las gemas de minions persistentes se aplica también a sus skills de orden: esta ascendencia lleva calidad extra en todas sus skills.",
+   "senas": [
+    "Persistent Minion"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 1323,
+   "clave": "0fa1b721af8f",
+   "texto": "A number of changes have been made to reduce the amount to which gem level modifiers outcompete all other sources of damage for spellcaster builds:",
+   "fuerza": "media",
+   "porque": "Se recortan los niveles de gema que dan bastones, varitas y focos: el +1 a todas las skills de la ascendencia pesa más frente al equipo.",
+   "senas": [
+    "gem level modifiers"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 1678,
+   "clave": "5c17ded0fbb1",
+   "texto": "Fixed a bug where socketing many Supports that cause supported skills to generate Charges into Skill Gems did not then enable socketing further Support Gems that support skills which generate Charges.",
+   "fuerza": "media",
+   "porque": "Arreglo: con muchos soportes que generan cargas en una skill no se podían engarzar más. A quien más soportes lleva por skill es a esta ascendencia.",
+   "senas": [
+    "generate Charges"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 804,
+   "clave": "df6fecc93e0a",
+   "texto": "The Crystal Immunities Notable Passive Skill has had its description updated to clarify that it requires more support gems of one colour than any other, not over half your support gems being the same colour.",
+   "fuerza": "floja",
+   "porque": "Crystal Immunities aclara que exige más soportes de un color que de cualquier otro: la ascendencia gana resistencias máximas según el color de sus soportes y los cuenta igual.",
+   "senas": [
+    "Crystal Immunities"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 806,
+   "clave": "fe0d0ade817b",
+   "texto": "The Hooded One can now reshape your skill and support gems in exchange for gold, turning them into an uncut gem of the matching type and level. Gems that cannot be crafted using an uncut gem cannot be reshaped.",
+   "fuerza": "floja",
+   "porque": "Se pueden convertir gemas y soportes en gemas sin tallar por oro: quien más gemas y soportes lleva es quien más lo usa.",
+   "senas": [
+    "reshape"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 973,
+   "clave": "9b9803096e46",
+   "texto": "Falling Thunder: now gains 30% more damage per power charge at 20% quality (previously 20%).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Falling Thunder (30 % en vez de 20 %): con calidad extra de serie, rinde más. Solo si se juega esa skill.",
+   "senas": [
+    "Falling Thunder"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 942,
+   "clave": "573d298d8914",
+   "texto": "Furious Slam: Now gains 20% of damage as extra physical damage at 20% quality (previously 40% increased stun threshold).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Furious Slam. Solo si se juega esa skill.",
+   "senas": [
+    "Furious Slam"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 944,
+   "clave": "bf82f27a903c",
+   "texto": "Lunar Assault: Now gains 20% of damage as extra cold damage at 20% quality (previously 10%).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Lunar Assault. Solo si se juega esa skill.",
+   "senas": [
+    "Lunar Assault"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 975,
+   "clave": "0cd6b541b08b",
+   "texto": "Frozen Locus: Now gains 20% more cold damage at 20% gem quality (previously 20% more Chill magnitude).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Frozen Locus. Solo si se juega esa skill.",
+   "senas": [
+    "Frozen Locus"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 981,
+   "clave": "19a28c42fb0f",
+   "texto": "Siphoning Strike: Shock consumption damage now scales more with gem levels. Quality now grants 30% more stun buildup at 20% quality (previously 50% chance to Daze).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Siphoning Strike. Solo si se juega esa skill.",
+   "senas": [
+    "Siphoning Strike"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 951,
+   "clave": "6fc1233c48a9",
+   "texto": "Thunderstorm: Quality now grants 0-20% more Drenched magnitudes (previously granted 0-5% more Freeze Buildup and 0-10% more chance to be Shocked).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Thunderstorm. Solo si se juega esa skill.",
+   "senas": [
+    "Thunderstorm"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 964,
+   "clave": "858f3bb99507",
+   "texto": "Rake: Quality now grants Deals up to an additional 40% more damage, based on the distance travelled (previously 30%).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Rake. Solo si se juega esa skill.",
+   "senas": [
+    "Rake"
+   ],
+   "aprobada": null
+  },
+  {
+   "linea": 998,
+   "clave": "587a5a23f566",
+   "texto": "Barkskin: Quality now grants additional Armour equal to 15% of Energy Shield lost at 20% quality (previously 5%).",
+   "fuerza": "floja",
+   "porque": "Cambia lo que da la calidad de Barkskin. Solo si se juega esa skill.",
+   "senas": [
+    "Barkskin"
+   ],
+   "aprobada": null
+  }
+ ]
+}
