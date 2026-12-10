@@ -1,0 +1,18 @@
+{
+  "role": "constructor",
+  "name": "Fáfila",
+  "gender": "f",
+  "epithet": "la Siete Inviernos",
+  "archetype": "exlegionaria con deudas",
+  "origin": "Se crió en la biblioteca de Sanzoles, entre polvo y gatos.",
+  "personality": "Seca de palabra, leal hasta lo absurdo y coqueta con las armas",
+  "virtue": "humor",
+  "flaw": "despiste",
+  "motto": "Más vale escudo viejo que muerte nueva.",
+  "speech": "remata las frases con refranes inventados",
+  "portrait": {
+    "seed": 478407561,
+    "palette": "bosque de noche: #14281d #355834 #c9b79c"
+  },
+  "motivation": "Sube porque la echaron de la última compañía por hacer demasiadas preguntas; quiere demostrar que una buena idea vale más que un arma cara."
+}

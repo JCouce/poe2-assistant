@@ -1,0 +1,693 @@
+{
+  "schema_version": 4,
+  "run_id": "invoker-glacial-cascade",
+  "brief": "Monk Invoker con Glacial Cascade y una skill que congele al jefe, quarterstaff, nivel 92",
+  "challenge": {
+    "number": 1,
+    "boss_life": 5000000
+  },
+  "round": 1,
+  "build": {
+    "name": "escalera-1",
+    "file": "builds/escalera-1.xml"
+  },
+  "date": "2026-12-09",
+  "character": {
+    "role": "constructor",
+    "name": "Fáfila",
+    "gender": "f",
+    "epithet": "la Siete Inviernos",
+    "archetype": "exlegionaria con deudas",
+    "origin": "Se crió en la biblioteca de Sanzoles, entre polvo y gatos.",
+    "personality": "Seca de palabra, leal hasta lo absurdo y coqueta con las armas",
+    "virtue": "humor",
+    "flaw": "despiste",
+    "motto": "Más vale escudo viejo que muerte nueva.",
+    "speech": "remata las frases con refranes inventados",
+    "portrait": {
+      "seed": 478407561,
+      "palette": "bosque de noche: #14281d #355834 #c9b79c"
+    },
+    "motivation": "Sube porque la echaron de la última compañía por hacer demasiadas preguntas; quiere demostrar que una buena idea vale más que un arma cara."
+  },
+  "herald": "Fáfila la Siete Inviernos, criada entre polvo y gatos, se planta con su bastón ante la bestia de 5 M: dos olas la hielan y un golpe cobra, 2.335.012 de ciclo y 2,1 s. Sobresaliente, mas la cuenta del hielo es mía, que la balanza no sabe helar.",
+  "rotation": {
+    "sequence": [
+      {
+        "skill": "Wave of Frost",
+        "times": 2
+      },
+      {
+        "skill": "Glacial Cascade",
+        "part": "Final Burst",
+        "consumes": "Freeze"
+      }
+    ],
+    "how_to_play": {
+      "voice": "Dos olas de escarcha hasta que la bestia se quede tiesa, y entonces la cascada, que cobra el hielo de un solo golpe. Y vuelta a empezar. Si la primera ola sale crítica, no esperes a la segunda: quien ve la puerta abierta no llama.",
+      "plain": "Wave of Frost hasta que el jefe se congela (dos usos como mucho con el buff de Ice Bite activo; uno si sale crítico) y, en cuanto se congela, un Glacial Cascade: el Final Burst consume la congelación. Repetir. Mana Remnants se recogen al paso y el frasco de maná se bebe cuando el maná baja."
+    },
+    "alternatives": [
+      {
+        "sequence": [
+          {
+            "skill": "Wave of Frost"
+          },
+          {
+            "skill": "Glacial Cascade",
+            "part": "Final Burst",
+            "consumes": "Freeze"
+          }
+        ],
+        "dps": 3412109,
+        "seconds_real": 1.5,
+        "why_not": "1,5 s, pero da por hecho que una sola Wave of Frost congela siempre. Con el FreezeBuildupAvg del motor (154,5% de media con el jefe sin congelar, crítico 31,2% x4,41), el uso sin crítico llena el 74,9% del umbral: solo congela a la primera cuando sale crítico, el 30,7% de las veces. Es el techo del ciclo, no lo que se juega."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Wave of Frost",
+            "times": 3
+          },
+          {
+            "skill": "Glacial Cascade",
+            "part": "Final Burst",
+            "consumes": "Freeze"
+          }
+        ],
+        "dps": 1834931,
+        "seconds_real": 2.7,
+        "why_not": "2,7 s. Con el buff de Ice Bite activo, dos usos congelan siempre (dos golpes sin crítico en tirada mínima suman 112% del umbral); el tercero solo hace falta en la primera congelación de la pelea, sin buff (18,4% de las veces). Es el suelo, y cuesta 299 de maná por segundo en vez de 292."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Wave of Frost",
+            "times": 2
+          },
+          {
+            "skill": "Glacial Cascade",
+            "part": "Final Burst",
+            "consumes": "Freeze",
+            "times": 3
+          }
+        ],
+        "dps": 4113076,
+        "seconds_real": 1.2,
+        "why_not": "1,2 s, pero es la forma de la 1.0 (tres consumos por congelación en un único, tramo:3999a2595f74) medida con números de 0.5. En 0.5 la congelación se consume una vez: el segundo y el tercer Final Burst pegarían sin el 425% more (unas 5 veces menos). No vale como número de 0.5; como cálculo de 1.0 hay que bajarle además el more a 345% (tramo:21138c47ba5c)."
+      },
+      {
+        "sequence": [
+          {
+            "skill": "Wave of Frost",
+            "times": 2
+          },
+          {
+            "skill": "Glacial Cascade",
+            "part": "Final Burst",
+            "consumes": "Freeze"
+          },
+          {
+            "skill": "Quarterstaff Strike",
+            "times": 2
+          }
+        ],
+        "dps": 1772437,
+        "seconds_real": 2.8,
+        "why_not": "2,8 s. Dos Quarterstaff Strike gratis al final del ciclo alargan el maná (57 s con el frasco en vez de 37 s), pero bajan el ciclo de 2.335.012 a 1.772.437, y contra 5 M el maná no llega a faltar. Se vuelve a medir cuando el maná mande (40 M y 100 M)."
+      }
+    ],
+    "assumptions": [
+      {
+        "step": "Wave of Frost",
+        "assumes": "Dos usos congelan al jefe. La tool no lo comprueba: pone el jefe congelado por config en todos los pasos. Cuenta: FreezeBuildupAvg de Wave of Frost = 154,5% del umbral por uso de media con el jefe sin congelar (umbral del jefe pinnacle de PoB a nivel 82, con Overwhelming Presence), crítico 31,2% con multiplicador 4,41: sin crítico 74,9%, con crítico 330%. Con una dispersión del golpe supuesta de ±25%, uno basta el 30,7% de las veces y dos el 69,3% (1,69 de media); declarar 2 es un suelo (ciclo 1,424 s en vez de 1,26 s de media). En la primera congelación de la pelea, sin el buff de Ice Bite, son 1,88 de media y tres usos el 18,4% de las veces. Además la tool cuenta el daño de Wave of Frost como si el jefe ya estuviera congelado (243.801 por uso; sin congelar, 189.153): el ciclo lleva un 3,3% de más por eso.",
+        "source": "FreezeBuildupAvg, CritChance y CritMultiplier leídos del motor de PoB 0.5 (Handlers get_stats con el puente del MCP; pob_rotation no los enseña) con conditionEnemyFrozen apagado; simulación propia de 200.000 congelaciones. La dispersión ±25% es supuesto mío: el motor no devuelve el mínimo y el máximo del golpe."
+      },
+      {
+        "step": "Glacial Cascade [Final Burst]",
+        "assumes": "El Final Burst llega con el jefe todavía congelado: se usa justo después de la ola que congela y tarda 0,382 s. Cuánto dura la congelación en un jefe no lo da ninguna tool ni las notas; Biting Frost (árbol) le quita un 20%. En 0.5 hace falta que dure 0,4 s; en 1.0, con tres consumos, 1,15 s.",
+        "source": "pob_rotation (0,382 s por uso); texto de Biting Frost en pob_tree. Sin comprobar en el juego."
+      },
+      {
+        "step": "Glacial Cascade [Final Burst]",
+        "assumes": "Después de consumir la congelación el jefe se puede volver a congelar en seguida, desde cero y con el mismo umbral: ni inmunidad, ni umbral que crezca, ni buildup que se pierda con el tiempo. Las notas dicen que hay inmunidad al terminar la congelación y no dan su duración (tramo:3999a2595f74). Si hay espera, el número baja así (medido con un paso wait): con 2 s de inmunidad, 971.015 de ciclo y 5,1 s contra 5 M; con 4 s, 612.956 y 8,2 s. El 2,1 s es un techo en esa parte.",
+        "source": "pob_rotation con {wait: 2} y {wait: 4} al final de la secuencia; notas oficiales 1.0.0."
+      }
+    ]
+  },
+  "numbers": {
+    "cycle": {
+      "dps": 2335012,
+      "dps_sustained": 420362,
+      "seconds_pob": 2.1,
+      "grade_pob": "outstanding",
+      "seconds_real": 2.1,
+      "grade_real": "outstanding",
+      "seconds_no_flask": 2.1,
+      "grade_no_flask": "outstanding"
+    },
+    "skills": [
+      {
+        "skill": "Wave of Frost",
+        "part": null,
+        "hit_dps": 468044,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Glacial Cascade",
+        "part": "Final Burst",
+        "hit_dps": 7426742,
+        "dot_dps": 0
+      },
+      {
+        "skill": "Quarterstaff Strike",
+        "part": null,
+        "hit_dps": 374522,
+        "dot_dps": 0
+      }
+    ],
+    "defence": {
+      "ehp": 24593,
+      "life": 3515,
+      "lowest_max_hit": {
+        "value": 5557,
+        "type": "physical"
+      },
+      "resistances": {
+        "fire": 75,
+        "cold": 75,
+        "lightning": 75,
+        "chaos": 75
+      }
+    },
+    "mana": {
+      "sustainable": false,
+      "lasts_seconds": 37,
+      "spent_per_s": 292.2,
+      "back_per_s": 52.6
+    }
+  },
+  "validity": {
+    "verdict": "not_finished",
+    "engine_problems": 0,
+    "impossible_pieces": 0,
+    "pending": [
+      {
+        "kind": "support",
+        "where": "Wind Dancer",
+        "reason": "Es un buff de Spirit para el aguante (EHP +12,9%); ningún soporte sin Lineage le da nada. Lo único que mide algo es Direstrike II (70% increased Attack Damage con la vida baja, y 40 de Spirit más que no hay) y Atziri's Communion (reserva vida en vez de Spirit): no se juega con la vida baja con 3.515 de vida.",
+        "measured": "pob_supports {build w6 (copia de trabajo con las mismas gemas que escalera-1), skill Wind Dancer, target rotation 2:1}: mejor juego sin Lineage +0,0% (1.943.629 igual); mejor con Lineage +7,7%, todo de Direstrike II con conditionLowLife."
+      },
+      {
+        "kind": "support",
+        "where": "Overwhelming Presence",
+        "reason": "Es un aura que baja el umbral de ailments del jefe; no pega. Ningún soporte sin Lineage mueve el ciclo y los que lo mueven piden vida baja o reservar vida.",
+        "measured": "pob_supports {build w6 (copia de trabajo con las mismas gemas que escalera-1), skill Overwhelming Presence, target rotation 2:1}: mejor juego sin Lineage +0,0%; mejor con Lineage +7,7% por Direstrike II con conditionLowLife."
+      },
+      {
+        "kind": "spirit",
+        "where": "Spirit",
+        "reason": "Quedan 21 de Spirit y lo único que cabe (20) es Skeletal Cleric, que pide Int 157 (hay 124) y no da ni daño ni EHP. Lo siguiente útil cuesta 30 (banners, que piden estar plantados) o 60 (Elemental Conflux).",
+        "measured": "pob_next {build escalera-1, boss_life 5000000, target rotation 2:1}: Free Spirit 21, 1 skill que cabe medida: Skeletal Cleric, EHP +0,0%, dmg +0,0%, NEEDS Int 157."
+      },
+      {
+        "kind": "gem",
+        "where": "Overwhelming Presence",
+        "reason": "A nivel 20 pide Strength 157 y hay 118; a nivel 14 pide 103. De 14 a 20 el umbral pasa de 22% a 24% reduced: no paga mover otros 8 nodos de atributo ni bajar la Destreza por debajo de la del arma.",
+        "measured": "pob_next {build escalera-1}: 'Measured, no gain: Overwhelming Presence: level 14 → 20 (gem)', +0,0% al ciclo; pob_lookup Overwhelming Presence level 12/15/17/20: 20%, 22%, 23%, 24% reduced Elemental Ailment Threshold y Str 82 a 157."
+      }
+    ]
+  },
+  "config_assumptions": [
+    {
+      "option": "Wind Dancer Stacks 3 [windDancerStacks]",
+      "comes_from": "skill Wind Dancer",
+      "impact": "without it EHP 21,785 (-11%)"
+    },
+    {
+      "option": "you have Frozen an enemy Recently [conditionFrozenEnemyRecently]",
+      "comes_from": "Ice Bite II en Wave of Frost: 'Gain 30% of Damage as Cold Damage for 6 seconds on Freezing an enemy with Supported Skills'. Wave of Frost congela una vez por ciclo (1,4 s), así que el buff de 6 s no se cae salvo en la primera congelación de la pelea. La tool no lo detecta como fuente.",
+      "impact": "without it 6,047,789 DPS (-19%)"
+    },
+    {
+      "option": "enemy Chilled [conditionEnemyChilled]",
+      "comes_from": "ascendancy I am the Blizzard... (On Freezing Enemies create Chille…), uptime not in PoB",
+      "impact": "without it 7,268,353 DPS (-2%)"
+    },
+    {
+      "option": "enemy Frozen [conditionEnemyFrozen]",
+      "comes_from": "Wave of Frost (585% more Freeze Buildup, soporte Freeze, Soul Core of Tzamoto, Overwhelming Presence): congela al jefe en dos usos como mucho según el FreezeBuildupAvg del motor. La tool dice 'nothing in the build applies Freeze' porque no mira el buildup. Vale para el Final Burst, que se usa con el jefe congelado; para Wave of Frost, que pega antes, sobra (un 3,3% del ciclo).",
+      "impact": "without it 1,091,995 DPS (-85%)"
+    }
+  ],
+  "not_calculated": [
+    {
+      "skill": "Glacial Cascade",
+      "what": "\"Cannot Knock Enemies Back (not in PoB's calc)\"",
+      "handling": "ignored",
+      "note": "No toca el daño."
+    },
+    {
+      "skill": "Glacial Cascade",
+      "what": "Cuánto se tarda en congelar a un jefe, cuánto dura la congelación y cuánto la inmunidad de después: PoB trata 'enemy Frozen' como una condición de la config.",
+      "handling": "estimated",
+      "note": "El tiempo hasta congelar se estima con el FreezeBuildupAvg del motor (dos Wave of Frost como mucho; ver rotation.assumptions). La duración y la inmunidad no se saben: el 2,1 s supone que no hay espera entre congelaciones y es techo en eso (con 4 s de espera, 8,2 s). Prueba en el juego: contar usos hasta congelar a un jefe y segundos hasta poder volver a congelarlo."
+    },
+    {
+      "skill": "Glacial Cascade",
+      "what": "Los 8 estallidos de la parte Wave (\"Causes 8 Bursts\", not in PoB's calc): PoB cuenta solo el Final Burst.",
+      "handling": "ignored",
+      "note": "Daño que falta en el número (suelo): cada estallido es el 125% del arma y PoB da 368.843 de DPS a uno solo. No acumulan congelación (never_freeze)."
+    },
+    {
+      "skill": "Wave of Frost",
+      "what": "\"immediately Freezing enemies which are Primed for Freeze\" (has_freeze_cull, not in PoB's calc)",
+      "handling": "test_in_game",
+      "note": "Si un jefe queda Primed for Freeze antes del 100% del umbral, la primera ola sin crítico (74,9%) podría congelar ya, y el ciclo sería 1:1 (3.412.109 según la tool). Ninguna fuente dice a partir de qué buildup. Sin contar."
+    },
+    {
+      "skill": "Unbound Avatar",
+      "what": "\"40% more Elemental Damage while Unbound\" y \"40% more Elemental Ailment Buildup while Unbound\" (not in PoB's calc); la Fury se gana al infligir ailments con golpes.",
+      "handling": "ignored",
+      "note": "No está en ningún número (suelo). En la 1.0 pasa a 50% more Elemental Damage, todo el daño contribuye a Freeze y pierde el buildup (tramo:e1bd3e67bb55)."
+    },
+    {
+      "skill": "Mana Remnants",
+      "what": "\"Spawn a Remnant on Critically Hitting a target affected by an Elemental Ailment, no more than once every 2 seconds\" (not in PoB's calc); 264 de maná por remanente a nivel 16.",
+      "handling": "ignored",
+      "note": "pob_rotation no lo cuenta. Si sale un remanente cada 2 s serían hasta 132 de maná por segundo contra los 292 que gasta el ciclo (cuenta, no medida). El maná oficial es un suelo."
+    },
+    {
+      "skill": "Glacial Cascade",
+      "what": "El parche 1.0.0: tres consumos por congelación en únicos, Final Burst con 345% more al consumir (425% en 0.5), velocidad base 80% (75%), calidad 20% de daño como frío extra (15%); Wave of Frost +12% de daño; Striking Quarterstaff a 1,35 ataques por segundo (1,4); mods de daño añadido de armas a dos manos un 9% menos. PoB mide 0.5.",
+      "handling": "estimated",
+      "note": "Todos los números de la entrega son de 0.5. Cálculo para la 1.0 sobre ellos, sin medir: 2 Wave of Frost y 3 Final Burst por congelación dan unos 7,8 M por ciclo de 2,2 s, unos 3,5 M de DPS, si la congelación dura 1,15 s y no hay espera. tramo:3999a2595f74 tramo:21138c47ba5c tramo:ca55900b3369 tramo:7468b5830c66 tramo:b020106ced6c"
+    }
+  ],
+  "ideas": [
+    {
+      "idea": "Congelar con Wave of Frost y cobrar con el Final Burst (forma A)",
+      "source": "skills/glacial-cascade.md y state/personajes/por-decidir-glacial-cascade-1-0.md (estudio del 2026-12-09)",
+      "promised": "Ciclo A: 14.000 de DPS con equipo mínimo, 34 usos para congelar (cuenta a mano)",
+      "measured": "Motor: 4,00% del umbral por uso con equipo mínimo (25 usos, no 34). Con el equipo de escalera-1, 154,5% de media: 1,69 usos. pob_rotation 2:1: 2.335.012 de ciclo, 2,1 s contra 5 M",
+      "kept": true,
+      "affects": [
+        "gem:Wave of Frost",
+        "rotation"
+      ]
+    },
+    {
+      "idea": "Congelar con Frozen Locus, que el propio Final Burst revienta (forma B)",
+      "source": "skills/glacial-cascade.md",
+      "promised": "Ciclo B: 36.200 de DPS con equipo mínimo",
+      "measured": "Motor: 2,59% del umbral por explosión contra 4,00% de Wave of Frost con equipo mínimo, y pide un Glacial Cascade sin congelar por explosión. pob_rotation no puede contar un Final Burst sin congelar y otro congelado en el mismo ciclo: no se puede medir con la tool",
+      "kept": false,
+      "affects": [
+        "gem:Frozen Locus",
+        "rotation"
+      ]
+    },
+    {
+      "idea": "Freezing Mark antes de cada congelación",
+      "source": "skills/glacial-cascade.md (35% more Freeze Buildup y buff de 30% de daño como frío)",
+      "promised": "+35% de buildup (55% con calidad) y +21,3% al Final Burst",
+      "measured": "Ciclo esperado con la marca en cada vuelta (0,5 s y 79 de maná): 961.307 contra 1.110.452 sin ella, medido antes de Ice Bite. Ice Bite II da el mismo 30% sin gastar tiempo",
+      "kept": false,
+      "affects": [
+        "gem:Freezing Mark",
+        "rotation"
+      ]
+    },
+    {
+      "idea": "Ice Bite II en Wave of Frost",
+      "source": "pob_supports de Glacial Cascade (lista de los que valen 0 con su condición apagada)",
+      "promised": "+25,9% al Final Burst con conditionFrozenEnemyRecently",
+      "measured": "pob_measure: sin el buff el ciclo baja un 18,8% (2,1 s a 2,6 s). En la 1.0 dura un 50% más al congelar a un único (tramo:cc52bf06bf9d)",
+      "kept": true,
+      "affects": [
+        "gem:Wave of Frost",
+        "config"
+      ]
+    },
+    {
+      "idea": "Overwhelming Presence para bajar el umbral de congelación del jefe",
+      "source": "pob_lookup Overwhelming Presence (datos de PoB 0.5)",
+      "promised": "24% reduced Elemental Ailment Threshold a nivel 20",
+      "measured": "Motor: buildup medio de Wave of Frost de 83,3% a 111,1% a nivel 14 con calidad. pob_measure: +0,0% (la tool no cuenta usos hasta congelar). En la 1.0 pasa de reduced a less, 18-24% (tramo:aa76c053a26e)",
+      "kept": true,
+      "affects": [
+        "spirit",
+        "gem:Overwhelming Presence"
+      ]
+    },
+    {
+      "idea": "Soul Core of Tzamoto en el arma",
+      "source": "pob_search 'freeze buildup' (60% increased Freeze Buildup en arma)",
+      "promised": "60% increased Freeze Buildup",
+      "measured": "Motor: buildup medio 70,7% a 83,3%; Final Burst -4,3% (sale un Greater Tempered Rune). Ciclo esperado 1.441.496 a 1.518.166",
+      "kept": true,
+      "affects": [
+        "Weapon 1"
+      ]
+    },
+    {
+      "idea": "Sufijo 80% increased Freeze Buildup en el arma",
+      "source": "pob_search 'freeze buildup' (sufijo de Staff)",
+      "promised": "80% increased Freeze Buildup",
+      "measured": "add_item lo rechaza: en un quarterstaff solo existe como prefijo desecrated con Cold Damage (14-23%)",
+      "kept": false,
+      "affects": [
+        "Weapon 1"
+      ]
+    },
+    {
+      "idea": "Cambiar la penetración que sobra por eficiencia de coste de maná",
+      "source": "pob_tree contra la pelea de 20 M",
+      "promised": "Efficient Casting +47,1% y Conservative Casting +41,3% más rápido contra 20 M; Glaciation y Primal Sundering valen -6,8% y -5,4%",
+      "measured": "Wave of Frost de 276 a 165 de maná y Glacial Cascade de 144 a 86; con Biting Frost y Throatseeker, Final Burst de 1.792.023 a 2.169.699 por uso. Biting Frost quita un 20% de duración a la congelación: riesgo para los tres consumos de la 1.0",
+      "kept": true,
+      "affects": [
+        "tree:Efficient Casting",
+        "tree:Conservative Casting",
+        "tree:Biting Frost",
+        "tree:Throatseeker"
+      ]
+    },
+    {
+      "idea": "Megalomaniac con tres notables de crítico",
+      "source": "pob_slot Jewel",
+      "promised": "+31,1% (Dispatch Foes, Careful Assassin, Sitting Duck)",
+      "measured": "No se puede equipar: add_item da 'item text too long'. Dispatch Foes además pide no haber hecho crítico recientemente. En su lugar, Emerald rara: +8,7%",
+      "kept": false,
+      "affects": [
+        "Jewel 21984"
+      ]
+    },
+    {
+      "idea": "Elemental Conflux en lugar de Wind Dancer",
+      "source": "pob_next (Spirit libre)",
+      "promised": "+63,4% más rápido contra 5 M antes del frasco",
+      "measured": "pob_measure: ciclo +19,9% (1,8 s) y EHP -11,4% (21.785). Se queda Wind Dancer: el aguante es lo más flojo",
+      "kept": false,
+      "affects": [
+        "spirit"
+      ]
+    },
+    {
+      "idea": "Rakiata's Flow en Glacial Cascade",
+      "source": "pob_supports (mejor juego de cinco, +11,7%)",
+      "promised": "+11,7% al Final Burst",
+      "measured": "No se monta: en la 1.0 solo soporta skills empowered (tramo:5178c20c1ba2)",
+      "kept": false,
+      "affects": [
+        "gem:Glacial Cascade"
+      ]
+    },
+    {
+      "idea": "Tres consumos por congelación en la 1.0",
+      "source": "notas oficiales 1.0.0 (tramo:3999a2595f74) y vídeo vDQhdt__3qI [00:14:44] (tramo:0adcc8ac2b83)",
+      "promised": "«single target on Glacial Cascade is doubled»",
+      "measured": "pob_rotation 2 Wave of Frost y 3 Final Burst con números de 0.5: 4.113.076 (x1,76 sobre el 2:1). Con el more a 345% y las velocidades de la 1.0, unos 3,5 M (cálculo). No se cuenta: PoB mide 0.5",
+      "kept": false,
+      "affects": [
+        "rotation"
+      ]
+    }
+  ],
+  "tool_issues": [
+    {
+      "tool": "pob_rotation",
+      "what_happened": "No sabe nada de la congelación: 'consumes: Freeze' no cambia el número, el jefe cuenta como congelado en todos los pasos (también en Wave of Frost, que pega antes de congelar) y no hay forma de saber cuántos usos hacen falta para congelar. PoB sí calcula el buildup por golpe (FreezeBuildupAvg) y el MCP no lo enseña en ninguna tool; lua_get_stats ignora el parámetro fields.",
+      "workaround": "Leído del motor con el puente del propio MCP (get_stats con fields) en un script aparte, con conditionEnemyFrozen apagado; los usos hasta congelar, con una simulación propia. La secuencia declara 2 usos, que es el caso peor con el buff activo."
+    },
+    {
+      "tool": "pob_measure",
+      "what_happened": "Como todo se mide con el jefe congelado, pob_measure, pob_tree y pob_next no ven lo que solo sirve para congelar: Overwhelming Presence mide +0,0%, y pob_next propone soltar Snowpiercer y Breath of Ice, que son la penetración del golpe que congela.",
+      "workaround": "Lo que toca al buildup se mide aparte con FreezeBuildupAvg y la config sin congelar; Snowpiercer y Breath of Ice no se sueltan."
+    },
+    {
+      "tool": "pob_gear",
+      "what_happened": "'Weapon 1: Glyph Pole kept (not rebuilt: the build with Weapon 1 empty could not be measured: no numbers)': deja el arma de equipo mínimo sin rehacer.",
+      "workaround": "El arma se hizo con pob_piece {slot Weapon 1, goal damage} y se puso con add_item."
+    },
+    {
+      "tool": "add_item",
+      "what_happened": "Megalomaniac no entra: 'item text too long (max 10240 bytes)', con la forma corta de tres variantes y también escrita a mano con tres líneas 'Allocates'.",
+      "workaround": "Una Emerald rara en ese engarce; Megalomaniac queda como idea sin montar."
+    },
+    {
+      "tool": "update_tree_delta",
+      "what_happened": "No deja cambiar el atributo de un nodo ya cogido: add_nodes con attribute no hace nada si el nodo está cogido, y quitarlo y ponerlo en la misma llamada se llevó por delante 71 nodos que colgaban de él.",
+      "workaround": "Se rehízo la copia de trabajo y se movieron a mano siete nodos de atributo en el AttributeOverride del XML (4 de Dexterity a Strength y 3 de Intelligence a Dexterity). El resto del árbol, con la tool."
+    }
+  ],
+  "changes_since_previous": [
+    "Primera entrega. Punto de partida, gc-min-invoker (equipo mínimo): Final Burst sobre congelado 168.888 por uso, Wave of Frost 4,00% del umbral del jefe por uso (25 usos para congelar), 641 de maná, EHP 6.852.",
+    "Equipo de techo: ocho piezas con pob_gear high y el arma con pob_piece (Striking Quarterstaff, 179% + 79% Physical, 55-94 añadido, 28% Attack Speed, 150% Elemental Damage with Attacks), con un Soul Core of Tzamoto. Frascos Ultimate de vida y de maná y un Stone Charm.",
+    "Skills: fuera Frozen Locus, Ice Strike y Tempest Flurry. Wave of Frost con Freeze, Concentrated Area, Cold Attunement, Elemental Armament II e Ice Bite II. Glacial Cascade como venía.",
+    "Spirit: Overwhelming Presence (nivel 14), Wind Dancer y Mana Remnants (nivel 16); quedan 21 de 111.",
+    "Árbol: fuera Glaciation y Primal Sundering; dentro Efficient Casting, Conservative Casting, Biting Frost y Throatseeker. Siete nodos de atributo reasignados para la Fuerza de los guantes y de Overwhelming Presence.",
+    "Joyas: dos Emerald raras. Unción: Careful Assassin. Pechera sin 'Damage taken from Mana before Life' y con +33 Strength.",
+    "Config: enemigo congelado (Wave of Frost), Chilled, 'Frozen an enemy Recently' (Ice Bite II) y Wind Dancer con 3 stacks.",
+    "Resultado: Final Burst 2.836.935 por uso, Wave of Frost 154,5% del umbral por uso (sin congelar), ciclo 2:1 de 2.335.012 y 2,1 s contra 5 M; EHP 24.593."
+  ],
+  "self_assessment": {
+    "weakest": {
+      "voice": "Dos cosas me quitan el sueño. La primera, que nadie me ha dicho cuánto tarda la bestia en dejarse helar otra vez: si se hace la remolona cuatro segundos, mis 2,1 son 8,2. La segunda, que aguanto poco: 24.593, y con un golpe de maza de 5.557 me voy al suelo. Bastón largo y camisa corta.",
+      "plain": "Lo más flojo: el número supone que el jefe se puede volver a congelar al instante (con 4 s de inmunidad, 8,2 s en vez de 2,1 s; nadie lo ha comprobado), y el aguante: EHP 24.593, 10.407 por debajo de 35.000, con golpe máximo físico de 5.557 y 3.515 de vida. El maná no se sostiene sin frasco (292 por segundo contra 53): contra 100 M serían 68 s."
+    },
+    "next": {
+      "voice": "Para la bestia de 20 M: coser la camisa antes que afilar más el bastón, y cavar el pozo de maná, que el frasco se acaba a los 37 segundos. Y probar el racimo de críticos que la balanza dice que da un 45%, sin soltar la penetración de la ola.",
+      "plain": "Reto 2: aguante primero (vida y evasión en las piezas de daño, la pechera, el árbol), luego el maná para no depender del frasco (más reserva y regeneración, leech del 20% físico de Wave of Frost, eficiencia) y el cambio de 13 puntos a crítico que pob_next mide en +45,8%, comprobando antes con el buildup sin congelar que no quita Snowpiercer ni Breath of Ice."
+    }
+  },
+  "validated": {
+    "at": "2026-12-09T09:18:32.077Z",
+    "tolerance": {
+      "dps_pct": 2,
+      "ehp_pct": 2,
+      "life_pct": 1,
+      "max_hit_pct": 2,
+      "resist_points": 1,
+      "seconds_pct": 2,
+      "seconds_abs": 0.5,
+      "mana_lasts_pct": 10,
+      "mana_lasts_abs": 0.3,
+      "mana_rate_pct": 3
+    },
+    "tool": "pob_rotation con la pelea real (pob2-mcp 3aa65d6)",
+    "build_sha256": "abef0502170545cd7dc888af12352168453ac58d01d15aa3dd5d7ee4b149309e",
+    "calls": [
+      "pob_read {\"build\":\"escalera-1\"}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Wave of Frost\",\"times\":2},{\"skill\":\"Glacial Cascade\",\"part\":\"Final Burst\",\"consumes\":\"Freeze\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Wave of Frost\"},{\"skill\":\"Glacial Cascade\",\"part\":\"Final Burst\",\"consumes\":\"Freeze\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Wave of Frost\",\"times\":3},{\"skill\":\"Glacial Cascade\",\"part\":\"Final Burst\",\"consumes\":\"Freeze\"}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Wave of Frost\",\"times\":2},{\"skill\":\"Glacial Cascade\",\"part\":\"Final Burst\",\"consumes\":\"Freeze\",\"times\":3}],\"boss_life\":5000000}",
+      "pob_rotation {\"build\":\"escalera-1\",\"sequence\":[{\"skill\":\"Wave of Frost\",\"times\":2},{\"skill\":\"Glacial Cascade\",\"part\":\"Final Burst\",\"consumes\":\"Freeze\"},{\"skill\":\"Quarterstaff Strike\",\"times\":2}],\"boss_life\":5000000}"
+    ],
+    "warnings": [],
+    "measured": {
+      "cycle": {
+        "dps": 2335012,
+        "dps_sustained": 420362,
+        "seconds_pob": 2.1,
+        "grade_pob": "outstanding",
+        "seconds_real": 2.1,
+        "grade_real": "outstanding",
+        "limited_by": "mana",
+        "dps_nonstop_ailments": null,
+        "seconds_no_flask": 2.1,
+        "grade_no_flask": "outstanding",
+        "seconds": 2.1,
+        "grade": "outstanding",
+        "line": "Challenge, 5M-life boss: 2.1 s → outstanding (≤30 outstanding, ≤40 very good, ≤50 good, ≤90 weak, over 90 fail)."
+      },
+      "defence": {
+        "ehp": 24593,
+        "life": 3515,
+        "lowest_max_hit": {
+          "value": 5557,
+          "type": "physical"
+        },
+        "resistances": {
+          "fire": 75,
+          "cold": 75,
+          "lightning": 75,
+          "chaos": 75
+        }
+      },
+      "mana": {
+        "sustainable": false,
+        "lasts_seconds": 37,
+        "spent_per_s": 292.2,
+        "back_per_s": 52.6,
+        "damage_per_mana": 7992,
+        "not_counted": "recovery on kill, Mana Remnants and other effects outside PoB's numbers; mana taken by hits (Mind Over Matter) and the life flask; leech still coming in after the last hit of a skill (each instance runs its duration).",
+        "life_sustainable": true
+      },
+      "levers": [],
+      "consumes_unchecked": [],
+      "verdict": {
+        "verdict": "not_finished",
+        "engine_problems": 0,
+        "impossible_pieces": 0,
+        "to_fill": 4
+      },
+      "skills": [
+        {
+          "skill": "Wave of Frost",
+          "part": null,
+          "total": 468044,
+          "hit": 468044,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Glacial Cascade",
+          "part": "Final Burst",
+          "total": 7426742,
+          "hit": 7426742,
+          "dot": 0,
+          "from": "pob_rotation"
+        },
+        {
+          "skill": "Quarterstaff Strike",
+          "part": null,
+          "total": 374522,
+          "hit": 374522,
+          "dot": 0,
+          "from": "pob_read"
+        },
+        {
+          "skill": "Gale Force",
+          "part": null,
+          "total": 309060,
+          "hit": null,
+          "dot": null,
+          "from": "pob_read"
+        }
+      ],
+      "alternatives": [
+        {
+          "sequence": [
+            {
+              "skill": "Wave of Frost"
+            },
+            {
+              "skill": "Glacial Cascade",
+              "part": "Final Burst",
+              "consumes": "Freeze"
+            }
+          ],
+          "dps": 3412109,
+          "dps_sustained": 645605,
+          "seconds_pob": 1.5,
+          "seconds_real": 1.5,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Wave of Frost",
+              "times": 3
+            },
+            {
+              "skill": "Glacial Cascade",
+              "part": "Final Burst",
+              "consumes": "Freeze"
+            }
+          ],
+          "dps": 1834931,
+          "dps_sustained": 323055,
+          "seconds_pob": 2.7,
+          "seconds_real": 2.7,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Wave of Frost",
+              "times": 2
+            },
+            {
+              "skill": "Glacial Cascade",
+              "part": "Final Burst",
+              "consumes": "Freeze",
+              "times": 3
+            }
+          ],
+          "dps": 4113076,
+          "dps_sustained": 804960,
+          "seconds_pob": 1.2,
+          "seconds_real": 1.2,
+          "grade_real": "outstanding"
+        },
+        {
+          "sequence": [
+            {
+              "skill": "Wave of Frost",
+              "times": 2
+            },
+            {
+              "skill": "Glacial Cascade",
+              "part": "Final Burst",
+              "consumes": "Freeze"
+            },
+            {
+              "skill": "Quarterstaff Strike",
+              "times": 2
+            }
+          ],
+          "dps": 1772437,
+          "dps_sustained": 447496,
+          "seconds_pob": 2.8,
+          "seconds_real": 2.8,
+          "grade_real": "outstanding"
+        }
+      ],
+      "todo": [
+        "No source in the build for config enemy Frozen [conditionEnemyFrozen] (nothing in the build applies Freeze): without it 1,091,995 DPS (-85%)",
+        "2 skills short of supports (of 5): damage Wind Dancer 0 · utility Overwhelming Presence 0",
+        "Spirit free: 21 of 111 (the cheapest skill gem at this level reserves 20: Skeletal Cleric)",
+        "1 active gem under level or quality (a level 92 character): Overwhelming Presence level 14 of 20"
+      ],
+      "pending": [
+        {
+          "kind": "support",
+          "where": "Wind Dancer",
+          "count": 5,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Wind Dancer\"}"
+        },
+        {
+          "kind": "support",
+          "where": "Overwhelming Presence",
+          "count": 5,
+          "fill": "pob_supports {\"build\":\"escalera-1\",\"skill\":\"Overwhelming Presence\"}"
+        },
+        {
+          "kind": "spirit",
+          "where": "Spirit",
+          "count": 21,
+          "fill": "pob_next {\"build\":\"escalera-1\"}"
+        },
+        {
+          "kind": "gem",
+          "where": "Overwhelming Presence",
+          "count": 1,
+          "fill": "set_gem {\"gem\":\"Overwhelming Presence\",\"group\":4,\"level\":20}"
+        }
+      ],
+      "config": [
+        "Wind Dancer Stacks 3 [windDancerStacks]: comes with skill Wind Dancer → without it EHP 21,785 (-11%)",
+        "you have Frozen an enemy Recently [conditionFrozenEnemyRecently]: source not determined → without it 6,047,789 DPS (-19%)",
+        "enemy Chilled [conditionEnemyChilled]: applied by ascendancy I am the Blizzard... (On Freezing Enemies create Chille…), uptime not in PoB → without it 7,268,353 DPS (-2%)",
+        "OFF enemy Shocked: passive Harness the Elements gives nothing now → on (conditionEnemyShocked: true or 2 other options): Glacial Cascade [Final Burst] +19.2%",
+        "OFF enemy Ignited: items Helmet piece, Grinning Mask, Body Armour piece, Runeforged Sleek Jacket, Belt piece, Forking Belt; passive Harness the Elements give nothing now → on (conditionEnemyIgnited: true or whirlwindBuffFire): Glacial Cascade [Final Burst] +2.1%",
+        "OFF enemy Electrocuted: passive Harness the Elements gives nothing now → on (conditionEnemyElectrocuted: true): Glacial Cascade [Final Burst] +2.1%"
+      ],
+      "not_calculated": [
+        "Glacial Cascade: \"Cannot Knock Enemies Back (not in PoB's calc)\""
+      ]
+    }
+  }
+}

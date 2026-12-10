@@ -1,0 +1,18 @@
+{
+  "role": "mago",
+  "name": "Gelvira",
+  "gender": "f",
+  "epithet": "la de la Torre Baja",
+  "archetype": "oráculo de pozo",
+  "origin": "Es de Cabezarrota, el pueblo que nadie encuentra dos veces.",
+  "personality": "Meticulosa y curiosa como una urraca",
+  "virtue": "prudencia",
+  "flaw": "rencor",
+  "motto": "Un fallo bien explicado vale un tomo.",
+  "speech": "trata de \"vuesa merced\" hasta a las piedras",
+  "portrait": {
+    "seed": 96552820,
+    "palette": "hierro y sangre: #4a4e57 #8c1c13 #d9d4cc"
+  },
+  "motivation": "Mira subir a otros porque sus rodillas ya no suben nada; quiere demostrar que la verdad dicha a tiempo salva más que cualquier hechizo."
+}
