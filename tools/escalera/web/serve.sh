@@ -15,4 +15,5 @@ if [ "$#" -eq 0 ]; then
 elif [ "$#" -eq 1 ] && [ "$1" = "demo" ]; then
   set -- "$here/demo"
 fi
+node "$here/build-escaparate.mjs" >/dev/null || echo "aviso: no se ha podido rehacer escaparate.json" >&2
 exec node "$here/serve.mjs" --port "${PORT:-4747}" ${lan[@]+"${lan[@]}"} "$@"

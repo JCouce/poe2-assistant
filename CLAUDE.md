@@ -10,6 +10,7 @@ Antes de responder se lee el centro (arriba) y, si la pregunta es de un verbo, s
 
 ## Dónde está cada cosa
 
+- `README.md`: el plano del repo entero, pieza a pieza: qué hace cada una, dónde vive y a quién entrega. Sale de `tools/escalera/web/js/flujo-datos.js` (el mismo plano que dibuja la pestaña Flujo); no se edita a mano, se rehace con `node tools/escalera/web/build-readme.mjs`.
 - `harness/centro.md`: cómo se trabaja. `harness/verbos/`: el objetivo de cada verbo y lo que solo él sabe.
 - `brain.md`: cómo funciona el juego. Se consulta antes de afirmar algo del juego.
 - `skills/`: una ficha por skill estudiada. `skills/README.md` es el índice.

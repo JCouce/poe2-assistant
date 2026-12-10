@@ -9,13 +9,14 @@
   },
   "rutas": {
     "fuente": ["transcripts/", "investigacion/1.0/*.txt", "investigacion/pob/", "investigacion/poe2db/"],
-    "derivado": ["entidades/entidades.json"],
+    "derivado": ["entidades/entidades.json", "README.md"],
     "registro": ["registro/"],
     "juicio": ["manifiesto.json", "entidades/curado.json", "entidades/propuestas.json", "investigacion/1.0/*.lectura.json", "brain.md", "catalogo/", "skills/", "state/", "tools/escalera/pruebas/", "tools/escalera/ejemplo/t10opus/", "tools/escalera/capas/ejemplo/"],
-    "metodo": ["CLAUDE.md", "README.md", ".gitignore", ".mcp.json", "clases.json", "harness/", "obra/", "mcp-tools/", "tools/ojo.py", "tools/info/", "tools/market/", "tools/skills/", "tools/escalera/*", "tools/escalera/capas/*", "tools/escalera/ejemplo/pruebas/", "tools/escalera/web/"]
+    "metodo": ["CLAUDE.md", ".gitignore", ".mcp.json", "clases.json", "harness/", "obra/", "mcp-tools/", "tools/ojo.py", "tools/info/", "tools/market/", "tools/skills/", "tools/escalera/*", "tools/escalera/capas/*", "tools/escalera/ejemplo/pruebas/", "tools/escalera/web/"]
   },
   "derivados": [
-    {"comando": ["python3", "tools/info/registro.py", "tabla"], "escribe": ["entidades/entidades.json"], "lee": ["registro/entidades.json", "entidades/curado.json", "tools/info/lectores.json", "manifiesto.json", "investigacion/1.0/*.txt", "investigacion/pob/", "investigacion/poe2db/"]}
+    {"comando": ["python3", "tools/info/registro.py", "tabla"], "escribe": ["entidades/entidades.json"], "lee": ["registro/entidades.json", "entidades/curado.json", "tools/info/lectores.json", "manifiesto.json", "investigacion/1.0/*.txt", "investigacion/pob/", "investigacion/poe2db/"]},
+    {"comando": ["node", "tools/escalera/web/build-readme.mjs"], "escribe": ["README.md"], "lee": ["tools/escalera/web/js/flujo-datos.js"]}
   ],
   "registros": [
     {"ruta": "registro/entidades.json", "apunta": ["python3", "tools/info/registro.py", "apuntar"], "motivo": "El id de una entidad no significa nada: se da una vez, por orden de llegada, y lo citan otros archivos. Calculado de nuevo saldría otro."},

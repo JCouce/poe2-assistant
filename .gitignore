@@ -5,3 +5,5 @@ __pycache__/
 mcp-tools/data/
 # registro de sesiones de tools/info/consulta.py: un archivo por conversación de un agente
 sesiones/
+# lo que el proyecto le cuenta al Escaparate: lo escribe tools/escalera/web/build-escaparate.mjs
+tools/escalera/web/escaparate.json

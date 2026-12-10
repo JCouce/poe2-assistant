@@ -62,6 +62,60 @@
       .sitio { overflow-x: auto; }
     }
     @media (prefers-reduced-motion: no-preference) { .nodo, .hilos > path { transition: opacity 160ms ease-out; } }
+    /* El plano: barrios con aire y cada pieza una sola vez. Los hilos solo salen al elegir una pieza. */
+    .nota { font-size: 0.85rem; }
+    .nota:empty, .vuelta[hidden] { display: none; }
+    .vuelta { display: grid; gap: 1rem; margin-block-start: 1.25rem; }
+    .vuelta ol { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0.5rem; margin: 0; padding: 0; list-style: none; }
+    .vuelta ol::before { content: ""; position: absolute; inset-inline: 6.25%; inset-block-start: 0.95rem; border-block-start: 1px solid var(--hair); }
+    .paso { position: relative; display: grid; justify-items: center; align-content: start; gap: 0.45rem; inline-size: 100%; min-block-size: 2.75rem; padding: 0 0.25rem; font: inherit; font-size: 0.85rem; line-height: 1.25; text-align: center; text-wrap: balance; color: var(--muted); background: none; border: 0; cursor: pointer; }
+    .paso__n { display: grid; place-items: center; inline-size: 1.9rem; block-size: 1.9rem; border: 1px solid var(--hair); border-radius: 50%; background: var(--bg); color: var(--ink); font-weight: 600; }
+    .paso:hover { color: var(--ink); } .paso:hover .paso__n { border-color: var(--muted); }
+    .paso[aria-pressed="true"] { color: var(--ink); }
+    .paso[aria-pressed="true"] .paso__n { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+    .paso-que { margin: 0; min-block-size: 3em; max-inline-size: 75ch; color: var(--muted); }
+    .paso-que.dicho { color: var(--ink); }
+    .lienzo:has(.plano) { grid-template-columns: minmax(0, 1fr) minmax(17rem, 21rem); gap: 2.5rem; }
+    .diagrama.plano { grid-template-columns: minmax(0, 1fr); gap: 3.5rem 3rem; padding-block-start: 1rem; }
+    .barrio { display: grid; gap: 1.1rem; align-content: start; min-inline-size: 0; padding-block-start: 1.1rem; border-block-start: 1px solid var(--hair); }
+    .barrio header { display: grid; gap: 0.3rem; justify-items: start; }
+    .barrio h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.7rem; margin: 0; font-size: 1.2rem; font-weight: 650; line-height: 1.2; }
+    .barrio h2 small { font-family: var(--mono); font-size: 0.75rem; font-weight: 400; color: var(--muted); }
+    .barrio header p { margin: 0; max-inline-size: 46ch; font-size: 0.9rem; color: var(--muted); text-wrap: pretty; }
+    .barrio header a { font-size: 0.85rem; color: var(--muted); text-underline-offset: 0.2em; }
+    .barrio header a:hover { color: var(--ink); }
+    .piezas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.25rem), 1fr)); gap: 0.6rem; }
+    .pieza { position: relative; z-index: 1; display: flex; align-items: center; gap: 0.55rem; min-block-size: 2.75rem; padding: 0.4rem 0.75rem; text-align: start; font: inherit; font-size: 0.95rem; line-height: 1.2; color: var(--ink); background: var(--panel); border: 1px solid var(--hair); border-radius: 2px; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; scroll-margin-block-start: 5.5rem; }
+    .pieza::before { content: ""; flex: none; inline-size: 0.55rem; block-size: 0.55rem; border-radius: 50%; background: var(--c); }
+    .pieza.fuera { border-style: dotted; border-color: var(--muted); } .pieza.nuevo { border-style: dashed; border-color: var(--muted); }
+    .pieza:hover { border-color: var(--ink); }
+    .pieza[aria-current="true"] { background: var(--panel-2); outline: 2px solid var(--ink); }
+    .pieza.entra { outline: 2px solid var(--entra); } .pieza.sale { outline: 2px solid var(--sale); }
+    .pieza.en-paso { background: var(--panel-2); border-color: var(--ink); border-style: solid; }
+    .plano.con-eleccion .pieza:not(.entra):not(.sale):not([aria-current="true"]), .plano.con-paso .pieza:not(.en-paso) { color: #8f8c85; border-color: #282a30; }
+    /* Se apagan por color y no por opacidad: así siguen tapando los hilos que pasan por detrás. */
+    .plano.con-eleccion .pieza:not(.entra):not(.sale):not([aria-current="true"])::before, .plano.con-paso .pieza:not(.en-paso)::before { opacity: 0.35; }
+    .barrio.apagado > header { opacity: 0.45; }
+    .plano .hilos > path:not(.entra):not(.sale) { display: none; }
+    /* El centro del plano: los que trabajan, en un panel propio y con piezas más grandes. */
+    .barrio--gente { align-self: start; padding: 1.5rem; background: var(--panel); border: 1px solid var(--hair); }
+    .barrio--gente .pieza { min-block-size: 3.25rem; background: var(--bg); font-weight: 600; }
+    @media (min-width: 48rem) and (max-width: 89.99rem) {
+      .diagrama.plano { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "metodo metodo" "puertas fuentes" "archivo archivo" "gente gente" "balanza memoria" "taller taller"; }
+      .barrio { grid-area: var(--a); }
+    }
+    @media (min-width: 90rem) {
+      .diagrama.plano { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-areas: "metodo metodo metodo metodo" "puertas fuentes archivo archivo" "balanza gente gente memoria" "taller taller taller taller"; }
+      .barrio { grid-area: var(--a); }
+    }
+    @media (max-width: 60rem) {
+      .lienzo:has(.plano) { grid-template-columns: 1fr; }
+      .vuelta ol { grid-auto-columns: 7rem; overflow-x: auto; padding-block-end: 0.6rem; scroll-snap-type: x proximity; }
+      .vuelta ol::before { display: none; }
+      .vuelta li { scroll-snap-align: start; }
+      .paso-que { min-block-size: 4.5em; }
+    }
+    @media (prefers-reduced-motion: no-preference) { .pieza { transition: color 160ms ease-out, border-color 160ms ease-out; } .barrio > header { transition: opacity 160ms ease-out; } }
   </style>
 </head>
 <body>
@@ -73,6 +127,8 @@
     <div class="mapas" id="mapas" role="group" aria-label="Qué mapa ver"></div>
     <p class="resumen" id="resumen"></p>
     <ul class="leyenda" id="leyenda" aria-label="Qué es cada color"></ul>
+    <p class="resumen nota" id="nota"></p>
+    <nav class="vuelta" id="vuelta" aria-label="La vuelta de un encargo" hidden><ol id="pasos"></ol><p class="paso-que" id="paso-que" aria-live="polite"></p></nav>
     <div class="lienzo">
       <div class="diagrama" id="diagrama"></div>
       <article class="detalle" id="detalle" aria-live="polite"></article>
@@ -88,11 +144,15 @@
     const $ = (id) => document.getElementById(id);
     let mapa = MAPAS[0];
     let elegido = null;
+    let paso = null;
+    const plano = () => mapa.forma === 'plano';
+    const barrio = (n) => mapa.etapas.find((e) => e.id === n.etapa);
 
     function leeHash() {
       const [m, n] = decodeURIComponent(location.hash.slice(1)).split('/');
       mapa = MAPAS.find((x) => x.id === m) ?? MAPAS[0];
       elegido = mapa.nodos.find((x) => x.id === n) ?? null;
+      paso = (!elegido && mapa.vuelta?.[Number(/^paso-(\d+)$/.exec(n ?? '')?.[1]) - 1]) || null;
     }
     const ve = (m, n) => { location.hash = n ? `${m}/${n}` : m; };
 
@@ -101,9 +161,31 @@
       $('resumen').textContent = mapa.resumen;
       const tipos = [...new Set(mapa.nodos.map((n) => n.tipo))];
       $('leyenda').replaceChildren(...tipos.map((t) => { const li = el('li', '', TIPOS[t]); li.style.setProperty('--c', `var(--t-${t})`); return li; }));
-      const d = $('diagrama');
+      $('nota').textContent = mapa.nota ?? '';
+      $('vuelta').hidden = !mapa.vuelta;
+      $('pasos').replaceChildren(...(mapa.vuelta ?? []).map((p, i) => {
+        const li = el('li'); const b = el('button', 'paso'); b.type = 'button'; b.dataset.paso = i;
+        b.append(el('span', 'paso__n', i + 1), el('span', '', p.titulo));
+        b.addEventListener('click', () => ve(mapa.id, paso === p ? null : `paso-${i + 1}`));
+        li.append(b); return li;
+      }));
+      const d = $('diagrama'); d.classList.toggle('plano', plano());
       const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'hilos'); svg.setAttribute('aria-hidden', 'true');
-      d.replaceChildren(svg, ...mapa.etapas.map((e) => {
+      if (plano()) d.replaceChildren(svg, ...mapa.etapas.map((e) => {
+        const suyos = mapa.nodos.filter((n) => n.etapa === e.id);
+        const s = el('section', `barrio barrio--${e.id}`); s.style.setProperty('--a', e.id);
+        const cab = el('header'); const h = el('h2', '', e.titulo); h.append(el('small', '', `${suyos.length} piezas`)); cab.append(h, el('p', '', e.nota));
+        if (e.abre) { const a = el('a', '', 'Verlo por dentro'); a.href = `#${e.abre}`; a.setAttribute('aria-label', `Verlo por dentro: ${e.titulo}`); cab.append(a); }
+        const fila = el('div', 'piezas');
+        fila.append(...suyos.map((n) => {
+          const b = el('button', 'pieza', n.titulo); b.type = 'button'; b.dataset.id = n.id; b.style.setProperty('--c', `var(--t-${n.tipo})`);
+          if (n.nuevo) b.classList.add('nuevo'); if (n.fuera) b.classList.add('fuera');
+          b.addEventListener('click', () => ve(mapa.id, elegido?.id === n.id ? null : n.id));
+          return b;
+        }));
+        s.append(cab, fila); return s;
+      }));
+      else d.replaceChildren(svg, ...mapa.etapas.map((e) => {
         const s = el('section', 'etapa'); const h = el('h2', '', e.titulo); if (e.nota) h.append(el('span', '', e.nota));
         const fila = el('div', 'nodos');
         fila.append(...mapa.nodos.filter((n) => n.etapa === e.id).map((n) => {
@@ -118,19 +200,24 @@
     }
 
     function marca() {
-      const d = $('diagrama'); d.classList.toggle('con-eleccion', !!elegido);
+      const d = $('diagrama'); d.classList.toggle('con-eleccion', !!elegido); d.classList.toggle('con-paso', !!paso);
+      const enPaso = new Set(paso?.nodos);
       const entran = new Set(), salen = new Set();
       if (elegido) for (const [a, b] of mapa.flechas) { if (b === elegido.id) entran.add(a); if (a === elegido.id) salen.add(b); }
-      for (const b of d.querySelectorAll('.nodo')) {
-        b.classList.toggle('entra', entran.has(b.dataset.id)); b.classList.toggle('sale', salen.has(b.dataset.id));
+      for (const b of d.querySelectorAll('[data-id]')) {
+        b.classList.toggle('entra', entran.has(b.dataset.id)); b.classList.toggle('sale', salen.has(b.dataset.id)); b.classList.toggle('en-paso', enPaso.has(b.dataset.id));
         if (b.dataset.id === elegido?.id) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
       }
+      for (const s of d.querySelectorAll('.barrio')) s.classList.toggle('apagado', !!(elegido || paso) && !s.querySelector('[aria-current], .entra, .sale, .en-paso'));
+      for (const b of $('pasos').querySelectorAll('.paso')) b.setAttribute('aria-pressed', String(mapa.vuelta[b.dataset.paso] === paso));
+      const q = $('paso-que'); q.classList.toggle('dicho', !!paso);
+      q.textContent = paso ? paso.que : 'Así va un encargo, de la pregunta a lo que se guarda. Pulsa un paso para ver qué piezas trabajan en él.';
     }
 
     function hilos() {
       const d = $('diagrama'); const svg = d.querySelector('.hilos'); if (!svg) return;
       const base = d.getBoundingClientRect();
-      const caja = (id) => { const b = d.querySelector(`.nodo[data-id="${CSS.escape(id)}"]`); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
+      const caja = (id) => { const b = d.querySelector(`[data-id="${CSS.escape(id)}"]`); if (!b) return null; const r = b.getBoundingClientRect(); return { x: r.left - base.left, y: r.top - base.top, w: r.width, h: r.height }; };
       svg.classList.toggle('con-eleccion', !!elegido);
       const defs = document.createElementNS(NS, 'defs');
       defs.innerHTML = '<marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L9,5 L0,9 z" fill="context-stroke" stroke="none"/></marker>';
@@ -145,7 +232,11 @@
         const p = document.createElementNS(NS, 'path');
         // En la misma fila la flecha salta por encima de las cajas en vez de atravesarlas.
         const alto = Math.min(26, 10 + Math.abs(x2 - x1) / 30);
-        p.setAttribute('d', fila ? `M${x1},${y1} C${x1},${y1 - alto} ${x2},${y2 - alto} ${x2},${y2}` : `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
+        // En el plano, dos piezas que no están una encima de otra se unen de lado a lado, por los pasillos entre barrios.
+        const lado = plano() && (A.x + A.w < B.x || B.x + B.w < A.x);
+        if (lado) { const der = B.x > A.x; x1 = der ? A.x + A.w : A.x; x2 = der ? B.x : B.x + B.w; y1 = A.y + A.h / 2; y2 = B.y + B.h / 2; }
+        const mx = (x1 + x2) / 2;
+        p.setAttribute('d', lado ? `M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}` : fila ? `M${x1},${y1} C${x1},${y1 - alto} ${x2},${y2 - alto} ${x2},${y2}` : `M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}`);
         p.setAttribute('marker-end', 'url(#punta)');
         if (elegido) { if (b === elegido.id) p.setAttribute('class', 'entra'); else if (a === elegido.id) p.setAttribute('class', 'sale'); }
         return p;
@@ -154,22 +245,26 @@
 
     function pintaDetalle() {
       const d = $('detalle');
-      if (!elegido) { d.hidden = estrecha.matches; d.style.removeProperty('--c'); d.replaceChildren(el('p', 'vacio', 'Pulsa una caja para ver qué hace, de quién recibe y a quién entrega. Verde es lo que le llega; naranja, lo que sale de ella.')); return; }
+      const lista = (titulo, filas) => { const s = el('section'); const ul = el('ul'); ul.append(...filas.map(([id, que, color, flecha]) => { const n = mapa.nodos.find((x) => x.id === id); const li = el('li'); const b = el('button', 'enlace'); b.type = 'button'; b.style.setProperty('--lado', `var(--${color})`); b.append(el('i', '', flecha), el('b', '', n.titulo), el('span', '', que)); b.addEventListener('click', () => ve(mapa.id, id)); li.append(b); return li; })); s.append(el('h3', '', titulo), ul); return s; };
+      if (!elegido) {
+        d.hidden = estrecha.matches; d.style.removeProperty('--c');
+        if (paso) d.replaceChildren(el('p', 'tipo', `Paso ${mapa.vuelta.indexOf(paso) + 1} de ${mapa.vuelta.length}`), el('h2', '', paso.titulo), el('p', 'breve', paso.que), lista('Trabajan aquí', paso.nodos.map((id) => [id, barrio(mapa.nodos.find((x) => x.id === id)).titulo, 'hair', '·'])));
+        else d.replaceChildren(el('p', 'vacio', plano() ? 'Pulsa una pieza para ver qué hace, con quién se habla y dónde vive. Verde es lo que le llega; naranja, lo que sale de ella.' : 'Pulsa una caja para ver qué hace, de quién recibe y a quién entrega. Verde es lo que le llega; naranja, lo que sale de ella.'));
+        return;
+      }
       d.hidden = false; d.style.setProperty('--c', `var(--t-${elegido.tipo})`);
       const cerrar = el('button', 'cerrar', '×'); cerrar.type = 'button'; cerrar.setAttribute('aria-label', 'Cerrar'); cerrar.addEventListener('click', () => ve(mapa.id));
-      const partes = [cerrar, el('p', 'tipo', TIPOS[elegido.tipo] + (elegido.nuevo ? ' · por hacer' : '')), el('h2', '', elegido.titulo), el('p', 'breve', elegido.que)];
+      const partes = [cerrar, el('p', 'tipo', TIPOS[elegido.tipo] + (plano() ? ` · ${barrio(elegido).titulo}` : '') + (elegido.fuera ? ' · fuera de este repo' : '') + (elegido.nuevo ? ' · por hacer' : '')), el('h2', '', elegido.titulo), el('p', 'breve', elegido.que)];
       if (elegido.detalle) partes.push(el('p', '', elegido.detalle));
-      const lado = (titulo, pares, color, flecha) => {
-        if (!pares.length) return; const s = el('section'); const ul = el('ul');
-        ul.append(...pares.map(([id, que]) => { const n = mapa.nodos.find((x) => x.id === id); const li = el('li'); const b = el('button', 'enlace'); b.type = 'button'; b.style.setProperty('--lado', `var(--${color})`); b.append(el('i', '', flecha), el('b', '', n.titulo), el('span', '', que)); b.addEventListener('click', () => ve(mapa.id, id)); li.append(b); return li; }));
-        s.append(el('h3', '', titulo), ul); partes.push(s);
-      };
+      const lado = (titulo, pares, color, flecha) => { if (pares.length) partes.push(lista(titulo, pares.map(([id, que]) => [id, que, color, flecha]))); };
       lado('Recibe de', mapa.flechas.filter(([, b]) => b === elegido.id).map(([a, , q]) => [a, q]), 'entra', '←');
       lado('Entrega a', mapa.flechas.filter(([a]) => a === elegido.id).map(([, b, q]) => [b, q]), 'sale', '→');
       if (elegido.archivos?.length) { const s = el('section', 'archivos'); const ul = el('ul'); ul.append(...elegido.archivos.map((a) => { const li = el('li'); li.append(Object.assign(document.createElement('code'), { textContent: a })); return li; })); s.append(el('h3', '', 'Dónde vive'), ul); partes.push(s); }
+      const abre = plano() && MAPAS.find((m) => m.id === (elegido.abre ?? barrio(elegido).abre));
+      if (abre) { const a = el('a', '', `Verlo por dentro: ${abre.titulo}`); a.href = `#${abre.id}`; partes.push(el('p')); partes.at(-1).append(a); }
       d.replaceChildren(...partes); d.scrollTop = 0;
       // En pantalla estrecha el detalle tapa la mitad de abajo: la caja pulsada sube para que se siga viendo.
-      if (estrecha.matches) $('diagrama').querySelector(`.nodo[data-id="${CSS.escape(elegido.id)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (estrecha.matches) $('diagrama').querySelector(`[data-id="${CSS.escape(elegido.id)}"]`)?.scrollIntoView({ block: 'start', behavior: 'smooth' });
     }
 
     addEventListener('hashchange', () => { const antes = mapa; leeHash(); if (mapa !== antes) pinta(); else { marca(); pintaDetalle(); hilos(); } if (elegido && !estrecha.matches) return; });
