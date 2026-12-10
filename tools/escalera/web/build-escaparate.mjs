@@ -3,6 +3,7 @@
 // El Escaparate describe: qué es el proyecto y qué es cada una de sus páginas. El estado (tickets, resultados) no va aquí:
 // vive en las páginas. Lo único que se calcula es cuándo cambió cada una, para la pegatina de «nuevo».
 //   node tools/escalera/web/build-escaparate.mjs      (serve.sh lo lanza al arrancar)
+// De paso empuja receta.json al Escaparate: los patrones con los que está hecho el proyecto. Se edita ese archivo y se relanza esto.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -30,3 +31,11 @@ const salida = {
 };
 fs.writeFileSync(path.join(AQUI, 'escaparate.json'), JSON.stringify(salida, null, 2) + '\n');
 console.log(`escaparate.json: ${salida.plantas.length} páginas`);
+
+// La receta (con qué patrones está hecho esto) se empuja al Escaparate, que guarda su copia. Si no contesta, no pasa nada.
+const receta = path.join(AQUI, 'receta.json');
+if (fs.existsSync(receta)) {
+  const url = `${process.env.ESCAPARATE ?? 'http://127.0.0.1:4700'}/api/diario/poe2-assistant`;
+  await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ receta: JSON.parse(fs.readFileSync(receta, 'utf8')) }), signal: AbortSignal.timeout(1500) })
+    .then((r) => console.log(r.ok ? 'receta: empujada al Escaparate' : `receta: el Escaparate la rechaza (${r.status})`), () => console.log('receta: el Escaparate no contesta; se empujará la próxima vez'));
+}

@@ -25,3 +25,22 @@ Antes de responder se lee el centro (arriba) y, si la pregunta es de un verbo, s
 - Los timestamps `[HH:MM:SS]` de una transcripción se citan.
 - Rutas relativas al repo en tools y datos; nunca absolutas.
 - Liga por defecto: Forbidden Rites.
+
+## Al cerrar la sesión
+
+Se apunta en el diario del Escaparate, que es donde Javier mira dónde lo dejó. Una entrada por sesión, en frases cortas y llanas:
+
+```sh
+curl -s -X POST http://127.0.0.1:4700/api/diario/poe2-assistant -H 'content-type: application/json' -d '{
+  "titulo": "lo que fue la sesión, en una línea",
+  "hecho": ["qué se hizo"],
+  "decisiones": ["qué se decidió y por qué"],
+  "pruebas": [{ "texto": "qué se probó y qué salió", "url": "pagina.html#ancla" }],
+  "ideas": ["lo que quedó colgando"],
+  "siguiente": "por dónde se sigue"
+}'
+```
+
+- Solo van los campos que tengan algo. `siguiente` es lo que sale en grande al volver: una frase que se entienda sin contexto.
+- `url` es opcional: una página de la web de este repo (relativa) o un enlace completo.
+- Si el Escaparate no contesta, se dice en la respuesta final; no se guarda en otro sitio.

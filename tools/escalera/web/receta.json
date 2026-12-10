@@ -1,0 +1,195 @@
+{
+  "grupos": [
+    {
+      "nombre": "Lo que lee el agente",
+      "patrones": [
+        {
+          "patron": "Un centro y verbos finos",
+          "estado": "en uso",
+          "tecnica": "Instrucciones por capas: lo común se carga siempre; lo de cada tarea, solo cuando toca.",
+          "para": "Que el agente lea poco y nunca dos reglas que se contradigan.",
+          "como": "CLAUDE.md carga el Centro. Cada verbo añade solo su objetivo. Si algo falla, se reescribe la línea que toca; no se añade un párrafo.",
+          "donde": "harness/centro.md, harness/verbos/"
+        },
+        {
+          "patron": "Llegar limpio",
+          "estado": "en uso",
+          "tecnica": "Subagente con contexto nuevo.",
+          "para": "Que quien monta la build no arrastre la conversación ni sus manías.",
+          "como": "El que monta recibe solo la ficha de la skill, las piezas, los avisos y el Brain. Nada de lo hablado antes.",
+          "donde": "tools/escalera/constructor.md"
+        },
+        {
+          "patron": "Memoria con clases",
+          "estado": "en uso",
+          "tecnica": "Memoria en archivos, separada por lo que te puedes fiar de cada una.",
+          "para": "Saber cuánto vale un dato solo por dónde está guardado.",
+          "como": "El Brain guarda reglas del juego; las Fichas, skills; los Personajes, decisiones. Un mapa dice si cada ruta es fuente, derivado o juicio.",
+          "donde": "brain.md, skills/, state/personajes/, clases.json"
+        }
+      ]
+    },
+    {
+      "nombre": "Herramientas y datos",
+      "patrones": [
+        {
+          "patron": "Medir, no opinar",
+          "estado": "en uso",
+          "tecnica": "Herramienta exacta detrás de un MCP: el modelo decide qué medir, no calcula.",
+          "para": "Que cada número salga del motor del juego y no de la cabeza del modelo.",
+          "como": "Path of Building de verdad, sin pantalla, servido como MCP. Lo que no sabe calcular, lo dice.",
+          "donde": "MCP pob2 (repo vecino pob2-mcp)"
+        },
+        {
+          "patron": "La Ventanilla",
+          "estado": "en uso",
+          "tecnica": "Una sola herramienta de lectura que dice siempre el paso siguiente.",
+          "para": "Que el agente lea la fuente entera y no se quede en la primera página.",
+          "como": "Cada respuesta dice cuánto queda por ver y la orden exacta para seguir.",
+          "donde": "tools/info/consulta.py"
+        },
+        {
+          "patron": "Citas con matrícula",
+          "estado": "en uso",
+          "tecnica": "Citas que se pueden comprobar con código.",
+          "para": "Que nadie afirme algo que no ha leído.",
+          "como": "Cada línea de una fuente lleva una matrícula que sale de su texto. Se apunta qué se sirvió a cada sesión y se comprueba la cita contra eso.",
+          "donde": "tools/info/tramos.py, sesiones/",
+          "vault": [
+            {
+              "nota": "concepts/verdict-evidence",
+              "titulo": "Prueba exigida por veredicto"
+            },
+            {
+              "nota": "concepts/tool-use-gates",
+              "titulo": "Puertas sobre tool_use"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Agentes que se vigilan",
+      "patrones": [
+        {
+          "patron": "Uno monta, otra intenta tumbarlo",
+          "estado": "probado, vale",
+          "tecnica": "Revisión adversarial con contexto separado.",
+          "para": "Cazar los errores que quien lo hizo no ve.",
+          "como": "La Maga no vio cómo se montó la build. Rehace las medidas, comprueba las citas y aprueba o devuelve.",
+          "nota": "Es la pieza que más ha valido en las pruebas.",
+          "donde": "tools/escalera/mago.md",
+          "vault": [
+            {
+              "nota": "concepts/adversarial-verification",
+              "titulo": "Verificación adversarial"
+            }
+          ]
+        },
+        {
+          "patron": "Contrato y validador",
+          "estado": "en uso",
+          "tecnica": "Salida con forma fija y comprobación por código.",
+          "para": "Que una entrega no pase solo por estar bien escrita.",
+          "como": "La entrega tiene campos fijos. Un script vuelve a medir en Path of Building y la rechaza si no cuadra.",
+          "donde": "tools/escalera/contract.md, tools/escalera/validate.mjs",
+          "vault": [
+            {
+              "nota": "concepts/file-contract",
+              "titulo": "Contrato por archivos validado por script"
+            }
+          ]
+        },
+        {
+          "patron": "Tres pasos, tres agentes",
+          "estado": "en uso",
+          "tecnica": "Cadena de agentes, cada uno con sus herramientas.",
+          "para": "Que cada paso tenga un solo objetivo y no se salte el anterior.",
+          "como": "Plantear, comprobar y escalar. Un agente por paso, con su encargo y su contrato.",
+          "donde": "tools/escalera/capas/"
+        },
+        {
+          "patron": "Un lector por trozo",
+          "estado": "por hacer",
+          "tecnica": "Reparto en paralelo: muchos lectores pequeños y uno que junta.",
+          "para": "Garantizar que una fuente larga se lee entera.",
+          "como": "Se corta la fuente en trozos. Cada lector marca cada línea: toca, podría tocar o no toca. Otro agente monta con todo delante.",
+          "nota": "Probado a mano dos veces; falta construirlo.",
+          "donde": "mapa «El reparto», en la pestaña Flujo",
+          "vault": [
+            {
+              "nota": "concepts/batch-vs-item",
+              "titulo": "Por lotes frente a ítem a ítem"
+            },
+            {
+              "nota": "lessons/batching-hides-context",
+              "titulo": "Agrupar ítems puede ocultar contexto al auditor"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nombre": "Saber si funciona",
+      "patrones": [
+        {
+          "patron": "La Escalera",
+          "estado": "en uso",
+          "tecnica": "Banco de pruebas propio para medir al sistema.",
+          "para": "Saber si un cambio del método mejora o empeora.",
+          "como": "Cuatro jefes, de 5 a 100 millones de vida. La misma build sube mientras los mate a tiempo. Cada temporada se guarda.",
+          "donde": "tools/escalera/"
+        },
+        {
+          "patron": "Prueba congelada contra un control",
+          "estado": "probado, no ganó",
+          "tecnica": "Comparar con un control, con la tarea fijada antes de mirar.",
+          "para": "No engañarse con una mejora que no existe.",
+          "como": "Se fija la tarea y cómo se puntúa. Luego se hace con el sistema y sin él, y se compara.",
+          "nota": "En la prueba B7 el sistema no ganó al control.",
+          "donde": "obra/prueba-b7/",
+          "vault": [
+            {
+              "nota": "concepts/frozen-oracle",
+              "titulo": "Oráculo congelado"
+            }
+          ]
+        },
+        {
+          "patron": "El Inspector rompe a propósito",
+          "estado": "en uso",
+          "tecnica": "Pruebas por mutación.",
+          "para": "Comprobar que las comprobaciones cazan algo.",
+          "como": "Un comando revisa todo el repo. En una copia rompe cosas adrede y exige detectarlas.",
+          "donde": "tools/info/comprobar.py",
+          "vault": [
+            {
+              "nota": "concepts/oracle-triple-check",
+              "titulo": "Triple control del oráculo"
+            },
+            {
+              "nota": "concepts/prove-the-probe",
+              "titulo": "Probar la sonda antes de creer un negativo"
+            }
+          ]
+        },
+        {
+          "patron": "Fallos que reescriben el método",
+          "estado": "en uso",
+          "tecnica": "Registro de fallos con cambio obligado.",
+          "para": "Que el mismo error no se repita.",
+          "como": "Una fila por sesión: qué pasó, por qué y qué línea del método cambia.",
+          "donde": "harness/fallos.md"
+        },
+        {
+          "patron": "El plano genera el README",
+          "estado": "en uso",
+          "tecnica": "Documentación sacada de una sola fuente.",
+          "para": "Que el dibujo y el texto no se separen.",
+          "como": "Un archivo describe las piezas y sus hilos. De él salen la pestaña Flujo y el README.",
+          "donde": "tools/escalera/web/js/flujo-datos.js"
+        }
+      ]
+    }
+  ]
+}
