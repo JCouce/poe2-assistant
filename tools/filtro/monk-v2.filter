@@ -379,6 +379,65 @@ Show # base quarterstaves-blancas-y-azules-ilvl82
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo warmonger-bow-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Warmonger Bow"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of Many" "of the Sniper"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo warmonger-bow-identificada-de-10-chaos-a-1-divine
+	Identified True
+	Rarity Magic
+	BaseType == "Warmonger Bow"
+	HasExplicitMod >=1 "Bloodthirsty" "Flaring" "Valkyrie's"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # gordo obliterator-bow-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Obliterator Bow"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of Many" "of the Sniper"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Hide # oculto arcos-identificadas-sin-mod-que-se-pague
+	Identified True
+	Rarity Magic
+	BaseType == "Obliterator Bow" "Warmonger Bow"
+	SetFontSize 18
+	SetBorderColor 0 0 0 0
+	SetBackgroundColor 0 0 0 0
+	DisableDropSound True
+
+Show # base arcos-blancas-y-azules-ilvl79
+	ItemLevel >= 79
+	Rarity Normal Magic
+	BaseType == "Obliterator Bow" "Warmonger Bow"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 150 255 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 4 200
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
 Show # gordo anillo-identificado-dano-o-vida-tier1-mas-resistencia-tier1
 	Identified True
 	Rarity Magic

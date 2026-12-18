@@ -163,6 +163,14 @@ const BASES_INVESTIGADAS = [
       "Lunar Quarterstaff": { alto: ["Merciless"], bajo: [] },
     },
   },
+  {
+    // Arcos (bow.md): el mismo mod se pide de 2 a 5 veces más en Warmonger que en Obliterator.
+    tipo: "arcos", ilvl: 79,
+    bases: {
+      "Warmonger Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: ["Bloodthirsty", "Flaring", "Valkyrie's"] },
+      "Obliterator Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: [] },
+    },
+  },
 ];
 // Bases escasas: no salen de la progresión normal (cambian cuántos afijos caben, dan una skill, cuentan como otra pieza…).
 // Algunas solo existen como raras (Penumbra y Tenebrous Amulet: 0 blancas y 0 azules en el trade el 18 dic 2026),
