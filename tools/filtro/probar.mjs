@@ -1,0 +1,216 @@
+// Pruebas del filtro generado: lo lee como lo leería el juego (primera regla que casa) y comprueba
+// recuentos y objetos de ejemplo. Uso: node tools/filtro/probar.mjs [filtro] [filtro-base]
+import { readFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const aqui = dirname(fileURLToPath(import.meta.url));
+const FILTRO = process.argv[2] ?? join(homedir(), "Downloads/monk-v2.filter");
+const BASE = process.argv[3] ?? join(homedir(), "Downloads/monk-estricto.filter");
+const { rate, out: secciones } = JSON.parse(readFileSync(join(aqui, "precios.json"), "utf8"));
+const resumen = JSON.parse(readFileSync(join(aqui, "resumen.json"), "utf8"));
+
+// ---------- Lector del filtro ----------
+const reglas = [];
+for (const trozo of readFileSync(FILTRO, "utf8").split(/\n(?=Show|Hide)/)) {
+  const lineas = trozo.split("\n").map((l) => l.trim()).filter((l) => l && !l.startsWith("#"));
+  if (!lineas.length || !/^(Show|Hide)/.test(lineas[0])) continue;
+  const [, tipo, etiqueta = ""] = lineas[0].match(/^(Show|Hide)\s*#?\s*(.*)$/);
+  reglas.push({ tipo, etiqueta, escalon: etiqueta.split(/[ +]/)[0], laser: lineas.includes("PlayEffect Cyan"), sonido: lineas.some((l) => l.startsWith("PlayAlertSound")), lineas: lineas.slice(1) });
+}
+const NUMERICAS = { ItemLevel: "ilvl", UnidentifiedItemTier: "tier", Sockets: "huecos", StackSize: "monton", GemLevel: "gema", WaystoneTier: "waystone", Quality: "calidad", BaseArmour: "armour", BaseEvasion: "evasion", BaseEnergyShield: "es", AreaLevel: "area" };
+const BOOLEANAS = { Corrupted: "corrupto", TwiceCorrupted: "dobleCorrupto", Identified: "identificado" };
+function cumple(linea, o) {
+  const [clave, ...resto] = linea.split(/\s+/);
+  const cola = linea.slice(clave.length).trim();
+  if (clave === "Class" || clave === "BaseType") {
+    const exacto = cola.startsWith("==");
+    const nombres = [...cola.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    const valor = clave === "Class" ? o.clase : o.base;
+    return nombres.some((n) => (exacto ? valor === n : (valor ?? "").includes(n)));
+  }
+  if (clave === "HasExplicitMod") {
+    const nombres = [...cola.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
+    return nombres.some((n) => (o.mods ?? []).includes(n));
+  }
+  if (clave === "Rarity") return resto.includes(o.rareza ?? "Normal");
+  if (clave in BOOLEANAS) return Boolean(o[BOOLEANAS[clave]]) === (resto[0] === "True");
+  if (clave in NUMERICAS) {
+    const op = /^[<>=]+$/.test(resto[0]) ? resto[0] : "==";
+    const n = Number(resto[resto.length - 1]);
+    const v = o[NUMERICAS[clave]] ?? 0;
+    return op === ">=" ? v >= n : op === "<=" ? v <= n : op === ">" ? v > n : op === "<" ? v < n : v === n;
+  }
+  return null; // línea de estilo
+}
+function casar(o) {
+  for (const r of reglas) {
+    if (r.lineas.every((l) => cumple(l, o) !== false)) return r;
+  }
+  return null;
+}
+
+// ---------- Marcador ----------
+let bien = 0;
+const fallos = [];
+function comprobar(que, obtenido, esperado) {
+  if (obtenido === esperado) bien += 1;
+  else fallos.push(`${que}: esperaba ${esperado}, sale ${obtenido}`);
+}
+const verEscalon = (o) => { const r = casar(o); return r ? (r.tipo === "Hide" ? "oculto" : r.escalon) : "nada"; };
+
+// ---------- 1. Estructura ----------
+const conocidos = new Set();
+for (const l of readFileSync(BASE, "utf8").split("\n")) if (/^\s*#?\s*BaseType\b/.test(l)) for (const m of l.matchAll(/"([^"]+)"/g)) conocidos.add(m[1]);
+const usados = new Set();
+for (const r of reglas) for (const l of r.lineas) if (l.startsWith("BaseType")) for (const m of l.matchAll(/"([^"]+)"/g)) usados.add(m[1]);
+comprobar("nombres de base que el juego ya aceptaba", [...usados].filter((n) => !conocidos.has(n)).join(",") || "todos", "todos");
+comprobar("reglas con lista de bases vacía", reglas.filter((r) => r.lineas.some((l) => /^BaseType\s*(==)?\s*$/.test(l))).length, 0);
+const ultima = reglas[reglas.length - 1];
+comprobar("la última regla enseña lo desconocido sin condiciones", ultima.tipo + ":" + ultima.lineas.filter((l) => cumple(l, {}) !== null).length, "Show:0");
+comprobar("número de reglas", reglas.length, resumen.reglas);
+
+// ---------- 2. Recuento por escalón, contado otra vez desde los precios ----------
+const corte = (c) => (c >= 5 ? "gordo" : c >= 2 ? "rojo" : c >= 0.2 ? "dorado" : "claro");
+const OCULTOS = ["Scroll of Wisdom", "Transmutation Shard", "Regal Shard", "Artificer's Shard", "Chance Shard"];
+const cuenta = { gordo: 0, rojo: 0, dorado: 0, claro: 0 };
+const enFiltro = { gordo: 0, rojo: 0, dorado: 0, claro: 0 };
+let exactos = 0, sinNombre = 0, perdidos = [];
+for (const [clave, lineas] of Object.entries(secciones)) {
+  if (!clave.startsWith("ex:")) continue;
+  for (const [nombre, divines] of lineas) {
+    if (!(divines > 0) || OCULTOS.includes(nombre)) continue;
+    const gema = nombre.match(/^(Uncut (?:Skill|Spirit|Support) Gem) \(Level (\d+)\)$/);
+    if (gema && gema[1] === "Uncut Skill Gem" && Number(gema[2]) < 19) continue;
+    const esperado = corte(divines * rate);
+    cuenta[esperado] += 1;
+    const o = gema ? { base: gema[1], gema: Number(gema[2]), clase: "Skill Gems" } : { base: nombre.split(":")[0] === nombre ? nombre : (conocidos.has(nombre) ? nombre : nombre.split(":")[0]), clase: "Stackable Currency" };
+    const sale = verEscalon(o);
+    if (sale === "oculto" || sale === "nada") perdidos.push(nombre);
+    if (sale === esperado) { exactos += 1; enFiltro[esperado] += 1; }
+    else if (!gema && !conocidos.has(o.base)) sinNombre += 1;
+    else fallos.push(`${nombre}: por precio es ${esperado} y sale ${sale}`);
+  }
+}
+comprobar("apilables con precio que quedarían ocultos", perdidos.length, 0);
+for (const n of ["gordo", "rojo", "dorado", "claro"]) {
+  comprobar(`recuento ${n} (con gemas) frente al resumen del generador`, enFiltro[n], resumen.apilables[n] + resumen.gemas[n]);
+}
+comprobar("apilables sin nombre en el filtro base", sinNombre, resumen.sinNombreEnElFiltroBase.length);
+
+// ---------- 3. Objetos de ejemplo ----------
+const EV = { evasion: 300 }, ES = { es: 120 }, EVES = { evasion: 150, es: 60 }, AR = { armour: 300 };
+const CASOS = [
+  ["Mirror of Kalandra", { base: "Mirror of Kalandra" }, "gordo"],
+  ["Divine Orb", { base: "Divine Orb" }, "gordo"],
+  ["Orb of Annulment", { base: "Orb of Annulment" }, "rojo"],
+  ["Chaos Orb", { base: "Chaos Orb" }, "dorado"],
+  ["Exalted Orb", { base: "Exalted Orb" }, "claro"],
+  ["Scroll of Wisdom", { base: "Scroll of Wisdom" }, "oculto"],
+  ["Perfect Iron Rune", { base: "Perfect Iron Rune" }, "gordo"],
+  ["Greater Iron Rune", { base: "Greater Iron Rune" }, "dorado"],
+  ["Masterwork Rune", { base: "Masterwork Rune" }, "gordo"],
+  ["Uncut Skill Gem 20", { base: "Uncut Skill Gem", gema: 20 }, "gordo"],
+  ["Uncut Skill Gem 14", { base: "Uncut Skill Gem", gema: 14 }, "oculto"],
+  ["Uncut Spirit Gem 19", { base: "Uncut Spirit Gem", gema: 19 }, "dorado"],
+  ["Gemini Bow raro tier 2 (el de la captura)", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", ilvl: 82, tier: 2 }, "oculto"],
+  ["Gemini Bow raro tier 5", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", ilvl: 82, tier: 5 }, "dorado"],
+  ["Elegant Wraps raros tier 2 (los de la captura)", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 2, ...EVES }, "oculto"],
+  ["Guantes de Evasion/ES raros tier 3", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 3, ...EVES }, "rojo"],
+  ["Pechera de Armour rara tier 4", { clase: "Body Armours", base: "Vaal Cuirass", rareza: "Rare", ilvl: 82, tier: 4, ...AR }, "oculto"],
+  ["Pechera de Armour rara tier 5", { clase: "Body Armours", base: "Vaal Cuirass", rareza: "Rare", ilvl: 82, tier: 5, ...AR }, "dorado"],
+  ["Slipstrike Vest blanca con 3 huecos", { clase: "Body Armours", base: "Slipstrike Vest", huecos: 3, ilvl: 80, ...EV }, "gordo"],
+  ["Slipstrike Vest corrupta con 3 huecos", { clase: "Body Armours", base: "Slipstrike Vest", rareza: "Rare", huecos: 3, corrupto: true, ilvl: 80, ...EV }, "oculto"],
+  ["Rara con doble corrupción", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", corrupto: true, dobleCorrupto: true }, "gordo"],
+  ["Quarterstaff blanco con 3 huecos", { clase: "Quarterstaves", base: "Lunar Quarterstaff", huecos: 3 }, "gordo"],
+  ["Lunar Quarterstaff raro ilvl 81 tier 1 (ya no sale)", { clase: "Quarterstaves", base: "Lunar Quarterstaff", rareza: "Rare", ilvl: 81, tier: 1 }, "oculto"],
+  ["Quarterstaff raro sin identificar tier 4", { clase: "Quarterstaves", base: "Razor Quarterstaff", rareza: "Rare", ilvl: 80, tier: 4 }, "rojo"],
+  ["Quarterstaff raro sin identificar tier 3", { clase: "Quarterstaves", base: "Razor Quarterstaff", rareza: "Rare", ilvl: 82, tier: 3 }, "oculto"],
+  ["Quarterstaff azul sin identificar tier 5 de base no elegida", { clase: "Quarterstaves", base: "Razor Quarterstaff", rareza: "Magic", ilvl: 82, tier: 5 }, "oculto"],
+  ["Striking Quarterstaff azul ilvl 82", { clase: "Quarterstaves", base: "Striking Quarterstaff", rareza: "Magic", ilvl: 82, tier: 1 }, "base"],
+  ["Lunar Quarterstaff blanco ilvl 82", { clase: "Quarterstaves", base: "Lunar Quarterstaff", ilvl: 82 }, "base"],
+  ["Sinister Quarterstaff azul ilvl 81", { clase: "Quarterstaves", base: "Sinister Quarterstaff", rareza: "Magic", ilvl: 81, tier: 1 }, "oculto"],
+  ["Striking Quarterstaff identificado, tier 1 phys", { clase: "Quarterstaves", base: "Striking Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Merciless"] }, "gordo"],
+  ["Striking Quarterstaff identificado, tier 2 phys", { clase: "Quarterstaves", base: "Striking Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Tyrannical"] }, "oculto"],
+  ["Dreaming Quarterstaff identificado, tier 2 phys", { clase: "Quarterstaves", base: "Dreaming Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Tyrannical"] }, "gordo"],
+  ["Dreaming Quarterstaff identificado, tier 3 phys", { clase: "Quarterstaves", base: "Dreaming Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Cruel"] }, "rojo"],
+  ["Sinister Quarterstaff identificado, +5 melee skills", { clase: "Quarterstaves", base: "Sinister Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["of War"] }, "gordo"],
+  ["Sinister Quarterstaff identificado, tier 1 crit", { clase: "Quarterstaves", base: "Sinister Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["of Unmaking"] }, "rojo"],
+  ["Lunar Quarterstaff identificado, tier 2 phys", { clase: "Quarterstaves", base: "Lunar Quarterstaff", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Tyrannical"] }, "oculto"],
+  ["Lunar Quarterstaff raro ilvl 79", { clase: "Quarterstaves", base: "Lunar Quarterstaff", rareza: "Rare", ilvl: 79, tier: 1 }, "oculto"],
+  ["Botas de Evasion raras ilvl 82", { clase: "Boots", base: "Cavalry Boots", rareza: "Rare", ilvl: 82, tier: 1, ...EV }, "rojo"],
+  ["Botas de Evasion raras ilvl 81", { clase: "Boots", base: "Cavalry Boots", rareza: "Rare", ilvl: 81, tier: 1, ...EV }, "oculto"],
+  ["Pechera híbrida rara ilvl 82", { clase: "Body Armours", base: "Corsair Coat", rareza: "Rare", ilvl: 82, tier: 1, ...EVES }, "rojo"],
+  ["Kamasan Tiara blanca ilvl 82", { clase: "Helmets", base: "Kamasan Tiara", ilvl: 82, ...ES }, "dorado"],
+  ["Kamasan Tiara blanca ilvl 80", { clase: "Helmets", base: "Kamasan Tiara", ilvl: 80, ...ES }, "oculto"],
+  ["Anillo raro tier 4", { clase: "Rings", base: "Ruby Ring", rareza: "Rare", ilvl: 82, tier: 4 }, "oculto"],
+  ["Anillo raro tier 5", { clase: "Rings", base: "Ruby Ring", rareza: "Rare", ilvl: 82, tier: 5 }, "rojo"],
+  ["Varita rara tier 4", { clase: "Wands", base: "Attuned Wand", rareza: "Rare", tier: 4 }, "dorado"],
+  ["Talisman raro tier 4", { clase: "Talismans", base: "Alpha Talisman", rareza: "Rare", tier: 4 }, "oculto"],
+  ["Joya Emerald rara", { clase: "Jewels", base: "Emerald", rareza: "Rare" }, "dorado"],
+  ["Joya Ruby mágica", { clase: "Jewels", base: "Ruby", rareza: "Magic" }, "claro"],
+  ["Silver Charm blanco", { clase: "Charms", base: "Silver Charm" }, "oculto"],
+  ["Golden Charm blanco", { clase: "Charms", base: "Golden Charm" }, "dorado"],
+  ["Golden Charm azul", { clase: "Charms", base: "Golden Charm", rareza: "Magic" }, "oculto"],
+  ["Life Flask blanco", { clase: "Life Flasks", base: "Ultimate Life Flask" }, "oculto"],
+  ...["Amethyst Charm", "Ruby Charm", "Sapphire Charm", "Topaz Charm", "Dousing Charm", "Grounding Charm", "Staunching Charm", "Antidote Charm"].map((b) => [`Charm único en ${b} se ve`, { clase: "Charms", base: b, rareza: "Unique" }, "dorado"]),
+  ["Storm Dagger azul sin identificar ilvl 80", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 80, tier: 1 }, "base"],
+  ["Honed Dagger blanca ilvl 82", { clase: "Daggers", base: "Honed Dagger", ilvl: 82 }, "base"],
+  ["Storm Dagger azul sin identificar ilvl 78", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 78, tier: 1 }, "oculto"],
+  ["Crescent Dagger azul ilvl 82 (base no elegida)", { clase: "Daggers", base: "Crescent Dagger", rareza: "Magic", ilvl: 82, tier: 1 }, "oculto"],
+  ["Storm Dagger identificada, tier 1 phys", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Merciless"] }, "gordo"],
+  ["Storm Dagger identificada, tier 3 phys", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Cruel", "of Skill"] }, "gordo"],
+  ["Storm Dagger identificada, tier 2 attack speed", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["of Infamy"] }, "gordo"],
+  ["Honed Dagger identificada, tier 2 attack speed", { clase: "Daggers", base: "Honed Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["of Infamy"] }, "rojo"],
+  ["Storm Dagger identificada, tier 4 phys", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Bloodthirsty"] }, "rojo"],
+  ["Honed Dagger identificada, tier 4 phys", { clase: "Daggers", base: "Honed Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Bloodthirsty"] }, "rojo"],
+  ["Greatsword azul sin identificar ilvl 81", { clase: "Two Hand Swords", base: "Greatsword", rareza: "Magic", ilvl: 81, tier: 1 }, "base"],
+  ["Holy Longsword blanca ilvl 79", { clase: "Two Hand Swords", base: "Holy Longsword", ilvl: 79 }, "base"],
+  ["Khanda azul ilvl 82 (base no elegida)", { clase: "Two Hand Swords", base: "Khanda", rareza: "Magic", ilvl: 82, tier: 1 }, "oculto"],
+  ["Greatsword identificada, +5 melee skills", { clase: "Two Hand Swords", base: "Greatsword", rareza: "Magic", ilvl: 81, identificado: true, mods: ["of War"] }, "gordo"],
+  ["Greatsword identificada, tier 4 phys", { clase: "Two Hand Swords", base: "Greatsword", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Bloodthirsty"] }, "gordo"],
+  ["Holy Longsword identificada, tier 4 phys", { clase: "Two Hand Swords", base: "Holy Longsword", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Bloodthirsty"] }, "rojo"],
+  ["Greatsword identificada, +4 melee skills", { clase: "Two Hand Swords", base: "Greatsword", rareza: "Magic", ilvl: 80, identificado: true, mods: ["of Battle"] }, "rojo"],
+  ["Holy Longsword identificada, +4 melee skills", { clase: "Two Hand Swords", base: "Holy Longsword", rareza: "Magic", ilvl: 80, identificado: true, mods: ["of Battle"] }, "oculto"],
+  ["Greatsword identificada, tier 1 attack speed", { clase: "Two Hand Swords", base: "Greatsword", rareza: "Magic", ilvl: 80, identificado: true, mods: ["of Celebration"] }, "oculto"],
+  ["Honed Dagger identificada, tier 5 phys", { clase: "Daggers", base: "Honed Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Vicious"] }, "rojo"],
+  ["Storm Dagger identificada, tier 5 phys", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 80, identificado: true, mods: ["Vicious"] }, "oculto"],
+  ["Storm Dagger identificada, tier 1 crit", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 82, identificado: true, mods: ["of Unmaking"] }, "oculto"],
+  ["Storm Dagger identificada, mod alto y bajo a la vez", { clase: "Daggers", base: "Storm Dagger", rareza: "Magic", ilvl: 82, identificado: true, mods: ["Bloodthirsty", "of Celebration"] }, "gordo"],
+  ["Storm Dagger rara sin identificar tier 2", { clase: "Daggers", base: "Storm Dagger", rareza: "Rare", ilvl: 82, tier: 2 }, "oculto"],
+  ["Waystone tier 16", { clase: "Waystones", base: "Waystone", waystone: 16 }, "dorado"],
+  ["Waystone tier 14", { clase: "Waystones", base: "Waystone", waystone: 14 }, "claro"],
+  ["Waystone tier 9", { clase: "Waystones", base: "Waystone", waystone: 9 }, "oculto"],
+  ["Tableta", { clase: "Tablet", base: "Breach Tablet" }, "dorado"],
+  ["Oro, montón de 700", { base: "Gold", monton: 700 }, "claro"],
+  ["Oro, montón de 30 (se ve mínimo, no oculto)", { base: "Gold", monton: 30 }, "minimo"],
+  ["Único en Utility Belt", { clase: "Belts", base: "Utility Belt", rareza: "Unique" }, "gordo"],
+  ["Único de base sin precio", { clase: "Belts", base: "Base Inventada", rareza: "Unique" }, "dorado"],
+  ["Algo que el filtro no conoce", { clase: "Quest Items", base: "Cosa Nueva" }, "dorado"],
+  ["Llave de jefe sin precio", { clase: "Vault Keys", base: "Azmeri Reliquary Key" }, "gordo"],
+];
+for (const [que, objeto, esperado] of CASOS) comprobar(que, verEscalon(objeto), esperado);
+
+// Láser: solo en lo de la build.
+for (const [que, objeto, esperado] of [
+  ["láser en Greater Iron Rune", { base: "Greater Iron Rune" }, true],
+  ["láser en Soul Core of Quipolatl", { base: "Soul Core of Quipolatl" }, true],
+  ["sin láser en Divine Orb", { base: "Divine Orb" }, false],
+  ["sin láser en Chaos Orb", { base: "Chaos Orb" }, false],
+  ["láser en guantes tuyos tier 3", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", tier: 3, ...EVES }, true],
+  ["sin sonido en Exalted Orb", { base: "Exalted Orb" }, "mudo"],
+]) {
+  const r = casar(objeto);
+  comprobar(que, esperado === "mudo" ? (r.sonido ? "suena" : "mudo") : r.laser, esperado);
+}
+// Un único barato y uno barato pero corrupto.
+const barata = [...usados].find((b) => casar({ base: b, rareza: "Unique", clase: "x" })?.etiqueta.includes("unicos-de-base-corriente"));
+comprobar("único de base corriente", verEscalon({ base: barata, rareza: "Unique", clase: "x" }), "oculto");
+comprobar("único de base corriente pero corrupto", verEscalon({ base: barata, rareza: "Unique", clase: "x", corrupto: true }), "dorado");
+
+console.log(`Reglas leídas: ${reglas.length}. Apilables por precio: gordo ${cuenta.gordo}, rojo ${cuenta.rojo}, dorado ${cuenta.dorado}, claro ${cuenta.claro}.`);
+console.log(`En su escalón exacto: ${exactos}. Sin nombre en el filtro base (salen por su clase o en dorado): ${sinNombre}.`);
+console.log(`Comprobaciones: ${bien} bien, ${fallos.length} mal.`);
+for (const f of fallos) console.log("  MAL  " + f);
+process.exit(fallos.length ? 1 : 0);

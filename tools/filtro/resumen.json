@@ -1,0 +1,43 @@
+{
+  "salida": "/Users/javiercouce/Downloads/monk-v2.filter",
+  "chaosPorDivine": 22.79,
+  "cortes": {
+    "gordo": 5,
+    "rojo": 2,
+    "dorado": 0.2
+  },
+  "apilables": {
+    "gordo": 159,
+    "rojo": 69,
+    "dorado": 247,
+    "claro": 133
+  },
+  "gemas": {
+    "gordo": 3,
+    "rojo": 3,
+    "dorado": 16,
+    "claro": 2
+  },
+  "unicosPorBase": {
+    "gordo": 60,
+    "rojo": 22,
+    "dorado": 128,
+    "oculto": 173
+  },
+  "conLaser": 19,
+  "sinNombreEnElFiltroBase": [
+    "Ancient Crisis Fragment",
+    "Azmeri Reliquary Key",
+    "Expedition Logbook",
+    "Faded Crisis Fragment",
+    "Omen of Chaotic Effectiveness",
+    "Omen of Chaotic Quantity",
+    "Omen of Chaotic Rarity",
+    "Origin Core",
+    "Sevira's First Signet",
+    "Sevira's Second Signet",
+    "Sevira's Third Signet",
+    "Weathered Crisis Fragment"
+  ],
+  "reglas": 93
+}
