@@ -111,6 +111,20 @@ Show # gordo unicos
 	MinimapIcon 0 White Star
 
 #====================================
+# BASES ESCASAS: en cualquier rareza
+#====================================
+
+Show # rojo bases-escasas
+	Rarity Normal Magic Rare
+	BaseType == "Aberrant Sledge" "Absent Amulet" "Abyssal Signet" "Ancient Gauntlets" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Biostatic Ring" "Breach Ring" "Corona Amulet" "Distorted Amulet" "Dusk Amulet" "Dusk Ring" "Forking Belt" "Glacial Fortress" "Gloam Amulet" "Gloam Ring" "Grasping Mail" "Grasping Ring" "Heartwood Shortbow" "Invoking Belt" "Kinetic Ring" "Lament Amulet" "Loaded Belt" "Mnemonic Ring" "Oneiric Ring" "Ornate Ringmail" "Penumbra Amulet" "Penumbra Ring" "Perching Staff" "Portent Amulet" "Primal Markings" "Primordial Blade" "Refined Breach Ring" "Reflecting Staff" "Runic Fork" "Sacrificial Regalia" "Scarlet Pendant" "Sinew Belt" "Stalking Belt" "Tenebrous Amulet" "Tenebrous Crown" "Tenebrous Ring" "Twisted Amulet" "Twisted Wand" "Two-Stone Ring" "Venerable Defender" "Veridical Chain" "Vitalic Ring" "Warding Quarterstaff"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+#====================================
 # BASES PARA IDENTIFICAR: morado sin identificar; identificada, brilla solo si trae un mod que se paga
 #====================================
 

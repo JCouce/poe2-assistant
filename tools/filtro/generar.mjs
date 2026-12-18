@@ -164,6 +164,26 @@ const BASES_INVESTIGADAS = [
     },
   },
 ];
+// Bases escasas: no salen de la progresión normal (cambian cuántos afijos caben, dan una skill, cuentan como otra pieza…).
+// Algunas solo existen como raras (Penumbra y Tenebrous Amulet: 0 blancas y 0 azules en el trade el 18 dic 2026),
+// así que se enseñan en cualquier rareza. Decisión de Javier: todas, sin falta.
+const ESCASAS = [
+  // amuletos
+  "Dusk Amulet", "Gloam Amulet", "Penumbra Amulet", "Tenebrous Amulet", "Twisted Amulet", "Distorted Amulet",
+  "Absent Amulet", "Lament Amulet", "Portent Amulet", "Corona Amulet", "Veridical Chain", "Scarlet Pendant",
+  // anillos
+  "Dusk Ring", "Gloam Ring", "Penumbra Ring", "Tenebrous Ring", "Two-Stone Ring", "Biostatic Ring", "Vitalic Ring",
+  "Mnemonic Ring", "Kinetic Ring", "Oneiric Ring", "Grasping Ring", "Abyssal Signet", "Breach Ring", "Refined Breach Ring",
+  // cinturones
+  "Stalking Belt", "Invoking Belt", "Sinew Belt", "Forking Belt", "Loaded Belt",
+  // armas y armaduras que el filtro antiguo ya trataba como exóticas
+  "Aberrant Sledge", "Ancient Gauntlets", "Ancient Leggings", "Ancient Mail", "Ancient Visor", "Glacial Fortress",
+  "Heartwood Shortbow", "Ornate Ringmail", "Perching Staff", "Primal Markings", "Primordial Blade", "Reflecting Staff",
+  "Runic Fork", "Sacrificial Regalia", "Tenebrous Crown", "Twisted Wand", "Venerable Defender", "Warding Quarterstaff", "Grasping Mail",
+].filter((b) => conocidos.has(b));
+titulo("BASES ESCASAS: en cualquier rareza");
+regla("bases-escasas", 1, ["Rarity Normal Magic Rare", `BaseType == ${comillas(ESCASAS)}`]);
+
 titulo("BASES PARA IDENTIFICAR: morado sin identificar; identificada, brilla solo si trae un mod que se paga");
 for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
   const nombres = Object.keys(bases).filter((b) => conocidos.has(b));
