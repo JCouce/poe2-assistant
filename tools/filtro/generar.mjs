@@ -96,7 +96,13 @@ function ocultar(id, condiciones) {
 const titulo = (t) => bloques.push(`#====================================\n# ${t}\n#====================================`);
 
 const ARMADURA = `Class == "Body Armours" "Helmets" "Gloves" "Boots"`;
-const TU_DEFENSA = "BaseArmour 0"; // Evasion, Energy Shield o las dos
+// Lo que lleva ZanekMonk, pieza a pieza (build monk-javier-2f074): casco de Energy Shield puro (Kamasan Tiara),
+// pechera y botas de Evasion pura (Slipstrike Vest, Cavalry Boots) y guantes de Armour y Energy Shield (Signet Cuffs).
+const CASCO = [`Class == "Helmets"`, "BaseEnergyShield > 0", "BaseEvasion 0", "BaseArmour 0"];
+const PECHERA = [`Class == "Body Armours"`, "BaseEvasion > 0", "BaseArmour 0", "BaseEnergyShield 0"];
+const BOTAS = [`Class == "Boots"`, "BaseEvasion > 0", "BaseArmour 0", "BaseEnergyShield 0"];
+const GUANTES = [`Class == "Gloves"`, "BaseArmour > 0", "BaseEnergyShield > 0", "BaseEvasion 0"];
+const PIEZAS = { casco: CASCO, pechera: PECHERA, guantes: GUANTES, botas: BOTAS };
 const JOYERIA_BASES = ["Amethyst Ring", "Breach Ring", "Prismatic Ring", "Solar Amulet"].filter((b) => conocidos.has(b));
 const EQUIPO = `Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"`;
 const FRASCOS = `Class == "Charms" "Life Flasks" "Mana Flasks"`;
@@ -116,7 +122,7 @@ function apilables(escalon) {
 // ---------- 0 · Premio gordo ----------
 titulo("0 · PREMIO GORDO: 5 chaos o más, y lo excepcional");
 regla("doble-corrupcion", 0, ["TwiceCorrupted True"]);
-regla("pechera-hueco-de-mas", 0, ["Corrupted False", "Sockets >= 3", "Rarity Normal Magic Rare", `Class == "Body Armours"`, "BaseEvasion > 0", "BaseArmour 0"], { laser: true });
+regla("pechera-hueco-de-mas", 0, ["Corrupted False", "Sockets >= 3", "Rarity Normal Magic Rare", ...PECHERA], { laser: true });
 regla("quarterstaff-hueco-de-mas", 0, ["Corrupted False", "Sockets >= 3", "Rarity Normal Magic Rare", `Class == "Quarterstaves"`], { laser: true });
 apilables(0);
 if (unicos[0].length) regla("unicos", 0, ["Rarity Unique", `BaseType == ${comillas(unicos[0])}`]);
@@ -187,11 +193,11 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
 // ---------- 1 · Rojo ----------
 titulo("1 · ROJO: de 2 a 5 chaos, y tu equipo bueno");
 apilables(1);
-regla("tu-armadura-sin-identificar-tier3", 1, ["UnidentifiedItemTier >= 3", "Rarity Rare", `Class == "Body Armours" "Helmets" "Gloves"`, TU_DEFENSA], { laser: true });
-regla("tus-botas-sin-identificar-tier4", 1, ["UnidentifiedItemTier >= 4", "Rarity Rare", `Class == "Boots"`, TU_DEFENSA], { laser: true });
+for (const pieza of ["casco", "pechera", "guantes"]) regla(`tu-${pieza}-sin-identificar-tier3`, 1, ["UnidentifiedItemTier >= 3", "Rarity Rare", ...PIEZAS[pieza]], { laser: true });
+regla("tus-botas-sin-identificar-tier4", 1, ["UnidentifiedItemTier >= 4", "Rarity Rare", ...BOTAS], { laser: true });
 regla("quarterstaff-sin-identificar-tier4", 1, ["UnidentifiedItemTier >= 4", "Rarity Rare", `Class == "Quarterstaves"`], { laser: true });
 regla("joyeria-sin-identificar-tier5", 1, ["UnidentifiedItemTier >= 5", "Rarity Rare", `Class == "Rings" "Amulets" "Belts"`], { laser: true });
-regla("botas-evasion-ilvl82", 1, ["ItemLevel >= 82", "Rarity Rare", `Class == "Boots"`, "BaseEvasion > 0", "BaseArmour 0"], { laser: true });
+regla("botas-evasion-ilvl82", 1, ["ItemLevel >= 82", "Rarity Rare", ...BOTAS], { laser: true });
 regla("hibridas-chaos-inoculation-ilvl82", 1, ["ItemLevel >= 82", "Rarity Rare", `Class == "Body Armours" "Gloves"`, "BaseEvasion > 0", "BaseEnergyShield > 0", "BaseArmour 0"], { laser: true });
 if (unicos[1].length) regla("unicos", 1, ["Rarity Unique", `BaseType == ${comillas(unicos[1])}`]);
 
@@ -201,9 +207,9 @@ apilables(2);
 regla("waystones-15-16", 2, ["WaystoneTier >= 15", `Class == "Waystones"`]);
 regla("tabletas", 2, [`Class == "Tablet"`]);
 regla("joyas-raras", 2, ["Rarity Rare", `Class == "Jewels"`]);
-regla("casco-y-guantes-blancos-ilvl82", 2, ["ItemLevel >= 82", "Rarity Normal", `Class == "Helmets" "Gloves"`, TU_DEFENSA], { laser: true });
-regla("tu-equipo-magico-tier5", 2, ["UnidentifiedItemTier >= 5", "Rarity Magic", `Class == "Body Armours" "Helmets" "Gloves" "Boots"`, TU_DEFENSA]);
-regla("tus-huecos-con-hueco-de-mas", 2, ["Corrupted False", "Sockets >= 2", "Rarity Normal Magic Rare", `Class == "Helmets" "Gloves" "Boots"`, TU_DEFENSA]);
+for (const pieza of ["casco", "guantes"]) regla(`tu-${pieza}-blanco-ilvl82`, 2, ["ItemLevel >= 82", "Rarity Normal", ...PIEZAS[pieza]], { laser: true });
+for (const pieza of ["casco", "pechera", "guantes", "botas"]) regla(`tu-${pieza}-magico-tier5`, 2, ["UnidentifiedItemTier >= 5", "Rarity Magic", ...PIEZAS[pieza]]);
+for (const pieza of ["casco", "guantes", "botas"]) regla(`tu-${pieza}-con-hueco-de-mas`, 2, ["Corrupted False", "Sockets >= 2", "Rarity Normal Magic Rare", ...PIEZAS[pieza]]);
 if (JOYERIA_BASES.length) regla("joyeria-bases-ilvl82", 2, ["ItemLevel >= 82", "Rarity Normal Magic", `BaseType == ${comillas(JOYERIA_BASES)}`]);
 regla("otros-hechizo-y-escudos-tier4", 2, ["UnidentifiedItemTier >= 4", "Rarity Rare", `Class == "Wands" "Staves" "Sceptres" "Foci" "Bucklers" "Crest Shields" "Targes" "Tower Shields"`]);
 regla("otros-cualquier-equipo-tier5", 2, ["UnidentifiedItemTier >= 5", "Rarity Rare", EQUIPO]);

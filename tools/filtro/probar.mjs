@@ -100,7 +100,7 @@ for (const n of ["gordo", "rojo", "dorado", "claro"]) {
 comprobar("apilables sin nombre en el filtro base", sinNombre, resumen.sinNombreEnElFiltroBase.length);
 
 // ---------- 3. Objetos de ejemplo ----------
-const EV = { evasion: 300 }, ES = { es: 120 }, EVES = { evasion: 150, es: 60 }, AR = { armour: 300 };
+const EV = { evasion: 300 }, ES = { es: 120 }, EVES = { evasion: 150, es: 60 }, AR = { armour: 300 }, ARES = { armour: 150, es: 60 };
 const CASOS = [
   ["Mirror of Kalandra", { base: "Mirror of Kalandra" }, "gordo"],
   ["Divine Orb", { base: "Divine Orb" }, "gordo"],
@@ -117,7 +117,14 @@ const CASOS = [
   ["Gemini Bow raro tier 2 (el de la captura)", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", ilvl: 82, tier: 2 }, "oculto"],
   ["Gemini Bow raro tier 5", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", ilvl: 82, tier: 5 }, "dorado"],
   ["Elegant Wraps raros tier 2 (los de la captura)", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 2, ...EVES }, "oculto"],
-  ["Guantes de Evasion/ES raros tier 3", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 3, ...EVES }, "rojo"],
+  ["Guantes de Evasion/ES raros tier 3 (no son los suyos)", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 3, ...EVES }, "oculto"],
+  ["Guantes de Armour/ES raros tier 3", { clase: "Gloves", base: "Signet Cuffs", rareza: "Rare", ilvl: 80, tier: 3, ...ARES }, "rojo"],
+  ["Faridun Mask rara tier 3 (Evasion/ES, la de la captura)", { clase: "Helmets", base: "Faridun Mask", rareza: "Rare", ilvl: 80, tier: 3, evasion: 171, es: 52 }, "oculto"],
+  ["Casco de ES puro raro tier 3", { clase: "Helmets", base: "Kamasan Tiara", rareza: "Rare", ilvl: 80, tier: 3, ...ES }, "rojo"],
+  ["Casco de Evasion pura raro tier 4", { clase: "Helmets", base: "Trapper Hood", rareza: "Rare", ilvl: 80, tier: 4, ...EV }, "oculto"],
+  ["Pechera de Evasion pura rara tier 3", { clase: "Body Armours", base: "Slipstrike Vest", rareza: "Rare", ilvl: 80, tier: 3, ...EV }, "rojo"],
+  ["Pechera de ES pura rara tier 4", { clase: "Body Armours", base: "Vile Robe", rareza: "Rare", ilvl: 80, tier: 4, ...ES }, "oculto"],
+  ["Botas híbridas raras tier 4", { clase: "Boots", base: "Sandsworn Sandals", rareza: "Rare", ilvl: 80, tier: 4, ...EVES }, "oculto"],
   ["Pechera de Armour rara tier 4", { clase: "Body Armours", base: "Vaal Cuirass", rareza: "Rare", ilvl: 82, tier: 4, ...AR }, "oculto"],
   ["Pechera de Armour rara tier 5", { clase: "Body Armours", base: "Vaal Cuirass", rareza: "Rare", ilvl: 82, tier: 5, ...AR }, "dorado"],
   ["Slipstrike Vest blanca con 3 huecos", { clase: "Body Armours", base: "Slipstrike Vest", huecos: 3, ilvl: 80, ...EV }, "gordo"],
@@ -215,7 +222,7 @@ for (const [que, objeto, esperado] of [
   ["láser en Soul Core of Quipolatl", { base: "Soul Core of Quipolatl" }, true],
   ["sin láser en Divine Orb", { base: "Divine Orb" }, false],
   ["sin láser en Chaos Orb", { base: "Chaos Orb" }, false],
-  ["láser en guantes tuyos tier 3", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", tier: 3, ...EVES }, true],
+  ["láser en guantes tuyos tier 3", { clase: "Gloves", base: "Signet Cuffs", rareza: "Rare", tier: 3, ...ARES }, true],
   ["sin sonido en Exalted Orb", { base: "Exalted Orb" }, "mudo"],
 ]) {
   const r = casar(objeto);

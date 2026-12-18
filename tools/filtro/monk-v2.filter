@@ -24,6 +24,7 @@ Show # gordo+laser pechera-hueco-de-mas
 	Class == "Body Armours"
 	BaseEvasion > 0
 	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 45
 	SetTextColor 196 18 26 255
 	SetBorderColor 196 18 26 255
@@ -519,11 +520,43 @@ Show # rojo gema Uncut Spirit Gem 9
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
-Show # rojo+laser tu-armadura-sin-identificar-tier3
+Show # rojo+laser tu-casco-sin-identificar-tier3
 	UnidentifiedItemTier >= 3
 	Rarity Rare
-	Class == "Body Armours" "Helmets" "Gloves"
+	Class == "Helmets"
+	BaseEnergyShield > 0
+	BaseEvasion 0
 	BaseArmour 0
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+	PlayEffect Cyan
+
+Show # rojo+laser tu-pechera-sin-identificar-tier3
+	UnidentifiedItemTier >= 3
+	Rarity Rare
+	Class == "Body Armours"
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+	PlayEffect Cyan
+
+Show # rojo+laser tu-guantes-sin-identificar-tier3
+	UnidentifiedItemTier >= 3
+	Rarity Rare
+	Class == "Gloves"
+	BaseArmour > 0
+	BaseEnergyShield > 0
+	BaseEvasion 0
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -536,7 +569,9 @@ Show # rojo+laser tus-botas-sin-identificar-tier4
 	UnidentifiedItemTier >= 4
 	Rarity Rare
 	Class == "Boots"
+	BaseEvasion > 0
 	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -575,6 +610,7 @@ Show # rojo+laser botas-evasion-ilvl82
 	Class == "Boots"
 	BaseEvasion > 0
 	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -820,10 +856,12 @@ Show # dorado joyas-raras
 	PlayAlertSound 2 180
 	MinimapIcon 1 Yellow Circle
 
-Show # dorado+laser casco-y-guantes-blancos-ilvl82
+Show # dorado+laser tu-casco-blanco-ilvl82
 	ItemLevel >= 82
 	Rarity Normal
-	Class == "Helmets" "Gloves"
+	Class == "Helmets"
+	BaseEnergyShield > 0
+	BaseEvasion 0
 	BaseArmour 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
@@ -833,10 +871,27 @@ Show # dorado+laser casco-y-guantes-blancos-ilvl82
 	MinimapIcon 1 Yellow Circle
 	PlayEffect Cyan
 
-Show # dorado tu-equipo-magico-tier5
+Show # dorado+laser tu-guantes-blanco-ilvl82
+	ItemLevel >= 82
+	Rarity Normal
+	Class == "Gloves"
+	BaseArmour > 0
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+	PlayEffect Cyan
+
+Show # dorado tu-casco-magico-tier5
 	UnidentifiedItemTier >= 5
 	Rarity Magic
-	Class == "Body Armours" "Helmets" "Gloves" "Boots"
+	Class == "Helmets"
+	BaseEnergyShield > 0
+	BaseEvasion 0
 	BaseArmour 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
@@ -845,12 +900,86 @@ Show # dorado tu-equipo-magico-tier5
 	PlayAlertSound 2 180
 	MinimapIcon 1 Yellow Circle
 
-Show # dorado tus-huecos-con-hueco-de-mas
+Show # dorado tu-pechera-magico-tier5
+	UnidentifiedItemTier >= 5
+	Rarity Magic
+	Class == "Body Armours"
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
+Show # dorado tu-guantes-magico-tier5
+	UnidentifiedItemTier >= 5
+	Rarity Magic
+	Class == "Gloves"
+	BaseArmour > 0
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
+Show # dorado tu-botas-magico-tier5
+	UnidentifiedItemTier >= 5
+	Rarity Magic
+	Class == "Boots"
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
+Show # dorado tu-casco-con-hueco-de-mas
 	Corrupted False
 	Sockets >= 2
 	Rarity Normal Magic Rare
-	Class == "Helmets" "Gloves" "Boots"
+	Class == "Helmets"
+	BaseEnergyShield > 0
+	BaseEvasion 0
 	BaseArmour 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
+Show # dorado tu-guantes-con-hueco-de-mas
+	Corrupted False
+	Sockets >= 2
+	Rarity Normal Magic Rare
+	Class == "Gloves"
+	BaseArmour > 0
+	BaseEnergyShield > 0
+	BaseEvasion 0
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
+Show # dorado tu-botas-con-hueco-de-mas
+	Corrupted False
+	Sockets >= 2
+	Rarity Normal Magic Rare
+	Class == "Boots"
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
 	SetBorderColor 242 194 48 255
