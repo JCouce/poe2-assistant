@@ -164,6 +164,26 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
   regla(`${tipo}-blancas-y-azules-ilvl${ilvl}`, BASE_MORADA, [`ItemLevel >= ${ilvl}`, "Rarity Normal Magic", `BaseType == ${comillas(nombres)}`]);
 }
 
+// Anillos (state/informes/bases/ring.md): un mod suelto no vale nada; se paga la pareja prefijo + sufijo en una base buena.
+// Dos líneas HasExplicitMod en la misma regla exigen las dos a la vez.
+{
+  const ANILLOS = ["Gold Ring", "Prismatic Ring", "Amethyst Ring", "Topaz Ring", "Ruby Ring", "Sapphire Ring"].filter((b) => conocidos.has(b));
+  const ILVL_ANILLOS = 75; // desde aquí sale el tier 1 phys; las resistencias sueltas de tier 1 piden 82
+  const base = ["Identified True", "Rarity Magic"];
+  const oro = [...base, `BaseType == "Gold Ring"`];
+  const DANO_O_VIDA = ["Flaring", "Cremating", "Entombing", "Electrocuting", "Virile"];
+  const RESISTENCIA = ["of the Rainbow", "of Bameth", "of Tzteosh", "of Haast", "of Ephij"];
+  const RARITY_PRE = ["Hoarder's", "Collector's", "Magpie's"], RARITY_SUF = ["of Archaeology", "of Raiding", "of Plunder"];
+  regla("anillo-identificado-dano-o-vida-tier1-mas-resistencia-tier1", 0, [...base, `BaseType == ${comillas(ANILLOS)}`, `HasExplicitMod >=1 ${comillas(DANO_O_VIDA)}`, `HasExplicitMod >=1 ${comillas(RESISTENCIA)}`]);
+  regla("gold-ring-identificado-phys-tier1-mas-all-res-tier2", 0, [...oro, `HasExplicitMod >=1 "Flaring"`, `HasExplicitMod >=1 "of Variegation"`]);
+  regla("gold-ring-identificado-doble-rarity-alta", 0, [...oro, `HasExplicitMod >=1 "Hoarder's"`, `HasExplicitMod >=1 "of Archaeology" "of Raiding"`]);
+  regla("gold-ring-identificado-doble-rarity-alta-2", 0, [...oro, `HasExplicitMod >=1 "Collector's"`, `HasExplicitMod >=1 "of Archaeology"`]);
+  regla("gold-ring-identificado-doble-rarity", 1, [...oro, `HasExplicitMod >=1 ${comillas(RARITY_PRE)}`, `HasExplicitMod >=1 ${comillas(RARITY_SUF)}`]);
+  regla("gold-ring-identificado-phys-tier1", 1, [...oro, `HasExplicitMod >=1 "Flaring"`]);
+  ocultar("anillos-identificados-sin-pareja-que-se-pague", [...base, `BaseType == ${comillas(ANILLOS)}`]);
+  regla(`anillos-blancos-y-azules-ilvl${ILVL_ANILLOS}`, BASE_MORADA, [`ItemLevel >= ${ILVL_ANILLOS}`, "Rarity Normal Magic", `BaseType == ${comillas(ANILLOS)}`]);
+}
+
 // ---------- 1 · Rojo ----------
 titulo("1 · ROJO: de 2 a 5 chaos, y tu equipo bueno");
 apilables(1);

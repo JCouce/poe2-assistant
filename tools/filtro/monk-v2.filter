@@ -364,6 +364,108 @@ Show # base quarterstaves-blancas-y-azules-ilvl82
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo anillo-identificado-dano-o-vida-tier1-mas-resistencia-tier1
+	Identified True
+	Rarity Magic
+	BaseType == "Amethyst Ring" "Gold Ring" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring"
+	HasExplicitMod >=1 "Cremating" "Electrocuting" "Entombing" "Flaring" "Virile"
+	HasExplicitMod >=1 "of Bameth" "of Ephij" "of Haast" "of Tzteosh" "of the Rainbow"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-ring-identificado-phys-tier1-mas-all-res-tier2
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Ring"
+	HasExplicitMod >=1 "Flaring"
+	HasExplicitMod >=1 "of Variegation"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-ring-identificado-doble-rarity-alta
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Ring"
+	HasExplicitMod >=1 "Hoarder's"
+	HasExplicitMod >=1 "of Archaeology" "of Raiding"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-ring-identificado-doble-rarity-alta-2
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Ring"
+	HasExplicitMod >=1 "Collector's"
+	HasExplicitMod >=1 "of Archaeology"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo gold-ring-identificado-doble-rarity
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Ring"
+	HasExplicitMod >=1 "Collector's" "Hoarder's" "Magpie's"
+	HasExplicitMod >=1 "of Archaeology" "of Plunder" "of Raiding"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo gold-ring-identificado-phys-tier1
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Ring"
+	HasExplicitMod >=1 "Flaring"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Hide # oculto anillos-identificados-sin-pareja-que-se-pague
+	Identified True
+	Rarity Magic
+	BaseType == "Amethyst Ring" "Gold Ring" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring"
+	SetFontSize 18
+	SetBorderColor 0 0 0 0
+	SetBackgroundColor 0 0 0 0
+	DisableDropSound True
+
+Show # base anillos-blancos-y-azules-ilvl75
+	ItemLevel >= 75
+	Rarity Normal Magic
+	BaseType == "Amethyst Ring" "Gold Ring" "Prismatic Ring" "Ruby Ring" "Sapphire Ring" "Topaz Ring"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 150 255 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 4 200
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
 #====================================
 # 1 · ROJO: de 2 a 5 chaos, y tu equipo bueno
 #====================================
