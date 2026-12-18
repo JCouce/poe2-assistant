@@ -217,6 +217,33 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
   regla(`anillos-blancos-y-azules-ilvl${ILVL_ANILLOS}`, BASE_MORADA, [`ItemLevel >= ${ILVL_ANILLOS}`, "Rarity Normal Magic", `BaseType == ${comillas(ANILLOS)}`]);
 }
 
+// Amuletos (state/informes/bases/amulet.md): aquí un sufijo de niveles de skills vale él solo, en cualquier base,
+// y con él el Spirit de cualquier tier (decisión de Javier). Gold y Solar suben el precio de 2 a 5 veces.
+{
+  const MORADAS = ["Gold Amulet", "Solar Amulet", "Stellar Amulet", "Jade Amulet"].filter((b) => conocidos.has(b));
+  const ILVL_AMULETOS = 75; // desde aquí sale +3 a skills
+  const azul = ["Identified True", "Rarity Magic"];
+  const cualquiera = [...azul, `Class == "Amulets"`];
+  const en = (...bases) => [...azul, `BaseType == ${comillas(bases.filter((b) => conocidos.has(b)))}`];
+  const MAS3 = ["of the Sharpshooter", "of Battle", "of the Sorcerer"]; // +3 Projectile, Melee, Spell
+  const MAS2 = ["of the Fletcher", "of Dueling"]; // +2 Projectile, Melee
+  const SPIRIT = ["Countess'", "Marchioness'", "Viscountess'", "Baronness'", "Lady's"];
+  const mod = (...nombres) => `HasExplicitMod >=1 ${comillas(nombres)}`;
+  regla("amuleto-identificado-mas-3-a-skills", 0, [...cualquiera, mod(...MAS3)]);
+  regla("amuleto-identificado-spirit-mas-niveles-de-skills", 0, [...cualquiera, mod(...SPIRIT), mod(...MAS3, ...MAS2)]);
+  regla("gold-o-solar-identificado-mas-3-minion", 0, [...en("Gold Amulet", "Solar Amulet"), mod("of the Overseer")]);
+  regla("gold-o-solar-identificado-spirit-tier1-mas-all-res-tier1", 0, [...en("Gold Amulet", "Solar Amulet"), mod("Countess'"), mod("of the Span")]);
+  regla("gold-amulet-identificado-spirit-tier1-mas-all-attributes-tier1", 0, [...en("Gold Amulet"), mod("Countess'"), mod("of the Infinite")]);
+  regla("amuleto-identificado-mas-3-minion", 1, [...cualquiera, mod("of the Overseer")]);
+  regla("amuleto-identificado-spirit-tier1-mas-all-attributes-tier1", 1, [...cualquiera, mod("Countess'"), mod("of the Infinite")]);
+  regla("amuleto-identificado-life-tier1-mas-2-projectile", 1, [...cualquiera, mod("Athlete's"), mod("of the Fletcher")]);
+  regla("gold-o-solar-identificado-mas-2-a-skills", 1, [...en("Gold Amulet", "Solar Amulet"), mod(...MAS2)]);
+  regla("gold-amulet-identificado-life-tier1-mas-all-res-tier1", 1, [...en("Gold Amulet"), mod("Athlete's"), mod("of the Span")]);
+  regla("gold-amulet-identificado-doble-rarity-alta", 1, [...en("Gold Amulet"), mod("Hoarder's"), mod("of Archaeology")]);
+  ocultar("amuletos-identificados-sin-nada-que-se-pague", [...azul, `BaseType == ${comillas(MORADAS)}`]);
+  regla(`amuletos-blancos-y-azules-ilvl${ILVL_AMULETOS}`, BASE_MORADA, [`ItemLevel >= ${ILVL_AMULETOS}`, "Rarity Normal Magic", `BaseType == ${comillas(MORADAS)}`]);
+}
+
 // ---------- 1 · Rojo ----------
 titulo("1 · ROJO: de 2 a 5 chaos, y tu equipo bueno");
 apilables(1);

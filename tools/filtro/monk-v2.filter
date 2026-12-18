@@ -481,6 +481,171 @@ Show # base anillos-blancos-y-azules-ilvl75
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo amuleto-identificado-mas-3-a-skills
+	Identified True
+	Rarity Magic
+	Class == "Amulets"
+	HasExplicitMod >=1 "of Battle" "of the Sharpshooter" "of the Sorcerer"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo amuleto-identificado-spirit-mas-niveles-de-skills
+	Identified True
+	Rarity Magic
+	Class == "Amulets"
+	HasExplicitMod >=1 "Baronness'" "Countess'" "Lady's" "Marchioness'" "Viscountess'"
+	HasExplicitMod >=1 "of Battle" "of Dueling" "of the Fletcher" "of the Sharpshooter" "of the Sorcerer"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-o-solar-identificado-mas-3-minion
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet" "Solar Amulet"
+	HasExplicitMod >=1 "of the Overseer"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-o-solar-identificado-spirit-tier1-mas-all-res-tier1
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet" "Solar Amulet"
+	HasExplicitMod >=1 "Countess'"
+	HasExplicitMod >=1 "of the Span"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo gold-amulet-identificado-spirit-tier1-mas-all-attributes-tier1
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet"
+	HasExplicitMod >=1 "Countess'"
+	HasExplicitMod >=1 "of the Infinite"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo amuleto-identificado-mas-3-minion
+	Identified True
+	Rarity Magic
+	Class == "Amulets"
+	HasExplicitMod >=1 "of the Overseer"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo amuleto-identificado-spirit-tier1-mas-all-attributes-tier1
+	Identified True
+	Rarity Magic
+	Class == "Amulets"
+	HasExplicitMod >=1 "Countess'"
+	HasExplicitMod >=1 "of the Infinite"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo amuleto-identificado-life-tier1-mas-2-projectile
+	Identified True
+	Rarity Magic
+	Class == "Amulets"
+	HasExplicitMod >=1 "Athlete's"
+	HasExplicitMod >=1 "of the Fletcher"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo gold-o-solar-identificado-mas-2-a-skills
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet" "Solar Amulet"
+	HasExplicitMod >=1 "of Dueling" "of the Fletcher"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo gold-amulet-identificado-life-tier1-mas-all-res-tier1
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet"
+	HasExplicitMod >=1 "Athlete's"
+	HasExplicitMod >=1 "of the Span"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # rojo gold-amulet-identificado-doble-rarity-alta
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet"
+	HasExplicitMod >=1 "Hoarder's"
+	HasExplicitMod >=1 "of Archaeology"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Hide # oculto amuletos-identificados-sin-nada-que-se-pague
+	Identified True
+	Rarity Magic
+	BaseType == "Gold Amulet" "Jade Amulet" "Solar Amulet" "Stellar Amulet"
+	SetFontSize 18
+	SetBorderColor 0 0 0 0
+	SetBackgroundColor 0 0 0 0
+	DisableDropSound True
+
+Show # base amuletos-blancos-y-azules-ilvl75
+	ItemLevel >= 75
+	Rarity Normal Magic
+	BaseType == "Gold Amulet" "Jade Amulet" "Solar Amulet" "Stellar Amulet"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 150 255 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 4 200
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
 #====================================
 # 1 · ROJO: de 2 a 5 chaos, y tu equipo bueno
 #====================================
