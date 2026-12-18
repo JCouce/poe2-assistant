@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 const aqui = dirname(fileURLToPath(import.meta.url));
 const FILTRO = process.argv[2] ?? join(homedir(), "Downloads/monk-v2.filter");
 const BASE = process.argv[3] ?? join(homedir(), "Downloads/monk-estricto.filter");
-const { rate, out: secciones } = JSON.parse(readFileSync(join(aqui, "precios.json"), "utf8"));
+const { rate, rateUnicos = rate, out: secciones } = JSON.parse(readFileSync(join(aqui, "precios.json"), "utf8"));
 const resumen = JSON.parse(readFileSync(join(aqui, "resumen.json"), "utf8"));
 
 // ---------- Lector del filtro ----------
@@ -118,7 +118,13 @@ const CASOS = [
   ["Gemini Bow raro tier 5", { clase: "Bows", base: "Gemini Bow", rareza: "Rare", ilvl: 82, tier: 5 }, "dorado"],
   ["Elegant Wraps raros tier 2 (los de la captura)", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 2, ...EVES }, "oculto"],
   ["Guantes de Evasion/ES raros tier 3 (no son los suyos)", { clase: "Gloves", base: "Elegant Wraps", rareza: "Rare", ilvl: 80, tier: 3, ...EVES }, "oculto"],
-  ["Guantes de Armour/ES raros tier 3", { clase: "Gloves", base: "Signet Cuffs", rareza: "Rare", ilvl: 80, tier: 3, ...ARES }, "rojo"],
+  ["Guantes de Armour/ES raros tier 3 (no son los suyos)", { clase: "Gloves", base: "Signet Cuffs", rareza: "Rare", ilvl: 80, tier: 3, ...ARES }, "oculto"],
+  ["Guantes de Evasion pura raros tier 3", { clase: "Gloves", base: "Vaal Wraps", rareza: "Rare", ilvl: 80, tier: 3, ...EV }, "rojo"],
+  ["Único en Lapis Amulet (el mejor no llega a 1 chaos)", { clase: "Amulets", base: "Lapis Amulet", rareza: "Unique" }, "oculto"],
+  ["Charm único", { clase: "Charms", base: "Topaz Charm", rareza: "Unique" }, "dorado"],
+  ["Frasco único", { clase: "Life Flasks", base: "Gargantuan Life Flask", rareza: "Unique" }, "dorado"],
+  ["Joya única de base sin precio", { clase: "Jewels", base: "Base Inventada", rareza: "Unique" }, "dorado"],
+  ["Tablet única de base sin precio", { clase: "Tablet", base: "Base Inventada", rareza: "Unique" }, "dorado"],
   ["Faridun Mask rara tier 3 (Evasion/ES, la de la captura)", { clase: "Helmets", base: "Faridun Mask", rareza: "Rare", ilvl: 80, tier: 3, evasion: 171, es: 52 }, "oculto"],
   ["Casco de ES puro raro tier 3", { clase: "Helmets", base: "Kamasan Tiara", rareza: "Rare", ilvl: 80, tier: 3, ...ES }, "rojo"],
   ["Casco de Evasion pura raro tier 4", { clase: "Helmets", base: "Trapper Hood", rareza: "Rare", ilvl: 80, tier: 4, ...EV }, "oculto"],
@@ -222,11 +228,36 @@ for (const [que, objeto, esperado] of [
   ["láser en Soul Core of Quipolatl", { base: "Soul Core of Quipolatl" }, true],
   ["sin láser en Divine Orb", { base: "Divine Orb" }, false],
   ["sin láser en Chaos Orb", { base: "Chaos Orb" }, false],
-  ["láser en guantes tuyos tier 3", { clase: "Gloves", base: "Signet Cuffs", rareza: "Rare", tier: 3, ...ARES }, true],
+  ["láser en guantes tuyos tier 3", { clase: "Gloves", base: "Vaal Wraps", rareza: "Rare", tier: 3, ...EV }, true],
   ["sin sonido en Exalted Orb", { base: "Exalted Orb" }, "mudo"],
 ]) {
   const r = casar(objeto);
   comprobar(que, esperado === "mudo" ? (r.sonido ? "suena" : "mudo") : r.laser, esperado);
+}
+// Únicos: contado otra vez desde los precios. Cada base se ve o no según el corte de su apartado.
+{
+  const CORTE = { UniqueWeapons: 5, UniqueArmours: 8, UniqueAccessories: 1 };
+  const CLASE = { UniqueWeapons: "Bows", UniqueArmours: "Gloves", UniqueAccessories: "Rings", UniqueFlasks: "Life Flasks", UniqueCharms: "Charms", UniqueJewels: "Jewels", UniqueTablets: "Tablet" };
+  const mejor = new Map();
+  for (const [clave, lineas] of Object.entries(secciones)) {
+    if (!clave.startsWith("st:")) continue;
+    const tipo = clave.slice(3);
+    for (const [nombre, divines] of lineas) {
+      const b = nombre.split(" / ").pop();
+      if (!conocidos.has(b)) continue;
+      const p = mejor.get(b) ?? { chaos: 0, corte: Infinity, tipo };
+      mejor.set(b, { chaos: Math.max(p.chaos, divines * rateUnicos), corte: Math.min(p.corte, CORTE[tipo] ?? 0), tipo: p.tipo });
+    }
+  }
+  let mal = [], vistos = 0, ocultos = 0;
+  for (const [b, { chaos, corte, tipo }] of mejor) {
+    const sale = verEscalon({ base: b, rareza: "Unique", clase: CLASE[tipo] });
+    const debeVerse = chaos >= corte;
+    if (debeVerse) vistos += 1; else ocultos += 1;
+    if (debeVerse === (sale === "oculto")) mal.push(`${b} (${chaos.toFixed(2)}c, corte ${corte}): ${sale}`);
+  }
+  comprobar("bases de único mal clasificadas frente a su corte", mal.slice(0, 5).join("; ") || "ninguna", "ninguna");
+  console.log(`Únicos: ${mejor.size} bases con precio; ${vistos} se ven y ${ocultos} se ocultan.`);
 }
 // Un único barato y uno barato pero corrupto.
 const barata = [...usados].find((b) => casar({ base: b, rareza: "Unique", clase: "x" })?.etiqueta.includes("unicos-de-base-corriente"));

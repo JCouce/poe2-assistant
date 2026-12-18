@@ -19,10 +19,10 @@
     "claro": 2
   },
   "unicosPorBase": {
-    "gordo": 60,
-    "rojo": 22,
-    "dorado": 128,
-    "oculto": 173
+    "gordo": 51,
+    "rojo": 10,
+    "dorado": 14,
+    "oculto": 308
   },
   "conLaser": 19,
   "sinNombreEnElFiltroBase": [

@@ -101,7 +101,7 @@ Show # gordo gema Uncut Spirit Gem 8
 
 Show # gordo unicos
 	Rarity Unique
-	BaseType == "Aberrant Sledge" "Abyss Tablet" "Amber Amulet" "Amethyst Ring" "Anemic Flask" "Array Buckler" "Bloodstone Amulet" "Chain Tiara" "Crucible Tower Shield" "Cursed Blade" "Decorated Helm" "Diamond" "Embroidered Gloves" "Emerald" "Engraved Bracers" "Fierce Greathelm" "Gargantuan Mana Flask" "Garment" "Giant Maul" "Golden Charm" "Grand Manchettes" "Grand Regalia" "Heartwood Shortbow" "Heavy Belt" "Intricate Crest Shield" "Irradiated Tablet" "Jade Amulet" "Lamellar Mail" "Lavish Crown" "Leather Vest" "Maji Platemail" "Morning Star" "Moulded Mitts" "Ornate Gauntlets" "Ornate Ringmail" "Plumed Cap" "Primed Quiver" "Prismatic Ring" "Reckoner Jacket" "Ring" "Ritual Tablet" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Shrine Sceptre" "Silk Robe" "Silver Charm" "Stellar Amulet" "Stone Charm" "Time-Lost Diamond" "Timeless Jewel" "Transcendent Mana Flask" "Trarthan Cannon" "Tribal Mask" "Two-Stone Ring" "Ultimate Mana Flask" "Unset Ring" "Utility Belt" "Wide Belt"
+	BaseType == "Aberrant Sledge" "Abyss Tablet" "Amber Amulet" "Anemic Flask" "Bloodstone Amulet" "Chain Tiara" "Crucible Tower Shield" "Cursed Blade" "Diamond" "Emerald" "Engraved Bracers" "Gargantuan Mana Flask" "Garment" "Giant Maul" "Golden Charm" "Grand Manchettes" "Grand Regalia" "Heartwood Shortbow" "Heavy Belt" "Intricate Crest Shield" "Irradiated Tablet" "Jade Amulet" "Lamellar Mail" "Lavish Crown" "Leather Vest" "Maji Platemail" "Morning Star" "Moulded Mitts" "Ornate Gauntlets" "Ornate Ringmail" "Plumed Cap" "Primed Quiver" "Prismatic Ring" "Ring" "Ruby" "Runic Fork" "Sacred Focus" "Sapphire" "Shrine Sceptre" "Silk Robe" "Silver Charm" "Stellar Amulet" "Stone Charm" "Time-Lost Diamond" "Timeless Jewel" "Tribal Mask" "Two-Stone Ring" "Ultimate Mana Flask" "Unset Ring" "Utility Belt" "Wide Belt"
 	SetFontSize 45
 	SetTextColor 196 18 26 255
 	SetBorderColor 196 18 26 255
@@ -554,9 +554,9 @@ Show # rojo+laser tu-guantes-sin-identificar-tier3
 	UnidentifiedItemTier >= 3
 	Rarity Rare
 	Class == "Gloves"
-	BaseArmour > 0
-	BaseEnergyShield > 0
-	BaseEvasion 0
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -636,7 +636,7 @@ Show # rojo+laser hibridas-chaos-inoculation-ilvl82
 
 Show # rojo unicos
 	Rarity Unique
-	BaseType == "Ashbark Talisman" "Blacksteel Tower Shield" "Brimmed Helm" "Composite Bow" "Conqueror Plate" "Deified Crest Shield" "Felt Cap" "Furtive Wraps" "Grand Spear" "Heavy Crown" "Knight Armour" "Mail Belt" "Ornate Belt" "Riveted Mitts" "Sapphire Ring" "Solar Amulet" "Stoic Sceptre" "Thawing Charm" "Torment Club" "Ultimate Life Flask" "Veridical Chain" "Viper Cap"
+	BaseType == "Amethyst Ring" "Mail Belt" "Ornate Belt" "Plate Belt" "Ritual Tablet" "Sapphire Ring" "Solar Amulet" "Thawing Charm" "Transcendent Mana Flask" "Ultimate Life Flask"
 	SetFontSize 42
 	SetTextColor 255 255 255 255
 	SetBorderColor 255 255 255 255
@@ -875,9 +875,9 @@ Show # dorado+laser tu-guantes-blanco-ilvl82
 	ItemLevel >= 82
 	Rarity Normal
 	Class == "Gloves"
-	BaseArmour > 0
-	BaseEnergyShield > 0
-	BaseEvasion 0
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
 	SetBorderColor 242 194 48 255
@@ -918,9 +918,9 @@ Show # dorado tu-guantes-magico-tier5
 	UnidentifiedItemTier >= 5
 	Rarity Magic
 	Class == "Gloves"
-	BaseArmour > 0
-	BaseEnergyShield > 0
-	BaseEvasion 0
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
 	SetBorderColor 242 194 48 255
@@ -962,9 +962,9 @@ Show # dorado tu-guantes-con-hueco-de-mas
 	Sockets >= 2
 	Rarity Normal Magic Rare
 	Class == "Gloves"
-	BaseArmour > 0
-	BaseEnergyShield > 0
-	BaseEvasion 0
+	BaseEvasion > 0
+	BaseArmour 0
+	BaseEnergyShield 0
 	SetFontSize 38
 	SetTextColor 242 194 48 255
 	SetBorderColor 242 194 48 255
@@ -1020,6 +1020,16 @@ Show # dorado otros-cualquier-equipo-tier5
 	PlayAlertSound 2 180
 	MinimapIcon 1 Yellow Circle
 
+Show # dorado charms-frascos-joyas-y-tablets-unicos
+	Rarity Unique
+	Class == "Charms" "Life Flasks" "Mana Flasks" "Jewels" "Tablet"
+	SetFontSize 38
+	SetTextColor 242 194 48 255
+	SetBorderColor 242 194 48 255
+	SetBackgroundColor 12 10 8 255
+	PlayAlertSound 2 180
+	MinimapIcon 1 Yellow Circle
+
 Show # dorado unicos-con-algo-especial
 	Rarity Unique
 	Corrupted True
@@ -1042,7 +1052,7 @@ Show # dorado unicos-con-calidad
 
 Show # dorado unicos
 	Rarity Unique
-	BaseType == "Adorned Coat" "Aeonic Quarterstaff" "Altar Robe" "Amethyst Charm" "Ancient Leggings" "Ancient Visor" "Arcane Raiment" "Assassin Garb" "Barbed Spear" "Braced Sabatons" "Breach Tablet" "Broadhead Quiver" "Burnished Gauntlets" "Champion Cuirass" "Chronal Sceptre" "Cinched Boots" "Closed Helm" "Conscripted Instrument" "Corvus Mantle" "Covert Hood" "Crumbling Maul" "Death Mask" "Delirium Tablet" "Desolate Crossbow" "Destroyer Mitts" "Doubled Gauntlets" "Dousing Charm" "Emerald Ring" "Explorer Armour" "Exquisite Vest" "Fanatic Bow" "Feathered Sandals" "Fine Belt" "Fine Bracers" "Flanged Mace" "Fur Plate" "Gauze Wraps" "Gilded Vestments" "Glacial Fortress" "Gold Amulet" "Gold Ring" "Goldcast Cuffs" "Goliath Greathelm" "Grand Cuisses" "Grand Visage" "Grounding Charm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Helix Spear" "Heraldric Tower Shield" "Heroic Armour" "Hooded Mask" "Hunter Hood" "Hunting Shoes" "Iron Crown" "Iron Ring" "Jade Tiara" "Lace Hood" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leatherbound Hood" "Loaded Belt" "Martyr Crown" "Oak Greathammer" "Overseer Tablet" "Pathfinder Coat" "Pearl Ring" "Penetrating Quiver" "Perching Staff" "Permafrost Staff" "Pilgrim Vestments" "Plate Belt" "Pointed Maul" "Primal Markings" "Pronged Spear" "Pyrophyte Staff" "Rattling Sceptre" "Ravenous Staff" "Revered Vestments" "Ringmail Gauntlets" "Roaring Staff" "Rope Cuffs" "Ruby Charm" "Ruby Ring" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Regalia" "Scale Mail" "Scarlet Pendant" "Seaglass Spear" "Searing Wand" "Secured Leggings" "Shaded Mask" "Shaman Mantle" "Shortbow" "Shrouded Vest" "Siphoning Wand" "Smuggler Coat" "Sombre Gloves" "Spiked Club" "Spined Bracers" "Spiral Wraps" "Spired Greathelm" "Spiritbone Crown" "Staunching Charm" "Stocky Mitts" "Stone Greaves" "Tattered Robe" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver" "Trimmed Greaves" "Twisted Wand" "Utility Wraps" "Vaal Tower Shield" "Velvet Cap" "Vermeil Circlet" "Volant Quiver" "Warding Quarterstaff" "Winged Spear" "Wrapped Sandals"
+	BaseType == "Amethyst Charm" "Antidote Charm" "Breach Tablet" "Delirium Tablet" "Dousing Charm" "Gargantuan Life Flask" "Gold Ring" "Grounding Charm" "Overseer Tablet" "Ruby Charm" "Sapphire Charm" "Staunching Charm" "Topaz Charm" "Veridical Chain"
 	SetFontSize 38
 	SetTextColor 242 194 48 255
 	SetBorderColor 242 194 48 255
@@ -1148,16 +1158,6 @@ Hide # oculto gemas-de-skill-bajas
 	SetBackgroundColor 0 0 0 0
 	DisableDropSound True
 
-Show # dorado charms-unicos
-	Rarity Unique
-	Class == "Charms"
-	SetFontSize 38
-	SetTextColor 242 194 48 255
-	SetBorderColor 242 194 48 255
-	SetBackgroundColor 12 10 8 255
-	PlayAlertSound 2 180
-	MinimapIcon 1 Yellow Circle
-
 Show # dorado golden-charm-blanco
 	Rarity Normal
 	Class == "Charms"
@@ -1171,7 +1171,7 @@ Show # dorado golden-charm-blanco
 
 Hide # oculto unicos-de-base-corriente
 	Rarity Unique
-	BaseType == "Abyssal Signet" "Acrid Wand" "Aged Cuffs" "Ancestral Mail" "Anchorite Garb" "Ancient Mail" "Antidote Charm" "Antler Focus" "Artillery Bow" "Ashen Staff" "Attuned Wand" "Azure Amulet" "Barricade Tower Shield" "Beaded Circlet" "Blazon Crest Shield" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Tower Shield" "Bronze Greaves" "Buckled Wraps" "Chain Mail" "Changeling Talisman" "Chiming Staff" "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Corsair Cap" "Covered Sabatons" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crude Bow" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Double Belt" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Engraved Focus" "Execratus Hammer" "Face Mask" "Familial Talisman" "Feathered Robe" "Feathered Tiara" "Felled Greatclub" "Fire Quiver" "Firm Bracers" "Forge Maul" "Forked Spear" "Frigid Wand" "Full Plate" "Galvanic Wand" "Gargantuan Life Flask" "Gelid Staff" "Gladiator Armour" "Gold Circlet" "Gothic Quarterstaff" "Guarded Helm" "Hermit Garb" "Hewn Mask" "Hexer's Robe" "Horned Crown" "Hunting Spear" "Intricate Gloves" "Iron Buckler" "Iron Cuirass" "Iron Greaves" "Ironhead Spear" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Laced Boots" "Laminate Buckler" "Leaden Greathammer" "Leather Buckler" "Linen Belt" "Lizardscale Boots" "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Nettle Talisman" "Omen Crest Shield" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Pauascale Gloves" "Plate Gauntlets" "Plated Buckler" "Quilted Vest" "Rampart Tower Shield" "Rawhide Belt" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Rhoahide Coat" "Ridged Buckler" "Rogue Armour" "Rough Greaves" "Rusted Cuirass" "Sacrificial Mantle" "Sapphire Charm" "Scout's Vest" "Sectioned Bracers" "Serpentscale Coat" "Shabby Hood" "Shielded Helm" "Sigil Crest Shield" "Silk Slippers" "Slim Mace" "Soldier Greathelm" "Solid Mask" "Spiked Buckler" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Straw Sandals" "Strider Vest" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tempered Mitts" "Temple Maul" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Charm" "Topaz Ring" "Twig Circlet" "Twig Focus" "Vaal Cuirass" "Veiled Mask" "Venerable Defender" "Vicious Talisman" "Visceral Quiver" "Visored Helm" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment" "War Spear" "Warden Bow" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Zealot Bow"
+	BaseType == "Abyssal Signet" "Acrid Wand" "Adorned Coat" "Aeonic Quarterstaff" "Aged Cuffs" "Altar Robe" "Ancestral Mail" "Anchorite Garb" "Ancient Leggings" "Ancient Mail" "Ancient Visor" "Antler Focus" "Arcane Raiment" "Array Buckler" "Artillery Bow" "Ashbark Talisman" "Ashen Staff" "Assassin Garb" "Attuned Wand" "Azure Amulet" "Barbed Spear" "Barricade Tower Shield" "Beaded Circlet" "Blacksteel Tower Shield" "Blazon Crest Shield" "Blunt Quiver" "Bold Sabatons" "Bolstered Mitts" "Bone Raiment" "Bone Wand" "Braced Sabatons" "Braced Tower Shield" "Brimmed Helm" "Broadhead Quiver" "Bronze Greaves" "Buckled Wraps" "Burnished Gauntlets" "Chain Mail" "Champion Cuirass" "Changeling Talisman" "Chiming Staff" "Chronal Sceptre" "Cinched Boots" "Clasped Sceptre" "Cleric Vestments" "Cloaked Mail" "Closed Helm" "Composite Bow" "Conqueror Plate" "Conscripted Instrument" "Corsair Cap" "Corvus Mantle" "Covered Sabatons" "Covert Hood" "Cowled Helm" "Crescent Quarterstaff" "Crescent Targe" "Crimson Amulet" "Crude Bow" "Crumbling Maul" "Crystal Focus" "Cultist Crown" "Cultist Greathammer" "Death Mask" "Decorated Helm" "Deified Crest Shield" "Desolate Crossbow" "Destroyer Mitts" "Double Belt" "Doubled Gauntlets" "Druidic Staff" "Dualstring Bow" "Dyad Crossbow" "Elementalist Robe" "Elite Greathelm" "Emblem Crest Shield" "Embossed Boots" "Embroidered Gloves" "Emerald Ring" "Engraved Focus" "Execratus Hammer" "Explorer Armour" "Exquisite Vest" "Face Mask" "Familial Talisman" "Fanatic Bow" "Feathered Robe" "Feathered Sandals" "Feathered Tiara" "Felled Greatclub" "Felt Cap" "Fierce Greathelm" "Fine Belt" "Fine Bracers" "Fire Quiver" "Firm Bracers" "Flanged Mace" "Forge Maul" "Forked Spear" "Frigid Wand" "Full Plate" "Fur Plate" "Furtive Wraps" "Galvanic Wand" "Gauze Wraps" "Gelid Staff" "Gilded Vestments" "Glacial Fortress" "Gladiator Armour" "Gold Amulet" "Gold Circlet" "Goldcast Cuffs" "Goliath Greathelm" "Gothic Quarterstaff" "Grand Cuisses" "Grand Spear" "Grand Visage" "Guarded Helm" "Hardwood Spear" "Hardwood Targe" "Havoc Raiment" "Heavy Bow" "Heavy Crown" "Helix Spear" "Heraldric Tower Shield" "Hermit Garb" "Heroic Armour" "Hewn Mask" "Hexer's Robe" "Hooded Mask" "Horned Crown" "Hunter Hood" "Hunting Shoes" "Hunting Spear" "Intricate Gloves" "Iron Buckler" "Iron Crown" "Iron Cuirass" "Iron Greaves" "Iron Ring" "Ironhead Spear" "Jade Tiara" "Jewelled Gloves" "Jingling Crest Shield" "Kalguuran Cuffs" "Kalguuran Forgehammer" "Keth Raiment" "Knight Armour" "Lace Hood" "Laced Boots" "Laminate Buckler" "Lapis Amulet" "Lattice Sandals" "Layered Gauntlets" "Lazuli Ring" "Leaden Greathammer" "Leather Buckler" "Leatherbound Hood" "Linen Belt" "Lizardscale Boots" "Loaded Belt" "Long Belt" "Long Quarterstaff" "Lumbering Talisman" "Lunar Amulet" "Magus Tiara" "Mail Sabatons" "Mail Vestments" "Makeshift Crossbow" "Marabout Garb" "Maraketh Cuirass" "Martyr Crown" "Nettle Talisman" "Oak Greathammer" "Omen Crest Shield" "Omen Sceptre" "Ornate Buckler" "Painted Tower Shield" "Pathfinder Coat" "Pauascale Gloves" "Pearl Ring" "Penetrating Quiver" "Perching Staff" "Permafrost Staff" "Pilgrim Vestments" "Plate Gauntlets" "Plated Buckler" "Pointed Maul" "Primal Markings" "Pronged Spear" "Pyrophyte Staff" "Quilted Vest" "Rampart Tower Shield" "Rattling Sceptre" "Ravenous Staff" "Rawhide Belt" "Reckoner Jacket" "Recurve Bow" "Reefsteel Greaves" "Reflecting Staff" "Revered Vestments" "Rhoahide Coat" "Ridged Buckler" "Ringmail Gauntlets" "Riveted Mitts" "Roaring Staff" "Rogue Armour" "Rope Cuffs" "Rough Greaves" "Ruby Ring" "Rusted Cuirass" "Rusted Greathelm" "Sacral Quiver" "Sacrificial Mantle" "Sacrificial Regalia" "Scale Mail" "Scarlet Pendant" "Scout's Vest" "Seaglass Spear" "Searing Wand" "Sectioned Bracers" "Secured Leggings" "Serpentscale Coat" "Shabby Hood" "Shaded Mask" "Shaman Mantle" "Shielded Helm" "Shortbow" "Shrouded Vest" "Sigil Crest Shield" "Silk Slippers" "Siphoning Wand" "Slim Mace" "Smuggler Coat" "Soldier Greathelm" "Solid Mask" "Sombre Gloves" "Spiked Buckler" "Spiked Club" "Spined Bracers" "Spiral Wraps" "Spired Greathelm" "Spiritbone Crown" "Splintered Tower Shield" "Stacked Sabatons" "Steel Plate" "Steelpoint Quarterstaff" "Stitched Gloves" "Stocky Mitts" "Stoic Sceptre" "Stone Greaves" "Straw Sandals" "Strider Vest" "Studded Greatclub" "Studded Vest" "Suede Bracers" "Tattered Robe" "Tempered Mitts" "Temple Maul" "Tenebrous Crown" "Tense Crossbow" "Threaded Shoes" "Tideseer Mantle" "Titan Mitts" "Tonal Focus" "Topaz Ring" "Torment Club" "Torn Gloves" "Totemic Greatclub" "Toxic Quiver" "Trarthan Cannon" "Trimmed Greaves" "Twig Circlet" "Twig Focus" "Twisted Wand" "Utility Wraps" "Vaal Cuirass" "Vaal Tower Shield" "Veiled Mask" "Velvet Cap" "Venerable Defender" "Vermeil Circlet" "Vicious Talisman" "Viper Cap" "Visceral Quiver" "Visored Helm" "Volant Quiver" "Volatile Wand" "Voltaic Staff" "Voodoo Focus" "Votive Raiment" "War Spear" "Warden Bow" "Warding Quarterstaff" "Warpick" "Warrior Greathelm" "Waxed Jacket" "Wayfarer Jacket" "Wicker Tiara" "Winged Spear" "Withered Wand" "Wooden Buckler" "Wooden Club" "Woven Focus" "Wrapped Greathelm" "Wrapped Quarterstaff" "Wrapped Sandals" "Zealot Bow"
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
 	SetBackgroundColor 0 0 0 0

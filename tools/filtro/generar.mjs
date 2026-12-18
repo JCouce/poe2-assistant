@@ -8,7 +8,8 @@ import { fileURLToPath } from "node:url";
 const aqui = dirname(fileURLToPath(import.meta.url));
 const BASE = process.argv[2] ?? join(homedir(), "Downloads/monk-estricto.filter");
 const SALIDA = process.argv[3] ?? join(homedir(), "Downloads/monk-v2.filter");
-const { rate, out: secciones } = JSON.parse(readFileSync(join(aqui, "precios.json"), "utf8"));
+// rateUnicos: el cambio del día en que se leyeron los únicos (sus precios son más recientes que los de las divisas).
+const { rate, rateUnicos = rate, out: secciones } = JSON.parse(readFileSync(join(aqui, "precios.json"), "utf8"));
 
 // Cortes en chaos.
 export const CORTES = { gordo: 5, rojo: 2, dorado: 0.2 };
@@ -58,17 +59,23 @@ for (const [clave, lineas] of Object.entries(secciones)) {
 }
 
 // ---------- Únicos por la base en la que caen ----------
-const valorBase = new Map();
+// Decisión de Javier (2026-12-18): un único se enseña si el mejor de su base vale esto o más, en chaos.
+// Frascos, charms, joyas, tablets y relics, todos. El filtro ve la base, no el nombre del único.
+export const CORTE_UNICOS = { UniqueWeapons: 5, UniqueArmours: 8, UniqueAccessories: 1 };
+const valorBase = new Map(); // base -> { chaos, corte }
 for (const [clave, lineas] of Object.entries(secciones)) {
   if (!clave.startsWith("st:")) continue;
+  const corte = CORTE_UNICOS[clave.slice(3)] ?? 0;
   for (const [nombre, divines] of lineas) {
     const b = nombre.includes(" / ") ? nombre.split(" / ").pop() : null;
     if (!b || !conocidos.has(b)) continue;
-    valorBase.set(b, Math.max(valorBase.get(b) ?? 0, divines * rate));
+    const previo = valorBase.get(b);
+    valorBase.set(b, { chaos: Math.max(previo?.chaos ?? 0, divines * rateUnicos), corte: Math.min(previo?.corte ?? corte, corte) });
   }
 }
 const unicos = [[], [], [], []];
-for (const [b, chaos] of valorBase) unicos[nivelDe(chaos)].push(b);
+// Lo que pasa su corte sale en su escalón de precio, como poco en dorado; lo que no, oculto.
+for (const [b, { chaos, corte }] of valorBase) unicos[chaos >= corte ? Math.min(nivelDe(chaos), 2) : 3].push(b);
 
 // ---------- Estilos ----------
 const ESTILO = [
@@ -97,11 +104,11 @@ const titulo = (t) => bloques.push(`#====================================\n# ${t
 
 const ARMADURA = `Class == "Body Armours" "Helmets" "Gloves" "Boots"`;
 // Lo que lleva ZanekMonk, pieza a pieza (build monk-javier-2f074): casco de Energy Shield puro (Kamasan Tiara),
-// pechera y botas de Evasion pura (Slipstrike Vest, Cavalry Boots) y guantes de Armour y Energy Shield (Signet Cuffs).
+// pechera y botas de Evasion pura (Slipstrike Vest, Cavalry Boots). Guantes: de Evasion pura, dicho por Javier (los que lleva son otra cosa).
 const CASCO = [`Class == "Helmets"`, "BaseEnergyShield > 0", "BaseEvasion 0", "BaseArmour 0"];
 const PECHERA = [`Class == "Body Armours"`, "BaseEvasion > 0", "BaseArmour 0", "BaseEnergyShield 0"];
 const BOTAS = [`Class == "Boots"`, "BaseEvasion > 0", "BaseArmour 0", "BaseEnergyShield 0"];
-const GUANTES = [`Class == "Gloves"`, "BaseArmour > 0", "BaseEnergyShield > 0", "BaseEvasion 0"];
+const GUANTES = [`Class == "Gloves"`, "BaseEvasion > 0", "BaseArmour 0", "BaseEnergyShield 0"];
 const PIEZAS = { casco: CASCO, pechera: PECHERA, guantes: GUANTES, botas: BOTAS };
 const JOYERIA_BASES = ["Amethyst Ring", "Breach Ring", "Prismatic Ring", "Solar Amulet"].filter((b) => conocidos.has(b));
 const EQUIPO = `Class == "Amulets" "Belts" "Body Armours" "Boots" "Bows" "Bucklers" "Crest Shields" "Crossbows" "Daggers" "Foci" "Gloves" "Helmets" "One Hand Maces" "One Hand Swords" "Quarterstaves" "Quivers" "Rings" "Sceptres" "Spears" "Staves" "Talismans" "Targes" "Tower Shields" "Traps" "Two Hand Maces" "Two Hand Swords" "Wands"`;
@@ -213,6 +220,8 @@ for (const pieza of ["casco", "guantes", "botas"]) regla(`tu-${pieza}-con-hueco-
 if (JOYERIA_BASES.length) regla("joyeria-bases-ilvl82", 2, ["ItemLevel >= 82", "Rarity Normal Magic", `BaseType == ${comillas(JOYERIA_BASES)}`]);
 regla("otros-hechizo-y-escudos-tier4", 2, ["UnidentifiedItemTier >= 4", "Rarity Rare", `Class == "Wands" "Staves" "Sceptres" "Foci" "Bucklers" "Crest Shields" "Targes" "Tower Shields"`]);
 regla("otros-cualquier-equipo-tier5", 2, ["UnidentifiedItemTier >= 5", "Rarity Rare", EQUIPO]);
+// Decisión de Javier: charms, frascos, joyas y tablets únicos se ven todos, como poco en dorado.
+regla("charms-frascos-joyas-y-tablets-unicos", 2, ["Rarity Unique", `Class == "Charms" "Life Flasks" "Mana Flasks" "Jewels" "Tablet"`]);
 regla("unicos-con-algo-especial", 2, ["Rarity Unique", "Corrupted True"]);
 regla("unicos-con-calidad", 2, ["Rarity Unique", "Quality >= 21"]);
 if (unicos[2].length) regla("unicos", 2, ["Rarity Unique", `BaseType == ${comillas(unicos[2])}`]);
@@ -236,7 +245,6 @@ bloques.push(["Show # minimo oro-pequeno", `\tBaseType == "Gold"`, "\tSetFontSiz
 ocultar("waystones-bajos", [`Class == "Waystones"`]);
 ocultar("gemas-de-skill-bajas", ["GemLevel <= 18", `BaseType "Uncut Skill Gem"`]);
 // Decisión de Javier: todos los charms únicos se ven, y el Golden Charm blanco también.
-regla("charms-unicos", 2, ["Rarity Unique", `Class == "Charms"`]);
 if (conocidos.has("Golden Charm")) regla("golden-charm-blanco", 2, ["Rarity Normal", `Class == "Charms"`, `BaseType == "Golden Charm"`]);
 if (unicos[3].length) ocultar("unicos-de-base-corriente", ["Rarity Unique", `BaseType == ${comillas(unicos[3])}`]);
 // Un único de una base sin precio conocido se enseña: mejor verlo que perderlo.
