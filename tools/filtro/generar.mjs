@@ -32,7 +32,9 @@ const TUYO = new Set([
   "Blazing Flux", "Chilling Flux", "Crackling Flux", "Void Flux", "Perfect Flux",
   "Potent Liquid Contempt", "Concentrated Liquid Suffering",
 ]);
-const OCULTOS = ["Scroll of Wisdom", "Transmutation Shard", "Regal Shard", "Artificer's Shard", "Chance Shard"];
+// Decisión de Javier (2026-12-19): fuera también la calidad de armas (Blacksmith's Whetstone), la de báculos y varitas
+// (Arcanist's Etcher) y el Lesser Jeweller's Orb.
+const OCULTOS = ["Scroll of Wisdom", "Transmutation Shard", "Regal Shard", "Artificer's Shard", "Chance Shard", "Blacksmith's Whetstone", "Arcanist's Etcher", "Lesser Jeweller's Orb"];
 
 // ---------- Apilables por precio ----------
 const porNivel = [[], [], [], []];

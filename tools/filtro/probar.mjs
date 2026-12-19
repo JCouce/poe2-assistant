@@ -73,7 +73,7 @@ comprobar("número de reglas", reglas.length, resumen.reglas);
 
 // ---------- 2. Recuento por escalón, contado otra vez desde los precios ----------
 const corte = (c) => (c >= 5 ? "gordo" : c >= 2 ? "rojo" : c >= 0.2 ? "dorado" : "claro");
-const OCULTOS = ["Scroll of Wisdom", "Transmutation Shard", "Regal Shard", "Artificer's Shard", "Chance Shard"];
+const OCULTOS = ["Scroll of Wisdom", "Transmutation Shard", "Regal Shard", "Artificer's Shard", "Chance Shard", "Blacksmith's Whetstone", "Arcanist's Etcher", "Lesser Jeweller's Orb"];
 const cuenta = { gordo: 0, rojo: 0, dorado: 0, claro: 0 };
 const enFiltro = { gordo: 0, rojo: 0, dorado: 0, claro: 0 };
 let exactos = 0, sinNombre = 0, perdidos = [];
@@ -108,6 +108,11 @@ const CASOS = [
   ["Chaos Orb", { base: "Chaos Orb" }, "dorado"],
   ["Exalted Orb", { base: "Exalted Orb" }, "claro"],
   ["Scroll of Wisdom", { base: "Scroll of Wisdom" }, "oculto"],
+  ["Blacksmith's Whetstone", { base: "Blacksmith's Whetstone" }, "oculto"],
+  ["Arcanist's Etcher", { base: "Arcanist's Etcher" }, "oculto"],
+  ["Lesser Jeweller's Orb", { base: "Lesser Jeweller's Orb" }, "oculto"],
+  ["Greater Jeweller's Orb sigue viéndose", { base: "Greater Jeweller's Orb" }, "dorado"],
+  ["Armourer's Scrap sigue viéndose", { base: "Armourer's Scrap" }, "dorado"],
   ["Perfect Iron Rune", { base: "Perfect Iron Rune" }, "gordo"],
   ["Greater Iron Rune", { base: "Greater Iron Rune" }, "dorado"],
   ["Masterwork Rune", { base: "Masterwork Rune" }, "gordo"],
