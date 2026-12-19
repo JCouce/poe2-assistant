@@ -138,37 +138,45 @@ if (unicos[0].length) regla("unicos", 0, ["Rarity Unique", `BaseType == ${comill
 // Sale de state/informes/bases/<tipo>.md (método en la skill poe-ninja). Por base: los afijos que en una azul
 // se piden a 1 divine o más (alto) y entre 10 chaos y 1 divine (bajo). La azul identificada sin ninguno se oculta:
 // Javier la identifica, la tira al suelo y solo brilla si merece recogerse.
+// Parejas prefijo + sufijo (trade, 2026-12-19): attack speed sola vale 1 chaos, pero junto a un phys de tier 4-5
+// la azul se pide a 8-45 divines en espadas, dagas y arcos. En quarterstaves solo sube con phys de tier 2-3
+// (Dreaming y Striking sin mirar: se les aplica lo visto en Lunar y Sinister).
+const VELOCIDAD = ["of Celebration", "of Infamy", "of Fame"]; // 20% o más
+const VELOCIDAD_ARCO = ["of Acclaim", "of Renown"]; // en arcos solo hay cinco tiers: 14% o más
+const PHYS_MEDIO_CON_VELOCIDAD = { escalon: 0, pre: ["Bloodthirsty", "Vicious"], suf: VELOCIDAD };
+const PHYS_MEDIO_CON_VELOCIDAD_ARCO = { escalon: 0, pre: ["Bloodthirsty", "Vicious"], suf: VELOCIDAD_ARCO };
+const PHYS_ALTO_CON_VELOCIDAD = { escalon: 0, pre: ["Tyrannical", "Cruel"], suf: VELOCIDAD };
 const BASES_INVESTIGADAS = [
   {
     tipo: "dagas", ilvl: 79,
     bases: {
-      "Storm Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration", "of Infamy"], bajo: ["Bloodthirsty", "of Fame"] },
-      "Honed Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration"], bajo: ["Bloodthirsty", "Vicious", "of Infamy", "Flaring", "Carbonising"] },
+      "Storm Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration", "of Infamy"], bajo: ["Bloodthirsty", "of Fame"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
+      "Honed Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration"], bajo: ["Bloodthirsty", "Vicious", "of Infamy", "Flaring", "Carbonising"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
     },
   },
   {
     tipo: "espadas-a-dos-manos", ilvl: 79,
     bases: {
-      "Greatsword": { alto: ["Merciless", "Tyrannical", "Cruel", "Bloodthirsty", "of War"], bajo: ["Vicious", "Flaring", "Tempered", "of Battle"] },
-      "Holy Longsword": { alto: ["Merciless", "Tyrannical", "Cruel", "of War"], bajo: ["Bloodthirsty", "Flaring"] },
+      "Greatsword": { alto: ["Merciless", "Tyrannical", "Cruel", "Bloodthirsty", "of War"], bajo: ["Vicious", "Flaring", "Tempered", "of Battle"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
+      "Holy Longsword": { alto: ["Merciless", "Tyrannical", "Cruel", "of War"], bajo: ["Bloodthirsty", "Flaring"], parejas: [PHYS_MEDIO_CON_VELOCIDAD, { escalon: 1, pre: ["Wicked", "Emperor's"], suf: VELOCIDAD }] },
     },
   },
   {
     // En quarterstaves casi solo vale el tier 1 phys, que pide nivel de objeto 82.
     tipo: "quarterstaves", ilvl: 82,
     bases: {
-      "Sinister Quarterstaff": { alto: ["Merciless", "of War"], bajo: ["of Unmaking"] },
-      "Dreaming Quarterstaff": { alto: ["Merciless", "Tyrannical"], bajo: ["Cruel"] },
-      "Striking Quarterstaff": { alto: ["Merciless"], bajo: ["of War"] },
-      "Lunar Quarterstaff": { alto: ["Merciless"], bajo: [] },
+      "Sinister Quarterstaff": { alto: ["Merciless", "of War"], bajo: ["of Unmaking"], parejas: [PHYS_ALTO_CON_VELOCIDAD] },
+      "Dreaming Quarterstaff": { alto: ["Merciless", "Tyrannical"], bajo: ["Cruel"], parejas: [PHYS_ALTO_CON_VELOCIDAD] },
+      "Striking Quarterstaff": { alto: ["Merciless"], bajo: ["of War"], parejas: [PHYS_ALTO_CON_VELOCIDAD] },
+      "Lunar Quarterstaff": { alto: ["Merciless"], bajo: [], parejas: [PHYS_ALTO_CON_VELOCIDAD] },
     },
   },
   {
     // Arcos (bow.md): el mismo mod se pide de 2 a 5 veces más en Warmonger que en Obliterator.
     tipo: "arcos", ilvl: 79,
     bases: {
-      "Warmonger Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: ["Bloodthirsty", "Flaring", "Valkyrie's"] },
-      "Obliterator Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: [] },
+      "Warmonger Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: ["Bloodthirsty", "Flaring", "Valkyrie's"], parejas: [PHYS_MEDIO_CON_VELOCIDAD_ARCO] },
+      "Obliterator Bow": { alto: ["Merciless", "Tyrannical", "Cruel", "of the Sniper", "of Many"], bajo: [], parejas: [PHYS_MEDIO_CON_VELOCIDAD_ARCO] },
     },
   },
 ];
@@ -197,7 +205,12 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
   const nombres = Object.keys(bases).filter((b) => conocidos.has(b));
   for (const b of nombres) {
     const corto = b.toLowerCase().replaceAll(" ", "-");
+    const identificada = ["Identified True", "Rarity Magic", `BaseType == "${b}"`];
+    const pareja = (escalon) => (bases[b].parejas ?? []).filter((p) => p.escalon === escalon).forEach((p, i) =>
+      regla(`${corto}-identificada-phys-mas-attack-speed${i ? "-" + (i + 1) : ""}`, escalon, [...identificada, `HasExplicitMod >=1 ${comillas(p.pre)}`, `HasExplicitMod >=1 ${comillas(p.suf)}`]));
+    pareja(0);
     if (bases[b].alto.length) regla(`${corto}-identificada-1-divine-o-mas`, 0, ["Identified True", "Rarity Magic", `BaseType == "${b}"`, `HasExplicitMod >=1 ${comillas(bases[b].alto)}`]);
+    pareja(1);
     if (bases[b].bajo.length) regla(`${corto}-identificada-de-10-chaos-a-1-divine`, 1, ["Identified True", "Rarity Magic", `BaseType == "${b}"`, `HasExplicitMod >=1 ${comillas(bases[b].bajo)}`]);
   }
   if (!nombres.length) continue;

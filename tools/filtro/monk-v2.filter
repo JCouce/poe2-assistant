@@ -128,6 +128,20 @@ Show # rojo bases-escasas
 # BASES PARA IDENTIFICAR: morado sin identificar; identificada, brilla solo si trae un mod que se paga
 #====================================
 
+Show # gordo storm-dagger-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Storm Dagger"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo storm-dagger-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -152,6 +166,20 @@ Show # rojo storm-dagger-identificada-de-10-chaos-a-1-divine
 	SetBackgroundColor 225 50 40 255
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
+
+Show # gordo honed-dagger-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Honed Dagger"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
 
 Show # gordo honed-dagger-identificada-1-divine-o-mas
 	Identified True
@@ -199,6 +227,20 @@ Show # base dagas-blancas-y-azules-ilvl79
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo greatsword-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Greatsword"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo greatsword-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -224,6 +266,20 @@ Show # rojo greatsword-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # gordo holy-longsword-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Holy Longsword"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo holy-longsword-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -236,6 +292,19 @@ Show # gordo holy-longsword-identificada-1-divine-o-mas
 	PlayAlertSound 6 300
 	PlayEffect White
 	MinimapIcon 0 White Star
+
+Show # rojo holy-longsword-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Holy Longsword"
+	HasExplicitMod >=1 "Emperor's" "Wicked"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
 
 Show # rojo holy-longsword-identificada-de-10-chaos-a-1-divine
 	Identified True
@@ -270,6 +339,20 @@ Show # base espadas-a-dos-manos-blancas-y-azules-ilvl79
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo sinister-quarterstaff-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Sinister Quarterstaff"
+	HasExplicitMod >=1 "Cruel" "Tyrannical"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo sinister-quarterstaff-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -294,6 +377,20 @@ Show # rojo sinister-quarterstaff-identificada-de-10-chaos-a-1-divine
 	SetBackgroundColor 225 50 40 255
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
+
+Show # gordo dreaming-quarterstaff-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Dreaming Quarterstaff"
+	HasExplicitMod >=1 "Cruel" "Tyrannical"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
 
 Show # gordo dreaming-quarterstaff-identificada-1-divine-o-mas
 	Identified True
@@ -320,6 +417,20 @@ Show # rojo dreaming-quarterstaff-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # gordo striking-quarterstaff-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Striking Quarterstaff"
+	HasExplicitMod >=1 "Cruel" "Tyrannical"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo striking-quarterstaff-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -344,6 +455,20 @@ Show # rojo striking-quarterstaff-identificada-de-10-chaos-a-1-divine
 	SetBackgroundColor 225 50 40 255
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
+
+Show # gordo lunar-quarterstaff-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Lunar Quarterstaff"
+	HasExplicitMod >=1 "Cruel" "Tyrannical"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
 
 Show # gordo lunar-quarterstaff-identificada-1-divine-o-mas
 	Identified True
@@ -379,6 +504,20 @@ Show # base quarterstaves-blancas-y-azules-ilvl82
 	PlayEffect Purple
 	MinimapIcon 1 Purple Diamond
 
+Show # gordo warmonger-bow-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Warmonger Bow"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Acclaim" "of Renown"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
 Show # gordo warmonger-bow-identificada-1-divine-o-mas
 	Identified True
 	Rarity Magic
@@ -403,6 +542,20 @@ Show # rojo warmonger-bow-identificada-de-10-chaos-a-1-divine
 	SetBackgroundColor 225 50 40 255
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
+
+Show # gordo obliterator-bow-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Obliterator Bow"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Acclaim" "of Renown"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
 
 Show # gordo obliterator-bow-identificada-1-divine-o-mas
 	Identified True
