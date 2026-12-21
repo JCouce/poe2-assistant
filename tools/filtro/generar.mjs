@@ -154,6 +154,9 @@ const BASES_INVESTIGADAS = [
     bases: {
       "Storm Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration", "of Infamy"], bajo: ["Bloodthirsty", "of Fame"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
       "Honed Dagger": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration"], bajo: ["Bloodthirsty", "Vicious", "of Infamy", "Flaring", "Carbonising"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
+      // Las dos siguientes más llevadas (dagger.md, sin Simple Dagger). Sin tasar: llevan lo que se paga en las dos de arriba a la vez.
+      "Spectral Kris": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration"], bajo: ["Bloodthirsty"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
+      "Charged Dirk": { alto: ["Merciless", "Tyrannical", "Cruel", "of Celebration"], bajo: ["Bloodthirsty"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
     },
   },
   {
@@ -161,6 +164,9 @@ const BASES_INVESTIGADAS = [
     bases: {
       "Greatsword": { alto: ["Merciless", "Tyrannical", "Cruel", "Bloodthirsty", "of War"], bajo: ["Vicious", "Flaring", "Tempered", "of Battle"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
       "Holy Longsword": { alto: ["Merciless", "Tyrannical", "Cruel", "of War"], bajo: ["Bloodthirsty", "Flaring"], parejas: [PHYS_MEDIO_CON_VELOCIDAD, { escalon: 1, pre: ["Wicked", "Emperor's"], suf: VELOCIDAD }] },
+      // Tercera y cuarta más llevadas (two-handed-sword.md). Sin tasar: llevan lo que se paga en las dos de arriba a la vez.
+      "Khanda": { alto: ["Merciless", "Tyrannical", "Cruel", "of War"], bajo: ["Bloodthirsty", "Flaring"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
+      "Balanced Longsword": { alto: ["Merciless", "Tyrannical", "Cruel", "of War"], bajo: ["Bloodthirsty", "Flaring"], parejas: [PHYS_MEDIO_CON_VELOCIDAD] },
     },
   },
   {
@@ -218,6 +224,39 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
   if (!nombres.length) continue;
   ocultar(`${tipo}-identificadas-sin-mod-que-se-pague`, ["Identified True", "Rarity Magic", `BaseType == ${comillas(nombres)}`]);
   regla(`${tipo}-blancas-y-azules-ilvl${ilvl}`, BASE_MORADA, [`ItemLevel >= ${ilvl}`, "Rarity Normal Magic", `BaseType == ${comillas(nombres)}`]);
+}
+
+// Guantes y cascos (state/informes/bases/gloves-helmet.md): las dos bases más llevadas de cada defensa, elegidas por Javier.
+// Lo que busca (dicho por él, sin tasar): crit o +2 melee skills, mejor con la defensa alta, o rarity.
+{
+  const CRIT = ["of Ruin", "of Calamity"]; // 25% o más
+  const PIEZAS_INVESTIGADAS = [
+    { tipo: "guantes", sufijos: [...CRIT, "of Dueling"], rarity: ["of Archaeology"], grupos: [
+      { bases: ["Polished Bracers", "Stalking Bracers"], defensa: ["Mirage's", "Nightmare's", "Vaporous", "Stag's", "Ibex's"] },
+      { bases: ["Sirenscale Gloves", "Vaal Gloves"], defensa: ["Unassailable", "Indomitable", "Blazing", "Pope's", "Exarch's"] },
+      { bases: ["Secured Wraps", "War Wraps"], defensa: ["Illusory", "Unreal", "Cherub's", "Maestro's", "Minstrel's"] },
+    ] },
+    { tipo: "cascos", sufijos: CRIT, rarity: ["Hoarder's", "of Archaeology"], grupos: [
+      { bases: ["Ancestral Tiara", "Kamasan Tiara"], defensa: ["Unassailable", "Indomitable", "Dazzling", "Pope's", "Exarch's", "Hoarder's"] },
+    ] },
+  ];
+  const ILVL_PIEZAS = 79;
+  for (const { tipo, sufijos, rarity, grupos } of PIEZAS_INVESTIGADAS) {
+    const todas = [];
+    for (const { bases, defensa } of grupos) {
+      const nombres = bases.filter((b) => conocidos.has(b));
+      if (!nombres.length) continue;
+      todas.push(...nombres);
+      const corto = nombres[0].toLowerCase().replaceAll(" ", "-");
+      const identificada = ["Identified True", "Rarity Magic", `BaseType == ${comillas(nombres)}`];
+      regla(`${tipo}-${corto}-identificados-mod-buscado-mas-defensa`, 0, [...identificada, `HasExplicitMod >=1 ${comillas(sufijos)}`, `HasExplicitMod >=1 ${comillas(defensa)}`]);
+      if (rarity.length > 1) regla(`${tipo}-${corto}-identificados-doble-rarity`, 0, [...identificada, ...rarity.map((r) => `HasExplicitMod >=1 "${r}"`)]);
+      regla(`${tipo}-${corto}-identificados-mod-buscado`, 1, [...identificada, `HasExplicitMod >=1 ${comillas([...sufijos, ...rarity])}`]);
+    }
+    if (!todas.length) continue;
+    ocultar(`${tipo}-identificados-sin-mod-buscado`, ["Identified True", "Rarity Magic", `BaseType == ${comillas(todas)}`]);
+    regla(`${tipo}-blancos-y-azules-ilvl${ILVL_PIEZAS}`, BASE_MORADA, [`ItemLevel >= ${ILVL_PIEZAS}`, "Rarity Normal Magic", `BaseType == ${comillas(todas)}`]);
+  }
 }
 
 // Anillos (state/informes/bases/ring.md): un mod suelto no vale nada; se paga la pareja prefijo + sufijo en una base buena.

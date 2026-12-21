@@ -206,10 +206,88 @@ Show # rojo honed-dagger-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # gordo spectral-kris-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Spectral Kris"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo spectral-kris-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Spectral Kris"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of Celebration"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo spectral-kris-identificada-de-10-chaos-a-1-divine
+	Identified True
+	Rarity Magic
+	BaseType == "Spectral Kris"
+	HasExplicitMod >=1 "Bloodthirsty"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # gordo charged-dirk-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Charged Dirk"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo charged-dirk-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Charged Dirk"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of Celebration"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo charged-dirk-identificada-de-10-chaos-a-1-divine
+	Identified True
+	Rarity Magic
+	BaseType == "Charged Dirk"
+	HasExplicitMod >=1 "Bloodthirsty"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
 Hide # oculto dagas-identificadas-sin-mod-que-se-pague
 	Identified True
 	Rarity Magic
-	BaseType == "Honed Dagger" "Storm Dagger"
+	BaseType == "Charged Dirk" "Honed Dagger" "Spectral Kris" "Storm Dagger"
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
 	SetBackgroundColor 0 0 0 0
@@ -218,7 +296,7 @@ Hide # oculto dagas-identificadas-sin-mod-que-se-pague
 Show # base dagas-blancas-y-azules-ilvl79
 	ItemLevel >= 79
 	Rarity Normal Magic
-	BaseType == "Honed Dagger" "Storm Dagger"
+	BaseType == "Charged Dirk" "Honed Dagger" "Spectral Kris" "Storm Dagger"
 	SetFontSize 38
 	SetTextColor 255 255 255 255
 	SetBorderColor 200 150 255 255
@@ -318,10 +396,88 @@ Show # rojo holy-longsword-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # gordo khanda-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Khanda"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo khanda-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Khanda"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of War"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo khanda-identificada-de-10-chaos-a-1-divine
+	Identified True
+	Rarity Magic
+	BaseType == "Khanda"
+	HasExplicitMod >=1 "Bloodthirsty" "Flaring"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # gordo balanced-longsword-identificada-phys-mas-attack-speed
+	Identified True
+	Rarity Magic
+	BaseType == "Balanced Longsword"
+	HasExplicitMod >=1 "Bloodthirsty" "Vicious"
+	HasExplicitMod >=1 "of Celebration" "of Fame" "of Infamy"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo balanced-longsword-identificada-1-divine-o-mas
+	Identified True
+	Rarity Magic
+	BaseType == "Balanced Longsword"
+	HasExplicitMod >=1 "Cruel" "Merciless" "Tyrannical" "of War"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo balanced-longsword-identificada-de-10-chaos-a-1-divine
+	Identified True
+	Rarity Magic
+	BaseType == "Balanced Longsword"
+	HasExplicitMod >=1 "Bloodthirsty" "Flaring"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
 Hide # oculto espadas-a-dos-manos-identificadas-sin-mod-que-se-pague
 	Identified True
 	Rarity Magic
-	BaseType == "Greatsword" "Holy Longsword"
+	BaseType == "Balanced Longsword" "Greatsword" "Holy Longsword" "Khanda"
 	SetFontSize 18
 	SetBorderColor 0 0 0 0
 	SetBackgroundColor 0 0 0 0
@@ -330,7 +486,7 @@ Hide # oculto espadas-a-dos-manos-identificadas-sin-mod-que-se-pague
 Show # base espadas-a-dos-manos-blancas-y-azules-ilvl79
 	ItemLevel >= 79
 	Rarity Normal Magic
-	BaseType == "Greatsword" "Holy Longsword"
+	BaseType == "Balanced Longsword" "Greatsword" "Holy Longsword" "Khanda"
 	SetFontSize 38
 	SetTextColor 255 255 255 255
 	SetBorderColor 200 150 255 255
@@ -583,6 +739,166 @@ Show # base arcos-blancas-y-azules-ilvl79
 	ItemLevel >= 79
 	Rarity Normal Magic
 	BaseType == "Obliterator Bow" "Warmonger Bow"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 150 255 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 4 200
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
+Show # gordo guantes-polished-bracers-identificados-mod-buscado-mas-defensa
+	Identified True
+	Rarity Magic
+	BaseType == "Polished Bracers" "Stalking Bracers"
+	HasExplicitMod >=1 "of Calamity" "of Dueling" "of Ruin"
+	HasExplicitMod >=1 "Ibex's" "Mirage's" "Nightmare's" "Stag's" "Vaporous"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo guantes-polished-bracers-identificados-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Polished Bracers" "Stalking Bracers"
+	HasExplicitMod >=1 "of Archaeology" "of Calamity" "of Dueling" "of Ruin"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # gordo guantes-sirenscale-gloves-identificados-mod-buscado-mas-defensa
+	Identified True
+	Rarity Magic
+	BaseType == "Sirenscale Gloves" "Vaal Gloves"
+	HasExplicitMod >=1 "of Calamity" "of Dueling" "of Ruin"
+	HasExplicitMod >=1 "Blazing" "Exarch's" "Indomitable" "Pope's" "Unassailable"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo guantes-sirenscale-gloves-identificados-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Sirenscale Gloves" "Vaal Gloves"
+	HasExplicitMod >=1 "of Archaeology" "of Calamity" "of Dueling" "of Ruin"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Show # gordo guantes-secured-wraps-identificados-mod-buscado-mas-defensa
+	Identified True
+	Rarity Magic
+	BaseType == "Secured Wraps" "War Wraps"
+	HasExplicitMod >=1 "of Calamity" "of Dueling" "of Ruin"
+	HasExplicitMod >=1 "Cherub's" "Illusory" "Maestro's" "Minstrel's" "Unreal"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo guantes-secured-wraps-identificados-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Secured Wraps" "War Wraps"
+	HasExplicitMod >=1 "of Archaeology" "of Calamity" "of Dueling" "of Ruin"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Hide # oculto guantes-identificados-sin-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Polished Bracers" "Secured Wraps" "Sirenscale Gloves" "Stalking Bracers" "Vaal Gloves" "War Wraps"
+	SetFontSize 18
+	SetBorderColor 0 0 0 0
+	SetBackgroundColor 0 0 0 0
+	DisableDropSound True
+
+Show # base guantes-blancos-y-azules-ilvl79
+	ItemLevel >= 79
+	Rarity Normal Magic
+	BaseType == "Polished Bracers" "Secured Wraps" "Sirenscale Gloves" "Stalking Bracers" "Vaal Gloves" "War Wraps"
+	SetFontSize 38
+	SetTextColor 255 255 255 255
+	SetBorderColor 200 150 255 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 4 200
+	PlayEffect Purple
+	MinimapIcon 1 Purple Diamond
+
+Show # gordo cascos-ancestral-tiara-identificados-mod-buscado-mas-defensa
+	Identified True
+	Rarity Magic
+	BaseType == "Ancestral Tiara" "Kamasan Tiara"
+	HasExplicitMod >=1 "of Calamity" "of Ruin"
+	HasExplicitMod >=1 "Dazzling" "Exarch's" "Hoarder's" "Indomitable" "Pope's" "Unassailable"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # gordo cascos-ancestral-tiara-identificados-doble-rarity
+	Identified True
+	Rarity Magic
+	BaseType == "Ancestral Tiara" "Kamasan Tiara"
+	HasExplicitMod >=1 "Hoarder's"
+	HasExplicitMod >=1 "of Archaeology"
+	SetFontSize 45
+	SetTextColor 196 18 26 255
+	SetBorderColor 196 18 26 255
+	SetBackgroundColor 255 255 255 255
+	PlayAlertSound 6 300
+	PlayEffect White
+	MinimapIcon 0 White Star
+
+Show # rojo cascos-ancestral-tiara-identificados-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Ancestral Tiara" "Kamasan Tiara"
+	HasExplicitMod >=1 "Hoarder's" "of Archaeology" "of Calamity" "of Ruin"
+	SetFontSize 42
+	SetTextColor 255 255 255 255
+	SetBorderColor 255 255 255 255
+	SetBackgroundColor 225 50 40 255
+	PlayAlertSound 1 300
+	MinimapIcon 0 Red Circle
+
+Hide # oculto cascos-identificados-sin-mod-buscado
+	Identified True
+	Rarity Magic
+	BaseType == "Ancestral Tiara" "Kamasan Tiara"
+	SetFontSize 18
+	SetBorderColor 0 0 0 0
+	SetBackgroundColor 0 0 0 0
+	DisableDropSound True
+
+Show # base cascos-blancos-y-azules-ilvl79
+	ItemLevel >= 79
+	Rarity Normal Magic
+	BaseType == "Ancestral Tiara" "Kamasan Tiara"
 	SetFontSize 38
 	SetTextColor 255 255 255 255
 	SetBorderColor 200 150 255 255
