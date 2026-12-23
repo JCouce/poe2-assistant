@@ -284,6 +284,18 @@ Show # rojo charged-dirk-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # crafteo dagas-para-craftear-ilvl82
+	ItemLevel >= 82
+	Rarity Normal Magic
+	BaseType == "Charged Dirk" "Honed Dagger" "Spectral Kris" "Storm Dagger"
+	SetFontSize 42
+	SetTextColor 255 215 70 255
+	SetBorderColor 255 215 70 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 3 250
+	PlayEffect Orange
+	MinimapIcon 0 Orange Star
+
 Hide # oculto dagas-identificadas-sin-mod-que-se-pague
 	Identified True
 	Rarity Magic
@@ -474,6 +486,18 @@ Show # rojo balanced-longsword-identificada-de-10-chaos-a-1-divine
 	PlayAlertSound 1 300
 	MinimapIcon 0 Red Circle
 
+Show # crafteo espadas-a-dos-manos-para-craftear-ilvl82
+	ItemLevel >= 82
+	Rarity Normal Magic
+	BaseType == "Balanced Longsword" "Greatsword" "Holy Longsword" "Khanda"
+	SetFontSize 42
+	SetTextColor 255 215 70 255
+	SetBorderColor 255 215 70 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 3 250
+	PlayEffect Orange
+	MinimapIcon 0 Orange Star
+
 Hide # oculto espadas-a-dos-manos-identificadas-sin-mod-que-se-pague
 	Identified True
 	Rarity Magic
@@ -639,6 +663,18 @@ Show # gordo lunar-quarterstaff-identificada-1-divine-o-mas
 	PlayEffect White
 	MinimapIcon 0 White Star
 
+Show # crafteo quarterstaves-para-craftear-ilvl82
+	ItemLevel >= 82
+	Rarity Normal Magic
+	BaseType == "Dreaming Quarterstaff" "Lunar Quarterstaff" "Sinister Quarterstaff" "Striking Quarterstaff"
+	SetFontSize 42
+	SetTextColor 255 215 70 255
+	SetBorderColor 255 215 70 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 3 250
+	PlayEffect Orange
+	MinimapIcon 0 Orange Star
+
 Hide # oculto quarterstaves-identificadas-sin-mod-que-se-pague
 	Identified True
 	Rarity Magic
@@ -647,18 +683,6 @@ Hide # oculto quarterstaves-identificadas-sin-mod-que-se-pague
 	SetBorderColor 0 0 0 0
 	SetBackgroundColor 0 0 0 0
 	DisableDropSound True
-
-Show # base quarterstaves-blancas-y-azules-ilvl82
-	ItemLevel >= 82
-	Rarity Normal Magic
-	BaseType == "Dreaming Quarterstaff" "Lunar Quarterstaff" "Sinister Quarterstaff" "Striking Quarterstaff"
-	SetFontSize 38
-	SetTextColor 255 255 255 255
-	SetBorderColor 200 150 255 255
-	SetBackgroundColor 96 40 160 255
-	PlayAlertSound 4 200
-	PlayEffect Purple
-	MinimapIcon 1 Purple Diamond
 
 Show # gordo warmonger-bow-identificada-phys-mas-attack-speed
 	Identified True
@@ -725,6 +749,18 @@ Show # gordo obliterator-bow-identificada-1-divine-o-mas
 	PlayAlertSound 6 300
 	PlayEffect White
 	MinimapIcon 0 White Star
+
+Show # crafteo arcos-para-craftear-ilvl82
+	ItemLevel >= 82
+	Rarity Normal Magic
+	BaseType == "Obliterator Bow" "Warmonger Bow"
+	SetFontSize 42
+	SetTextColor 255 215 70 255
+	SetBorderColor 255 215 70 255
+	SetBackgroundColor 96 40 160 255
+	PlayAlertSound 3 250
+	PlayEffect Orange
+	MinimapIcon 0 Orange Star
 
 Hide # oculto arcos-identificadas-sin-mod-que-se-pague
 	Identified True

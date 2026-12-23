@@ -89,7 +89,12 @@ const ESTILO = [
 // Quinto estilo, fuera de la escala de precio: una base que merece identificarse para ver qué mod trae.
 ESTILO.push(["SetFontSize 38", "SetTextColor 255 255 255 255", "SetBorderColor 200 150 255 255", "SetBackgroundColor 96 40 160 255", "PlayAlertSound 4 200", "PlayEffect Purple", "MinimapIcon 1 Purple Diamond"]);
 const BASE_MORADA = 4;
-const NOMBRE = ["gordo", "rojo", "dorado", "claro", "base"];
+// Sexto estilo: base de arma de nivel de objeto 82, la que admite el tier 1 de todo. Es para craftear: se enseña
+// blanca o azul, identificada o no. Mismo morado con letra y borde dorados, rayo naranja y estrella.
+ESTILO.push(["SetFontSize 42", "SetTextColor 255 215 70 255", "SetBorderColor 255 215 70 255", "SetBackgroundColor 96 40 160 255", "PlayAlertSound 3 250", "PlayEffect Orange", "MinimapIcon 0 Orange Star"]);
+const BASE_CRAFTEO = 5;
+const ILVL_CRAFTEO = 82;
+const NOMBRE = ["gordo", "rojo", "dorado", "claro", "base", "crafteo"];
 const LASER = "PlayEffect Cyan";
 
 const bloques = [];
@@ -222,8 +227,10 @@ for (const { tipo, ilvl, bases } of BASES_INVESTIGADAS) {
     if (bases[b].bajo.length) regla(`${corto}-identificada-de-10-chaos-a-1-divine`, 1, ["Identified True", "Rarity Magic", `BaseType == "${b}"`, `HasExplicitMod >=1 ${comillas(bases[b].bajo)}`]);
   }
   if (!nombres.length) continue;
+  // Va antes de ocultar: una azul de 82 identificada sin mod que se pague sigue sirviendo para craftear.
+  regla(`${tipo}-para-craftear-ilvl${ILVL_CRAFTEO}`, BASE_CRAFTEO, [`ItemLevel >= ${ILVL_CRAFTEO}`, "Rarity Normal Magic", `BaseType == ${comillas(nombres)}`]);
   ocultar(`${tipo}-identificadas-sin-mod-que-se-pague`, ["Identified True", "Rarity Magic", `BaseType == ${comillas(nombres)}`]);
-  regla(`${tipo}-blancas-y-azules-ilvl${ilvl}`, BASE_MORADA, [`ItemLevel >= ${ilvl}`, "Rarity Normal Magic", `BaseType == ${comillas(nombres)}`]);
+  if (ilvl < ILVL_CRAFTEO) regla(`${tipo}-blancas-y-azules-ilvl${ilvl}`, BASE_MORADA, [`ItemLevel >= ${ilvl}`, "Rarity Normal Magic", `BaseType == ${comillas(nombres)}`]);
 }
 
 // Guantes y cascos (state/informes/bases/gloves-helmet.md): las dos bases más llevadas de cada defensa, elegidas por Javier.
